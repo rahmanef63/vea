@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0.0",
+  "project": {
+    "name": "vea",
+    "planned_repository": "rahmanef/vea",
+    "identity_status": "local_prototype_no_remote",
+    "license_status": "pending_rahman_approval",
+    "version": "0.1.0-experimental.1"
+  },
+  "fields": {
+    "memory": {
+      "status": "active",
+      "skill_name": "memory",
+      "skill_dir": "skills/memory",
+      "lock_path": "registry/locks/memory.lock.json",
+      "decisions_path": "registry/decisions/memory.json",
+      "cases_dir": "evals/memory/cases",
+      "current_version": "0.1.0-experimental.1",
+      "channel": "experimental",
+      "published": false
+    }
+  },
+  "skill_spec": {
+    "spec_url": "https://agentskills.io/specification",
+    "name_max_length": 64,
+    "name_regex": "^[a-z0-9]+(-[a-z0-9]+)*$",
+    "description_min_length": 1,
+    "description_max_length": 1024,
+    "compatibility_max_length": 500,
+    "max_skill_md_lines": 500,
+    "recommended_max_tokens": 5000,
+    "allowed_frontmatter_fields": [
+      "name",
+      "description",
+      "license",
+      "compatibility",
+      "metadata",
+      "allowed-tools"
+    ],
+    "forbidden_packaged_patterns": [
+      "vea.lock.json",
+      "rejected",
+      ".git",
+      "__pycache__",
+      ".env"
+    ]
+  },
+  "eval_gate": {
+    "critical_failures_max": 0,
+    "regressions_max": 0,
+    "min_median_token_reduction_pct": 15.0,
+    "max_unexplained_cost_or_latency_increase_pct": 10.0,
+    "calibration_cycles_required": 2,
+    "default_repetitions": 3,
+    "default_model": "ollama-cloud/deepseek-v4.1-flash:1214",
+    "arms": [
+      "A_no_skill",
+      "B_reference",
+      "C_candidate"
+    ]
+  },
+  "watch": {
+    "timezone": "Asia/Jakarta",
+    "schedule_cron": "0 7 * * 1",
+    "schedule_systemd_oncalendar": "Mon *-*-* 07:00:00 Asia/Jakarta",
+    "schedule_active": false,
+    "catch_up_limit": 1,
+    "max_retries": 3,
+    "retry_backoff_seconds": [1, 2, 4],
+    "request_timeout_seconds": 15,
+    "lock_stale_seconds": 3600,
+    "default_state_dir": ".vea-state"
+  },
+  "packaging": {
+    "dist_dir": "dist",
+    "checksum_algorithm": "sha256",
+    "allowed_channels": [
+      "experimental",
+      "stable"
+    ]
+  }
+}
