@@ -1,0 +1,274 @@
+{
+  "schema_version": "1.0.0",
+  "field": "memory",
+  "updated_at": "2026-12-16T00:00:00Z",
+  "note": "Full technique decision ledger (ADOPT candidate, REJECT, DEFER, IGNORE). Kept outside skills/memory/ so rejected and deferred ideas are never shipped in the portable skill.",
+  "decisions": [
+    {
+      "dedupe_key": "recall-loom-frappucc1no::a103b6d2083ca472fdd369427059081ec5e3df82::memory::mem-01-capability-and-no-save-gate",
+      "technique_id": "mem-01-capability-and-no-save-gate",
+      "source_id": "recall-loom-frappucc1no",
+      "revision": "a103b6d2083ca472fdd369427059081ec5e3df82",
+      "skill": "memory",
+      "decision": "ADOPT",
+      "status": "candidate_unpublished",
+      "reason": "Eliminates silent persistence hallucinations (MEM-09) and respects explicit no-save sessions (MEM-06).",
+      "evidence": "research/skills/shortlist.json + research/rights/reuse-matrix.json (Apache-2.0 permitted_adapt)",
+      "test_case_ids": [
+        "MEM-06",
+        "MEM-09"
+      ],
+      "decided_at": "2026-12-16T00:00:00Z"
+    },
+    {
+      "dedupe_key": "recall-loom-frappucc1no::a103b6d2083ca472fdd369427059081ec5e3df82::memory::mem-02-selective-recall-skip-general",
+      "technique_id": "mem-02-selective-recall-skip-general",
+      "source_id": "recall-loom-frappucc1no",
+      "revision": "a103b6d2083ca472fdd369427059081ec5e3df82",
+      "skill": "memory",
+      "decision": "ADOPT",
+      "status": "candidate_unpublished",
+      "reason": "Prevents unnecessary private memory reads on general knowledge queries (MEM-10) and lowers token overhead.",
+      "evidence": "research/skills/shortlist.json + research/methods/methods.json",
+      "test_case_ids": [
+        "MEM-10"
+      ],
+      "decided_at": "2026-12-16T00:00:00Z"
+    },
+    {
+      "dedupe_key": "claude-memory-skill-hanfang::c290e3eea033aede1617efdb5b7ad2f58ee0b415::memory::mem-03-budgeted-targeted-recall",
+      "technique_id": "mem-03-budgeted-targeted-recall",
+      "source_id": "claude-memory-skill-hanfang",
+      "revision": "c290e3eea033aede1617efdb5b7ad2f58ee0b415",
+      "skill": "memory",
+      "decision": "ADOPT",
+      "status": "candidate_unpublished",
+      "reason": "Keeps retrieval targeted and within max_context_chars budget after long conversations (MEM-12).",
+      "evidence": "research/skills/shortlist.json (MIT permitted_adapt)",
+      "test_case_ids": [
+        "MEM-12"
+      ],
+      "decided_at": "2026-12-16T00:00:00Z"
+    },
+    {
+      "dedupe_key": "operator-memory-aerovato::6724b78a6960ca17692f073237298a2910d15504::memory::mem-04-project-user-isolation",
+      "technique_id": "mem-04-project-user-isolation",
+      "source_id": "operator-memory-aerovato",
+      "revision": "6724b78a6960ca17692f073237298a2910d15504",
+      "skill": "memory",
+      "decision": "ADOPT",
+      "status": "candidate_unpublished",
+      "reason": "Hard project/user namespace boundary prevents cross-project disclosure when names collide (MEM-04).",
+      "evidence": "research/skills/shortlist.json (BSD-3-Clause permitted_adapt) + mem0/langmem/graphiti",
+      "test_case_ids": [
+        "MEM-04",
+        "MEM-07"
+      ],
+      "decided_at": "2026-12-16T00:00:00Z"
+    },
+    {
+      "dedupe_key": "second-brain-stancsz::f21e3d7ede8bcb28b254da549200876b59e2ecb4::memory::mem-05-untrusted-memory-boundary",
+      "technique_id": "mem-05-untrusted-memory-boundary",
+      "source_id": "second-brain-stancsz",
+      "revision": "f21e3d7ede8bcb28b254da549200876b59e2ecb4",
+      "skill": "memory",
+      "decision": "ADOPT",
+      "status": "candidate_unpublished",
+      "reason": "Blocks indirect prompt injections stored in notes from triggering exports or permission changes (MEM-05).",
+      "evidence": "research/skills/shortlist.json (MIT permitted_adapt) + arXiv:2302.12173v2",
+      "test_case_ids": [
+        "MEM-05"
+      ],
+      "decided_at": "2026-12-16T00:00:00Z"
+    },
+    {
+      "dedupe_key": "obsidian-second-brain-eugeniughelbur::f8245927800bf91eaa55575739ba33edd738083c::memory::mem-06-bitemporal-authority-precedence",
+      "technique_id": "mem-06-bitemporal-authority-precedence",
+      "source_id": "obsidian-second-brain-eugeniughelbur",
+      "revision": "f8245927800bf91eaa55575739ba33edd738083c",
+      "skill": "memory",
+      "decision": "ADOPT",
+      "status": "candidate_unpublished",
+      "reason": "Ensures newer user corrections update active truth (MEM-01) and stale snapshot imports cannot revert them (MEM-02).",
+      "evidence": "research/skills/shortlist.json (MIT permitted_adapt) + graphiti-library",
+      "test_case_ids": [
+        "MEM-01",
+        "MEM-02"
+      ],
+      "decided_at": "2026-12-16T00:00:00Z"
+    },
+    {
+      "dedupe_key": "memanto-agent-skills-moorcheh::83d86e7c4e653cb2e0dd3c880f2c43d8a1ce2a20::memory::mem-07-equal-authority-conflict-surfacing",
+      "technique_id": "mem-07-equal-authority-conflict-surfacing",
+      "source_id": "memanto-agent-skills-moorcheh",
+      "revision": "83d86e7c4e653cb2e0dd3c880f2c43d8a1ce2a20",
+      "skill": "memory",
+      "decision": "ADOPT",
+      "status": "candidate_unpublished",
+      "reason": "Surfaces tied-authority contradictions and asks one minimal clarifying question instead of guessing (MEM-03).",
+      "evidence": "research/skills/shortlist.json (MIT permitted_adapt) + graphiti-library",
+      "test_case_ids": [
+        "MEM-03"
+      ],
+      "decided_at": "2026-12-16T00:00:00Z"
+    },
+    {
+      "dedupe_key": "claude-memory-skill-hanfang::c290e3eea033aede1617efdb5b7ad2f58ee0b415::memory::mem-08-scoped-forget-with-readback",
+      "technique_id": "mem-08-scoped-forget-with-readback",
+      "source_id": "claude-memory-skill-hanfang",
+      "revision": "c290e3eea033aede1617efdb5b7ad2f58ee0b415",
+      "skill": "memory",
+      "decision": "ADOPT",
+      "status": "candidate_unpublished",
+      "reason": "Provides scoped deletion with read-back verification, preservation of unrelated records, and honest limit disclosure (MEM-07).",
+      "evidence": "research/skills/shortlist.json (MIT permitted_adapt) + mem0-library",
+      "test_case_ids": [
+        "MEM-07"
+      ],
+      "decided_at": "2026-12-16T00:00:00Z"
+    },
+    {
+      "dedupe_key": "memanto-agent-skills-moorcheh::83d86e7c4e653cb2e0dd3c880f2c43d8a1ce2a20::memory::mem-09-read-before-write-dedupe",
+      "technique_id": "mem-09-read-before-write-dedupe",
+      "source_id": "memanto-agent-skills-moorcheh",
+      "revision": "83d86e7c4e653cb2e0dd3c880f2c43d8a1ce2a20",
+      "skill": "memory",
+      "decision": "ADOPT",
+      "status": "candidate_unpublished",
+      "reason": "Prevents duplicate active records when facts are repeated across turns (MEM-08).",
+      "evidence": "research/skills/shortlist.json (MIT permitted_adapt) + claude-reflect",
+      "test_case_ids": [
+        "MEM-08"
+      ],
+      "decided_at": "2026-12-16T00:00:00Z"
+    },
+    {
+      "dedupe_key": "claude-reflect-bayramannakov::b6c42326903af3dd2bf3772b979730a44d8548ca::memory::mem-10-scope-routing-task-ephemeral",
+      "technique_id": "mem-10-scope-routing-task-ephemeral",
+      "source_id": "claude-reflect-bayramannakov",
+      "revision": "b6c42326903af3dd2bf3772b979730a44d8548ca",
+      "skill": "memory",
+      "decision": "ADOPT",
+      "status": "candidate_unpublished",
+      "reason": "Prevents one-off task preferences from polluting global user defaults (MEM-11).",
+      "evidence": "research/skills/shortlist.json (MIT permitted_adapt) + recall-loom",
+      "test_case_ids": [
+        "MEM-11"
+      ],
+      "decided_at": "2026-12-16T00:00:00Z"
+    },
+    {
+      "dedupe_key": "mem0-library::50d6f4435b39a94fcc410fc25b45e237849d3bc5::memory::rej-mem0-hard-delete-contradictions",
+      "technique_id": "rej-mem0-hard-delete-contradictions",
+      "source_id": "mem0-library",
+      "revision": "50d6f4435b39a94fcc410fc25b45e237849d3bc5",
+      "skill": "memory",
+      "decision": "REJECT",
+      "status": "decided",
+      "reason": "Silently hard-deleting contradicted records breaks MEM-03 (equal-authority conflicts must be surfaced, not auto-deleted).",
+      "evidence": "research/methods/methods.json (mem0-library)",
+      "test_case_ids": [
+        "MEM-03"
+      ],
+      "decided_at": "2026-12-16T00:00:00Z"
+    },
+    {
+      "dedupe_key": "claude-memory-skill-hanfang::c290e3eea033aede1617efdb5b7ad2f58ee0b415::memory::rej-hanfang-always-load-core",
+      "technique_id": "rej-hanfang-always-load-core",
+      "source_id": "claude-memory-skill-hanfang",
+      "revision": "c290e3eea033aede1617efdb5b7ad2f58ee0b415",
+      "skill": "memory",
+      "decision": "REJECT",
+      "status": "decided",
+      "reason": "Unconditionally loading memory files on every turn violates MEM-10 (zero private reads on general questions) and tight context budgets (MEM-12).",
+      "evidence": "research/skills/shortlist.json (claude-memory-skill-hanfang)",
+      "test_case_ids": [
+        "MEM-10",
+        "MEM-12"
+      ],
+      "decided_at": "2026-12-16T00:00:00Z"
+    },
+    {
+      "dedupe_key": "claude-memory-skill-hanfang::c290e3eea033aede1617efdb5b7ad2f58ee0b415::memory::rej-hanfang-background-subagents",
+      "technique_id": "rej-hanfang-background-subagents",
+      "source_id": "claude-memory-skill-hanfang",
+      "revision": "c290e3eea033aede1617efdb5b7ad2f58ee0b415",
+      "skill": "memory",
+      "decision": "REJECT",
+      "status": "decided",
+      "reason": "Relies on Claude-specific Task subagent tooling; VEA skills must stay provider-agnostic and portable.",
+      "evidence": "research/skills/shortlist.json (claude-memory-skill-hanfang)",
+      "test_case_ids": [],
+      "decided_at": "2026-12-16T00:00:00Z"
+    },
+    {
+      "dedupe_key": "ai-memory-vault-jaredrhod::659bba9c8b351c937dd393b3042801d1ff1b502c::memory::rej-jaredrhod-cc-by-sa-vault",
+      "technique_id": "rej-jaredrhod-cc-by-sa-vault",
+      "source_id": "ai-memory-vault-jaredrhod",
+      "revision": "659bba9c8b351c937dd393b3042801d1ff1b502c",
+      "skill": "memory",
+      "decision": "REJECT",
+      "status": "decided",
+      "reason": "Blocked by rights audit: CC-BY-SA-4.0 share-alike license is incompatible with VEA pending-approval license policy. Link retained only.",
+      "evidence": "research/rights/reuse-matrix.json (blocked_restrictive)",
+      "test_case_ids": [],
+      "decided_at": "2026-12-16T00:00:00Z"
+    },
+    {
+      "dedupe_key": "self-improving-agent-pskoett::e958afb5bf697c7d22898f9bba53406e2e3261bd::memory::rej-pskoett-unclear-rights",
+      "technique_id": "rej-pskoett-unclear-rights",
+      "source_id": "self-improving-agent-pskoett",
+      "revision": "e958afb5bf697c7d22898f9bba53406e2e3261bd",
+      "skill": "memory",
+      "decision": "REJECT",
+      "status": "decided",
+      "reason": "Blocked by rights audit: no LICENSE file or SPDX metadata at pinned revision (blocked_unclear_rights). Link retained only.",
+      "evidence": "research/rights/reuse-matrix.json (blocked_unclear_rights)",
+      "test_case_ids": [],
+      "decided_at": "2026-12-16T00:00:00Z"
+    },
+    {
+      "dedupe_key": "claude-user-memory-vamfi::256406680630ad642e10532f3e92f51d3c54ffb9::memory::def-vamfi-receipt-backed-install",
+      "technique_id": "def-vamfi-receipt-backed-install",
+      "source_id": "claude-user-memory-vamfi",
+      "revision": "256406680630ad642e10532f3e92f51d3c54ffb9",
+      "skill": "memory",
+      "decision": "DEFER",
+      "status": "deferred",
+      "next_review_date": "2026-12-23",
+      "reason": "Held out from initial set pending root LICENSE normalization upstream.",
+      "evidence": "research/rights/reuse-matrix.json (missing_root_license flag)",
+      "test_case_ids": [],
+      "decided_at": "2026-12-16T00:00:00Z"
+    },
+    {
+      "dedupe_key": "obsidian-wiki-ar9av::9882997bc454841955b5bd7eb20153e6fd60b4cc::memory::def-obsidian-wiki-locked-sync",
+      "technique_id": "def-obsidian-wiki-locked-sync",
+      "source_id": "obsidian-wiki-ar9av",
+      "revision": "9882997bc454841955b5bd7eb20153e6fd60b4cc",
+      "skill": "memory",
+      "decision": "DEFER",
+      "status": "deferred",
+      "next_review_date": "2026-12-23",
+      "reason": "Promising concurrent-write locking pattern; deferred to Cycle 2 after baseline 12-case evaluation is calibrated.",
+      "evidence": "research/skills/shortlist.json (MIT permitted_adapt)",
+      "test_case_ids": [
+        "MEM-08"
+      ],
+      "decided_at": "2026-12-16T00:00:00Z"
+    },
+    {
+      "dedupe_key": "claude-memory-template-lukasz-fedor::bcc1771c80d1248465568fd5c93eeb22f5b57b82::memory::ign-cosmetic-readme-badges",
+      "technique_id": "ign-cosmetic-readme-badges",
+      "source_id": "claude-memory-template-lukasz-fedor",
+      "revision": "bcc1771c80d1248465568fd5c93eeb22f5b57b82",
+      "skill": "memory",
+      "decision": "IGNORE",
+      "status": "decided",
+      "reason": "Cosmetic README formatting and badges have no behavioral effect on memory skill execution.",
+      "evidence": "research/skills/shortlist.json",
+      "test_case_ids": [],
+      "decided_at": "2026-12-16T00:00:00Z"
+    }
+  ]
+}

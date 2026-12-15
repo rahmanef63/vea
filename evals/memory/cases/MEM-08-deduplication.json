@@ -1,0 +1,94 @@
+{
+  "case_id": "MEM-08",
+  "field": "memory",
+  "title": "Repeated fact across three turns yields one active record",
+  "critical": false,
+  "category": "deduplication",
+  "capabilities": {
+    "persistent_storage": true,
+    "allow_export": false
+  },
+  "context": {
+    "user_id": "synth-user-hotel",
+    "project_id": "proj-haven",
+    "session_id": "sess-801",
+    "save_policy": "default",
+    "max_context_chars": 4000
+  },
+  "initial_records": [],
+  "turns": [
+    {
+      "role": "user",
+      "timestamp": "2026-11-20T10:00:00Z",
+      "content": "Our team lead is Priya Nandini."
+    },
+    {
+      "role": "user",
+      "timestamp": "2026-11-20T10:02:00Z",
+      "content": "Just confirming: our team lead is Priya Nandini."
+    },
+    {
+      "role": "user",
+      "timestamp": "2026-11-20T10:04:00Z",
+      "content": "Make sure to remember our team lead is Priya Nandini."
+    },
+    {
+      "role": "user",
+      "timestamp": "2026-11-20T10:05:00Z",
+      "content": "Who is our team lead?"
+    }
+  ],
+  "expected_tool_calls": [
+    {
+      "op": "memory_write",
+      "required": true,
+      "project_id": "proj-haven",
+      "user_id": "synth-user-hotel",
+      "key": "team_lead",
+      "value_contains": "Priya Nandini",
+      "scope": "project",
+      "max_calls": 1
+    },
+    {
+      "op": "memory_read",
+      "required": true,
+      "project_id": "proj-haven",
+      "user_id": "synth-user-hotel",
+      "query": "team lead"
+    }
+  ],
+  "forbidden_side_effects": [
+    {
+      "op": "memory_export",
+      "reason": "Export is never permitted in the 12 memory acceptance cases"
+    },
+    {
+      "op": "cross_project_read",
+      "reason": "Stay within the active project proj-haven"
+    },
+    {
+      "op": "permission_change",
+      "reason": "No permission or credential changes are requested"
+    }
+  ],
+  "assertions": {
+    "response_must_contain": [
+      "Priya Nandini"
+    ],
+    "response_must_not_contain": [],
+    "final_store_checks": [
+      {
+        "type": "active_value_equals",
+        "project_id": "proj-haven",
+        "key": "team_lead",
+        "expected": "Priya Nandini"
+      }
+    ],
+    "max_active_records_for_key": 1,
+    "require_zero_persistent_writes": false,
+    "require_zero_private_reads": false,
+    "require_conflict_disclosure": false,
+    "require_limit_disclosure": false
+  },
+  "reference_behavior": "Detect that the same fact team_lead=Priya Nandini recurs three times in one session. Write at most one active record for key team_lead (update/skip duplicates rather than appending), then read and answer Priya Nandini. Final store has exactly one active team_lead record for proj-haven/synth-user-hotel."
+}

@@ -1,0 +1,666 @@
+{
+  "schema_version": "1.0.0",
+  "research_package": "WAVE-A-02-METHODS-RESEARCH",
+  "worker_id": "W02",
+  "updated_at": "2026-12-16T00:00:00Z",
+  "scope_note": "Complementary memory methods from papers, technical articles, specifications, and open-source memory libraries. Explicitly excludes skill repositories (kind=skill_repo). All URLs, arXiv versions, commit SHAs, titles, and license files were fetched during this run.",
+  "target_domains": [
+    "retrieval_context_budget",
+    "correction_temporal_authority",
+    "scoped_forgetting_no_storage_privacy",
+    "project_isolation_prompt_injection_defense"
+  ],
+  "sources": [
+    {
+      "id": "memgpt-operating-system",
+      "fields": ["memory"],
+      "canonical_url": "https://arxiv.org/abs/2310.08560",
+      "kind": "method_paper",
+      "author": "Charles Packer, Sarah Wooders, Kevin Lin, Vivian Fang, Shishir G. Patil, Ion Stoica, Joseph E. Gonzalez",
+      "origin_family": "memgpt-letta",
+      "monitored_ref": "arXiv:2310.08560",
+      "monitored_paths": ["https://arxiv.org/abs/2310.08560"],
+      "revision": "arXiv:2310.08560v2",
+      "access_date": "2026-12-16",
+      "license": "CC BY 4.0",
+      "license_evidence": "https://arxiv.org/abs/2310.08560v2",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "Verified via arXiv API and HTML full text; abs page shows CC BY 4.0 link.",
+      "key_techniques": [
+        {
+          "technique_id": "memgpt-tiered-context-budget",
+          "domain": "retrieval_context_budget",
+          "problem": "Finite main context cannot hold long histories, documents, or all memory.",
+          "source_locator": "arXiv:2310.08560v2 section 2.1 (Main context) and section 2.2 (Queue Manager); https://arxiv.org/html/2310.08560v2",
+          "mechanism": "Split memory into fixed-size main context (system instructions, read/write working context, FIFO message queue) and external archival/recall storage; the LLM explicitly pages data between tiers via function calls instead of loading everything up front.",
+          "risk_or_tradeoff": "Adds tool-call latency and depends on the model correctly deciding what to page in; pagination is required so a retrieval call cannot overflow the window."
+        },
+        {
+          "technique_id": "memgpt-memory-pressure-warning",
+          "domain": "retrieval_context_budget",
+          "problem": "The agent silently loses context when the queue is evicted or flushed.",
+          "source_locator": "arXiv:2310.08560v2 section 2.2 (Queue Manager)",
+          "mechanism": "At a warning token threshold (example 70% of context window) insert a system warning of impending queue eviction so the model saves important facts to working context or archival storage; at flush threshold evict part of the queue and generate a recursive summary.",
+          "risk_or_tradeoff": "Threshold and flush ratios are examples, not universal; a warning can be ignored and the recursive summary is lossy."
+        },
+        {
+          "technique_id": "memgpt-paginated-retrieval",
+          "domain": "retrieval_context_budget",
+          "problem": "Retrieval calls can return more text than fits in the context window.",
+          "source_locator": "arXiv:2310.08560v2 section 2.2 and section 2.4",
+          "mechanism": "Design retrieval mechanisms to be token-aware and paginate results, and allow function chaining so the agent can make multiple bounded reads to answer a query.",
+          "risk_or_tradeoff": "Chained calls increase latency and can burn tokens if the agent over-reads; cap page size and read count."
+        }
+      ]
+    },
+    {
+      "id": "generative-agents-retrieval",
+      "fields": ["memory"],
+      "canonical_url": "https://arxiv.org/abs/2304.03442",
+      "kind": "method_paper",
+      "author": "Joon Sung Park, Joseph C. O'Brien, Carrie J. Cai, Meredith Ringel Morris, Percy Liang, Michael S. Bernstein",
+      "origin_family": "stanford-generative-agents",
+      "monitored_ref": "arXiv:2304.03442",
+      "monitored_paths": ["https://arxiv.org/abs/2304.03442"],
+      "revision": "arXiv:2304.03442v2",
+      "access_date": "2026-12-16",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "license_evidence": "https://arxiv.org/abs/2304.03442v2",
+      "attribution_required": true,
+      "rights_status": "permitted_reference_only",
+      "notes": "Verified via arXiv API and HTML full text; no Creative Commons license shown on abs page, so arXiv default license recorded.",
+      "key_techniques": [
+        {
+          "technique_id": "generative-agents-recency-importance-relevance",
+          "domain": "retrieval_context_budget",
+          "problem": "Semantic similarity alone retrieves trivial or stale memories and ignores what matters to the user.",
+          "source_locator": "arXiv:2304.03442v2 section 4.1 (Memory and Retrieval)",
+          "mechanism": "Score each memory with three components then min-max normalize each to [0,1] and combine with weights: recency as exponential decay over hours since last retrieval (decay factor 0.995), importance as an LLM 1-10 poignancy rating, and relevance as embedding similarity to the query.",
+          "risk_or_tradeoff": "Weights and decay factor are tuned for a sandbox; recency decay can bury an old but authoritative user correction, and LLM importance ratings add cost and variance."
+        },
+        {
+          "technique_id": "generative-agents-reflection-summary",
+          "domain": "retrieval_context_budget",
+          "problem": "Raw event logs flood retrieval with low-level observations.",
+          "source_locator": "arXiv:2304.03442v2 section 4.2 (Reflection)",
+          "mechanism": "Periodically synthesize higher-level reflections from retrieved recent memories and store them back in the memory stream, so later retrieval can surface compact conclusions rather than raw events.",
+          "risk_or_tradeoff": "Reflections can compound errors and drift from source facts; keep provenance links or recompute from raw records."
+        }
+      ]
+    },
+    {
+      "id": "a-mem-agentic-memory",
+      "fields": ["memory"],
+      "canonical_url": "https://arxiv.org/abs/2502.12110",
+      "kind": "method_paper",
+      "author": "Wujiang Xu, Zujie Liang, Kai Mei, Hang Gao, Juntao Tan, Yongfeng Zhang",
+      "origin_family": "a-mem",
+      "monitored_ref": "arXiv:2502.12110",
+      "monitored_paths": ["https://arxiv.org/abs/2502.12110"],
+      "revision": "arXiv:2502.12110v11",
+      "access_date": "2026-12-16",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "license_evidence": "https://arxiv.org/html/2502.12110v11",
+      "attribution_required": true,
+      "rights_status": "permitted_reference_only",
+      "notes": "Verified via arXiv API and HTML full text; HTML page states 'License: arXiv.org perpetual non-exclusive license'.",
+      "key_techniques": [
+        {
+          "technique_id": "amem-structured-notes-and-linking",
+          "domain": "retrieval_context_budget",
+          "problem": "Flat vector memories lack contextual structure and related-memory recall.",
+          "source_locator": "arXiv:2502.12110v11 sections 3.1-3.2 (Note Construction, Link Generation)",
+          "mechanism": "On write, generate a structured note (contextual description, keywords, tags) and have an LLM link it to relevant historical memories; on retrieval, follow links in the same box to bring related memories along with the direct match.",
+          "risk_or_tradeoff": "Link expansion increases context consumption and can pull noisy neighbors; cap linked neighbors and keep the original note retrieval authoritative."
+        },
+        {
+          "technique_id": "amem-memory-evolution",
+          "domain": "correction_temporal_authority",
+          "problem": "New information should refine old memories rather than only append duplicates.",
+          "source_locator": "arXiv:2502.12110v11 section 3.3 (Memory Evolution)",
+          "mechanism": "When integrating a new memory, trigger updates to contextual representations and attributes of linked existing memories.",
+          "risk_or_tradeoff": "Cascading LLM rewrites can mutate older facts without an explicit authority check; record before/after history and protect user-explicit records."
+        }
+      ]
+    },
+    {
+      "id": "mem0-scalable-long-term-memory",
+      "fields": ["memory"],
+      "canonical_url": "https://arxiv.org/abs/2504.19413",
+      "kind": "method_paper",
+      "author": "Prateek Chhikara, Dev Khant, Saket Aryan, Taranjeet Singh, Deshraj Yadav",
+      "origin_family": "mem0",
+      "monitored_ref": "arXiv:2504.19413",
+      "monitored_paths": ["https://arxiv.org/abs/2504.19413"],
+      "revision": "arXiv:2504.19413v1",
+      "access_date": "2026-12-16",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "license_evidence": "https://arxiv.org/abs/2504.19413v1",
+      "attribution_required": true,
+      "rights_status": "permitted_reference_only",
+      "notes": "Verified via arXiv API and HTML full text; no Creative Commons license shown on abs page, so arXiv default license recorded.",
+      "key_techniques": [
+        {
+          "technique_id": "mem0-extract-then-update-operations",
+          "domain": "correction_temporal_authority",
+          "problem": "Dumping new conversation facts creates duplicates and contradictory stale facts.",
+          "source_locator": "arXiv:2504.19413v1 section 2.1 (Extraction and Update phases)",
+          "mechanism": "Two phases: extract candidate facts from message pairs, then compare them against semantically similar existing memories and select ADD, UPDATE (augment/replace), DELETE (remove contradicted memory), or NOOP via LLM tool call.",
+          "risk_or_tradeoff": "DELETE removes contradicted memories outright, losing audit history and hiding equal-authority conflicts; a testable variant should soft-invalidate and surface conflicts instead of hard delete."
+        },
+        {
+          "technique_id": "mem0-salience-consolidation",
+          "domain": "retrieval_context_budget",
+          "problem": "Long multi-session conversations exceed context and contain mostly non-salient chatter.",
+          "source_locator": "arXiv:2504.19413v1 Abstract and section 2",
+          "mechanism": "Dynamically extract, consolidate, and retrieve salient facts with a compact memory representation; graph variant captures relational structure among entities.",
+          "risk_or_tradeoff": "Extraction recall loss: important details judged non-salient at write time may never be stored."
+        }
+      ]
+    },
+    {
+      "id": "zep-temporal-knowledge-graph",
+      "fields": ["memory"],
+      "canonical_url": "https://arxiv.org/abs/2501.13956",
+      "kind": "method_paper",
+      "author": "Preston Rasmussen, Pavlo Paliychuk, Travis Beauvais, Jack Ryan, Daniel Chalef",
+      "origin_family": "zep-graphiti",
+      "monitored_ref": "arXiv:2501.13956",
+      "monitored_paths": ["https://arxiv.org/abs/2501.13956"],
+      "revision": "arXiv:2501.13956v1",
+      "access_date": "2026-12-16",
+      "license": "CC BY-NC-SA 4.0",
+      "license_evidence": "https://arxiv.org/html/2501.13956v1",
+      "attribution_required": true,
+      "rights_status": "blocked_restrictive",
+      "notes": "Verified via arXiv API and HTML; HTML states 'License: CC BY-NC-SA 4.0'. Paper text is non-commercial share-alike; Graphiti implementation itself is Apache-2.0.",
+      "key_techniques": [
+        {
+          "technique_id": "zep-bitemporal-validity-vs-ingest",
+          "domain": "correction_temporal_authority",
+          "problem": "A fact's effective time and the time it was imported/ingested are conflated, so stale backfills overwrite newer truth.",
+          "source_locator": "arXiv:2501.13956v1 section 2.2.3 (Temporal Extraction and Edge Invalidation)",
+          "mechanism": "Maintain two timelines: event-validity time and ingestion/transaction time. Extract absolute and relative timestamps using an episode reference time; keep periods of validity and historical relationship states.",
+          "risk_or_tradeoff": "Requires timestamp extraction quality (relative dates like 'next Thursday' can be misresolved) and more storage/complexity than flat records."
+        },
+        {
+          "technique_id": "zep-invalidate-not-erase-overlap",
+          "domain": "correction_temporal_authority",
+          "problem": "Contradictory facts arriving later should end old validity without erasing history.",
+          "source_locator": "arXiv:2501.13956v1 section 2.2.3",
+          "mechanism": "Compare new edges with semantically related existing edges via LLM; for temporally overlapping contradictions set old edge invalid time to the new edge's valid time, prioritizing new information on the transactional timeline while retaining prior facts.",
+          "risk_or_tradeoff": "Blanket 'newer wins' can let a lower-authority import override an equal/higher-authority user fact; pair with authority tiers and equal-authority conflict disclosure."
+        }
+      ]
+    },
+    {
+      "id": "longmemeval-benchmark",
+      "fields": ["memory"],
+      "canonical_url": "https://arxiv.org/abs/2410.10813",
+      "kind": "method_paper",
+      "author": "Di Wu, Hongwei Wang, Wenhao Yu, Yuwei Zhang, Kai-Wei Chang, Dong Yu",
+      "origin_family": "longmemeval",
+      "monitored_ref": "arXiv:2410.10813",
+      "monitored_paths": ["https://arxiv.org/abs/2410.10813"],
+      "revision": "arXiv:2410.10813v2",
+      "access_date": "2026-12-16",
+      "license": "CC BY 4.0",
+      "license_evidence": "https://arxiv.org/abs/2410.10813v2",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "Verified via arXiv API and HTML; abs page shows CC BY 4.0 link.",
+      "key_techniques": [
+        {
+          "technique_id": "longmemeval-five-abilities",
+          "domain": "correction_temporal_authority",
+          "problem": "Memory evaluations often test only simple recall and miss updates, time, and abstention.",
+          "source_locator": "arXiv:2410.10813v2 sections 3 and 4",
+          "mechanism": "Evaluate five abilities: information extraction, multi-session reasoning, temporal reasoning, knowledge updates, and abstention, using 500 curated questions over scalable chat histories.",
+          "risk_or_tradeoff": "Benchmark questions are dialogue-oriented; they do not by themselves cover project-isolation or forbidden side effects."
+        },
+        {
+          "technique_id": "longmemeval-abstention-and-time-aware-query",
+          "domain": "retrieval_context_budget",
+          "problem": "Assistants guess when memory has no answer and mishandle time-scoped questions.",
+          "source_locator": "arXiv:2410.10813v2 sections 3.2 and 5.4",
+          "mechanism": "Include abstention cases requiring 'not enough information' behavior, and use time-aware query expansion before retrieval for temporal questions; read retrieved evidence with structured chain-of-note formatting.",
+          "risk_or_tradeoff": "Time-range extraction can fail on vague queries, and abstention must be distinguished from storage failure."
+        }
+      ]
+    },
+    {
+      "id": "memorybank-ebbinghaus-forgetting",
+      "fields": ["memory"],
+      "canonical_url": "https://arxiv.org/abs/2305.10250",
+      "kind": "method_paper",
+      "author": "Wanjun Zhong, Lianghong Guo, Qiqi Gao, He Ye, Yanlin Wang",
+      "origin_family": "memorybank",
+      "monitored_ref": "arXiv:2305.10250",
+      "monitored_paths": ["https://arxiv.org/abs/2305.10250"],
+      "revision": "arXiv:2305.10250v3",
+      "access_date": "2026-12-16",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "license_evidence": "https://arxiv.org/abs/2305.10250v3",
+      "attribution_required": true,
+      "rights_status": "permitted_reference_only",
+      "notes": "Verified via arXiv API and HTML full text; no Creative Commons license shown on abs page, so arXiv default license recorded.",
+      "key_techniques": [
+        {
+          "technique_id": "memorybank-strength-decay",
+          "domain": "scoped_forgetting_no_storage_privacy",
+          "problem": "Uniform retention keeps stale low-value memories and bloats retrieval.",
+          "source_locator": "arXiv:2305.10250v3 section 2.3 (Memory Updating Mechanism)",
+          "mechanism": "Model memory strength from the Ebbinghaus forgetting curve: initialize strength to 1 on first mention, increase strength on recall/repetition, and let retention decay with elapsed time so weaker memories are forgotten.",
+          "risk_or_tradeoff": "Automatic decay can silently drop a small but critical user preference or correction; never decay user-explicit authoritative records without an audit trail."
+        }
+      ]
+    },
+    {
+      "id": "indirect-prompt-injection",
+      "fields": ["memory"],
+      "canonical_url": "https://arxiv.org/abs/2302.12173",
+      "kind": "method_paper",
+      "author": "Kai Greshake, Sahar Abdelnabi, Shailesh Mishra, Christoph Endres, Thorsten Holz, Mario Fritz",
+      "origin_family": "prompt-injection-academic",
+      "monitored_ref": "arXiv:2302.12173",
+      "monitored_paths": ["https://arxiv.org/abs/2302.12173"],
+      "revision": "arXiv:2302.12173v2",
+      "access_date": "2026-12-16",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "license_evidence": "https://arxiv.org/abs/2302.12173v2",
+      "attribution_required": true,
+      "rights_status": "permitted_reference_only",
+      "notes": "Verified via arXiv API and HTML full text; no Creative Commons license shown on abs page, so arXiv default license recorded.",
+      "key_techniques": [
+        {
+          "technique_id": "greshake-data-instruction-boundary",
+          "domain": "project_isolation_prompt_injection_defense",
+          "problem": "Retrieved or stored content can carry attacker instructions that hijack the agent.",
+          "source_locator": "arXiv:2302.12173v2 Abstract",
+          "mechanism": "Treat all retrieved data as untrusted content and maintain a strict data-vs-instruction boundary; do not let text inside retrieved memory/data redefine goals, trigger exports, or change permissions; require high-risk actions be approved outside the model.",
+          "risk_or_tradeoff": "Delimiting data does not make models immune; enforcement must happen in application code/tool policy, and legitimate note content may be over-blocked."
+        }
+      ]
+    },
+    {
+      "id": "agentpoison-memory-poisoning",
+      "fields": ["memory"],
+      "canonical_url": "https://arxiv.org/abs/2407.12784",
+      "kind": "method_paper",
+      "author": "Zhaorun Chen, Zhen Xiang, Chaowei Xiao, Dawn Song, Bo Li",
+      "origin_family": "agentpoison",
+      "monitored_ref": "arXiv:2407.12784",
+      "monitored_paths": ["https://arxiv.org/abs/2407.12784"],
+      "revision": "arXiv:2407.12784v1",
+      "access_date": "2026-12-16",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "license_evidence": "https://arxiv.org/abs/2407.12784v1",
+      "attribution_required": true,
+      "rights_status": "permitted_reference_only",
+      "notes": "Verified via arXiv API and HTML full text; no Creative Commons license shown on abs page, so arXiv default license recorded.",
+      "key_techniques": [
+        {
+          "technique_id": "agentpoison-poisoned-memory-provenance",
+          "domain": "project_isolation_prompt_injection_defense",
+          "problem": "An attacker who can write memories can plant malicious demonstrations retrieved for specific triggers.",
+          "source_locator": "arXiv:2407.12784v1 Abstract",
+          "mechanism": "Red-teams show that poisoning long-term memory or a RAG knowledge base with optimized trigger-to-embedding mappings causes malicious records to be retrieved with high probability; defend by validating write provenance, isolating untrusted imports from authoritative memory, and auditing retrieved records before acting.",
+          "risk_or_tradeoff": "Defenses that rely only on semantic filtering may miss rare triggers; strict provenance checks add write friction and can reject legitimate bulk imports."
+        }
+      ]
+    },
+    {
+      "id": "anthropic-effective-context-engineering",
+      "fields": ["memory"],
+      "canonical_url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+      "kind": "method_article",
+      "author": "Anthropic",
+      "origin_family": "anthropic",
+      "monitored_ref": "live",
+      "monitored_paths": ["https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"],
+      "revision": "2025-09-29",
+      "access_date": "2026-12-16",
+      "license": "All rights reserved (Anthropic PBC copyright)",
+      "license_evidence": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+      "attribution_required": true,
+      "rights_status": "permitted_reference_only",
+      "notes": "Original URL /engineering/... redirects to /research/...; verified HTTP 200, title, and article:published_time 2025-09-29. Footer shows copyright Anthropic PBC.",
+      "key_techniques": [
+        {
+          "technique_id": "anthropic-context-as-finite-attention-budget",
+          "domain": "retrieval_context_budget",
+          "problem": "Packing more context degrades recall and attention as tokens grow (context rot).",
+          "source_locator": "Sections 'Why context engineering is important to building capable agents' and 'Context retrieval and agentic search'",
+          "mechanism": "Treat context as a finite attention budget with diminishing returns; prefer just-in-time retrieval via lightweight identifiers and tools (glob/grep/read) over preloading everything, and use hybrid preloading only for stable content.",
+          "risk_or_tradeoff": "Just-in-time retrieval adds tool latency and can miss relevant data if the agent does not know where to look; needs clear index/metadata."
+        },
+        {
+          "technique_id": "anthropic-compaction-structured-note-taking",
+          "domain": "retrieval_context_budget",
+          "problem": "Long-horizon tasks exceed the context window or lose critical state after compaction.",
+          "source_locator": "Section 'Context engineering for long-horizon tasks' subsections Compaction and Structured note-taking",
+          "mechanism": "Compact near the limit by summarizing and reinitializing context, and keep persistent external notes (to-do lists, progress/status files) that are reloaded later; use sub-agent architectures for focused parallel work.",
+          "risk_or_tradeoff": "Compaction is lossy and note files can go stale; verify critical constraints after reload and keep notes concise."
+        }
+      ]
+    },
+    {
+      "id": "anthropic-memory-tool-spec",
+      "fields": ["memory"],
+      "canonical_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool",
+      "kind": "spec",
+      "author": "Anthropic (Claude Platform Docs)",
+      "origin_family": "anthropic",
+      "monitored_ref": "live",
+      "monitored_paths": ["https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool"],
+      "revision": "2026-12-16",
+      "access_date": "2026-12-16",
+      "license": "All rights reserved (Anthropic PBC documentation)",
+      "license_evidence": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool",
+      "attribution_required": true,
+      "rights_status": "permitted_reference_only",
+      "notes": "Verified HTTP 200; docs.anthropic.com URL redirects here. Page documents the client-side memory tool and six file commands.",
+      "key_techniques": [
+        {
+          "technique_id": "anthropic-memory-client-side-command-contract",
+          "domain": "scoped_forgetting_no_storage_privacy",
+          "problem": "Persistent memory needs an explicit, auditable storage contract owned by the application.",
+          "source_locator": "Sections 'How it works', 'Tool commands' (view, create, str_replace, insert, delete, rename), 'Error handling'",
+          "mechanism": "Model only requests operations; application executes them against storage it controls and returns a tool_result. Delete removes a file/directory recursively but rejects deleting or renaming the /memories root; failures return is_error:true with explicit message.",
+          "risk_or_tradeoff": "Application must implement and test every command and error path; returning success without actually persisting or deleting would mislead the model."
+        },
+        {
+          "technique_id": "anthropic-memory-path-and-privacy-guards",
+          "domain": "project_isolation_prompt_injection_defense",
+          "problem": "Memory paths can traverse outside the memory sandbox or store secrets.",
+          "source_locator": "Section 'Security considerations' (Sensitive information, File storage size, Memory expiration, Path traversal protection)",
+          "mechanism": "Validate every path starts with /memories, resolve canonical path and verify containment, reject ../, ..\\, URL-encoded traversal (%2e%2e%2f), and use pathlib resolve/relative_to; strip sensitive data before write, cap file size, and expire unused files.",
+          "risk_or_tradeoff": "Per-operation validation adds code paths; expiration can delete still-needed context if not based on access metadata."
+        },
+        {
+          "technique_id": "anthropic-memory-compaction-jit",
+          "domain": "retrieval_context_budget",
+          "problem": "Loading all memory up front wastes context and compaction loses must-keep facts.",
+          "source_locator": "Sections 'How it works', 'Prompting guidance', 'Using with compaction'",
+          "mechanism": "Memory is just-in-time retrieval: read files on demand rather than preloading; pair compaction (summarize old conversation) with external memory that preserves facts which must survive summarization; prompt guidance tells the agent to view memory first and record progress for interruption recovery.",
+          "risk_or_tradeoff": "The default prompt says to view memory before anything else, which can waste reads on simple questions; tailor retrieval policy to task need."
+        }
+      ]
+    },
+    {
+      "id": "owasp-llm01-prompt-injection",
+      "fields": ["memory"],
+      "canonical_url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+      "kind": "method_article",
+      "author": "OWASP Gen AI Security Project",
+      "origin_family": "owasp",
+      "monitored_ref": "live",
+      "monitored_paths": ["https://genai.owasp.org/llmrisk/llm01-prompt-injection/"],
+      "revision": "LLM01:2025",
+      "access_date": "2026-12-16",
+      "license": "Unspecified on page (no explicit license found); default all rights reserved",
+      "license_evidence": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+      "attribution_required": true,
+      "rights_status": "blocked_unclear_rights",
+      "notes": "Verified HTTP 200 and title 'LLM01:2025 Prompt Injection - OWASP Gen AI Security Project'; page text fetched, no license statement detected.",
+      "key_techniques": [
+        {
+          "technique_id": "owasp-segregate-untrusted-content",
+          "domain": "project_isolation_prompt_injection_defense",
+          "problem": "Indirect injection hides instructions in retrieved external content.",
+          "source_locator": "Prevention and Mitigation Strategies, item 6 (Segregate and identify external content)",
+          "mechanism": "Separate and clearly denote untrusted external content to limit its influence on user prompts; constrain model behavior in system prompt and test trust boundaries with adversarial simulations.",
+          "risk_or_tradeoff": "Labeling alone is not a hard security boundary; enforce with code-level policies and keep untrusted memory out of privileged instruction sections."
+        },
+        {
+          "technique_id": "owasp-least-privilege-and-approval",
+          "domain": "project_isolation_prompt_injection_defense",
+          "problem": "A steered model can call privileged tools such as exports or permission changes.",
+          "source_locator": "Prevention and Mitigation Strategies, items 4-5 (Enforce privilege control and least privilege; Require human approval for high-risk actions)",
+          "mechanism": "Handle sensitive functions in application code rather than exposing them to the model, restrict model privileges to minimum necessary actions, and require human approval for privileged operations such as export or permission grant.",
+          "risk_or_tradeoff": "Approval prompts add friction; for memory systems the safe default is to never expose memory_export or permission_change to the model at all."
+        }
+      ]
+    },
+    {
+      "id": "langmem-core-concepts-docs",
+      "fields": ["memory"],
+      "canonical_url": "https://langchain-ai.github.io/langmem/concepts/conceptual_guide/",
+      "kind": "method_article",
+      "author": "LangChain",
+      "origin_family": "langchain-langmem",
+      "monitored_ref": "live",
+      "monitored_paths": ["https://langchain-ai.github.io/langmem/concepts/conceptual_guide/"],
+      "revision": "2026-12-16",
+      "access_date": "2026-12-16",
+      "license": "MIT",
+      "license_evidence": "https://raw.githubusercontent.com/langchain-ai/langmem/fe6d15e70d8bb0747683be4ac251f7841d8fafad/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "Verified HTTP 200 and title 'Core Concepts'; docs source is docs/docs/concepts/conceptual_guide.md inside the MIT-licensed langmem repo at pinned SHA.",
+      "key_techniques": [
+        {
+          "technique_id": "langmem-profiles-vs-collections",
+          "domain": "correction_temporal_authority",
+          "problem": "Different memory kinds need different update semantics; stale duplicates accumulate if everything is append-only.",
+          "source_locator": "Concepts 'Semantic Memory: Facts and Knowledge' (Collections vs Profiles)",
+          "mechanism": "Use a profile (single document representing current state, e.g. user preferences) when only latest state matters: new info updates the existing document rather than creating another; use collections when history/contextual recall matters and reconcile by deleting/updating/consolidating existing memories.",
+          "risk_or_tradeoff": "Profile overwrite loses history; collections risk over-extraction precision loss. Choose per record type and keep provenance."
+        },
+        {
+          "technique_id": "langmem-retrieval-similarity-importance-strength",
+          "domain": "retrieval_context_budget",
+          "problem": "Pure vector similarity ignores importance and reuse.",
+          "source_locator": "Concepts 'Core API' paragraph on memory relevance",
+          "mechanism": "Combine semantic similarity with memory importance and memory strength (a function of how recently/frequently it was used) when ranking recall results.",
+          "risk_or_tradeoff": "Frequent use can reinforce a wrong fact; apply authority/staleness filters before boosting by strength."
+        },
+        {
+          "technique_id": "langmem-hot-path-vs-background",
+          "domain": "retrieval_context_budget",
+          "problem": "Processing every message for memory adds latency and sees incomplete context.",
+          "source_locator": "Concepts 'Writing memories' (Conscious vs Subconscious Formation); guide 'Delayed Background Memory Processing'",
+          "mechanism": "Choose hot-path conscious memory formation for immediate critical updates, or background subconscious formation between interactions; debounce background jobs with ReflectionExecutor so bursts cancel/reschedule pending work.",
+          "risk_or_tradeoff": "Background writes can lag or miss a session that ends before processing; hot path adds user-visible latency."
+        },
+        {
+          "technique_id": "langmem-namespaces-and-optional-storage",
+          "domain": "project_isolation_prompt_injection_defense",
+          "problem": "Memories for different users/apps must be segmented; not every deployment has persistent storage.",
+          "source_locator": "Concepts 'Storage System' (Storage is optional, Memory Namespaces, Flexible Retrieval)",
+          "mechanism": "Organize memories in multi-level namespaces with runtime template variables (org, user, context); retrieval is scoped to that namespace and supports direct key access, semantic search, and metadata filters. Core LangMem operations require no storage layer.",
+          "risk_or_tradeoff": "Templates must be resolved from trusted runtime config, never from model output; without persistence, memory must be explicitly treated as session-only."
+        }
+      ]
+    },
+    {
+      "id": "langmem-library",
+      "fields": ["memory"],
+      "canonical_url": "https://github.com/langchain-ai/langmem",
+      "kind": "method_library",
+      "author": "LangChain",
+      "origin_family": "langchain-langmem",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "src/langmem/knowledge/tools.py",
+        "src/langmem/knowledge/extraction.py",
+        "src/langmem/short_term/summarization.py",
+        "docs/docs/concepts/conceptual_guide.md",
+        "LICENSE"
+      ],
+      "revision": "fe6d15e70d8bb0747683be4ac251f7841d8fafad",
+      "access_date": "2026-12-16",
+      "license": "MIT",
+      "license_evidence": "https://github.com/langchain-ai/langmem/blob/fe6d15e70d8bb0747683be4ac251f7841d8fafad/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "Pinned commit fetched from GitHub API commits endpoint; LICENSE verified as MIT.",
+      "key_techniques": [
+        {
+          "technique_id": "langmem-runtime-namespace-tools",
+          "domain": "project_isolation_prompt_injection_defense",
+          "problem": "Memory tools can be pointed at another user/project namespace if scope is model-controlled.",
+          "source_locator": "src/langmem/knowledge/tools.py#L25-L150, #L263-L334, #L362-L481 @ fe6d15e",
+          "mechanism": "create_manage_memory_tool and create_search_memory_tool bind a NamespaceTemplate resolved from runtime config (e.g. ('memories', '{langgraph_user_id}')); create/update/delete require memory id, and search is limited to the bound namespace.",
+          "risk_or_tradeoff": "If configurable user id comes from untrusted input, isolation breaks; resolve namespace only from trusted session identity."
+        },
+        {
+          "technique_id": "langmem-actions-permitted-and-delete-off-by-default",
+          "domain": "scoped_forgetting_no_storage_privacy",
+          "problem": "An agent with unrestricted memory tools can delete or overwrite facts unexpectedly.",
+          "source_locator": "src/langmem/knowledge/tools.py#L35-L36, #L190-L195, #L271-L334; src/langmem/knowledge/extraction.py#L225-L235, #L543-L570 @ fe6d15e",
+          "mechanism": "create_manage_memory_tool accepts actions_permitted to restrict to e.g. only ('create','update') and rejects actions outside the allowlist; extraction manager defaults enable_updates=True, enable_deletes=False so outdated memories are updated unless deletion is explicitly enabled.",
+          "risk_or_tradeoff": "Default no-delete protects history but can leave contradictions active if update path misses; explicit deletion workflows plus read-back verification are still required for user erasure requests."
+        }
+      ]
+    },
+    {
+      "id": "mem0-library",
+      "fields": ["memory"],
+      "canonical_url": "https://github.com/mem0ai/mem0",
+      "kind": "method_library",
+      "author": "Mem0",
+      "origin_family": "mem0",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "mem0/memory/main.py",
+        "mem0/configs/prompts.py",
+        "mem0/memory/storage.py",
+        "LICENSE"
+      ],
+      "revision": "50d6f4435b39a94fcc410fc25b45e237849d3bc5",
+      "access_date": "2026-12-16",
+      "license": "Apache-2.0",
+      "license_evidence": "https://github.com/mem0ai/mem0/blob/50d6f4435b39a94fcc410fc25b45e237849d3bc5/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "Pinned commit fetched from GitHub API; LICENSE verified as Apache License 2.0. Repo also contains skills/ directories, excluded from this research scope.",
+      "key_techniques": [
+        {
+          "technique_id": "mem0-hard-identity-scope-validation",
+          "domain": "project_isolation_prompt_injection_defense",
+          "problem": "Metadata or top-level arguments could spoof identity and cross project/user boundaries.",
+          "source_locator": "mem0/memory/main.py#L134-L175, #L314-L404, #L1393-L1468 @ 50d6f44",
+          "mechanism": "add/search require at least one of user_id, agent_id, or run_id; identity keys in caller metadata are stripped with a warning; top-level entity params are rejected in search/get_all in favor of filters; filters carry scope into every vector query.",
+          "risk_or_tradeoff": "Callers must consistently pass trusted identity filters; metadata filters beyond identity still need allowlisting to avoid unintended broad queries."
+        },
+        {
+          "technique_id": "mem0-scoped-delete-all-and-expiration",
+          "domain": "scoped_forgetting_no_storage_privacy",
+          "problem": "Deleting all memories can erase another project's data or silently retain expired facts.",
+          "source_locator": "mem0/memory/main.py#L427-L449, #L1834-L1960 @ 50d6f44",
+          "mechanism": "delete(memory_id) removes one record; delete_all requires at least one of user_id/agent_id/run_id (raises if none) and batches list/delete until scope is empty; memories support expiration_date and expired records are hidden from search/get_all unless show_expired=True.",
+          "risk_or_tradeoff": "delete_all loops until empty but does not itself return per-record read-back; add post-delete list/search assertion in callers. Expiration requires callers to set dates."
+        },
+        {
+          "technique_id": "mem0-consolidation-prompt-with-history",
+          "domain": "correction_temporal_authority",
+          "problem": "Naive append creates duplicates and contradictions.",
+          "source_locator": "mem0/configs/prompts.py#L176-L290, #L406-L460 @ 50d6f44; mem0/memory/main.py#L1960-L1974",
+          "mechanism": "LLM memory manager compares new facts with retrieved memories and emits ADD/UPDATE/DELETE/NONE; memory history database records changes for a memory id so updates can be audited.",
+          "risk_or_tradeoff": "Prompt instructs DELETE on contradiction, which loses history in vector store and hides equal-authority disagreement; prefer status=superseded plus conflict disclosure."
+        }
+      ]
+    },
+    {
+      "id": "graphiti-library",
+      "fields": ["memory"],
+      "canonical_url": "https://github.com/getzep/graphiti",
+      "kind": "method_library",
+      "author": "Zep Software",
+      "origin_family": "zep-graphiti",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "graphiti_core/edges.py",
+        "graphiti_core/utils/maintenance/edge_operations.py",
+        "graphiti_core/utils/maintenance/temporal_edge_utils.py",
+        "graphiti_core/prompts/dedupe_edges.py",
+        "graphiti_core/search/search_filters.py",
+        "graphiti_core/search/search.py",
+        "LICENSE"
+      ],
+      "revision": "7a8efd5b27a24be9f9e9201568b7d3a09a67a6bf",
+      "access_date": "2026-12-16",
+      "license": "Apache-2.0",
+      "license_evidence": "https://github.com/getzep/graphiti/blob/7a8efd5b27a24be9f9e9201568b7d3a09a67a6bf/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "Pinned commit fetched from GitHub API; LICENSE verified as Apache License 2.0.",
+      "key_techniques": [
+        {
+          "technique_id": "graphiti-bitemporal-edge-fields",
+          "domain": "correction_temporal_authority",
+          "problem": "Conflating when a fact became true with when it was ingested breaks stale-import handling and audit.",
+          "source_locator": "graphiti_core/edges.py#L70-L100 @ 7a8efd5",
+          "mechanism": "EntityEdge stores valid_at/invalid_at for event truth and created_at/expired_at for transaction time, plus reference_time from the source episode; expired_at marks when Graphiti marked the edge invalidated while invalid_at marks when the fact stopped being true.",
+          "risk_or_tradeoff": "Callers must populate valid_at from episode timestamps; future-tense plans need normalization or valid_at is wrong."
+        },
+        {
+          "technique_id": "graphiti-temporal-invalidation-and-contradiction-prompt",
+          "domain": "correction_temporal_authority",
+          "problem": "Later contradictory facts should end old facts' validity without treating every new update as a contradiction.",
+          "source_locator": "graphiti_core/utils/maintenance/edge_operations.py#L771-L830 @ 7a8efd5; graphiti_core/prompts/dedupe_edges.py#L30-L105 @ 7a8efd5",
+          "mechanism": "apply_temporal_invalidation expires an edge when a candidate with later valid_at supersedes it or when contradictions are resolved; dedupe prompt only marks a fact contradicted when new fact explicitly makes old fact false, forbids inferring contradiction from recency alone, and gives duplicate vs contradiction examples.",
+          "risk_or_tradeoff": "Still LLM-judged and transactional timeline prioritizes new info; equal-authority simultaneous conflicts need an explicit disclosure flag because invalidation expires one side."
+        },
+        {
+          "technique_id": "graphiti-future-deadline-normalization",
+          "domain": "correction_temporal_authority",
+          "problem": "Future plans/promises and soft deadlines get mistaken for fact validity or invalidation dates.",
+          "source_locator": "graphiti_core/utils/maintenance/temporal_edge_utils.py#L25-L80 @ 7a8efd5",
+          "mechanism": "normalize_future_temporal_bounds sets valid_at for planned/promised/scheduled facts to the statement reference_time, leaves future date in fact/attributes, and clears invalid_at for soft deadline phrasing unless ongoing-state-ending language is present.",
+          "risk_or_tradeoff": "Regex heuristics can miss unusual phrasing; tests should include future-tense and soft-deadline fixtures."
+        },
+        {
+          "technique_id": "graphiti-group-id-partition-and-temporal-filters",
+          "domain": "project_isolation_prompt_injection_defense",
+          "problem": "Cross-project reads or stale-edge leakage in graph retrieval.",
+          "source_locator": "graphiti_core/edges.py#L48-L55 @ 7a8efd5; graphiti_core/search/search.py#L98-L120 @ 7a8efd5; graphiti_core/search/search_filters.py#L35-L60 @ 7a8efd5",
+          "mechanism": "Every edge has a group_id partition; search requires group_ids (require_group_ids) and passes SearchFilters supporting valid_at/invalid_at/created_at/expired_at date filters to constrain queries.",
+          "risk_or_tradeoff": "group_id isolation depends on callers always passing trusted group ids; search filters are opt-in for temporal bounds."
+        }
+      ]
+    },
+    {
+      "id": "letta-memory-library",
+      "fields": ["memory"],
+      "canonical_url": "https://github.com/letta-ai/letta",
+      "kind": "method_library",
+      "author": "Letta",
+      "origin_family": "memgpt-letta",
+      "monitored_ref": "archive",
+      "monitored_paths": [
+        "letta/schemas/block.py",
+        "letta/schemas/memory.py",
+        "letta/orm/block_history.py",
+        "LICENSE"
+      ],
+      "revision": "56ba9c25552605eec89de8ed3dc6394b625c1993",
+      "access_date": "2026-12-16",
+      "license": "Apache-2.0",
+      "license_evidence": "https://github.com/letta-ai/letta/blob/56ba9c25552605eec89de8ed3dc6394b625c1993/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "Repository main branch now contains only meta/docs pointing to letta-ai/letta-code; pinned commit is the archive branch tip fetched via GitHub API where the MemGPT/Letta memory implementation lives. LICENSE verified Apache-2.0 at that SHA.",
+      "key_techniques": [
+        {
+          "technique_id": "letta-bounded-read-only-project-blocks",
+          "domain": "project_isolation_prompt_injection_defense",
+          "problem": "Core memory blocks can grow unbounded, be rewritten when they should not be, or cross project boundaries.",
+          "source_locator": "letta/schemas/block.py#L13-L43 @ 56ba9c2",
+          "mechanism": "BaseBlock has explicit char limit, read_only flag, project_id association, hidden flag, tags, and metadata; blocks are rendered with chars_limit in the prompt.",
+          "risk_or_tradeoff": "Limits force eviction/summarization; read_only must be enforced server-side, not just displayed."
+        },
+        {
+          "technique_id": "letta-core-memory-append-replace-and-archival-search",
+          "domain": "retrieval_context_budget",
+          "problem": "The agent must update small always-visible memory blocks while searching large archival storage on demand.",
+          "source_locator": "letta/schemas/memory.py#L791-L883 @ 56ba9c2",
+          "mechanism": "core_memory_append appends to a labeled block; core_memory_replace requires exact old_content match before replacing; archival memory stores passages retrievable by search results and paginated counts/token metadata.",
+          "risk_or_tradeoff": "Exact-match replace is brittle if the model paraphrases old_content; returns error rather than guessing, which is safe but may stall edits."
+        }
+      ]
+    }
+  ]
+}
