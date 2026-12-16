@@ -23,7 +23,7 @@
   <text x="520" y="144" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">raw_score stays visible</text>
   <rect x="748" y="66" width="184" height="96" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
   <text x="762" y="90" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#047857">Independent Decision</text>
-  <text x="762" y="110" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">score &gt;= threshold</text>
+  <text x="762" y="110" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">&gt;= 0.55 (base 0.65)</text>
   <text x="762" y="127" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">AND human cleared</text>
   <text x="762" y="144" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">AND not hard-vetoed</text>
   <line x1="213" y1="114" x2="250" y2="114" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
@@ -36,7 +36,7 @@
   <text x="42" y="272" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Sum &gt; 1.0 is normal (independent binary odds)</text>
   <rect x="506" y="194" width="426" height="86" rx="10" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5"/>
   <text x="520" y="218" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#be123c">Hard Privacy Veto Independence</text>
-  <text x="520" y="238" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">privacy_veto=yes blocks memory even at score 0.96+</text>
+  <text x="520" y="238" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">privacy_veto=yes blocks memory even at score 0.93+</text>
   <text x="520" y="255" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Non-private code-review &amp; clear-writing stay unaffected</text>
-  <text x="520" y="272" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Baseline formula available via --scoring-policy baseline</text>
+  <text x="520" y="272" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Baseline (0.65) available via --scoring-policy baseline</text>
 </svg>

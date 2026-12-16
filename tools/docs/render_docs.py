@@ -217,14 +217,14 @@ def render_diagram_04(t: dict[str, str]) -> str:
     s += _box(28, 66, 185, 96, "Transparent Prior", ["Per-skill p0 in (0, 1)", "logit(p0)=ln(p0/(1-p0))", "Never normalized"], t, "card")
     s += _box(250, 66, 220, 96, "Correlated & AI Weights", ["Same group: gamma^k (0.65)", "AI evidence: 0.60x weight", "Human answer: 1.00x weight"], t, "accent")
     s += _box(506, 66, 205, 96, "Canonical Sigmoid", ["math.fsum(prior, deltas)", "Opt-in human calibration", "raw_score stays visible"], t, "card")
-    s += _box(748, 66, 184, 96, "Independent Decision", ["score >= threshold", "AND human cleared", "AND not hard-vetoed"], t, "good")
+    s += _box(748, 66, 184, 96, "Independent Decision", [">= 0.55 (base 0.65)", "AND human cleared", "AND not hard-vetoed"], t, "good")
 
     s += _arrow(213, 114, 250, 114, t)
     s += _arrow(470, 114, 506, 114, t)
     s += _arrow(711, 114, 748, 114, t)
 
     s += _box(28, 194, 442, 86, "Multi-Label Independence (3 Real Skills)", ["memory (governed): 0.7188 | code-review (preview): 0.7500", "clear-writing: 0.0357 -> selected: [code-review, memory]", "Sum > 1.0 is normal (independent binary odds)"], t, "good")
-    s += _box(506, 194, 426, 86, "Hard Privacy Veto Independence", ["privacy_veto=yes blocks memory even at score 0.96+", "Non-private code-review & clear-writing stay unaffected", "Baseline formula available via --scoring-policy baseline"], t, "danger")
+    s += _box(506, 194, 426, 86, "Hard Privacy Veto Independence", ["privacy_veto=yes blocks memory even at score 0.93+", "Non-private code-review & clear-writing stay unaffected", "Baseline (0.65) available via --scoring-policy baseline"], t, "danger")
     s.append("</svg>")
     return "\n".join(s) + "\n"
 

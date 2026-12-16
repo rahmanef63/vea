@@ -303,7 +303,13 @@ def select_training_only_threshold(
     Never inspects holdout or blind cases. If no candidate threshold meets the precision/recall
     guard on train_cases, falls back explicitly to retaining baseline selection formula.
     """
-    base_train = _score_cases(catalog, train_cases, group_damping=1.0, ai_evidence_weight=1.0)
+    base_train = _score_cases(
+        catalog,
+        train_cases,
+        group_damping=1.0,
+        ai_evidence_weight=1.0,
+        select_threshold=float(catalog["defaults"].get("baseline_select_threshold", 0.65)),
+    )
     candidate_grid = [0.45, 0.50, 0.52, 0.55, 0.58, 0.60, 0.65]
     passing: list[tuple[int, float, float, float, dict[str, Any]]] = []
     evaluated: list[dict[str, Any]] = []
@@ -383,12 +389,20 @@ def run_frozen_benchmark(
     holdout = data["holdout"]
     train = data["train"]
 
-    # 1. Baseline formula (previous main 57d47b8 formula applied to the new 3-skill catalog)
-    base_hold = _score_cases(catalog, holdout, group_damping=1.0, ai_evidence_weight=1.0)
+    baseline_thresh = float(catalog["defaults"].get("baseline_select_threshold", 0.65))
+
+    # 1. Baseline formula (previous main 57d47b8 formula at original 0.65 threshold applied to the new 3-skill catalog)
+    base_hold = _score_cases(
+        catalog, holdout, group_damping=1.0, ai_evidence_weight=1.0, select_threshold=baseline_thresh
+    )
 
     # 2. Initial damped/AI-discounted formula at unchanged 0.65 threshold (preserved verbatim!)
-    imp_train = _score_cases(catalog, train, group_damping=0.65, ai_evidence_weight=0.60)
-    imp_hold_065 = _score_cases(catalog, holdout, group_damping=0.65, ai_evidence_weight=0.60, select_threshold=0.65)
+    imp_train = _score_cases(
+        catalog, train, group_damping=0.65, ai_evidence_weight=0.60, select_threshold=baseline_thresh
+    )
+    imp_hold_065 = _score_cases(
+        catalog, holdout, group_damping=0.65, ai_evidence_weight=0.60, select_threshold=baseline_thresh
+    )
 
     # 3. Fixed training-only threshold guard policy (fit STRICTLY on train split, NEVER on holdout!)
     guard_policy = select_training_only_threshold(
@@ -435,8 +449,12 @@ def run_frozen_benchmark(
     if bl_path.is_file():
         bdata = json.loads(bl_path.read_text(encoding="utf-8"))
         b_cases = bdata["holdout"]
-        b_base = _score_cases(catalog, b_cases, group_damping=1.0, ai_evidence_weight=1.0)
-        b_imp_065 = _score_cases(catalog, b_cases, group_damping=0.65, ai_evidence_weight=0.60, select_threshold=0.65)
+        b_base = _score_cases(
+            catalog, b_cases, group_damping=1.0, ai_evidence_weight=1.0, select_threshold=baseline_thresh
+        )
+        b_imp_065 = _score_cases(
+            catalog, b_cases, group_damping=0.65, ai_evidence_weight=0.60, select_threshold=baseline_thresh
+        )
         if guard_policy["fallback_to_baseline_selection"]:
             b_guarded = b_base
         else:

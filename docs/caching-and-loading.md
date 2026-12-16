@@ -65,7 +65,7 @@ On a valid cache hit (`<sha256>.blob` exists and its recomputed SHA-256 matches 
 
 ## 4. Minimal Two-Step Sparse Checkout for the Private Repository
 
-Because `https://github.com/rahmanef63/vea` is a **private** repository and `./bin/vea route` only needs lightweight metadata (while `tools/cli.py` imports the `tools/` package), start by checking out **only `bin`, `registry`, and `tools` — with zero `skills/` on disk**. Materialize `skills/memory` **only if** `selected_ids` contains `"memory"`:
+Because `https://github.com/rahmanef63/vea` is a **private** repository and `./bin/vea route` only needs lightweight metadata (while `tools/cli.py` imports the `tools/` package), start by checking out **only `bin`, `registry`, and `tools` — with zero `skills/` on disk**. Then materialize **only the skill directories listed in `selected_ids`** (for example `skills/code-review` and/or `skills/memory`):
 
 ```bash
 # Step 0: Minimal sparse clone with ZERO skills/ checked out (requires authorized SSH access)
@@ -76,14 +76,19 @@ git sparse-checkout set bin registry tools
 git checkout main
 
 # Step 1: Route deterministically using metadata ONLY (skills/ does not exist on disk yet!)
-./bin/vea route --json --answer needs_prior_context=yes --answer privacy_veto=no
+./bin/vea route --json \
+  --answer needs_prior_context=yes \
+  --answer needs_code_review=yes \
+  --answer needs_writing_polish=no \
+  --answer privacy_veto=no
+# -> status: "ready", selected_ids: ["code-review", "memory"]
 
-# Step 2: ONLY if selected_ids contains "memory", materialize skills/memory and load on demand:
-git sparse-checkout add skills/memory
-./bin/vea load --skill memory
+# Step 2: Materialize ONLY the matched skill IDs from selected_ids and load on demand:
+git sparse-checkout add skills/code-review skills/memory
+./bin/vea load --skill code-review --skill memory
 
 # Subsequent loads are verified content-addressed cache hits (source SKILL.md is not reopened):
-./bin/vea load --skill memory
+./bin/vea load --skill code-review --skill memory
 ```
 
 > **Note:** Full `./bin/vea validate` and full test suites require a full clone (including `evals/`, `qa/`, and `ops/`). This minimal two-step sparse checkout is designed specifically for lightweight routing with zero skills fetched upfront and selective on-demand skill loading.

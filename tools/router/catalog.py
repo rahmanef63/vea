@@ -63,10 +63,13 @@ def validate_router_catalog(catalog: Any) -> list[str]:
         errors.append("catalog missing defaults object")
         defaults = {}
     else:
-        sel = defaults.get("select_threshold", 0.65)
+        sel = defaults.get("select_threshold", 0.55)
+        base_sel = defaults.get("baseline_select_threshold")
         rej = defaults.get("reject_threshold", 0.20)
         if not _is_prob(sel):
             errors.append(f"defaults.select_threshold must be in (0, 1), got {sel!r}")
+        if base_sel is not None and not _is_prob(base_sel):
+            errors.append(f"defaults.baseline_select_threshold must be in (0, 1), got {base_sel!r}")
         if not _is_prob(rej):
             errors.append(f"defaults.reject_threshold must be in (0, 1), got {rej!r}")
         if _is_prob(sel) and _is_prob(rej) and float(rej) >= float(sel):

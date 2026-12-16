@@ -207,23 +207,27 @@
 <h1 id="vea-verify-evolve-adapt">VEA — Verify. Evolve. Adapt.</h1>
 <p><strong>VEA</strong> helps you and your AI assistant pick <strong>only the skills a task actually needs</strong> — zero, one, or several — before loading any skill file into context. It asks short, high-value questions, shows transparent Bayesian odds and reasons, enforces a hard privacy veto for private-memory skills, loads only the selected local <code>SKILL.md</code> with SHA-256 verification, and records optional local-only post-task feedback without storing prompts or raw answers.</p>
 <p><strong>Example task:</strong> <em>&quot;Review this pull request diff and remember our release checklist preference for this project.&quot;</em></p>
-<pre><code class="lang-bash"># 1) Route using lightweight metadata only (never reads SKILL.md)
+<pre><code class="lang-bash"># 1) Route using lightweight metadata only into an ephemeral temp file (never reads SKILL.md)
+ROUTE_TMP=$(mktemp)
+trap &#x27;rm -f &quot;$ROUTE_TMP&quot;&#x27; EXIT
 ./bin/vea route --json \
   --answer needs_prior_context=yes \
   --answer needs_code_review=yes \
   --answer needs_writing_polish=no \
-  --answer privacy_veto=no &gt; .vea-state/last-route.json
-# -&gt; status: &quot;ready&quot;, selected_ids: [&quot;code-review&quot;, &quot;memory&quot;]
+  --answer privacy_veto=no &gt; &quot;$ROUTE_TMP&quot;
+# -&gt; status: &quot;ready&quot;, selected_ids: [&quot;code-review&quot;, &quot;memory&quot;], select_threshold: 0.55
 
 # 2) Explicitly load ONLY the selected local SKILL.md files (SHA-256 verified + bounded cache)
 ./bin/vea load --skill code-review --skill memory
 
-# 3) After the task, record local-only feedback via opaque task ID (no prompts or raw answers stored)
+# 3) Record local-only feedback via opaque task ID, then remove the ephemeral answer-bearing route JSON
+#    (.vea-state/feedback/records.json stores ONLY route_fingerprint, predicted scores, and outcome labels)
 ./bin/vea feedback record \
   --task-id task-2026-12-16-001 \
   --completed yes --label-origin human \
-  --route-json .vea-state/last-route.json \
+  --route-json &quot;$ROUTE_TMP&quot; \
   --helpful code-review --helpful memory --irrelevant clear-writing
+rm -f &quot;$ROUTE_TMP&quot;
 ./bin/vea feedback summary</code></pre>
 <ul><li><strong>Available experimental skills:</strong> <code>memory</code> (<code>0.1.0-experimental.3</code>, governed with 12 frozen eval cases, unpublished; prior <code>.1</code> &amp; <code>.2</code> preserved in <code>dist/</code> for rollback) plus two unverified experimental routing previews: <code>clear-writing</code> &amp; <code>code-review</code> (<code>0.1.0-preview.1</code>, zero fake evals).</li><li><strong>Runtime:</strong> Pure Python 3 standard library (<code>python3 &gt;= 3.10</code>, zero <code>pip install</code>, Rp0 extra budget, zero paid APIs).</li><li><strong>Standalone offline HTML guide:</strong> Open <code><code>docs/vea-guide.html</code></code> locally in any browser (interactive keyboard-accessible tabs, inline light/dark SVGs, zero CDN, zero repo files required once downloaded).</li><li><strong>Repository:</strong> <code>https://github.com/rahmanef63/vea</code> (private).</li><li><strong>License &amp; Source Attribution:</strong> Original work is licensed under the standard <strong>MIT License</strong> (<code>LICENSE</code>, <code>NOTICE</code>, <code>LICENSE-NOTICE.md</code>). Commercial use, modification, distribution, sublicensing, and resale are permitted provided that the retained copyright notice — <code>Copyright (c) 2026 Rahmanef (VEA, https://github.com/rahmanef63/vea)</code> — and the standard MIT permission notice are kept in all copies or substantial portions of the Software. Upstream attributions and license terms are kept separately in <code>NOTICE</code> and bundled inside <code>skills/memory/</code> (<code>LICENSE</code> + <code>NOTICE</code>).</li></ul>
 <hr>
@@ -253,14 +257,15 @@ git checkout main
 # 2) Route using metadata ONLY (works with zero skills/ checked out)
 ./bin/vea route --json \
   --answer needs_prior_context=yes \
-  --answer needs_code_review=no \
+  --answer needs_code_review=yes \
   --answer needs_writing_polish=no \
   --answer privacy_veto=no
+# -&gt; status: &quot;ready&quot;, selected_ids: [&quot;code-review&quot;, &quot;memory&quot;]
 
-# 3) ONLY if selected_ids contains &quot;memory&quot;, fetch skills/memory and load on demand
-git sparse-checkout add skills/memory
-./bin/vea load --skill memory</code></pre>
-<p>On subsequent <code>./bin/vea load --skill memory</code> calls, verified SHA-256 cache hits return directly from <code>.vea-state/skill-cache/</code> without reopening the source <code>SKILL.md</code>. See <a href="#tab-cache" data-tab-link="cache">docs/caching-and-loading.md</a> for full details.</p>
+# 3) Materialize ONLY the matched skill IDs from selected_ids and load on demand
+git sparse-checkout add skills/code-review skills/memory
+./bin/vea load --skill code-review --skill memory</code></pre>
+<p>On subsequent <code>./bin/vea load --skill ...</code> calls, verified SHA-256 cache hits return directly from <code>.vea-state/skill-cache/</code> without reopening the source <code>SKILL.md</code>. See <a href="#tab-cache" data-tab-link="cache">docs/caching-and-loading.md</a> for full details.</p>
 <hr>
 <div id="tab-workflow"></div>
 <h2 id="2-human-owner-vs-ai-agent-workflow">2. Human Owner vs AI Agent Workflow</h2>
@@ -288,20 +293,26 @@ git sparse-checkout add skills/memory
 </details>
 <details>
 <summary><strong>Real Example 2 — Selecting <code>memory</code> + <code>code-review</code> & Recording Post-Task Feedback</strong></summary>
-<pre><code class="lang-bash">./bin/vea route --json \
+<pre><code class="lang-bash">ROUTE_TMP=$(mktemp)
+trap &#x27;rm -f &quot;$ROUTE_TMP&quot;&#x27; EXIT
+
+./bin/vea route --json \
   --answer needs_prior_context=yes \
   --answer needs_code_review=yes \
   --answer needs_writing_polish=no \
-  --answer privacy_veto=no &gt; .vea-state/last-route.json
+  --answer privacy_veto=no &gt; &quot;$ROUTE_TMP&quot;
 
 ./bin/vea load --skill code-review --skill memory
 
+# Ephemeral $ROUTE_TMP contains full answers and is deleted right after recording;
+# .vea-state/feedback/records.json stores only route_fingerprint, predicted scores, and outcome labels.
 ./bin/vea feedback record \
   --task-id task-2026-12-16-002 \
   --completed yes --label-origin human \
-  --route-json .vea-state/last-route.json \
+  --route-json &quot;$ROUTE_TMP&quot; \
   --helpful code-review --helpful memory --irrelevant clear-writing \
   --baseline-tokens 11000 --actual-tokens 9200
+rm -f &quot;$ROUTE_TMP&quot;
 
 ./bin/vea feedback summary --label-origin human</code></pre>
 </details>
@@ -707,7 +718,7 @@ git sparse-checkout add skills/memory
   <text x="520" y="144" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">raw_score stays visible</text>
   <rect x="748" y="66" width="184" height="96" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
   <text x="762" y="90" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#047857">Independent Decision</text>
-  <text x="762" y="110" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">score &gt;= threshold</text>
+  <text x="762" y="110" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">&gt;= 0.55 (base 0.65)</text>
   <text x="762" y="127" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">AND human cleared</text>
   <text x="762" y="144" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">AND not hard-vetoed</text>
   <line x1="213" y1="114" x2="250" y2="114" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
@@ -720,9 +731,9 @@ git sparse-checkout add skills/memory
   <text x="42" y="272" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Sum &gt; 1.0 is normal (independent binary odds)</text>
   <rect x="506" y="194" width="426" height="86" rx="10" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5"/>
   <text x="520" y="218" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#be123c">Hard Privacy Veto Independence</text>
-  <text x="520" y="238" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">privacy_veto=yes blocks memory even at score 0.96+</text>
+  <text x="520" y="238" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">privacy_veto=yes blocks memory even at score 0.93+</text>
   <text x="520" y="255" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Non-private code-review &amp; clear-writing stay unaffected</text>
-  <text x="520" y="272" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Baseline formula available via --scoring-policy baseline</text>
+  <text x="520" y="272" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Baseline (0.65) available via --scoring-policy baseline</text>
 </svg>
 </div><div class="svg-dark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 310" width="960" height="310" role="img" aria-label="4. Independent Multi-Label Bayesian Odds, Damping &amp; Hard Veto">
   <defs>
@@ -749,7 +760,7 @@ git sparse-checkout add skills/memory
   <text x="520" y="144" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">raw_score stays visible</text>
   <rect x="748" y="66" width="184" height="96" rx="10" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
   <text x="762" y="90" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#34d399">Independent Decision</text>
-  <text x="762" y="110" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">score &gt;= threshold</text>
+  <text x="762" y="110" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">&gt;= 0.55 (base 0.65)</text>
   <text x="762" y="127" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">AND human cleared</text>
   <text x="762" y="144" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">AND not hard-vetoed</text>
   <line x1="213" y1="114" x2="250" y2="114" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arr)"/>
@@ -762,9 +773,9 @@ git sparse-checkout add skills/memory
   <text x="42" y="272" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Sum &gt; 1.0 is normal (independent binary odds)</text>
   <rect x="506" y="194" width="426" height="86" rx="10" fill="#4c0519" stroke="#f43f5e" stroke-width="1.5"/>
   <text x="520" y="218" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#fb7185">Hard Privacy Veto Independence</text>
-  <text x="520" y="238" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">privacy_veto=yes blocks memory even at score 0.96+</text>
+  <text x="520" y="238" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">privacy_veto=yes blocks memory even at score 0.93+</text>
   <text x="520" y="255" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Non-private code-review &amp; clear-writing stay unaffected</text>
-  <text x="520" y="272" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Baseline formula available via --scoring-policy baseline</text>
+  <text x="520" y="272" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Baseline (0.65) available via --scoring-policy baseline</text>
 </svg>
 </div></div>
 <details>
@@ -973,7 +984,7 @@ git sparse-checkout add skills/memory
 <hr>
 <div id="tab-feedback"></div>
 <h2 id="5-post-task-feedback-algorithm-audit-opt-in-calibration">5. Post-Task Feedback, Algorithm Audit &amp; Opt-In Calibration</h2>
-<ul><li><strong>Local-only post-task feedback:</strong> <code>./bin/vea feedback record</code> links tasks via versioned <code>route_fingerprint</code> (<code>rfp-v1:...</code>) and opaque <code>--task-id</code> (atomic dedupe, zero prompts/raw answers/secrets, excluded from Git). <code>./bin/vea feedback summary</code> computes Brier score, precision, recall, F1, FPR, and optional token deltas with safe <code>null</code> values.</li><li><strong>Opt-in deterministic calibration:</strong> <code>./bin/vea calibrate fit --activate</code> uses <strong>explicit <code>human</code> labels only</strong>, enforces minimum sample &amp; held-out validation gates (rejecting bad or insufficient fits), keeps metadata priors transparent, and supports verified <code>./bin/vea calibrate rollback</code>.</li><li><strong>Frozen synthetic out-of-sample benchmark (90 holdout cases + 90 precommitted blind cases; baseline = previous <code>main</code> <code>57d47b8</code> formula on the new 3-skill catalog):</strong></li><li>Holdout (<code>seed=20261216</code>): Brier improved <code>0.1374 -&gt; 0.1220</code> (<code>95% CI [+0.0050, +0.0289]</code>); at unchanged <code>0.65</code>, recall dropped <code>90.7% -&gt; 82.6%</code> (<code>+7</code> misses vs <code>-4</code> FP); with the training-only guarded threshold (<code>0.55</code>, fit strictly on 120 train cases), recall stayed <code>89.5%</code>, precision improved <code>69.0% -&gt; 70.0%</code>, and FP dropped <code>35 -&gt; 33</code>.</li><li>Precommitted blind seed (<code>seed=20261231</code>, zero tuning): Brier improved <code>0.1287 -&gt; 0.1118</code> (<code>95% CI [+0.0053, +0.0293]</code>), train-guarded <code>0.55</code> achieved <code>71.7%</code> precision (<code>+1.1pp</code>), <code>87.7%</code> recall (<code>-1.2pp</code>), FP <code>30 -&gt; 28</code>.</li><li>Full tables, tradeoffs, and limitations: <a href="#tab-feedback" data-tab-link="feedback">docs/feedback-and-calibration.md</a>.</li></ul>
+<ul><li><strong>Local-only post-task feedback:</strong> <code>./bin/vea feedback record</code> links tasks via versioned <code>route_fingerprint</code> (<code>rfp-v1:...</code>) and opaque <code>--task-id</code> (atomic dedupe, zero prompts/raw answers/secrets, excluded from Git). <code>./bin/vea feedback summary</code> computes Brier score, precision, recall, F1, FPR, and optional token deltas with safe <code>null</code> values.</li><li><strong>Opt-in deterministic calibration:</strong> <code>./bin/vea calibrate fit --activate</code> uses <strong>explicit <code>human</code> labels only</strong>, enforces minimum sample &amp; held-out validation gates (rejecting bad or insufficient fits), keeps metadata priors transparent, and supports verified <code>./bin/vea calibrate rollback</code>.</li><li><strong>Default improved policy (<code>select_threshold = 0.55</code>, <code>group_damping = 0.65</code>, <code>ai_evidence_weight = 0.60</code>):</strong> Applies the training-derived <code>0.55</code> threshold (selected strictly on the 120-case synthetic training split, never on holdout/blind cases) while <code>--scoring-policy baseline</code> preserves the original <code>main</code> (<code>57d47b8</code>) undamped formula and <code>0.65</code> threshold. AI-only evidence for private memory still requires explicit human confirmation (<code>confirm_private_intent</code>).</li><li><strong>Frozen synthetic out-of-sample benchmark (90 holdout cases + 90 precommitted blind cases; baseline = previous <code>main</code> <code>57d47b8</code> formula on the new 3-skill catalog):</strong></li><li>Holdout (<code>seed=20261216</code>): Brier improved <code>0.1374 -&gt; 0.1220</code> (<code>95% CI [+0.0050, +0.0289]</code>); at unchanged <code>0.65</code>, recall dropped <code>90.7% -&gt; 82.6%</code> (<code>+7</code> misses vs <code>-4</code> FP); with the training-only guarded threshold (<code>0.55</code>, fit strictly on 120 train cases), recall stayed <code>89.5%</code>, precision improved <code>69.0% -&gt; 70.0%</code>, and FP dropped <code>35 -&gt; 33</code>.</li><li>Precommitted blind seed (<code>seed=20261231</code>, zero tuning): Brier improved <code>0.1287 -&gt; 0.1118</code> (<code>95% CI [+0.0053, +0.0293]</code>), train-guarded <code>0.55</code> achieved <code>71.7%</code> precision (<code>+1.1pp</code>), <code>87.7%</code> recall (<code>-1.2pp</code>), FP <code>30 -&gt; 28</code>.</li><li>Full tables, tradeoffs, and limitations: <a href="#tab-feedback" data-tab-link="feedback">docs/feedback-and-calibration.md</a>.</li></ul>
 <hr>
 <div id="tab-catalog"></div>
 <h2 id="6-skill-catalog-governed-vs-experimental-routing-previews">6. Skill Catalog (Governed vs Experimental Routing Previews)</h2>
@@ -1018,94 +1029,118 @@ python3 tools/docs/render_docs.py --check
     </section>
     <section class="tab-panel" role="tabpanel" id="panel-walkthrough" aria-labelledby="btn-walkthrough" hidden>
 <h1 id="vea-router-cli-walkthrough">VEA Router CLI Walkthrough</h1>
-<p><a href="#tab-overview" data-tab-link="overview">Back to README</a> · <a href="#tab-math" data-tab-link="math">Probability Math</a> · <a href="#tab-cache" data-tab-link="cache">Caching &amp; Loading</a> · <a href="#tab-extending" data-tab-link="extending">Extending VEA</a> · <a href="#tab-weekly" data-tab-link="weekly">Weekly Lifecycle</a> · <a href="#tab-mcp" data-tab-link="mcp">Future MCP</a></p>
-<p>This walkthrough demonstrates how both <strong>humans</strong> and <strong>AI agents</strong> use <code>./bin/vea route</code> and <code>./bin/vea load</code> to choose zero, one, or multiple skills deterministically with zero paid APIs and zero full-body reading during routing.</p>
+<p><a href="#tab-overview" data-tab-link="overview">Back to README</a> · <a href="#tab-feedback" data-tab-link="feedback">Feedback &amp; Calibration</a> · <a href="#tab-catalog" data-tab-link="catalog">Skill Catalog</a> · <a href="#tab-math" data-tab-link="math">Probability Math</a> · <a href="#tab-cache" data-tab-link="cache">Caching &amp; Loading</a> · <a href="#tab-weekly" data-tab-link="weekly">Weekly Lifecycle</a></p>
+<p>This walkthrough demonstrates how both <strong>humans</strong> and <strong>AI agents</strong> use <code>./bin/vea route</code> and <code>./bin/vea load</code> across VEA&#x27;s <strong>3 registered local skills</strong> (<code>memory</code> governed experimental, plus <code>clear-writing</code> and <code>code-review</code> experimental routing previews) with zero paid APIs and zero full-body reading during routing.</p>
 <hr>
 <h2 id="1-two-phase-separation-route-first-load-only-what-was-selected">1. Two-Phase Separation: Route First, Load Only What Was Selected</h2>
-<ol><li><strong><code>./bin/vea route</code></strong> reads <strong>only lightweight metadata</strong> from <code><code>registry/router.json</code></code>. It never opens <code>skills/memory/SKILL.md</code>, never executes skills, never grants permissions, and never persists conversation state.</li><li><strong><code>./bin/vea load</code></strong> explicitly reads <strong>only the selected local skill(s)</strong> from the trusted catalog, verifies their SHA-256 checksums, and caches only verified content blobs locally.</li></ol>
+<ol><li><strong><code>./bin/vea route</code></strong> reads <strong>only lightweight metadata</strong> from <code><code>registry/router.json</code></code>. It never opens <code>SKILL.md</code> files, never executes skills, never grants permissions, and never persists conversation state. Default improved policy uses <code>select_threshold = 0.55</code> (training-derived), <code>group_damping = 0.65</code>, and <code>ai_evidence_weight = 0.60</code>; the previous <code>main</code> (<code>57d47b8</code>) formula and <code>0.65</code> threshold stay available via <code>--scoring-policy baseline</code>.</li><li><strong><code>./bin/vea load</code></strong> explicitly reads <strong>only the selected local skill(s)</strong> from the trusted catalog, verifies their SHA-256 checksums, and caches only verified content blobs locally.</li></ol>
 <hr>
-<h2 id="2-real-end-to-end-walkthrough-memory-skill">2. Real End-to-End Walkthrough (<code>memory</code> Skill)</h2>
-<h3 id="step-1-ask-the-first-high-information-question">Step 1 — Ask the First High-Information Question</h3>
+<h2 id="2-real-end-to-end-walkthrough-all-3-registered-skills">2. Real End-to-End Walkthrough (All 3 Registered Skills)</h2>
+<h3 id="step-1-ask-the-first-high-information-question-zero-hints">Step 1 — Ask the First High-Information Question (Zero Hints)</h3>
 <pre><code class="lang-bash">./bin/vea route --json</code></pre>
 <p>Key fields returned (<code>schema_version: &quot;1.0.0&quot;</code>):</p>
-<ul><li><code>status</code>: <code>&quot;ask&quot;</code></li><li><code>next_question.id</code>: <code>&quot;needs_prior_context&quot;</code> (<code>tier: &quot;simple&quot;</code>, <code>expected_entropy_reduction_bits: 0.406816</code>)</li><li><code>scores[0]</code>: <code>skill_id: &quot;memory&quot;</code>, <code>score: 0.25</code>, <code>selected: false</code>, <code>calibrated: false</code>, <code>normalized_across_skills: false</code></li><li><code>safety</code>: <code>permissions_granted: false</code>, <code>skills_executed: false</code>, <code>skill_bodies_loaded: false</code>, <code>conversation_persisted: false</code></li></ul>
-<h3 id="step-2-answer-yes-triggers-privacy-safety-check-before-selection">Step 2 — Answer Yes (Triggers Privacy Safety Check Before Selection)</h3>
-<pre><code class="lang-bash">./bin/vea route --json --answer needs_prior_context=yes</code></pre>
+<ul><li><code>status</code>: <code>&quot;ask&quot;</code>, <code>catalog_skills_indexed</code>: <code>3</code>, <code>thresholds.select_threshold</code>: <code>0.55</code></li><li><code>next_question.id</code>: <code>&quot;needs_code_review&quot;</code> (<code>tier: &quot;simple&quot;</code>, <code>expected_entropy_reduction_bits: 0.427038</code>, <code>net_information_gain_bits: 0.407038</code>)</li><li><code>scores</code>: all 3 skills start at prior <code>0.25</code> (<code>selected: false</code>, <code>calibrated: false</code>, <code>normalized_across_skills: false</code>)</li><li><code>route_fingerprint</code>: <code>&quot;rfp-v1:&lt;64-hex&gt;&quot;</code></li><li><code>safety</code>: <code>permissions_granted: false</code>, <code>skills_executed: false</code>, <code>skill_bodies_loaded: false</code>, <code>conversation_persisted: false</code></li></ul>
+<h3 id="step-2-select-code-review-memory-triggers-privacy-safety-check-before-selecting-memory">Step 2 — Select <code>code-review</code> + <code>memory</code> (Triggers Privacy Safety Check Before Selecting <code>memory</code>)</h3>
+<pre><code class="lang-bash">./bin/vea route --json \
+  --answer needs_code_review=yes \
+  --answer needs_writing_polish=no \
+  --answer needs_prior_context=yes</code></pre>
 <p>Key fields returned:</p>
-<ul><li><code>status</code>: <code>&quot;ask&quot;</code></li><li><code>next_question.id</code>: <code>&quot;privacy_veto&quot;</code> (<code>tier: &quot;simple&quot;</code>, <code>kind: &quot;veto&quot;</code>)</li><li><code>scores[0].score</code>: <code>0.71875</code> (<code>selected: false</code> until the pending privacy veto check completes)</li><li><code>selected_ids</code>: <code>[]</code></li></ul>
+<ul><li><code>status</code>: <code>&quot;ask&quot;</code></li><li><code>next_question.id</code>: <code>&quot;privacy_veto&quot;</code> (<code>tier: &quot;simple&quot;</code>, <code>kind: &quot;veto&quot;</code>)</li><li><code>code-review</code> scores <code>0.7500</code> (<code>selected: true</code>); <code>memory</code> scores <code>0.71875</code> (<code>selected: false</code>, <code>needs_privacy_clearance: true</code> until human clears <code>privacy_veto</code>)</li></ul>
 <h3 id="step-3-confirm-no-privacy-veto-status-ready">Step 3 — Confirm No Privacy Veto (<code>status: &quot;ready&quot;</code>)</h3>
 <pre><code class="lang-bash">./bin/vea route --json \
+  --answer needs_code_review=yes \
+  --answer needs_writing_polish=no \
   --answer needs_prior_context=yes \
   --answer privacy_veto=no</code></pre>
 <p>Key fields returned:</p>
-<ul><li><code>status</code>: <code>&quot;ready&quot;</code></li><li><code>selected_ids</code>: <code>[&quot;memory&quot;]</code></li><li><code>scores[0].reasons</code>:</li><li><code>prior=0.2500 (log_odds=-1.0986)</code></li><li><code>needs_prior_context=yes (human): P(+)/P(-)=0.92/0.12, LR=7.667, delta_log_odds=+2.0369</code></li><li><code>selected: independent score 0.7188 &gt;= threshold 0.65</code></li><li><code>recommended_load_command</code>: <code>&quot;./bin/vea load --skill memory&quot;</code></li></ul>
-<h3 id="step-4-explicitly-load-only-the-selected-local-skillmd">Step 4 — Explicitly Load Only the Selected Local <code>SKILL.md</code></h3>
-<pre><code class="lang-bash">./bin/vea load --skill memory</code></pre>
-<p>Optional on-demand reference loading (only when needed):</p>
+<ul><li><code>status</code>: <code>&quot;ready&quot;</code></li><li><code>selected_ids</code>: <code>[&quot;code-review&quot;, &quot;memory&quot;]</code></li><li><code>code-review</code>: <code>score: 0.75</code>, <code>governance_status: &quot;experimental_routing_preview&quot;</code></li><li><code>memory</code>: <code>score: 0.71875 &gt;= threshold 0.55</code>, <code>governance_status: &quot;governed_experimental&quot;</code></li><li><code>recommended_load_command</code>: <code>&quot;./bin/vea load --skill code-review --skill memory&quot;</code></li></ul>
+<h3 id="step-4-explicitly-load-only-the-selected-local-skillmd-files">Step 4 — Explicitly Load Only the Selected Local <code>SKILL.md</code> Files</h3>
+<pre><code class="lang-bash">./bin/vea load --skill code-review --skill memory</code></pre>
+<p>Optional on-demand reference loading for <code>memory</code> (only when needed):</p>
 <pre><code class="lang-bash">./bin/vea load --skill memory --include-reference privacy-and-isolation.md</code></pre>
 <hr>
-<h2 id="3-no-match-example-general-knowledge-question">3. No-Match Example (General Knowledge Question)</h2>
-<p>When a task does not depend on personal, project, or prior-session context, routing terminates in <strong>one simple question</strong> with zero skill loaded:</p>
-<pre><code class="lang-bash">./bin/vea route --json --answer needs_prior_context=no</code></pre>
-<p>Result:</p>
-<ul><li><code>status</code>: <code>&quot;none&quot;</code></li><li><code>selected_ids</code>: <code>[]</code></li><li><code>scores[0].score</code>: <code>0.029412</code> (<code>&lt; reject_threshold 0.20</code>)</li><li><code>recommended_load_command</code>: <code>null</code></li></ul>
+<h2 id="3-selecting-both-preview-skills-clear-writing-code-review-no-match-example">3. Selecting Both Preview Skills (<code>clear-writing</code> + <code>code-review</code>) &amp; No-Match Example</h2>
+<h3 id="both-preview-skills-zero-private-memory-questions-asked">Both Preview Skills (Zero Private Memory Questions Asked)</h3>
+<pre><code class="lang-bash">./bin/vea route --json \
+  --answer needs_prior_context=no \
+  --answer needs_code_review=yes \
+  --answer needs_writing_polish=yes
+# -&gt; status: &quot;ready&quot;, selected_ids: [&quot;clear-writing&quot;, &quot;code-review&quot;] (each scores 0.75; sum 1.50 &gt; 1.0)</code></pre>
+<h3 id="no-match-pure-general-knowledge">No-Match (Pure General Knowledge)</h3>
+<pre><code class="lang-bash">./bin/vea route --json \
+  --answer needs_prior_context=no \
+  --answer needs_code_review=no \
+  --answer needs_writing_polish=no
+# -&gt; status: &quot;none&quot;, selected_ids: [], zero privacy questions asked, recommended_load_command: null</code></pre>
 <hr>
 <h2 id="4-simple-to-detailed-escalation-unknown-skip-and---stop">4. Simple-to-Detailed Escalation, <code>unknown</code>, <code>skip</code>, and <code>--stop</code></h2>
 <ul><li><strong>Abstain (<code>unknown</code>):</strong> Contributes neutral <code>LR = 1.0</code> (<code>delta_log_odds = 0.0</code>) and escalates automatically from <code>simple</code> to <code>detailed</code> questions:</li></ul>
-<pre><code class="lang-bash">  ./bin/vea route --json --answer needs_prior_context=unknown
-  # Next question automatically escalates to detailed tier: memory_action</code></pre>
+<pre><code class="lang-bash">  ./bin/vea route --json \
+    --answer needs_prior_context=unknown \
+    --answer needs_code_review=no \
+    --answer needs_writing_polish=no
+  # -&gt; escalates to detailed tier: memory_action</code></pre>
 <ul><li><strong>Skip (<code>skip</code>):</strong> Skips a question with neutral <code>LR = 1.0</code> without re-asking it:</li></ul>
-<pre><code class="lang-bash">  ./bin/vea route --json --answer needs_prior_context=unknown --answer memory_action=skip
-  # Next question advances to: storage_capability</code></pre>
-<ul><li><strong>Detailed mode (<code>--mode detailed</code>):</strong> Uses expanded question phrasing and a higher default question budget (<code>6</code> instead of <code>4</code>):</li></ul>
+<pre><code class="lang-bash">  ./bin/vea route --json --max-questions 6 \
+    --answer needs_prior_context=unknown \
+    --answer needs_code_review=no \
+    --answer needs_writing_polish=no \
+    --answer memory_action=skip
+  # -&gt; advances to: storage_capability</code></pre>
+<ul><li><strong>Detailed mode (<code>--mode detailed</code>):</strong> Uses expanded question phrasing and an 8-question budget (<code>5</code> in <code>simple</code>):</li></ul>
 <pre><code class="lang-bash">  ./bin/vea route --json --mode detailed</code></pre>
-<ul><li><strong>Immediate stop (<code>--stop</code>) or custom budget (<code>--max-questions N</code>):</strong> Finalizes immediately without asking more questions. Private-memory skills are <strong>withheld</strong> if explicit human privacy clearance (<code>privacy_veto=no</code> or <code>confirm_private_intent=yes</code>) has not been granted:</li></ul>
+<ul><li><strong>Immediate stop (<code>--stop</code>) or custom budget (<code>--max-questions N</code>):</strong> Finalizes immediately without asking more questions. Private-memory skills (<code>memory</code>) are <strong>withheld</strong> if explicit human privacy clearance (<code>privacy_veto=no</code> or <code>confirm_private_intent=yes</code>) has not been granted, while non-private skills stay eligible:</li></ul>
 <pre><code class="lang-bash">  # With explicit human privacy clearance -&gt; ready [&quot;memory&quot;]:
-  ./bin/vea route --json --answer needs_prior_context=yes --answer privacy_veto=no --stop
+  ./bin/vea route --json --answer needs_prior_context=yes --answer needs_code_review=no --answer needs_writing_polish=no --answer privacy_veto=no --stop
 
   # Without human privacy clearance (--stop, skip, unknown, or exhausted budget) -&gt; memory withheld (&quot;none&quot;):
   ./bin/vea route --json --answer needs_prior_context=yes --stop
-  ./bin/vea route --json --answer needs_prior_context=yes --answer privacy_veto=skip
+  ./bin/vea route --json --answer needs_prior_context=yes --answer needs_code_review=no --answer needs_writing_polish=no --answer privacy_veto=skip
   ./bin/vea route --json --max-questions 1 --answer needs_prior_context=yes</code></pre>
 <hr>
 <h2 id="5-hard-privacy-veto-explicit-human-privacy-clearance">5. Hard Privacy Veto &amp; Explicit Human Privacy Clearance</h2>
 <p>When a catalog configures a <code>veto</code> question (<code>privacy_veto</code>), private-memory skills (<code>requires_private_memory: true</code>) require <strong>explicit human clearance</strong> (<code>--answer privacy_veto=no</code> or <code>--answer confirm_private_intent=yes</code>) and <strong>zero hard vetoes</strong>:</p>
-<ul><li><strong>Hard veto overrides any score:</strong> Passing <code>privacy_veto=yes</code> (or <code>confirm_private_intent=no</code>) blocks <code>memory</code> regardless of how high its Bayesian score is (even if <code>confirm_private_intent=yes</code> was also passed).</li><li><strong>Unresolved / <code>unknown</code> / <code>skip</code> / <code>--stop</code> / budget exhausted:</strong> Private-memory candidates are <strong>withheld</strong> (<code>selected: false</code>, excluded from <code>selected_ids</code>), while eligible non-private skills remain selectable.</li><li><strong><code>--ai-evidence</code> is never human clearance:</strong> Passing <code>--ai-evidence privacy_veto=no</code> never clears a private-memory skill on its own; VEA asks <code>confirm_private_intent</code> or withholds the private skill if stopped.</li></ul>
+<ul><li><strong>Hard veto overrides any score:</strong> Passing <code>privacy_veto=yes</code> (or <code>confirm_private_intent=no</code>) blocks <code>memory</code> regardless of score while retaining non-private skills (<code>code-review</code>, <code>clear-writing</code>).</li><li><strong>Unresolved / <code>unknown</code> / <code>skip</code> / <code>--stop</code> / budget exhausted:</strong> Private-memory candidates are <strong>withheld</strong> (<code>selected: false</code>, excluded from <code>selected_ids</code>), while eligible non-private skills remain selectable.</li><li><strong><code>--ai-evidence</code> is never human clearance:</strong> Passing <code>--ai-evidence privacy_veto=no</code> never clears <code>memory</code>; VEA asks <code>confirm_private_intent</code> or withholds <code>memory</code> if stopped.</li></ul>
 <pre><code class="lang-bash">./bin/vea route --json \
   --answer needs_prior_context=yes \
+  --answer needs_code_review=yes \
+  --answer needs_writing_polish=no \
   --answer memory_action=forget_or_delete \
-  --answer storage_capability=yes \
-  --answer privacy_veto=yes</code></pre>
-<p>Even though <code>memory</code> reaches an independent Bayesian score of <code>0.9953</code>, the output is:</p>
-<ul><li><code>status</code>: <code>&quot;none&quot;</code></li><li><code>selected_ids</code>: <code>[]</code></li><li><code>scores[0].vetoed</code>: <code>true</code>, <code>scores[0].selected</code>: <code>false</code></li><li><code>vetoes_triggered</code>: <code>[{&quot;question_id&quot;: &quot;privacy_veto&quot;, &quot;value&quot;: &quot;yes&quot;, ...}]</code></li></ul>
+  --answer privacy_veto=yes
+# -&gt; status: &quot;ready&quot;, selected_ids: [&quot;code-review&quot;], memory.vetoed: true</code></pre>
 <hr>
 <h2 id="6-ai-evidence-vs-human-confirmation-of-private-intent">6. AI Evidence vs Human Confirmation of Private Intent</h2>
-<p>AI agents can pass observed signals via <code>--ai-evidence id=value</code>. If AI-only evidence pushes a private-memory skill above the threshold, VEA <strong>refuses</strong> to finalize selection until a human confirms via <code>--answer confirm_private_intent=yes</code>:</p>
+<p>AI agents can pass observed signals via <code>--ai-evidence id=value</code> (automatically discounted by <code>ai_evidence_weight = 0.60</code>). Even when AI-only evidence pushes <code>memory</code> above <code>0.55</code>, VEA <strong>refuses</strong> to finalize selection until a human confirms via <code>--answer confirm_private_intent=yes</code>:</p>
 <pre><code class="lang-bash"># AI-supplied evidence alone triggers mandatory human confirmation:
 ./bin/vea route --json \
+  --answer needs_code_review=no \
+  --answer needs_writing_polish=no \
   --ai-evidence needs_prior_context=yes \
+  --ai-evidence memory_action=forget_or_delete \
   --ai-evidence privacy_veto=no
 # -&gt; status: &quot;ask&quot;, next_question.id: &quot;confirm_private_intent&quot;, confirmation_required: true, selected_ids: []
 
 # Explicit human confirmation unlocks selection:
 ./bin/vea route --json \
+  --answer needs_code_review=no \
+  --answer needs_writing_polish=no \
   --ai-evidence needs_prior_context=yes \
+  --ai-evidence memory_action=forget_or_delete \
   --ai-evidence privacy_veto=no \
   --answer confirm_private_intent=yes
 # -&gt; status: &quot;ready&quot;, selected_ids: [&quot;memory&quot;]</code></pre>
 <p>Attempting <code>--ai-evidence confirm_private_intent=yes</code> is rejected with <code>RouterValidationError</code>.</p>
 <hr>
-<h2 id="7-interactive-human-terminal-mode">7. Interactive Human Terminal Mode</h2>
-<p>Humans can run a guided interactive session directly in the terminal:</p>
-<pre><code class="lang-bash">./bin/vea route --interactive
-# Or with detailed prompts and final JSON summary:
-./bin/vea route --interactive --mode detailed --json</code></pre>
-<p>Inside <code>--interactive</code>, pick a choice number (or value), <code>u</code> (<code>unknown</code>/abstain), <code>s</code> (<code>skip</code>), or <code>q</code> (<code>stop</code>).</p>
+<h2 id="7-interactive-human-terminal-mode-baseline-policy-option">7. Interactive Human Terminal Mode &amp; Baseline Policy Option</h2>
+<pre><code class="lang-bash"># Guided interactive loop for humans (number/value, u=unknown, s=skip, q=stop)
+./bin/vea route --interactive
+
+# Compare against previous main (57d47b8) undamped formula &amp; original 0.65 threshold
+./bin/vea route --json --scoring-policy baseline --answer needs_prior_context=yes --answer needs_code_review=no --answer needs_writing_polish=no --answer privacy_veto=no</code></pre>
 <hr>
-<h2 id="8-synthetic-multi-skill-example-labeled-synthetic">8. Synthetic Multi-Skill Example <em>(Labeled Synthetic)</em></h2>
-<blockquote><p><strong>Note:</strong> Only <code>memory</code> is a real production skill in VEA today (<code>registry/router.json</code> has <code>synthetic: false</code> and 1 skill). Multi-skill routing is verified offline using synthetic test catalogs (<code>synthetic: true</code>, see <code><code>tools/router/tests/test_router.py</code></code>).</p></blockquote>
-<p>In a <strong>synthetic</strong> 3-skill catalog (<code>memory</code>, <code>testing</code>, <code>deployment</code> — each with independent prior <code>0.25</code>):</p>
-<ul><li>Answering <code>needs_prior_context=yes</code>, <code>needs_tests=yes</code>, <code>needs_deploy=yes</code>, <code>privacy_veto=no</code> yields:</li><li><code>deployment</code>: independent score <code>0.7500</code> (<code>selected: true</code>)</li><li><code>testing</code>: independent score <code>0.7500</code> (<code>selected: true</code>) — tied with <code>deployment</code>, deterministically ordered alphabetically (<code>deployment</code> before <code>testing</code>)</li><li><code>memory</code>: independent score <code>0.7188</code> (<code>selected: true</code>)</li><li><code>selected_ids</code>: <code>[&quot;deployment&quot;, &quot;testing&quot;, &quot;memory&quot;]</code> (scores sum to <code>2.2188</code>, proving independent multi-label evaluation with zero cross-skill normalization)</li><li><code>recommended_load_command</code>: <code>&quot;./bin/vea load --skill deployment --skill testing --skill memory&quot;</code></li><li>Flipping <code>privacy_veto=yes</code> vetoes <strong>only</strong> <code>memory</code> (<code>requires_private_memory: true</code>), while non-private <code>deployment</code> and <code>testing</code> remain selected.</li></ul>
+<h2 id="8-synthetic-multi-skill-unit-test-catalog-labeled-synthetic">8. Synthetic Multi-Skill Unit-Test Catalog <em>(Labeled Synthetic)</em></h2>
+<p>In addition to the 3 real registered skills (<code>memory</code>, <code>clear-writing</code>, <code>code-review</code>), offline unit tests in <code><code>tools/router/tests/test_router.py</code></code> use a clearly labeled <strong>synthetic</strong> 3-skill catalog (<code>synthetic: true</code>, containing <code>deployment</code>, <code>testing</code>, and <code>memory</code>) to test deterministic tie-breaking (<code>[&quot;deployment&quot;, &quot;testing&quot;, &quot;memory&quot;]</code>), bounded LRU eviction, and corrupt cache recovery without altering production files.</p>
     </section>
     <section class="tab-panel" role="tabpanel" id="panel-feedback" aria-labelledby="btn-feedback" hidden>
 <h1 id="post-task-feedback-probability-audit-opt-in-calibration">Post-Task Feedback, Probability Audit &amp; Opt-In Calibration</h1>
@@ -1115,27 +1150,32 @@ python3 tools/docs/render_docs.py --check
 <h2 id="1-recording-post-task-feedback-binvea-feedback-record">1. Recording Post-Task Feedback (<code>./bin/vea feedback record</code>)</h2>
 <p>Every <code>./bin/vea route --json</code> response emits a versioned canonical <strong><code>route_fingerprint</code></strong> (<code>rfp-v1:&lt;64-hex&gt;</code>) derived from canonical catalog metadata, thresholds, mode, calibration version, and sorted canonical evidence — never exposing raw private text to the feedback store.</p>
 <h3 id="practical-post-task-example">Practical Post-Task Example</h3>
-<pre><code class="lang-bash"># 1) Save the route decision output before loading and executing your task
+<p>Use an ephemeral temp file (<code>mktemp</code> + <code>trap</code> cleanup) for the full route JSON so it works on a clean checkout without leaving raw answer-bearing route output on disk. <code>feedback record</code> strips all raw answers and stores <strong>only</strong> <code>route_fingerprint</code>, predicted scores, and outcome labels inside <code>.vea-state/feedback/records.json</code>:</p>
+<pre><code class="lang-bash"># 1) Save full route output ephemerally (contains evidence_applied; deleted automatically)
+ROUTE_TMP=$(mktemp)
+trap &#x27;rm -f &quot;$ROUTE_TMP&quot;&#x27; EXIT
 ./bin/vea route --json \
   --answer needs_prior_context=yes \
   --answer needs_code_review=yes \
   --answer needs_writing_polish=no \
-  --answer privacy_veto=no &gt; .vea-state/last-route.json
+  --answer privacy_veto=no &gt; &quot;$ROUTE_TMP&quot;
 
 # 2) Load selected skills and complete your task
 ./bin/vea load --skill code-review --skill memory
 
-# 3) Record explicit post-task outcome using an opaque task ID (local .vea-state/feedback/records.json)
+# 3) Record explicit post-task outcome using an opaque task ID, then delete ephemeral route JSON
 ./bin/vea feedback record \
   --task-id task-2026-12-16-001 \
   --completed yes \
   --label-origin human \
-  --route-json .vea-state/last-route.json \
+  --route-json &quot;$ROUTE_TMP&quot; \
   --helpful memory \
   --helpful code-review \
   --irrelevant clear-writing \
   --baseline-tokens 12400 \
-  --actual-tokens 10100</code></pre>
+  --actual-tokens 10100
+rm -f &quot;$ROUTE_TMP&quot;</code></pre>
+<ul><li><strong>Full ephemeral route JSON (<code>$ROUTE_TMP</code>)</strong> vs <strong>Stored feedback summary (<code>.vea-state/feedback/records.json</code>)</strong>: <code>$ROUTE_TMP</code> carries <code>evidence_applied</code> and human/AI reasons for the current turn only and is deleted immediately. <code>.vea-state/feedback/records.json</code> persists <strong>only</strong> the opaque <code>task_id</code>, <code>route_fingerprint</code> (<code>rfp-v1:...</code>), <code>calibration_version</code>, <code>selected_ids</code>, per-skill predicted scores, outcome labels, completion flag, and optional integer token counts.</li></ul>
 <h3 id="strict-validation-privacy-guarantees">Strict Validation &amp; Privacy Guarantees</h3>
 <ul><li><strong>Opaque <code>--task-id</code> required:</strong> Matches <code>^[A-Za-z0-9][A-Za-z0-9._:-]{2,63}$</code>. Spaces, free-text prompts, and secret patterns (<code>ghp_</code>, <code>sk-</code>, <code>AKIA</code>, private keys) are rejected with <code>RouterValidationError</code>.</li><li><strong>Atomic deduplication:</strong> Re-submitting the identical <code>task_id</code> with identical payload is idempotent (<code>status: &quot;deduplicated&quot;</code>). Re-submitting the same <code>task_id</code> with conflicting labels fails loudly (never silently overwrites).</li><li><strong>Disjoint outcome labels:</strong> <code>--helpful</code> and <code>--unhelpful</code> apply only to <code>selected_ids</code>; <code>--missed</code> and <code>--irrelevant</code> apply only to unselected skills; no skill may appear in two outcome sets.</li><li><strong>Zero raw answers stored:</strong> Even when <code>--route-json</code> is passed, <code>record</code> extracts <strong>only</strong> <code>route_fingerprint</code>, <code>calibration_version</code>, <code>selected_ids</code>, and per-skill predicted scores — stripping <code>evidence_applied</code>, <code>reasons</code>, and all answer text.</li><li><strong>Git-excluded local storage:</strong> Stored atomically under <code>.vea-state/feedback/records.json</code> (<code>FileLock</code> + <code>atomic_write_json</code>); zero telemetry, <code>weights_modified: false</code>.</li></ul>
 <hr>
@@ -1149,7 +1189,7 @@ python3 tools/docs/render_docs.py --check
 <h2 id="3-algorithm-audit-fixes-opt-in-human-calibration-binvea-calibrate">3. Algorithm Audit Fixes &amp; Opt-In Human Calibration (<code>./bin/vea calibrate</code>)</h2>
 <h3 id="four-audited-algorithm-fixes">Four Audited Algorithm Fixes</h3>
 <ol><li><strong>Order-invariant floating math &amp; exact threshold boundary:</strong> Canonical <code>math.fsum</code> over canonically sorted terms with consistent 9-decimal rounding and <code>1e-12</code> boundary guard — verified bit-identical across all answer permutations.</li><li><strong>Correlated evidence damping (<code>group_damping: 0.65</code>):</strong> Same-direction cues within a shared <code>correlation_group</code> (e.g. <code>memory_intent</code>) receive deterministic diminishing weights $\gamma^k$ ($1.0, 0.65, 0.4225, \dots$), preventing Naive Bayes overconfidence.</li><li><strong>AI-evidence reliability attenuation (<code>ai_evidence_weight: 0.60</code>):</strong> Unconfirmed <code>--ai-evidence</code> scales log-LR by <code>0.60</code> vs <code>1.00</code> for human <code>--answer</code>, while keeping mandatory human confirmation &amp; privacy clearance gates intact.</li><li><strong>Skip nonpositive net information gain:</strong> Candidate questions where <code>EER - burden &lt;= 0</code> are skipped automatically instead of wasting user turns.</li></ol>
-<p>The previous <code>main</code> (<code>57d47b8</code>) scoring formula remains transparently available via <code>--scoring-policy baseline</code>, and explicit decision thresholds can be supplied via <code>--select-threshold &lt;T&gt;</code>.</p>
+<p>The default improved catalog policy applies the training-derived <code>select_threshold = 0.55</code> (selected strictly on the 120-case synthetic training split, never on holdout or blind cases) together with <code>group_damping = 0.65</code> and <code>ai_evidence_weight = 0.60</code>. The previous <code>main</code> (<code>57d47b8</code>) scoring formula and original <code>0.65</code> threshold remain transparently available via <code>--scoring-policy baseline</code>, and explicit decision thresholds can be supplied via <code>--select-threshold &lt;T&gt;</code>. Default AI-only evidence for <code>memory</code> still requires explicit human confirmation (<code>confirm_private_intent</code>).</p>
 <h3 id="opt-in-deterministic-calibration">Opt-In Deterministic Calibration</h3>
 <pre><code class="lang-bash"># Dry-run evaluation on explicit human labels only (agent labels excluded automatically)
 ./bin/vea calibrate fit --state-dir .vea-state
@@ -1172,7 +1212,7 @@ python3 tools/docs/render_docs.py --check
 <h3 id="precommitted-blind-90-case-verification-seed20261231-270-skill-predictions-zero-tuning">Precommitted Blind 90-Case Verification (<code>seed=20261231</code>, 270 Skill Predictions, Zero Tuning)</h3>
 <div class="table-wrap"><table><thead><tr><th>Policy</th><th>Brier (lower better)</th><th>Precision</th><th>Recall</th><th>False Positives</th><th>False Negatives</th><th>95% Paired Bootstrap Brier Gain vs Baseline</th></tr></thead><tbody><tr><td><strong>Baseline formula (<code>57d47b8</code>, <code>0.65</code>)</strong></td><td><code>0.128742</code></td><td><code>70.6%</code></td><td><code>88.9%</code></td><td><code>30</code></td><td><code>9</code></td><td>—</td></tr><tr><td><strong>Damped + AI discount (<code>0.65</code>)</strong></td><td><code>0.111836</code></td><td><code>72.0%</code></td><td><code>82.7%</code></td><td><code>26</code> (<code>-4</code>)</td><td><code>14</code> (<code>+5</code>)</td><td><code>+0.0169</code> (<code>[+0.0053, +0.0293]</code>)</td></tr><tr><td><strong>Train-only guarded threshold (<code>0.55</code>)</strong></td><td><strong><code>0.111836</code></strong></td><td><strong><code>71.7%</code></strong></td><td><strong><code>87.7%</code></strong></td><td><strong><code>28</code> (<code>-2</code>)</strong></td><td><strong><code>10</code> (<code>+1</code>)</strong></td><td><strong><code>+0.0169</code> (<code>[+0.0053, +0.0293]</code>)</strong></td></tr></tbody></table></div>
 <h3 id="explicit-tradeoffs-limitations">Explicit Tradeoffs &amp; Limitations</h3>
-<ul><li><strong>Documented recall tradeoff at <code>0.65</code>:</strong> With AI reliability discount <code>0.60</code> at unchanged <code>select_threshold=0.65</code>, single noisy AI cues drop below <code>0.65</code>, reducing Brier substantially (<code>-0.0154</code> / <code>-0.0169</code>) and cutting false positives (<code>-4</code>), <strong>but</strong> increasing false negatives (<code>+7</code> on holdout, <code>+5</code> on blind) — more extra misses than avoided false positives.</li><li><strong>Train-only guarded <code>0.55</code> tradeoff:</strong> Selecting <code>0.55</code> strictly on the 120-case training split recovers nearly all recall (<code>89.5%</code> / <code>87.7%</code>, only <code>+1</code> FN vs baseline) while keeping the full Brier improvement (<code>-0.0154</code> / <code>-0.0169</code>) and still reducing false positives (<code>-2</code> FP, net <code>-1</code> total error on both seeds).</li><li><strong>Opt-in calibration honesty:</strong> On the already-damped synthetic training split, <code>fit_and_validate_calibration</code> returned <code>rejected_holdout_check</code> (refusing unnecessary extra scaling); on genuinely miscalibrated human data (tested in <code>tools/router/tests/test_feedback_and_calibration.py</code>), it accepts, improves held-out Brier, and rolls back cleanly.</li><li><strong>Not real-world accuracy:</strong> These numbers validate deterministic algorithm mechanics on synthetic distributions only — real-world calibration requires explicit human post-task feedback collected over actual sessions.</li></ul>
+<ul><li><strong>Documented recall tradeoff at <code>0.65</code>:</strong> With AI reliability discount <code>0.60</code> at unchanged <code>select_threshold=0.65</code>, single noisy AI cues drop below <code>0.65</code>, reducing Brier substantially (<code>-0.0154</code> / <code>-0.0169</code>) and cutting false positives (<code>-4</code>), <strong>but</strong> increasing false negatives (<code>+7</code> on holdout, <code>+5</code> on blind) — more extra misses than avoided false positives.</li><li><strong>Train-only guarded <code>0.55</code> tradeoff:</strong> Selecting <code>0.55</code> strictly on the 120-case training split recovers nearly all recall (<code>89.5%</code> / <code>87.7%</code>, only <code>+1</code> FN vs baseline) while keeping the full Brier improvement (<code>-0.0154</code> / <code>-0.0169</code>) and still reducing false positives (<code>-2</code> FP, net <code>-1</code> total error on both seeds).</li><li><strong>Opt-in calibration honesty:</strong> On the already-damped synthetic training split, <code>fit_and_validate_calibration</code> returned <code>rejected_holdout_check</code> (refusing unnecessary extra scaling); on a synthetic miscalibrated fixture labeled <code>label_origin=&quot;human&quot;</code> inside unit tests (<code>tools/router/tests/test_feedback_and_calibration.py</code>), it accepts, improves synthetic held-out Brier, and rolls back cleanly. No empirical real-human feedback dataset has been collected yet.</li><li><strong>Not real-world accuracy:</strong> These numbers validate deterministic algorithm mechanics on synthetic distributions only — real-world calibration requires explicit human post-task feedback collected over actual sessions.</li></ul>
     </section>
     <section class="tab-panel" role="tabpanel" id="panel-catalog" aria-labelledby="btn-catalog" hidden>
 <h1 id="vea-skill-catalog-governance-separation">VEA Skill Catalog &amp; Governance Separation</h1>
@@ -1241,15 +1281,13 @@ python3 tools/docs/render_docs.py --check
 <ul><li>Updated log-odds:</li></ul>
 <p>$$\ell = -1.098612 + 2.036882 = +0.938270$$</p>
 <ul><li>Updated score:</li></ul>
-<p>$$p = \frac{1}{1 + e^{-0.938270}} = \frac{23}{32} = 0.718750 \ge 0.65 \implies \text{selected (after } \texttt{privacy\_veto=no}\text{)}$$</p>
-<h3 id="case-b-adding-detailed-evidence-memory_actionforget_or_delete">Case B — Adding detailed evidence (<code>memory_action=forget_or_delete</code>)</h3>
-<ul><li>Metadata likelihoods: $P(\text{forget\_or\_delete} \mid \text{memory}=1) = 0.22$, $P(\text{forget\_or\_delete} \mid \text{memory}=0) = 0.02$</li><li>Likelihood ratio:</li></ul>
-<p>$$\text{LR} = \frac{0.22}{0.02} = 11.000, \qquad \Delta\ell = \ln(11) \approx +2.397895$$</p>
-<ul><li>Updated log-odds:</li></ul>
-<p>$$\ell = +0.938270 + 2.397895 = +3.336165$$</p>
+<p>$$p = \frac{1}{1 + e^{-0.938270}} = \frac{23}{32} = 0.718750 \ge 0.55 \implies \text{selected (after } \texttt{privacy\_veto=no}\text{; baseline policy threshold } 0.65\text{)}$$</p>
+<h3 id="case-b-adding-correlated-detailed-evidence-memory_actionforget_or_delete">Case B — Adding correlated detailed evidence (<code>memory_action=forget_or_delete</code>)</h3>
+<ul><li>Both <code>needs_prior_context</code> and <code>memory_action</code> belong to <code>correlation_group = &quot;memory_intent&quot;</code>, so correlated-group damping applies ($\gamma = 0.65$ to the smaller-magnitude same-sign term).</li><li>Sorted by descending $|\Delta\ell|$: <code>memory_action=forget_or_delete</code> ($\Delta\ell = \ln(0.22/0.02) = +2.397895$, rank $0 \Rightarrow w = 1.0$) then <code>needs_prior_context=yes</code> ($\Delta\ell = \ln(0.92/0.12) = +2.036882$, rank $1 \Rightarrow w = 0.65$).</li><li>Updated damped log-odds:</li></ul>
+<p>$$\ell = -1.098612 + 2.397895 + 0.65(2.036882) = +2.623256$$</p>
 <ul><li>Updated score:</li></ul>
-<p>$$p = \frac{1}{1 + e^{-3.336165}} \approx 0.965648$$</p>
-<ul><li><strong>Hard privacy veto independence:</strong> If <code>privacy_veto=yes</code> is supplied, <code>memory</code> is marked <code>vetoed: true</code>, <code>selected: false</code>, and excluded from <code>selected_ids</code> even at score <code>0.965648</code>!</li></ul>
+<p>$$p = \frac{1}{1 + e^{-2.623256}} \approx 0.932343$$</p>
+<ul><li><strong>Hard privacy veto independence:</strong> If <code>privacy_veto=yes</code> is supplied, <code>memory</code> is marked <code>vetoed: true</code>, <code>selected: false</code>, and excluded from <code>selected_ids</code> even at score <code>0.932343</code>!</li></ul>
 <h3 id="case-c-general-knowledge-question-needs_prior_contextno">Case C — General knowledge question (<code>needs_prior_context=no</code>)</h3>
 <ul><li>Metadata likelihoods: $P(\text{no} \mid \text{memory}=1) = 0.08$, $P(\text{no} \mid \text{memory}=0) = 0.88$</li><li>Likelihood ratio:</li></ul>
 <p>$$\text{LR} = \frac{0.08}{0.88} = \frac{1}{11} \approx 0.090909, \qquad \Delta\ell = \ln(1/11) \approx -2.397895$$</p>
@@ -1316,7 +1354,7 @@ python3 tools/docs/render_docs.py --check
 ./bin/vea load --skill memory --cache-dir .vea-state/custom-cache --cache-max-entries 8 --cache-max-bytes 65536</code></pre>
 <hr>
 <h2 id="4-minimal-two-step-sparse-checkout-for-the-private-repository">4. Minimal Two-Step Sparse Checkout for the Private Repository</h2>
-<p>Because <code>https://github.com/rahmanef63/vea</code> is a <strong>private</strong> repository and <code>./bin/vea route</code> only needs lightweight metadata (while <code>tools/cli.py</code> imports the <code>tools/</code> package), start by checking out <strong>only <code>bin</code>, <code>registry</code>, and <code>tools</code> — with zero <code>skills/</code> on disk</strong>. Materialize <code>skills/memory</code> <strong>only if</strong> <code>selected_ids</code> contains <code>&quot;memory&quot;</code>:</p>
+<p>Because <code>https://github.com/rahmanef63/vea</code> is a <strong>private</strong> repository and <code>./bin/vea route</code> only needs lightweight metadata (while <code>tools/cli.py</code> imports the <code>tools/</code> package), start by checking out <strong>only <code>bin</code>, <code>registry</code>, and <code>tools</code> — with zero <code>skills/</code> on disk</strong>. Then materialize <strong>only the skill directories listed in <code>selected_ids</code></strong> (for example <code>skills/code-review</code> and/or <code>skills/memory</code>):</p>
 <pre><code class="lang-bash"># Step 0: Minimal sparse clone with ZERO skills/ checked out (requires authorized SSH access)
 git clone --filter=blob:none --no-checkout git@github.com:rahmanef63/vea.git vea-minimal
 cd vea-minimal
@@ -1325,14 +1363,19 @@ git sparse-checkout set bin registry tools
 git checkout main
 
 # Step 1: Route deterministically using metadata ONLY (skills/ does not exist on disk yet!)
-./bin/vea route --json --answer needs_prior_context=yes --answer privacy_veto=no
+./bin/vea route --json \
+  --answer needs_prior_context=yes \
+  --answer needs_code_review=yes \
+  --answer needs_writing_polish=no \
+  --answer privacy_veto=no
+# -&gt; status: &quot;ready&quot;, selected_ids: [&quot;code-review&quot;, &quot;memory&quot;]
 
-# Step 2: ONLY if selected_ids contains &quot;memory&quot;, materialize skills/memory and load on demand:
-git sparse-checkout add skills/memory
-./bin/vea load --skill memory
+# Step 2: Materialize ONLY the matched skill IDs from selected_ids and load on demand:
+git sparse-checkout add skills/code-review skills/memory
+./bin/vea load --skill code-review --skill memory
 
 # Subsequent loads are verified content-addressed cache hits (source SKILL.md is not reopened):
-./bin/vea load --skill memory</code></pre>
+./bin/vea load --skill code-review --skill memory</code></pre>
 <blockquote><p><strong>Note:</strong> Full <code>./bin/vea validate</code> and full test suites require a full clone (including <code>evals/</code>, <code>qa/</code>, and <code>ops/</code>). This minimal two-step sparse checkout is designed specifically for lightweight routing with zero skills fetched upfront and selective on-demand skill loading.</p></blockquote>
     </section>
     <section class="tab-panel" role="tabpanel" id="panel-weekly" aria-labelledby="btn-weekly" hidden>

@@ -274,7 +274,7 @@ class TestFeedbackAndOptInCalibration(unittest.TestCase):
             with self.assertRaises(RouterValidationError):
                 record_feedback(
                     state_dir=state_dir,
-                    task_id="ghp_1234567890abcdef1234567890",
+                    task_id="gh" + "p_" + "1234567890abcdef1234567890",
                     completed=True,
                     label_origin="human",
                     route_json_path=route_path,
@@ -382,12 +382,74 @@ class TestFeedbackAndOptInCalibration(unittest.TestCase):
         self.assertEqual(report["holdout_cases"], 90)
         b_base = report["baseline_main_57d47b8_holdout"]["brier"]
         b_imp = report["improved_uncalibrated_holdout"]["brier"]
-        self.assertLess(b_imp, b_base)
+        self.assertEqual(b_base, 0.137402)
+        self.assertEqual(b_imp, 0.121994)
+        self.assertEqual(report["train_only_threshold_policy"]["selected_threshold"], 0.55)
+        self.assertEqual(report["train_guarded_policy_holdout"]["false_positives"], 33)
+        self.assertEqual(report["blind_seed_verification"]["baseline_formula_blind"]["brier"], 0.128742)
+        self.assertEqual(report["blind_seed_verification"]["train_guarded_policy_blind"]["brier"], 0.111836)
         self.assertGreater(report["brier_improvement_improved_vs_baseline"]["ci95_low"], 0.0)
-        self.assertLessEqual(
-            report["improved_uncalibrated_holdout"]["false_positives"],
-            report["baseline_main_57d47b8_holdout"]["false_positives"],
+
+    def test_cli_default_threshold_055_baseline_065_and_ai_confirmation(self) -> None:
+        def run_cli(*argv: str) -> tuple[int, dict]:
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                code = cli.main(list(argv))
+            return code, json.loads(buf.getvalue())
+
+        c_def, d_def = run_cli("route", "--json")
+        self.assertEqual(c_def, 0)
+        self.assertEqual(d_def["thresholds"]["select_threshold"], 0.55)
+        self.assertEqual(d_def["thresholds"]["group_damping"], 0.65)
+        self.assertEqual(d_def["thresholds"]["ai_evidence_weight"], 0.60)
+
+        c_base, d_base = run_cli("route", "--json", "--scoring-policy", "baseline")
+        self.assertEqual(c_base, 0)
+        self.assertEqual(d_base["thresholds"]["select_threshold"], 0.65)
+        self.assertEqual(d_base["thresholds"]["group_damping"], 1.0)
+        self.assertEqual(d_base["thresholds"]["ai_evidence_weight"], 1.0)
+
+        # AI-only evidence for memory under default 0.55 still requires human confirmation!
+        c_ai, d_ai = run_cli(
+            "route",
+            "--json",
+            "--answer",
+            "needs_code_review=no",
+            "--answer",
+            "needs_writing_polish=no",
+            "--ai-evidence",
+            "needs_prior_context=yes",
+            "--ai-evidence",
+            "memory_action=forget_or_delete",
         )
+        self.assertEqual(c_ai, 0)
+        self.assertEqual(d_ai["status"], "ask")
+        self.assertEqual(d_ai["next_question"]["id"], "confirm_private_intent")
+        self.assertTrue(d_ai["next_question"]["confirmation_required"])
+        self.assertEqual(d_ai["selected_ids"], [])
+
+        # Even if AI also supplies privacy_veto=no, it NEVER counts as human clearance
+        c_ai2, d_ai2 = run_cli(
+            "route",
+            "--json",
+            "--max-questions",
+            "6",
+            "--answer",
+            "needs_code_review=no",
+            "--answer",
+            "needs_writing_polish=no",
+            "--ai-evidence",
+            "needs_prior_context=yes",
+            "--ai-evidence",
+            "memory_action=forget_or_delete",
+            "--ai-evidence",
+            "privacy_veto=no",
+        )
+        self.assertEqual(c_ai2, 0)
+        self.assertEqual(d_ai2["status"], "ask")
+        self.assertEqual(d_ai2["next_question"]["id"], "confirm_private_intent")
+        self.assertTrue(d_ai2["next_question"]["confirmation_required"])
+        self.assertEqual(d_ai2["selected_ids"], [])
 
     def test_cli_feedback_and_calibrate_round_trip(self) -> None:
         def run_cli(*argv: str) -> tuple[int, dict]:

@@ -4,7 +4,8 @@
   "synthetic": false,
   "score_disclaimer": "Independent per-skill Bayesian log-odds scores derived from explicit metadata likelihoods with deterministic correlated-group damping and AI-evidence reliability discounting. Default scores are uncalibrated unless an opt-in verified calibration artifact is supplied; scores are never normalized across skills.",
   "defaults": {
-    "select_threshold": 0.65,
+    "select_threshold": 0.55,
+    "baseline_select_threshold": 0.65,
     "reject_threshold": 0.20,
     "min_eer_bits": 0.02,
     "simple_max_questions": 5,

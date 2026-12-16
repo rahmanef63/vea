@@ -12,29 +12,36 @@ Every `./bin/vea route --json` response emits a versioned canonical **`route_fin
 
 ### Practical Post-Task Example
 
+Use an ephemeral temp file (`mktemp` + `trap` cleanup) for the full route JSON so it works on a clean checkout without leaving raw answer-bearing route output on disk. `feedback record` strips all raw answers and stores **only** `route_fingerprint`, predicted scores, and outcome labels inside `.vea-state/feedback/records.json`:
+
 ```bash
-# 1) Save the route decision output before loading and executing your task
+# 1) Save full route output ephemerally (contains evidence_applied; deleted automatically)
+ROUTE_TMP=$(mktemp)
+trap 'rm -f "$ROUTE_TMP"' EXIT
 ./bin/vea route --json \
   --answer needs_prior_context=yes \
   --answer needs_code_review=yes \
   --answer needs_writing_polish=no \
-  --answer privacy_veto=no > .vea-state/last-route.json
+  --answer privacy_veto=no > "$ROUTE_TMP"
 
 # 2) Load selected skills and complete your task
 ./bin/vea load --skill code-review --skill memory
 
-# 3) Record explicit post-task outcome using an opaque task ID (local .vea-state/feedback/records.json)
+# 3) Record explicit post-task outcome using an opaque task ID, then delete ephemeral route JSON
 ./bin/vea feedback record \
   --task-id task-2026-12-16-001 \
   --completed yes \
   --label-origin human \
-  --route-json .vea-state/last-route.json \
+  --route-json "$ROUTE_TMP" \
   --helpful memory \
   --helpful code-review \
   --irrelevant clear-writing \
   --baseline-tokens 12400 \
   --actual-tokens 10100
+rm -f "$ROUTE_TMP"
 ```
+
+- **Full ephemeral route JSON (`$ROUTE_TMP`)** vs **Stored feedback summary (`.vea-state/feedback/records.json`)**: `$ROUTE_TMP` carries `evidence_applied` and human/AI reasons for the current turn only and is deleted immediately. `.vea-state/feedback/records.json` persists **only** the opaque `task_id`, `route_fingerprint` (`rfp-v1:...`), `calibration_version`, `selected_ids`, per-skill predicted scores, outcome labels, completion flag, and optional integer token counts.
 
 ### Strict Validation & Privacy Guarantees
 
@@ -71,7 +78,7 @@ Computes deterministically with safe `null` values whenever a denominator or sam
 3. **AI-evidence reliability attenuation (`ai_evidence_weight: 0.60`):** Unconfirmed `--ai-evidence` scales log-LR by `0.60` vs `1.00` for human `--answer`, while keeping mandatory human confirmation & privacy clearance gates intact.
 4. **Skip nonpositive net information gain:** Candidate questions where `EER - burden <= 0` are skipped automatically instead of wasting user turns.
 
-The previous `main` (`57d47b8`) scoring formula remains transparently available via `--scoring-policy baseline`, and explicit decision thresholds can be supplied via `--select-threshold <T>`.
+The default improved catalog policy applies the training-derived `select_threshold = 0.55` (selected strictly on the 120-case synthetic training split, never on holdout or blind cases) together with `group_damping = 0.65` and `ai_evidence_weight = 0.60`. The previous `main` (`57d47b8`) scoring formula and original `0.65` threshold remain transparently available via `--scoring-policy baseline`, and explicit decision thresholds can be supplied via `--select-threshold <T>`. Default AI-only evidence for `memory` still requires explicit human confirmation (`confirm_private_intent`).
 
 ### Opt-In Deterministic Calibration
 
@@ -119,5 +126,5 @@ Calibration **rejects** automatically when:
 
 - **Documented recall tradeoff at `0.65`:** With AI reliability discount `0.60` at unchanged `select_threshold=0.65`, single noisy AI cues drop below `0.65`, reducing Brier substantially (`-0.0154` / `-0.0169`) and cutting false positives (`-4`), **but** increasing false negatives (`+7` on holdout, `+5` on blind) — more extra misses than avoided false positives.
 - **Train-only guarded `0.55` tradeoff:** Selecting `0.55` strictly on the 120-case training split recovers nearly all recall (`89.5%` / `87.7%`, only `+1` FN vs baseline) while keeping the full Brier improvement (`-0.0154` / `-0.0169`) and still reducing false positives (`-2` FP, net `-1` total error on both seeds).
-- **Opt-in calibration honesty:** On the already-damped synthetic training split, `fit_and_validate_calibration` returned `rejected_holdout_check` (refusing unnecessary extra scaling); on genuinely miscalibrated human data (tested in `tools/router/tests/test_feedback_and_calibration.py`), it accepts, improves held-out Brier, and rolls back cleanly.
+- **Opt-in calibration honesty:** On the already-damped synthetic training split, `fit_and_validate_calibration` returned `rejected_holdout_check` (refusing unnecessary extra scaling); on a synthetic miscalibrated fixture labeled `label_origin="human"` inside unit tests (`tools/router/tests/test_feedback_and_calibration.py`), it accepts, improves synthetic held-out Brier, and rolls back cleanly. No empirical real-human feedback dataset has been collected yet.
 - **Not real-world accuracy:** These numbers validate deterministic algorithm mechanics on synthetic distributions only — real-world calibration requires explicit human post-task feedback collected over actual sessions.

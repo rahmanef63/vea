@@ -349,6 +349,10 @@ def _cmd_route(args: argparse.Namespace, root: Path) -> int:
                 print(f"Next step: {result['recommended_load_command']}")
         return 0
 
+    effective_threshold = args.select_threshold
+    if effective_threshold is None and args.scoring_policy == "baseline":
+        effective_threshold = float(catalog["defaults"].get("baseline_select_threshold", 0.65))
+
     result = route_skills(
         catalog,
         human_answers=human_answers,
@@ -358,7 +362,7 @@ def _cmd_route(args: argparse.Namespace, root: Path) -> int:
         stop=bool(args.stop),
         duplicates_ignored=human_dups + ai_dups,
         calibration=calibration,
-        select_threshold_override=args.select_threshold,
+        select_threshold_override=effective_threshold,
         group_damping_override=1.0 if args.scoring_policy == "baseline" else None,
         ai_evidence_weight_override=1.0 if args.scoring_policy == "baseline" else None,
     )

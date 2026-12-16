@@ -41,18 +41,17 @@ Using the real production parameters from [`registry/router.json`](../registry/r
 - Updated log-odds:
   $$\ell = -1.098612 + 2.036882 = +0.938270$$
 - Updated score:
-  $$p = \frac{1}{1 + e^{-0.938270}} = \frac{23}{32} = 0.718750 \ge 0.65 \implies \text{selected (after } \texttt{privacy\_veto=no}\text{)}$$
+  $$p = \frac{1}{1 + e^{-0.938270}} = \frac{23}{32} = 0.718750 \ge 0.55 \implies \text{selected (after } \texttt{privacy\_veto=no}\text{; baseline policy threshold } 0.65\text{)}$$
 
-### Case B — Adding detailed evidence (`memory_action=forget_or_delete`)
+### Case B — Adding correlated detailed evidence (`memory_action=forget_or_delete`)
 
-- Metadata likelihoods: $P(\text{forget\_or\_delete} \mid \text{memory}=1) = 0.22$, $P(\text{forget\_or\_delete} \mid \text{memory}=0) = 0.02$
-- Likelihood ratio:
-  $$\text{LR} = \frac{0.22}{0.02} = 11.000, \qquad \Delta\ell = \ln(11) \approx +2.397895$$
-- Updated log-odds:
-  $$\ell = +0.938270 + 2.397895 = +3.336165$$
+- Both `needs_prior_context` and `memory_action` belong to `correlation_group = "memory_intent"`, so correlated-group damping applies ($\gamma = 0.65$ to the smaller-magnitude same-sign term).
+- Sorted by descending $|\Delta\ell|$: `memory_action=forget_or_delete` ($\Delta\ell = \ln(0.22/0.02) = +2.397895$, rank $0 \Rightarrow w = 1.0$) then `needs_prior_context=yes` ($\Delta\ell = \ln(0.92/0.12) = +2.036882$, rank $1 \Rightarrow w = 0.65$).
+- Updated damped log-odds:
+  $$\ell = -1.098612 + 2.397895 + 0.65(2.036882) = +2.623256$$
 - Updated score:
-  $$p = \frac{1}{1 + e^{-3.336165}} \approx 0.965648$$
-- **Hard privacy veto independence:** If `privacy_veto=yes` is supplied, `memory` is marked `vetoed: true`, `selected: false`, and excluded from `selected_ids` even at score `0.965648`!
+  $$p = \frac{1}{1 + e^{-2.623256}} \approx 0.932343$$
+- **Hard privacy veto independence:** If `privacy_veto=yes` is supplied, `memory` is marked `vetoed: true`, `selected: false`, and excluded from `selected_ids` even at score `0.932343`!
 
 ### Case C — General knowledge question (`needs_prior_context=no`)
 

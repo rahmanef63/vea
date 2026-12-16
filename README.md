@@ -5,23 +5,27 @@
 **Example task:** *"Review this pull request diff and remember our release checklist preference for this project."*
 
 ```bash
-# 1) Route using lightweight metadata only (never reads SKILL.md)
+# 1) Route using lightweight metadata only into an ephemeral temp file (never reads SKILL.md)
+ROUTE_TMP=$(mktemp)
+trap 'rm -f "$ROUTE_TMP"' EXIT
 ./bin/vea route --json \
   --answer needs_prior_context=yes \
   --answer needs_code_review=yes \
   --answer needs_writing_polish=no \
-  --answer privacy_veto=no > .vea-state/last-route.json
-# -> status: "ready", selected_ids: ["code-review", "memory"]
+  --answer privacy_veto=no > "$ROUTE_TMP"
+# -> status: "ready", selected_ids: ["code-review", "memory"], select_threshold: 0.55
 
 # 2) Explicitly load ONLY the selected local SKILL.md files (SHA-256 verified + bounded cache)
 ./bin/vea load --skill code-review --skill memory
 
-# 3) After the task, record local-only feedback via opaque task ID (no prompts or raw answers stored)
+# 3) Record local-only feedback via opaque task ID, then remove the ephemeral answer-bearing route JSON
+#    (.vea-state/feedback/records.json stores ONLY route_fingerprint, predicted scores, and outcome labels)
 ./bin/vea feedback record \
   --task-id task-2026-12-16-001 \
   --completed yes --label-origin human \
-  --route-json .vea-state/last-route.json \
+  --route-json "$ROUTE_TMP" \
   --helpful code-review --helpful memory --irrelevant clear-writing
+rm -f "$ROUTE_TMP"
 ./bin/vea feedback summary
 ```
 
@@ -71,16 +75,17 @@ git checkout main
 # 2) Route using metadata ONLY (works with zero skills/ checked out)
 ./bin/vea route --json \
   --answer needs_prior_context=yes \
-  --answer needs_code_review=no \
+  --answer needs_code_review=yes \
   --answer needs_writing_polish=no \
   --answer privacy_veto=no
+# -> status: "ready", selected_ids: ["code-review", "memory"]
 
-# 3) ONLY if selected_ids contains "memory", fetch skills/memory and load on demand
-git sparse-checkout add skills/memory
-./bin/vea load --skill memory
+# 3) Materialize ONLY the matched skill IDs from selected_ids and load on demand
+git sparse-checkout add skills/code-review skills/memory
+./bin/vea load --skill code-review --skill memory
 ```
 
-On subsequent `./bin/vea load --skill memory` calls, verified SHA-256 cache hits return directly from `.vea-state/skill-cache/` without reopening the source `SKILL.md`. See [docs/caching-and-loading.md](docs/caching-and-loading.md#4-minimal-two-step-sparse-checkout-for-the-private-repository) for full details.
+On subsequent `./bin/vea load --skill ...` calls, verified SHA-256 cache hits return directly from `.vea-state/skill-cache/` without reopening the source `SKILL.md`. See [docs/caching-and-loading.md](docs/caching-and-loading.md#4-minimal-two-step-sparse-checkout-for-the-private-repository) for full details.
 
 ---
 
@@ -136,20 +141,26 @@ Result:
 <summary><strong>Real Example 2 — Selecting <code>memory</code> + <code>code-review</code> & Recording Post-Task Feedback</strong></summary>
 
 ```bash
+ROUTE_TMP=$(mktemp)
+trap 'rm -f "$ROUTE_TMP"' EXIT
+
 ./bin/vea route --json \
   --answer needs_prior_context=yes \
   --answer needs_code_review=yes \
   --answer needs_writing_polish=no \
-  --answer privacy_veto=no > .vea-state/last-route.json
+  --answer privacy_veto=no > "$ROUTE_TMP"
 
 ./bin/vea load --skill code-review --skill memory
 
+# Ephemeral $ROUTE_TMP contains full answers and is deleted right after recording;
+# .vea-state/feedback/records.json stores only route_fingerprint, predicted scores, and outcome labels.
 ./bin/vea feedback record \
   --task-id task-2026-12-16-002 \
   --completed yes --label-origin human \
-  --route-json .vea-state/last-route.json \
+  --route-json "$ROUTE_TMP" \
   --helpful code-review --helpful memory --irrelevant clear-writing \
   --baseline-tokens 11000 --actual-tokens 9200
+rm -f "$ROUTE_TMP"
 
 ./bin/vea feedback summary --label-origin human
 ```
@@ -380,6 +391,7 @@ flowchart LR
 
 - **Local-only post-task feedback:** `./bin/vea feedback record` links tasks via versioned `route_fingerprint` (`rfp-v1:...`) and opaque `--task-id` (atomic dedupe, zero prompts/raw answers/secrets, excluded from Git). `./bin/vea feedback summary` computes Brier score, precision, recall, F1, FPR, and optional token deltas with safe `null` values.
 - **Opt-in deterministic calibration:** `./bin/vea calibrate fit --activate` uses **explicit `human` labels only**, enforces minimum sample & held-out validation gates (rejecting bad or insufficient fits), keeps metadata priors transparent, and supports verified `./bin/vea calibrate rollback`.
+- **Default improved policy (`select_threshold = 0.55`, `group_damping = 0.65`, `ai_evidence_weight = 0.60`):** Applies the training-derived `0.55` threshold (selected strictly on the 120-case synthetic training split, never on holdout/blind cases) while `--scoring-policy baseline` preserves the original `main` (`57d47b8`) undamped formula and `0.65` threshold. AI-only evidence for private memory still requires explicit human confirmation (`confirm_private_intent`).
 - **Frozen synthetic out-of-sample benchmark (90 holdout cases + 90 precommitted blind cases; baseline = previous `main` `57d47b8` formula on the new 3-skill catalog):**
   - Holdout (`seed=20261216`): Brier improved `0.1374 -> 0.1220` (`95% CI [+0.0050, +0.0289]`); at unchanged `0.65`, recall dropped `90.7% -> 82.6%` (`+7` misses vs `-4` FP); with the training-only guarded threshold (`0.55`, fit strictly on 120 train cases), recall stayed `89.5%`, precision improved `69.0% -> 70.0%`, and FP dropped `35 -> 33`.
   - Precommitted blind seed (`seed=20261231`, zero tuning): Brier improved `0.1287 -> 0.1118` (`95% CI [+0.0053, +0.0293]`), train-guarded `0.55` achieved `71.7%` precision (`+1.1pp`), `87.7%` recall (`-1.2pp`), FP `30 -> 28`.
