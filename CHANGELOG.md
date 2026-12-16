@@ -1,3 +1,7 @@
+# VEA 3.1.0 · 2026-12-16
+
+16 original workflows, 8 additional recipes, 13 bilingual examples and the read-only vea_examples tool. The UI and frontend guides include regression cases. Existing 3.0 jobs must finish on their original revision or restart with a fresh plan.
+
 # VEA 3.0.0 · 2026-12-16
 
 32 workflows, shared graph, deterministic recipes, local checkpoints and read-only MCP. The eight earlier IDs and explicit CLI remain supported. See [usage](docs/planning.md).

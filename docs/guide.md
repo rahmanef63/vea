@@ -9,7 +9,7 @@
 A teammate asks which database you chose last week. Without a scoped memory tool, tell them that you cannot retrieve the decision. With a tool and explicit permission, read only the relevant project record, report conflicting evidence and avoid saving anything the user has not authorized.
 
 - **Native client** — Copy a single folder such as [memory](../skills/memory) into the client's skill directory. Keep the bundled notices and [root license](../LICENSE). The host controls discovery and permissions. Native installs bypass the CLI.
-- **Portable client** — Import [vea.skill](../vea.skill) if supported, or extract the ZIP and use the included `vea/SKILL.md`. Run `python3 scripts/vea_cli.py` from the extracted vea directory in place of `python3 vea.py`. All 32 workflows ship as local assets. Only selected instructions enter the command output.
+- **Portable client** — Import [vea.skill](../vea.skill) if supported, or extract the ZIP and use the included `vea/SKILL.md`. Run `python3 scripts/vea_cli.py` from the extracted vea directory in place of `python3 vea.py`. All 48 workflows ship as local assets. Only selected instructions enter the command output.
 - **Terminal** — Clone this repository and run the commands below. On Windows use `py -3` in place of `python3`. No dependencies, network or API key required after download.
 
 ```powershell

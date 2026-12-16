@@ -15,3 +15,7 @@ license: MIT
 4. Run the project checks. Exercise narrow and wide screens and a failed submission. Report the changed paths and actual verification evidence.
 
 **Hand off** the implemented page, any unresolved constraints and the checks actually completed. Keep source files intact.
+
+## Regression example
+
+Change the selected example twice while the first response is delayed. The older response must never replace the newer selection. Abort stale requests or compare a monotonically increasing request ID. Test an offline reload, an invalid deep link and a failed clipboard write. Keep a selectable command when copying is unavailable.

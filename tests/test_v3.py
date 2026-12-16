@@ -143,6 +143,29 @@ class V3(unittest.TestCase):
         self.assertEqual((d/'SKILL.md').read_text(),'mine')
         self.runcli('install','--pack','core','--to','client',code=2)
 
+    def test_examples(self):
+        from vea_cases import CASES
+        self.assertEqual(set(CASES),set(e.RECIPES)-{'custom'})
+        import shlex
+        for key,case in CASES.items():
+            self.assertEqual(case,json.loads(self.runcli('examples',key,'--json')))
+            plan=json.loads(self.runcli(*shlex.split(case['command'])[1:]))
+            self.assertEqual(plan,e.plan(self.g,key,**case.get('options',{})))
+            self.assertEqual(case,m.call('vea_examples',{'recipe':key},self.g,None))
+            self.assertNotIn('memory',plan['dependencies'])
+        with zipfile.ZipFile(vea.ROOT/'vea.skill') as z:
+            z.extractall(self.dir)
+        self.cli=self.dir/'vea/scripts/vea_cli.py'
+        self.assertEqual(json.loads(self.runcli('examples','--json')),CASES)
+
+    def test_cross_field(self):
+        self.assertEqual(e.suggest('Tolong buat modul ajar'),'lesson')
+        self.assertIn('vea-data-funnel',e.lookup(self.g,'konversi'))
+        p=e.plan(self.g,'analytics',skills=['education-lesson','education-assessment'])
+        self.assertIn('vea-education-lesson',p['dependencies']['vea-education-assessment'])
+        self.assertIn('vea-data-funnel',p['dependencies']['vea-data-chart'])
+        self.assertEqual(e.plan(self.g,'review',skills=['vea-code-review'])['stages'],[['code-review']])
+
     def test_mcp(self):
         messages=[dict(jsonrpc='2.0',id=1,method='initialize',params={'protocolVersion':'2025-06-18'}),
                   dict(jsonrpc='2.0',method='notifications/initialized'),
@@ -154,7 +177,7 @@ class V3(unittest.TestCase):
         out=self.runcli('mcp',stdin='\n'.join(map(json.dumps,messages)))
         rows=[json.loads(line)['result'] for line in out.splitlines()]
         self.assertEqual(rows[0]['protocolVersion'],'2025-06-18')
-        self.assertEqual(len(rows[1]['tools']),4)
+        self.assertEqual(len(rows[1]['tools']),5)
         self.assertEqual(json.loads(rows[2]['content'][0]['text']),e.plan(self.g,'video'))
         self.assertEqual([r['isError'] for r in rows[3:]],[True,True,True,False])
         self.assertEqual(m.handle('bad',self.g,None)['error']['code'],-32700)

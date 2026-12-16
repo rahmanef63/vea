@@ -6,10 +6,17 @@ if __package__:
 else:
     import vea_engine as engine
 
+if __package__:
+    from .vea_cases import CASES
+else:
+    from vea_cases import CASES
+
 VERSIONS=['2025-11-25','2025-06-18','2025-03-26','2024-11-05']
 STRING=dict(type='string',maxLength=128)
 IDS=dict(type='array',items=STRING,maxItems=32)
 TOOLS={
+    'vea_examples':('List recipes or read one synthetic brief, sample and check in English with an Indonesian prompt.',
+                    dict(recipe=dict(type='string',enum=list(CASES))),[]),
     'vea_list':('Find public workflow IDs and descriptions.',dict(pack=STRING,query=STRING),[]),
     'vea_info':('Inspect a named public workflow and its relationships.',dict(skill=STRING),['skill']),
     'vea_plan':('Compose a deterministic public workflow. Use short public IDs only.',
@@ -34,6 +41,8 @@ def call(name,args,graph,loader):
     if (not isinstance(args,dict) or args.keys()-props.keys() or set(required)-args.keys()
             or any(not valid(v,props[k]) for k,v in args.items())):
         raise ValueError('Invalid tool arguments')
+    if name=='vea_examples':
+        return CASES[args['recipe']] if args else {k:v['title'] for k,v in CASES.items()}
     if name=='vea_list':
         return {k:graph[k]['description'] for k in engine.lookup(graph,**args) if k!='memory'}
     if name=='vea_plan':

@@ -1,0 +1,23 @@
+---
+name: vea-sales-discovery
+description: Prepare a B2B discovery conversation and capture purchasing constraints without guessing them.
+license: MIT
+---
+
+# Sales Discovery
+
+Start with the prospect’s stated goal, known context and permitted scope. If the source is incomplete, state which result remains uncertain. Work on a copy and omit personal identifiers.
+
+1. Distinguish confirmed facts from assumptions about urgency, authority and budget. Choose three questions whose answers change the proposal.
+
+2. Ask how the buyer handles the problem now, what evidence would justify switching and who must sign off.
+
+3. Close with the smallest mutual next step. Keep unknown price, timeline and approval status explicit. Never send outreach without authorization.
+
+## Worked example
+
+For a sponsor campaign, first establish whether the buyer wants reach or signed registrations. Ask which report they trust before agreeing to a success metric.
+
+## Acceptance check
+
+Use the buyer’s own units and preserve unanswered questions. Return the discovery notes with the evidence behind each decision.

@@ -4,7 +4,7 @@ import itertools
 import json
 import re
 
-VERSION = '3.0.0'
+VERSION = '3.1.0'
 LIMITS = dict(parallel=4, depth=5, retries=2, replans=3, min_gain=3, percent=20)
 RECIPES = {
     'website': ('requirements write-copy code-frontend ui-audit code-review',
@@ -16,9 +16,26 @@ RECIPES = {
     'shorts': ('video-clip video-caption video-ffmpeg video-audit', {'video-analyze':6}),
     'copy': ('write-copy', {'write-humanize':9, 'write-storytelling':5, 'research-facts':5}),
     'review': ('code-review', {}),
+    'analytics': ('data-quality data-funnel data-chart', {'concise-output':8}),
+    'lesson': ('education-lesson education-assessment', {'research-facts':6,'clear-writing':7}),
+    'interviews': ('research-synthesis requirements', {'concise-output':7}),
+    'support': ('support-triage support-reply', {'ops-handoff':6,'write-humanize':5}),
+    'proposal': ('sales-discovery sales-proposal', {'research-facts':5,'write-humanize':8}),
+    'operations': ('requirements ops-sop ops-handoff', {'research-facts':4}),
+    'redesign': ('requirements design-tokens design-ui code-frontend quality-responsive ui-audit',
+                 {'code-performance':6,'code-review':8}),
+    'localize': ('localize-interface quality-responsive', {'ui-audit':6}),
     'custom': ('', {})
 }
 PATTERNS = {
+    'analytics':r'conversion funnel|funnel analysis|analisis funnel',
+    'lesson':r'lesson plan|rencana pembelajaran|modul ajar',
+    'interviews':r'interview synthesis|sintesis wawancara',
+    'support':r'support ticket|tiket pelanggan',
+    'proposal':r'sales proposal|proposal sponsor|proposal penawaran',
+    'operations':r'standard operating procedure|sop',
+    'redesign':r'redesign|desain ulang',
+    'localize':r'localize|lokalisasi|terjemahkan antarmuka',
     'shorts':r'shorts|reels|clips?|potong video',
     'website':r'website|landing page|situs web',
     'video':r'video|animasi|animation',

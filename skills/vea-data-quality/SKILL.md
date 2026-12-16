@@ -1,0 +1,23 @@
+---
+name: vea-data-quality
+description: Check a dataset for missing rows, duplicate events and inconsistent units before analysis.
+license: MIT
+---
+
+# Data Quality
+
+Start with a snapshot, the expected row grain and a key definition. If the source is incomplete, state which result remains uncertain. Work on a copy and omit personal identifiers.
+
+1. Record row count, source period, time zone and units. Profile missingness separately from zeros and blanks.
+
+2. Group by the intended key. Distinguish duplicate exports from legitimate repeats. Isolate suspect records and keep the original indices.
+
+3. Report before and after totals for each proposed exclusion. If disputed rows change the decision, compute both bounds.
+
+## Worked example
+
+A file has 101 payments but only 100 transaction IDs. Two rows share an ID and differ in status. They may be successive states. Compare timestamps and the status contract before counting revenue.
+
+## Acceptance check
+
+Account for every original row once. Never merge on a display name alone. Return the quality report with the evidence behind each decision.

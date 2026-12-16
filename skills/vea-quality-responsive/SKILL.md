@@ -1,0 +1,23 @@
+---
+name: vea-quality-responsive
+description: Test a real interface across viewport, zoom, keyboard, touch and long-content states.
+license: MIT
+---
+
+# Quality Responsive
+
+Start with a runnable page, the main user journey and a list of critical states. If the source is incomplete, state which result remains uncertain. Work on a copy and omit personal identifiers.
+
+1. Run the same task at narrow phone, tablet and desktop widths. Inspect actual document width, clipped labels, focus rings and sticky regions. Include a 320 CSS pixel view.
+
+2. Use only keyboard to enter, operate and leave each control. Test pointer targets, reduced motion and text enlargement. Capture both the failing width and a nearby passing width.
+
+3. Force empty, failed and retry states. Log the action, observed behavior, expected behavior and reproduction steps. Distinguish emulation from real-device tests.
+
+## Worked example
+
+An inspector below a long list updates offscreen on tap. Reproduce at 375 pixels, move its detail beside the selected row and verify that dismissing it returns focus to the row.
+
+## Acceptance check
+
+Report untested states explicitly. A screenshot alone cannot prove keyboard support. Return the viewport test log with the evidence behind each decision.

@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo
 import vea
+from vea_cases import CASES
 
 MODEL = "ollama-cloud/deepseek-v4.1-flash:1214"
 PROFILE = "model-guidance-ollama-cloud-deepseek-v4.1-flash-1214.md"
@@ -44,7 +45,7 @@ def build(root):
             ref["path"] = "blobs/" + ref["sha256"]
     assets["vea/assets/catalog.json"] = json.dumps(portable, sort_keys=True).encode()
     assets["vea/assets/graph.json"] = (root/"graph.json").read_bytes()
-    for mod in ("vea_engine.py","vea_mcp.py","vea_session.py"):
+    for mod in ("vea_cases.py","vea_engine.py","vea_mcp.py","vea_session.py"):
         assets["vea/scripts/"+mod]=(root/mod).read_bytes()
     assets["vea/scripts/vea_cli.py"] = (root/"vea.py").read_bytes()
     assets["vea/SKILL.md"] = (root/"agents/vea/SKILL.md").read_bytes()
@@ -57,7 +58,12 @@ def build(root):
             info.create_system = 3
             info.external_attr = 0o100644 << 16
             out.writestr(info, data)
-    return {"catalog.json":local.encode(), "vea.skill":buffer.getvalue()}
+    examples = ['# Worked examples', '', 'These fictional briefs illustrate expected outputs. The CLI prints a plan. Your agent performs and verifies the work. Each example is also available using `vea examples NAME` or the vea_examples MCP tool.', '']
+    for key, row in CASES.items():
+        examples.extend([f"## {row['title']}", '', row['brief'], '', row['prompt_id'], '',
+                         '~~~sh', row['command'], '~~~', '', '**Example output**', '', row['sample'], '',
+                         '**Check**', '', row['check'], '', f"[Inspect this plan](https://vea.manef.dev/#planner/{key})", ''])
+    return {"docs/examples.md":'\n'.join(examples).encode(),"catalog.json":local.encode(), "vea.skill":buffer.getvalue()}
 
 
 if __name__ == "__main__":

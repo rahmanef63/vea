@@ -136,11 +136,11 @@
     "sha256": "811ca8aa412ab2919e016cb1debbd689051e4775a361eb275793bc070ac75867"
   },
   "vea-code-frontend": {
-    "cost": 274,
+    "cost": 392,
     "description": "Implement a responsive website from approved content and component states.",
     "path": "skills/vea-code-frontend/SKILL.md",
     "references": {},
-    "sha256": "2d9f685557483db035a8a09f1ff77e76f79f9a3e1e390681ad2a5e20f746a826"
+    "sha256": "81aa4eb9f7462cb7d37ed5cb8a5a468d75dab07bf5e87d8b4d6a278303e5cbbb"
   },
   "vea-code-performance": {
     "cost": 258,
@@ -149,12 +149,40 @@
     "references": {},
     "sha256": "23bc4a7b53e8a2e10e78a9c6df8a81f48c8b2dbef1764d792da59201728c7b09"
   },
+  "vea-data-chart": {
+    "cost": 377,
+    "description": "Choose a chart that explains one decision and provide an accessible data table.",
+    "path": "skills/vea-data-chart/SKILL.md",
+    "references": {},
+    "sha256": "8879e4effac477e097975ccef76f4b4613729f7d5e3eafe93a2cab707741375d"
+  },
+  "vea-data-funnel": {
+    "cost": 382,
+    "description": "Find where users leave a multi-step journey with consistent cohorts and time windows.",
+    "path": "skills/vea-data-funnel/SKILL.md",
+    "references": {},
+    "sha256": "d3476c5885ba889b38ccce562841a3bf0806b296c9d10a3da21e35228f8da6cf"
+  },
+  "vea-data-quality": {
+    "cost": 367,
+    "description": "Check a dataset for missing rows, duplicate events and inconsistent units before analysis.",
+    "path": "skills/vea-data-quality/SKILL.md",
+    "references": {},
+    "sha256": "82c4cd4efdd337adb01c4d8503cb58948f89e5467fb68a2579e6f335628f48fa"
+  },
+  "vea-design-tokens": {
+    "cost": 392,
+    "description": "Consolidate visual roles, type scales and component states into reusable design tokens.",
+    "path": "skills/vea-design-tokens/SKILL.md",
+    "references": {},
+    "sha256": "7ee4cec5b35c3c70519a600a3d803f1eb608eb0a6cab4b66467d98c28231a7f5"
+  },
   "vea-design-ui": {
-    "cost": 287,
+    "cost": 489,
     "description": "Design a responsive interface from content, priorities and interaction states.",
     "path": "skills/vea-design-ui/SKILL.md",
     "references": {},
-    "sha256": "444a9334196eb7490cb842252d80290260aa8a3508193fd374959af614a8c186"
+    "sha256": "ae5ef467dd1c6e1ceda3d510ea4a832d1cc067e13b6e54138ab4ca8dd2ad925a"
   },
   "vea-design-visual": {
     "cost": 245,
@@ -163,6 +191,20 @@
     "references": {},
     "sha256": "ac9c5af323d20c537cfd91b5c8927cbb4f1c6bd492b8960bb03925434dca7a3e"
   },
+  "vea-education-assessment": {
+    "cost": 376,
+    "description": "Write a grading rubric, plausible distractors and a separate answer key for an assessment.",
+    "path": "skills/vea-education-assessment/SKILL.md",
+    "references": {},
+    "sha256": "eb9f66dc1fa067533e62ac0bfd7a7bd19048796f7a53014fd96d915f3d532d20"
+  },
+  "vea-education-lesson": {
+    "cost": 352,
+    "description": "Turn a learning objective into a timed lesson with practice and a transfer task.",
+    "path": "skills/vea-education-lesson/SKILL.md",
+    "references": {},
+    "sha256": "d4a98cfcc7d674f4154dd077949235f5096e2ac17b0a07fdb8c4890a9d8fccc8"
+  },
   "vea-growth-seo": {
     "cost": 296,
     "description": "Match a page to search intent and verify its crawl and sharing metadata.",
@@ -170,12 +212,82 @@
     "references": {},
     "sha256": "83ce26a31d6a57898e57204aa423bc175fcae6a75900670cf8d19a86f445ce10"
   },
+  "vea-localize-interface": {
+    "cost": 409,
+    "description": "Localize interface copy while preserving placeholders, quantities and interaction meaning.",
+    "path": "skills/vea-localize-interface/SKILL.md",
+    "references": {},
+    "sha256": "cf26128f36a6e8f4f25e4c674d96912f1f849653a8ac9f959d436ceec5f368b5"
+  },
+  "vea-ops-handoff": {
+    "cost": 372,
+    "description": "Prepare a shift handoff that separates verified progress, pending decisions and next owners.",
+    "path": "skills/vea-ops-handoff/SKILL.md",
+    "references": {},
+    "sha256": "204772bdfce4f12924dcbba540f20dca5854cfd900ec3e35b001e898f4f1046c"
+  },
+  "vea-ops-sop": {
+    "cost": 384,
+    "description": "Convert a repeatable process into an operator guide with decision and stop conditions.",
+    "path": "skills/vea-ops-sop/SKILL.md",
+    "references": {},
+    "sha256": "473be02355618279dff076e0cb9dd5383a722ed10bcbe9302333ec78b01e6d72"
+  },
+  "vea-quality-responsive": {
+    "cost": 421,
+    "description": "Test a real interface across viewport, zoom, keyboard, touch and long-content states.",
+    "path": "skills/vea-quality-responsive/SKILL.md",
+    "references": {},
+    "sha256": "a5c2a724663254e49e85294fa53334420abc5a5d337da8264c2c9e793e5d990b"
+  },
   "vea-research-facts": {
     "cost": 301,
     "description": "Check the factual claims behind a product page, story or script.",
     "path": "skills/vea-research-facts/SKILL.md",
     "references": {},
     "sha256": "0d3e62b12735be06a06b55fe22e30b5a53214bb27700d1f7be198e6c593ef9c7"
+  },
+  "vea-research-interview": {
+    "cost": 379,
+    "description": "Design an opt-in interview that investigates recent behavior and tests assumptions.",
+    "path": "skills/vea-research-interview/SKILL.md",
+    "references": {},
+    "sha256": "4342e07c016682c562baf6a46fcafab7012d34a6189008719512824516451fd2"
+  },
+  "vea-research-synthesis": {
+    "cost": 365,
+    "description": "Synthesize interview notes into supported findings with counterexamples.",
+    "path": "skills/vea-research-synthesis/SKILL.md",
+    "references": {},
+    "sha256": "da00042dc39023f776b4c88db7671e9aee785b6e63ec40ac8f0ab48a6c4e9dad"
+  },
+  "vea-sales-discovery": {
+    "cost": 366,
+    "description": "Prepare a B2B discovery conversation and capture purchasing constraints without guessing them.",
+    "path": "skills/vea-sales-discovery/SKILL.md",
+    "references": {},
+    "sha256": "53e9c9b88f2e36f215e0f4a774c486c2ef65fd6e2b74fb13a71c39fea44a6c83"
+  },
+  "vea-sales-proposal": {
+    "cost": 365,
+    "description": "Draft a scoped offer with deliverables, acceptance criteria, dependencies and exclusions.",
+    "path": "skills/vea-sales-proposal/SKILL.md",
+    "references": {},
+    "sha256": "70ebda6aa98b33d2278bd0c9e239b8023e85fc780d1be69de010531d0a5f2525"
+  },
+  "vea-support-reply": {
+    "cost": 362,
+    "description": "Draft a customer answer with a verified status, one useful action and a follow-up condition.",
+    "path": "skills/vea-support-reply/SKILL.md",
+    "references": {},
+    "sha256": "881742fe679bab5844fc47daadf46e4f5ebf3d1b9aa5e0cf9aeb361fe3650c64"
+  },
+  "vea-support-triage": {
+    "cost": 383,
+    "description": "Classify a support ticket by user impact and route it to the right owner.",
+    "path": "skills/vea-support-triage/SKILL.md",
+    "references": {},
+    "sha256": "72d9865f231bfe0c9fcb723867eb09432618be1d947cba3fad553e63dc867862"
   },
   "vea-video-analyze": {
     "cost": 244,
