@@ -1,7 +1,7 @@
 # VEA Memory Attribution Inventory
 
 **Field:** `memory`
-**Skill version:** `0.1.0-experimental.1` (`channel: experimental`, `published: false`, `last_adopted: null`)
+**Skill version:** `0.1.0-experimental.2` (`channel: experimental`, `published: false`, `last_adopted: null`)
 **Sources of truth:** `registry/locks/memory.lock.json`, `registry/sources.json`, `research/rights/reuse-matrix.md`, `LICENSE-NOTICE.md`
 **Project license status:** Pending Rahman's explicit approval before any public distribution. This inventory does not choose or imply a project license.
 

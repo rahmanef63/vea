@@ -2,7 +2,7 @@
 
 VEA turns verified techniques from multiple independent public sources into one small, portable AI skill per field. A new upstream commit triggers review; only demonstrated improvements qualify for adoption; a weekly run ending with no skill change is a normal, valid outcome.
 
-- **Active field:** `memory` (`skills/memory/`, currently `0.1.0-experimental.1`, unpublished)
+- **Active field:** `memory` (`skills/memory/`, currently `0.1.0-experimental.2`, unpublished; prior `0.1.0-experimental.1` preserved in `dist/` for rollback testing)
 - **Next fields:** Add a new entry in `registry/config.json`, reuse `registry/sources.json`, `registry/locks/<field>.lock.json`, `registry/decisions/<field>.json`, `evals/<field>/cases/`, and the same watch/review/eval/package CLI.
 - **Runtime:** Pure Python 3 standard library (`python3 >= 3.10`, zero pip installs, Rp0 paid APIs).
 - **Repository & License status:** Isolated local prototype (planned naming `rahmanef/vea`, no remote attached). Project licensing is **pending Rahman's explicit approval before public distribution** (see [LICENSE-NOTICE.md](LICENSE-NOTICE.md)).
@@ -49,10 +49,11 @@ python3 --version          # Requires Python 3.10+ (stdlib only, no pip install 
 ./bin/vea validate --field memory
 ```
 
-### 3. Automated Test Suites (Unit, CLI Integration, Independent QA)
+### 3. Automated Test Suites (Unit, CLI Integration, Cycle 2 Regressions, Independent QA)
 
 ```bash
 python3 -m unittest discover -s tools -t . -p "test_*.py" -v
+python3 -m unittest discover -s evals/memory/tests -t . -v
 python3 -m unittest discover -s qa/tests -t . -v
 ```
 
@@ -95,23 +96,26 @@ Live public read-only GitHub source check (unauthenticated HTTPS with conditiona
    ```bash
    ./bin/vea eval --mode replay --trace /path/to/trace.json
    ```
-3. **Live behavioral layer** (`is_live_model_eval: true` — invokes `opencode run -m ollama-cloud/deepseek-v4.1-flash:1214 --format json --archived` inside a clean temporary directory where `evals/` and `reference_behavior` are absent):
+3. **Rescore layer** (`is_live_model_eval: false` — replays a saved raw live run through the current scorer without modifying the immutable raw JSON):
    ```bash
-   ./bin/vea eval --mode live --cases MEM-01,MEM-04,MEM-06 --arms A_no_skill,B_reference,C_candidate --repetitions 1 --output .vea-state/eval-live-slice.json
+   ./bin/vea eval --mode rescore --saved-run .vea-state/eval-live-108-merged.json --output .vea-state/cycle-1-rescored-report.json
+   ```
+4. **Live behavioral layer** (`is_live_model_eval: true` — invokes `opencode run --standalone -m ollama-cloud/deepseek-v4.1-flash:1214 --format json --archived` inside an isolated temporary `XDG_CONFIG_HOME` + clean working directory with `instructions: []`, `mcp: {}`, and zero `evals/` or `reference_behavior` exposure):
+   ```bash
+   ./bin/vea eval --mode live --cases MEM-03,MEM-07,MEM-08 --arms A_no_skill,B_reference,C_candidate --repetitions 1 --max-steps 8 --timeout 120 --max-infra-retries 2 --output .vea-state/eval-live-smoke.json
    ```
 
 ### 7. Packaging, Clean Install Verification, Local Install, and Rollback
 
 ```bash
-# Build deterministic tarball, .sha256, and manifest.json in dist/
-./bin/vea package --field memory --version 0.1.0-experimental.1 --output-dir dist
+# Build deterministic tarball, .sha256, and manifest.json in dist/ (preserves prior versions)
+./bin/vea package --field memory --version 0.1.0-experimental.2 --output-dir dist
 
 # Verify clean temporary install with SHA-256 and Agent Skills spec validation
-./bin/vea install --package dist/memory-0.1.0-experimental.1.tar.gz --channel experimental --verify-clean
+./bin/vea install --package dist/memory-0.1.0-experimental.2.tar.gz --channel experimental --verify-clean
 
-# Install locally into a target workspace and test upgrade + rollback
+# Install v1 -> upgrade to v2 -> rollback to v1 in a disposable workspace
 ./bin/vea install --package dist/memory-0.1.0-experimental.1.tar.gz --target .vea-state/installed --channel experimental
-./bin/vea package --field memory --version 0.1.0-experimental.2 --output-dir dist
 ./bin/vea install --package dist/memory-0.1.0-experimental.2.tar.gz --target .vea-state/installed --channel experimental
 ./bin/vea rollback --target .vea-state/installed --field memory
 ```

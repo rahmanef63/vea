@@ -5,7 +5,7 @@
 - **Head branch:** `feat/vea-memory`
 - **Base branch:** `main`
 - **Planned repository:** `rahmanef/vea` (no remote currently attached)
-- **Package state:** `memory` `0.1.0-experimental.1`, `channel: experimental`, `published: false`, `last_adopted: null`
+- **Package state:** `memory` `0.1.0-experimental.2`, `channel: experimental`, `published: false`, `last_adopted: null` (prior `0.1.0-experimental.1` preserved in `dist/` for rollback)
 - **Scheduler state:** inactive (`watch.schedule_active: false`; all `ops/` examples remain `.disabled`)
 
 ## Suggested PR Title

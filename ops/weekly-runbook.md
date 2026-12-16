@@ -72,7 +72,7 @@ from tools.package.bundler import build_package
 
 result = build_package(
     Path("skills/memory"),
-    version="0.1.0-experimental.1",
+    version="0.1.0-experimental.2",
     channel="experimental",
     dist_dir=Path("dist"),
 )
@@ -97,7 +97,7 @@ Verify the package installs cleanly into a fresh temporary directory with checks
 python3 - <<'PY'
 from tools.package.installer import verify_clean_install
 
-report = verify_clean_install("dist/memory-0.1.0-experimental.1.tar.gz", expected_channel="experimental")
+report = verify_clean_install("dist/memory-0.1.0-experimental.2.tar.gz", expected_channel="experimental")
 print(report["ok"], report["repo_only_files_found"], report["validation"]["valid"])
 PY
 ```
@@ -110,7 +110,7 @@ from pathlib import Path
 from tools.package.installer import install_package
 
 report = install_package(
-    "dist/memory-0.1.0-experimental.1.tar.gz",
+    "dist/memory-0.1.0-experimental.2.tar.gz",
     target_dir=Path(".vea-state/installed-skills"),
     verify_checksum=True,
     expected_channel="experimental",
