@@ -39,6 +39,7 @@ class V3(unittest.TestCase):
         self.assertIn('vea-design-ui',self.runcli('load','--skill','vea-code-ui'))
         self.assertIn('code-review',self.runcli('code','review'))
         self.assertIn('vea-video-clip',self.runcli('video','clip'))
+        self.assertEqual(e.lookup(self.g,'vea-code-ui'),['vea-design-ui'])
         self.assertEqual(e.lookup(self.g,'youtube shorts'),['vea-video-clip'])
         self.runcli('load','--skill','vea-memory',code=3)
 

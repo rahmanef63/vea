@@ -50,6 +50,9 @@ def resolve(graph, word):
 
 
 def lookup(graph, query='', pack=''):
+    exact=index(graph).get(query.strip().lower())
+    if exact and (not pack or pack in graph[exact]['packs']):
+        return [exact]
     terms = query.lower().split()
     return [k for k,v in sorted(graph.items()) if (not pack or pack in v['packs']) and
             all(t in ' '.join([k,v['id'],*v['aliases'],*v['tags'],*v['packs'],v['description']]).lower()
