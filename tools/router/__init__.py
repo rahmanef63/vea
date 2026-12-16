@@ -16,11 +16,13 @@ from .catalog import (
     validate_router_catalog,
 )
 from .engine import (
+    DEFAULT_LOAD_COMMAND_PREFIX,
     ROUTER_SCHEMA_VERSION,
     UNCALIBRATED_VERSION,
     binary_entropy,
     compute_route_fingerprint,
     expected_entropy_reduction,
+    format_load_command_prefix,
     parse_answer_args,
     route_skills,
     run_interactive_route,
@@ -41,6 +43,7 @@ from .loader import (
 
 __all__ = [
     "CALIBRATION_SCHEMA_VERSION",
+    "DEFAULT_LOAD_COMMAND_PREFIX",
     "DEFAULT_ROUTER_CATALOG_REL",
     "FEEDBACK_SCHEMA_VERSION",
     "ROUTER_SCHEMA_VERSION",
@@ -55,6 +58,7 @@ __all__ = [
     "expected_entropy_reduction",
     "extract_route_metadata",
     "fit_and_validate_calibration",
+    "format_load_command_prefix",
     "load_calibration_artifact",
     "load_feedback_records",
     "load_router_catalog",
