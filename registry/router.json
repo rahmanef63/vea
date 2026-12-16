@@ -608,7 +608,7 @@
         },
         "model-guidance-ollama-cloud-deepseek-v4.1-flash-1214.md": {
           "path": "skills/concise-output/references/model-guidance-ollama-cloud-deepseek-v4.1-flash-1214.md",
-          "sha256": "40cf80acfa1585302e300273d126f65fcea846808daaae6366803905fb5e7d45"
+          "sha256": "ec092d33b717a9dbe365b68e7d9c1517e11de14c3a61d93be0da8bd37fb4b1b9"
         }
       },
       "model_guidance": {

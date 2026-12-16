@@ -305,8 +305,16 @@ class TestModelGuidanceLoader(unittest.TestCase):
                 "model-guidance-ollama-cloud-deepseek-v4.1-flash-1214.md",
             ],
         )
-        self.assertIn("Restorative backup first", skill["loaded_references"][1]["content"])
-        self.assertEqual(skill["loaded_references"][1]["sha256"], "40cf80acfa1585302e300273d126f65fcea846808daaae6366803905fb5e7d45")
+        content = skill["loaded_references"][1]["content"]
+        self.assertIn("Restorative backup first", content)
+        self.assertIn("2/3 outputs failed the benchmark's ordered-stage check", content)
+        self.assertIn("not necessarily unsafe", content)
+        self.assertNotIn("3/3", content)
+        self.assertIn("FINAL deletion confirmation", content)
+        self.assertIn("never forbid earlier consent", content)
+        self.assertIn("policy forbids backups/exports, abstain", content)
+        self.assertIn("Preserve the user's requested format unless they explicitly ask for JSON", content)
+        self.assertEqual(skill["loaded_references"][1]["sha256"], "ec092d33b717a9dbe365b68e7d9c1517e11de14c3a61d93be0da8bd37fb4b1b9")
 
     def test_exact_profile_match_loads_fallback_plus_profile_verifiably(self) -> None:
         from tools.router import validate_router_catalog
