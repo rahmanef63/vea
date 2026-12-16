@@ -37,7 +37,7 @@ def read(path,graph):
 
 def key(s,k):
     p=s['plan']
-    return eng.digest([p['version'],p['graph'],p['model_hash'],p['inputs_hash'],k,
+    return eng.digest([p['version'],p['graph'],p['model_hash'],p['inputs_hash'],p['recipe'],p['excluded'],p['profile'],k,
                        [(a,s['done'][a]['output']) for a in p['dependencies'][k]]])
 
 

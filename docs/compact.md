@@ -36,6 +36,18 @@ For a compatible Anthropic Messages client, append the two definitions to the ho
 
 A sandbox program can compare budgets and return only the feasible schedule it needs. It must still surface the current instructions to any agent expected to follow them. VEA tested the JSON contract and dispatch locally. No live Claude endpoint was used.
 
-## Measured effect
+## Bounded reads in 3.3
+
+~~~json
+{"recipe":"website","profile":"balanced","stage":1,"window":2400}
+~~~
+
+The same options work in `vea dispatch` inside the input object. Repeat with the returned plan_id and next_stage. Use order to group the returned instructions. Complete and check each group before starting the next, even when retrieved together. A window is a cap on estimated guide tokens per call. Each stage must fit as a unit. Omit window to avoid prefetching. Stage zero accepts schedule options only.
+
+Use `known` with up to 48 lowercase SHA-256 strings computed from the exact UTF-8 guide bodies you already hold. Rehash local contents before reuse. Responses identify omitted guides in cached. A stale digest causes a fresh read. Never send user file digests. For a check-only response send `{"skills":["data-funnel"],"checks_only":true}` without a cache or window.
+
+[3.3 replay](https://github.com/official-manef/vea-lab/blob/main/evals/v3_3/traffic.json) compares identical plans with no cache hits. Across 13 examples classic took 80 calls, compact took 58 and a 2,400 window took 16. Serialized JSON bodies totaled 163,694, 161,457 and 143,591 bytes. The window fetches future guides early. Choose single-stage reads when a task may stop early. [Algorithm](logic.md)
+
+## Earlier 3.2 measurement
 
 [Wire comparison](https://github.com/official-manef/vea-lab/blob/main/evals/v3_2/wire.json) uses all 13 example plans. A complete read takes 60 calls instead of 82. First-stage JSON bodies total 40,221 bytes versus 55,010. Full retrieval totals 165,459 versus 166,265 bytes. Discovery is measured separately. Some long workflows cost more bytes with compact mode. Use it to reduce trips or avoid reading future stages. These measurements say nothing about provider billing or latency.

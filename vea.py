@@ -45,6 +45,18 @@ def select(task, ids, allow, deny, debug=False):
                 if not re.search(NEGATIVE, text[max(0, match.start()-32):match.start()]):
                     selected.append(name)
                     break
+        if not re.search(engine.ranker.NEG,text):
+            for candidate in engine.ranker.intents(graph(),text):
+                if candidate not in selected and (not selected or candidate.startswith('vea-')):
+                    selected.append(candidate)
+        if not selected and not re.search(engine.ranker.NEG,text):
+            try:
+                recipe=engine.suggest(text)
+            except ValueError:
+                pass
+            else:
+                public=engine.plan(graph(),recipe,profile='core')
+                selected=[k for group in public['stages'] for k in group]
     private = "memory" in selected
     blocked = deny or bool(re.search(r"\b(?:" + DENY + r")\b", text))
     state = "denied" if blocked else "unused"
@@ -177,9 +189,15 @@ def configure(sub):
     q.add_argument('recipe',nargs='?',choices=[k for k in engine.RECIPES if k!='custom'])
     q.add_argument('--json',action='store_true')
     sub.add_parser('mcp',help='Read-only stdio MCP server').add_argument('--compact',action='store_true')
+    q=sub.add_parser('validate',help='Check a local raw HTML, JSON or SRT file without executing it')
+    q.add_argument('file')
+    q.add_argument('--format',choices=['html','json','srt'])
     sub.add_parser('ptc',help='Emit programmatic tool definitions for a compatible host')
     sub.add_parser('dispatch',help='Run one public tool call from a JSON object on stdin')
-    q=sub.add_parser('search')
+    q=sub.add_parser('check',help='Show the output and acceptance check of one public guide')
+    q.add_argument('name')
+    q=sub.add_parser('search',help='Find public skills in English or Indonesian')
+    q.add_argument('--explain',action='store_true')
     q.add_argument('query')
     sub.add_parser('info').add_argument('name')
     for name in ['install','update']:
@@ -188,7 +206,20 @@ def configure(sub):
         q.add_argument('--pack')
         q.add_argument('--to',required=True)
         q.add_argument('--allow-memory',action='store_true')
-    q=sub.add_parser('plan',allow_abbrev=False)
+    for cmd in ('plan','start'):
+        q=sub.add_parser(cmd,allow_abbrev=False,help='Show a short workflow' if cmd=='start' else 'Return the complete plan')
+        plan_flags(q)
+        if cmd=='start':
+            q.add_argument('--json',action='store_true')
+            q.add_argument('--stage',type=int,default=0)
+            q.add_argument('--window',type=int)
+            q.add_argument('--plan-id')
+            q.add_argument('--silent',action='store_true')
+    progress_flags(sub)
+
+
+def plan_flags(q):
+    q.add_argument('--profile',choices=['core','balanced','full'],default='balanced')
     q.add_argument('task',nargs='?',default='')
     q.add_argument('--recipe',choices=engine.RECIPES)
     q.add_argument('--skill',action='append',default=[])
@@ -202,9 +233,16 @@ def configure(sub):
     q.add_argument('--state')
     q.add_argument('--reuse')
     q.add_argument('--input-id',default='')
+
+
+def progress_flags(sub):
     for name in ('next','resume','verify','repair','finish'):
         q=sub.add_parser(name,allow_abbrev=False)
         q.add_argument('--state',required=True)
+        if name=='next':
+            q.add_argument('--load',action='store_true')
+            q.add_argument('--model',default='')
+            q.add_argument('--allow-memory',action='store_true')
         if name=='verify':
             q.add_argument('step')
             q.add_argument('--artifact')
@@ -214,21 +252,106 @@ def configure(sub):
             q.add_argument('--target')
 
 
+def resolve_start(g,a):
+    text=a.task.strip().casefold()
+    if text in engine.RECIPES and (not a.recipe or a.recipe==text):
+        a.recipe=text
+        a.task=''
+    elif text in engine.index(g):
+        a.skill.append(text)
+    elif text:
+        text=re.sub(r"\b(?:silent|tanpa suara|without audio|no audio)\b","",text)
+        if text!=a.task.strip().casefold():
+            a.silent=True
+        if len(text)>4096 or re.search(engine.ranker.NEG,text):
+            raise ValueError('Use explicit --skill and --exclude for negative or lengthy briefs.')
+        matches=[k for k,v in engine.PATTERNS.items() if re.search(r'\b(?:'+v+r')\b',text)]
+        # Distinguish "copy for a website" from "a website with copy".
+        if 'website' in matches and 'copy' in matches:
+            matches.remove('website' if re.search(r'\b(?:copywriting|page copy) (?:untuk|for)\b',text) else 'copy')
+        if 'redesign' in matches and 'website' in matches:
+            matches.remove('website')
+        hits=engine.ranker.intents(g,text)
+        # Specific edit requests take precedence over generic media nouns.
+        new_video=re.search(r'\b(?:buat|buatkan|bikin|create|make|build) (?:a )?video\b',text)
+        if matches==['video'] and not new_video and any(k.startswith('vea-video-') and k!='vea-video-product' for k in hits):
+            matches=[]
+        if 'shorts' in matches and 'video' in matches:
+            matches.remove('video')
+        if not a.recipe and len(matches)>1:
+            raise ValueError('Several recipes match. Use --recipe plus --skill for additional work.')
+        a.recipe=a.recipe or (matches[0] if matches else 'custom')
+        if a.recipe=='video' and re.search(r'\b(?:pakai|dengan|using|in|with) (?:kode|code)\b',text):
+            if a.renderer=='generate':
+                raise ValueError('Renderer conflicts with requested code animation')
+            a.renderer='code'
+        a.skill.extend(hits)
+    a.recipe=a.recipe or 'custom'
+    if a.silent:
+        a.exclude.extend(['video-voice','audio-sfx'])
+    if a.recipe=='custom' and not a.skill:
+        raise ValueError('No clear workflow. Try vea search or specify --skill.')
+    if a.stage<0 or (a.window is not None and (a.window<1 or not a.stage)):
+        raise ValueError('Choose --stage 1 or higher with a positive --window.')
+    if a.model and a.stage:
+        raise ValueError('Use --state and next --load for model-specific guides.')
+
+
+def short_plan(g,p,model=''):
+    lines=[f"{p['recipe']} · {len(p['dependencies'])} skills · ~{p['estimated_tokens']} tokens"]
+    for i,group in enumerate(p['stages'],1):
+        lines.append(f"{i:2}. "+' + '.join(k.removeprefix('vea-') for k in group))
+    lines.append("First output: "+', '.join(g[k]['output'] for k in p['stages'][0]))
+    if 'memory' not in p['stages'][0]:
+        import shlex
+        cmd=['vea'] if __package__ else ['python3',sys.argv[0]]
+        if model:
+            cmd+=['load','--model',model]
+        else:
+            cmd.append('load')
+        lines.append("Load first: "+shlex.join(cmd+[x for k in p['stages'][0] for x in ('--skill',k)]))
+    return '\n'.join(lines)
+
+
 def workflow(g,a):
+    if a.cmd=='validate':
+        if __package__:
+            from .vea_validate import validate
+        else:
+            from vea_validate import validate
+        return validate(a.file,a.format)
     if a.cmd=='info':
         return g[engine.resolve(g,a.name)]
+    if a.cmd=='check':
+        key=engine.resolve(g,a.name)
+        if key=='memory':
+            raise ValueError('Use an explicitly authorized local Memory load')
+        return engine.check(g,key,read_verified(catalog()[key]))
     if a.cmd=='search':
+        if a.explain:
+            k=engine.index(g).get(a.query.strip().lower())
+            if k:
+                return [dict(skill=k,exact=True)] if k!='memory' else []
+            return engine.ranker.rank(g,a.query)
         return {k:g[k]['description'] for k in engine.lookup(g,a.query)}
     if a.cmd in ('install','update'):
         return install(g,a)
-    if a.cmd=='plan':
+    if a.cmd in ('plan','start'):
+        if a.cmd=='start':
+            resolve_start(g,a)
         recipe=a.recipe or (engine.suggest(a.task) if a.task else 'custom')
         if a.task and any(engine.resolve(g,x)=='memory' for x in a.skill):
             raise ValueError('Use a structured local request for Memory without free text')
         if a.reuse and not (a.input_id and a.state):
             raise ValueError('Reuse needs --input-id and --state')
         p=engine.plan(g,recipe,a.skill,a.exclude,a.context,a.budget,a.model,a.renderer,
-                      a.allow_memory,a.no_memory,[a.input_id,a.task] if a.input_id or a.task else '')
+                      a.allow_memory,a.no_memory,[a.input_id,a.task] if a.input_id or a.task else '',profile=a.profile)
+        if a.cmd=='start':
+            if a.stage and a.state:
+                raise ValueError('Use next --load with saved state or --stage for a one-off read.')
+            if a.stage or a.plan_id is not None:
+                assets=catalog()
+                return engine.deliver(g,p,a.stage,lambda k:read_verified(assets[k]),a.window,prior=a.plan_id)
         if a.state:
             s=session.init(p)
             if a.reuse:
@@ -238,7 +361,14 @@ def workflow(g,a):
         return p
     s=session.read(a.state,g)
     if a.cmd in ('next','resume'):
-        return session.status(s)
+        status=session.status(s)
+        if getattr(a,'load',False) and status['next']:
+            if engine.digest(a.model)!=s['plan']['model_hash']:
+                raise ValueError('Supply the model key used when planning')
+            if 'memory' in status['next'] and not a.allow_memory:
+                raise ValueError('Memory needs explicit local permission')
+            status['skills']=materialize(status['next'],a.model,[])
+        return status
     extra={}
     if a.cmd=='verify':
         session.verify(s,engine.resolve(g,a.step),a.artifact,a.fail,a.score)
@@ -257,7 +387,7 @@ def main(argv=None):
     argv=list(sys.argv[1:] if argv is None else argv)
     g=graph()
     names=engine.index(g)
-    if len(argv)>=2 and 'vea-'+'-'.join(argv[:2]) in names:
+    if len(argv)>=2 and argv[0] not in ("start","plan","search","check","info","route") and 'vea-'+'-'.join(argv[:2]) in names:
         argv=['load','--skill','vea-'+'-'.join(argv[:2]),*argv[2:]]
     p = argparse.ArgumentParser(description="VEA • Local agent skills")
     p.add_argument("--version", action="version", version=VERSION)
@@ -319,7 +449,11 @@ def main(argv=None):
         mcp.stdio(g,loader,args.compact)
         return 0
     if args.cmd not in ('list','feedback','route','run','load'):
-        print(json.dumps(workflow(g,args),sort_keys=True,ensure_ascii=False))
+        result=workflow(g,args)
+        if args.cmd=='start' and not args.json and 'dependencies' in result:
+            print(short_plan(g,result,args.model))
+        else:
+            print(json.dumps(result,sort_keys=True,ensure_ascii=False))
         return 0
     if args.cmd == "list":
         keys=engine.lookup(g,pack=args.pack)

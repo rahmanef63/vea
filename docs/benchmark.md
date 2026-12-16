@@ -1,5 +1,11 @@
 # How to read VEA results
 
+## VEA 3.3
+
+[Three short artifacts](https://github.com/official-manef/vea-lab/tree/main/evals/v3_3) compare plain prompts and selected guide bodies on an HTML form, a funnel report and timed subtitles. Each had five static checks. DeepSeek 1017 scored 11/15 without guides and 14/15 with them. DeepSeek 1214 scored 15 then 14. Gemini 4 Neon High scored 15 in both conditions. A separate file-format reminder produced a raw document on 1214 and no usable artifact on 1017. Only the 1214 frontend profile adds that reminder. Use `vea validate` to catch fenced files across models.
+
+One example per output and one sample per condition cannot establish cross-model parity. This pilot tests the selected guides in isolation. See also [identical-plan traffic](https://github.com/official-manef/vea-lab/blob/main/evals/v3_3/traffic.json).
+
 ## VEA 3.2
 
 One three-choice question per guide, 48 total. See [answers, failures and rerun](https://github.com/official-manef/vea-lab/tree/main/evals/v3_2).

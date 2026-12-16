@@ -4,6 +4,21 @@
 
 [Home](../README.md) · [Resources](resources.md) · [Benchmark](benchmark.md)
 
+## Run a task
+
+~~~sh
+python3 vea.py start "Buat website dengan SEO dan storytelling"
+python3 vea.py start video --silent --renderer code --stage 1 --window 2400
+python3 vea.py start analytics --state job.json
+python3 vea.py next --state job.json --load
+python3 vea.py check data-funnel
+python3 vea.py validate output.json
+~~~
+
+The last command requires your own file. Validate checks structure locally, without executing files or uploading content. It accepts UTF-8 files up to 8 MiB. HTML requires a standalone root, title and closing tag. JSON rejects repeated keys and nonstandard constants. The SRT profile requires sequential numbers, positive intervals and no overlap. These checks cannot verify meaning, accessibility, rendering or sync with actual media. Review the result before recording a pass.
+
+For a compact machine-readable preview use `start website --json`. With a fresh state file, `next --load` reads only unfinished work in the next stage. Use the same model key when planning and loading. [Continue, verify or repair](planning.md).
+
 ## Start with Memory
 
 A teammate asks which database you chose last week. Without a scoped memory tool, tell them that you cannot retrieve the decision. With a tool and explicit permission, read only the relevant project record, report conflicting evidence and avoid saving anything the user has not authorized.
@@ -28,7 +43,7 @@ python3 vea.py route "Recall my last session"
 python3 vea.py run --skill code-review "Review PR saya" --no-memory
 ```
 
-Prefer native descriptions or `list` and then `load --skill ID`. The optional `route` command only suggests IDs. It missed six of ten exact sets during testing. Both `load` and `run` require explicit IDs. The latter also accepts a task to check for Memory denial. Pass `-` to read a short, non-sensitive task from stdin. The matcher uses English and Indonesian phrases, so a paraphrase, quotation or negation can be misread. Explicit IDs override matching. A task with no match needs no extra workflow. Use `--debug` for method and version.
+Prefer native descriptions or `list` and then `load --skill ID`. The optional `route` command only suggests IDs. The historical phrase-only prototype missed six of ten exact sets. Current discovery adds ranked public cues. Both `load` and `run` require explicit IDs. The latter also accepts a task to check for Memory denial. Pass `-` to read a short, non-sensitive task from stdin. The matcher uses English and Indonesian phrases, so a paraphrase, quotation or negation can be misread. Explicit IDs override matching. A task with no match needs no extra workflow. Use `--debug` for method and version.
 
 ## Consent
 
@@ -44,7 +59,7 @@ python3 vea.py load --skill memory --allow-memory --ref privacy-and-isolation.md
 python3 vea.py load --skill concise-output --model ollama-cloud/deepseek-v4.1-flash:1214
 ```
 
-The key only selects local text. Five workflows have general checklists. One exact profile adds planning checks for DeepSeek 1214 on data removal requests. Unknown models get only the general checklist when available. Hosts remain responsible for model choice. See the [evidence limits](benchmark.md).
+The key only selects local text. Five workflows have general checklists. Flash 1214 adds guidance on data removal and raw HTML delivery in the respective workflows. Flash 1017 adds a batch reminder. Unknown models get only the general checklist when available. Hosts remain responsible for model choice. See the [evidence limits](benchmark.md).
 
 ## Optional feedback
 

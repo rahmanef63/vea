@@ -1,3 +1,7 @@
+# VEA 3.3.0 · 2026-12-16
+
+Start a task with `vea start`, inspect a check with `vea check`, or validate a local file with `vea validate`. Ranked bilingual discovery, three planning profiles, state-aware loading and optional compact packets share the same dependency graph. See [the formulas](docs/logic.md), [transport contract](docs/compact.md) and [artifact pilot](docs/benchmark.md). Finish old jobs on their original version or replan in a fresh state file.
+
 # VEA 3.2.0 · 2026-12-16
 
 All 48 guides gain task-specific checks. [Audit](docs/audit.md) links the practices to pinned sources. New optional compact MCP and PTC host adapter. Refit instruction costs and add one batch reminder for DeepSeek Flash 1017. [Results and limitations](docs/benchmark.md). Complete saved jobs on their original version or replan in a new state file.
