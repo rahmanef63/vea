@@ -16,16 +16,23 @@ class TestDocsRenderAndStandaloneHtml(unittest.TestCase):
         code = render_docs.main(["--check"])
         self.assertEqual(code, 0)
 
-    def test_readme_has_no_scripts_six_pictures_and_six_mermaid_fallbacks(self) -> None:
-        readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertNotIn("<script", readme.lower())
-        pictures = re.findall(r"<picture>.*?</picture>", readme, flags=re.DOTALL)
+    def test_guide_and_readme_have_no_scripts_six_pictures_and_six_mermaid_fallbacks(self) -> None:
+        guide_path = REPO_ROOT / "docs" / "guide.md"
+        guide = guide_path.read_text(encoding="utf-8")
+        self.assertNotIn("<script", guide.lower())
+        pictures = re.findall(r"<picture>.*?</picture>", guide, flags=re.DOTALL)
         self.assertEqual(len(pictures), 6)
-        mermaid_blocks = re.findall(r"```mermaid\n(.*?)```", readme, flags=re.DOTALL)
+        mermaid_blocks = re.findall(r"```mermaid\n(.*?)```", guide, flags=re.DOTALL)
         self.assertEqual(len(mermaid_blocks), 6)
         for pic in pictures:
             for src in re.findall(r'(?:src|srcset)="([^"]+)"', pic):
-                self.assertTrue((REPO_ROOT / src).is_file(), f"Missing SVG referenced in README: {src}")
+                self.assertTrue((guide_path.parent / src).is_file(), f"Missing SVG referenced in docs/guide.md: {src}")
+
+        readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertNotIn("<script", readme.lower())
+        self.assertLessEqual(len(readme.splitlines()), 90)
+        for required_link in ("docs/guide.md", "docs/resources.md", "vea.skill", "CHANGELOG.md"):
+            self.assertIn(required_link, readme)
 
     def test_all_svgs_are_valid_xml_script_free_and_text_fits_boxes(self) -> None:
         svg_files = sorted((REPO_ROOT / "docs" / "assets" / "diagrams").glob("*.svg"))

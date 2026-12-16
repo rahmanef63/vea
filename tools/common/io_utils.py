@@ -1,22 +1,70 @@
-"""Atomic I/O, file locking, hashing, and timestamp helpers (stdlib only)."""
+"""Atomic I/O, cross-platform file locking, hashing, and timestamp helpers (stdlib only)."""
 from __future__ import annotations
 
 import datetime as dt
-import fcntl
 import hashlib
 import json
 import os
 import tempfile
 from pathlib import Path
 from typing import Any
-from zoneinfo import ZoneInfo
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+
+try:
+    import fcntl
+except ImportError:  # pragma: no cover - Windows path
+    fcntl = None  # type: ignore[assignment]
+
+try:
+    import msvcrt
+except ImportError:  # pragma: no cover - POSIX path
+    msvcrt = None  # type: ignore[assignment]
 
 
-JAKARTA_TZ = ZoneInfo("Asia/Jakarta")
+def _resolve_jakarta_tz() -> dt.tzinfo:
+    try:
+        return ZoneInfo("Asia/Jakarta")
+    except ZoneInfoNotFoundError:  # pragma: no cover - Windows without tzdata
+        return dt.timezone(dt.timedelta(hours=7), name="WIB")
+
+
+JAKARTA_TZ: dt.tzinfo = _resolve_jakarta_tz()
 
 
 class LockBusyError(RuntimeError):
     """Raised when a single-run lock is already held by another process."""
+
+
+def try_acquire_nonblocking_lock(fd: int) -> None:
+    """Acquire an exclusive non-blocking advisory lock (POSIX flock or Windows msvcrt)."""
+    if fcntl is not None:
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            return
+        except BlockingIOError as exc:
+            raise LockBusyError("Lock already held") from exc
+    if msvcrt is not None:  # pragma: no cover - Windows path
+        try:
+            os.lseek(fd, 0, os.SEEK_SET)
+            msvcrt.locking(fd, msvcrt.LK_NBLCK, 1)
+            return
+        except OSError as exc:
+            raise LockBusyError("Lock already held") from exc
+    raise OSError("No supported advisory file locking backend available on this platform")
+
+
+def release_nonblocking_lock(fd: int) -> None:
+    """Release an advisory file lock acquired via try_acquire_nonblocking_lock."""
+    if fcntl is not None:
+        fcntl.flock(fd, fcntl.LOCK_UN)
+        return
+    if msvcrt is not None:  # pragma: no cover - Windows path
+        try:
+            os.lseek(fd, 0, os.SEEK_SET)
+            msvcrt.locking(fd, msvcrt.LK_UNLCK, 1)
+        except OSError:
+            pass
+        return
 
 
 def now_iso_utc() -> str:
@@ -68,7 +116,7 @@ def atomic_write_json(path: Path, payload: Any) -> None:
 
 
 class FileLock:
-    """Non-blocking single-run advisory lock using fcntl.flock with PID metadata."""
+    """Non-blocking single-run advisory lock (POSIX flock / Windows msvcrt) with PID metadata."""
 
     def __init__(self, lock_path: Path):
         self.lock_path = lock_path
@@ -78,10 +126,13 @@ class FileLock:
         self.lock_path.parent.mkdir(parents=True, exist_ok=True)
         fp = self.lock_path.open("a+", encoding="utf-8")
         try:
-            fcntl.flock(fp.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError as exc:
+            try_acquire_nonblocking_lock(fp.fileno())
+        except LockBusyError as exc:
             fp.close()
             raise LockBusyError(f"Lock already held: {self.lock_path}") from exc
+        except BaseException:
+            fp.close()
+            raise
         fp.seek(0)
         fp.truncate()
         fp.write(json.dumps({"pid": os.getpid(), "acquired_at": now_iso_utc()}) + "\n")
@@ -92,7 +143,7 @@ class FileLock:
     def release(self) -> None:
         if self._fp is not None:
             try:
-                fcntl.flock(self._fp.fileno(), fcntl.LOCK_UN)
+                release_nonblocking_lock(self._fp.fileno())
             finally:
                 self._fp.close()
                 self._fp = None

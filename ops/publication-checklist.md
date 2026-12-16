@@ -1,6 +1,8 @@
-# VEA Publication Checklist (Local Draft)
+# VEA Publication Checklist (Historical Pre-Publication Snapshot)
 
-**Status:** Local-only prototype. Nothing is pushed, merged, published, or scheduled.
+> **Historical note (superseded):** This checklist is preserved verbatim as the Cycle 2 local pre-publication audit draft. Subsequent authorized milestones superseded the "pending" items below: MIT licensing is active in [`LICENSE`](../LICENSE) and [`NOTICE`](../NOTICE), the verified repository is `https://github.com/rahmanef63/vea` (`registry/config.json:project.identity_status = "verified_github_rahmanef63"`), PRs #1–#3 are merged on `main`, and the repository owner authorized making the repository public (with no automated package publishing or separate public release tags).
+
+**Status (historical Cycle 2 snapshot):** Local-only prototype. Nothing is pushed, merged, published, or scheduled.
 **Authorization rule:** Every gate below requires **separate explicit approval from Rahman** before the corresponding action. Completing one gate does not authorize the next. Do not publish, attach a remote, push, open a PR, or activate a scheduler without that approval.
 
 This checklist complements `LICENSE-NOTICE.md`, `registry/config.json`, `docs/review-notes.md`, `docs/evidence-report.md`, `ops/attribution-inventory.md`, and `ops/pr-draft-local.md`.

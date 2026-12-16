@@ -286,10 +286,11 @@ def generate_all_svgs() -> dict[str, str]:
 # Minimal stdlib Markdown -> HTML renderer for standalone offline guide
 # ----------------------------------------------------------------------
 TAB_DOCS: list[tuple[str, str, Path]] = [
-    ("overview", "Overview & Quick Start", REPO_ROOT / "README.md"),
+    ("overview", "Full Guide & Quick Start", REPO_ROOT / "docs" / "guide.md"),
     ("walkthrough", "CLI Walkthrough", REPO_ROOT / "docs" / "router-walkthrough.md"),
     ("feedback", "Feedback & Calibration", REPO_ROOT / "docs" / "feedback-and-calibration.md"),
     ("catalog", "Skill Catalog", REPO_ROOT / "docs" / "skill-catalog.md"),
+    ("resources", "Resources", REPO_ROOT / "docs" / "resources.md"),
     ("math", "Probability Math", REPO_ROOT / "docs" / "probability-math.md"),
     ("cache", "Caching & Sparse Checkout", REPO_ROOT / "docs" / "caching-and-loading.md"),
     ("weekly", "Weekly Lifecycle", REPO_ROOT / "docs" / "weekly-lifecycle.md"),
@@ -300,12 +301,16 @@ TAB_DOCS: list[tuple[str, str, Path]] = [
 LINK_TO_TAB: dict[str, str] = {
     "README.md": "overview",
     "../README.md": "overview",
+    "docs/guide.md": "overview",
+    "guide.md": "overview",
     "docs/router-walkthrough.md": "walkthrough",
     "router-walkthrough.md": "walkthrough",
     "docs/feedback-and-calibration.md": "feedback",
     "feedback-and-calibration.md": "feedback",
     "docs/skill-catalog.md": "catalog",
     "skill-catalog.md": "catalog",
+    "docs/resources.md": "resources",
+    "resources.md": "resources",
     "docs/probability-math.md": "math",
     "probability-math.md": "math",
     "docs/caching-and-loading.md": "cache",
@@ -335,6 +340,7 @@ def _inline_md(text: str) -> str:
 
     work = re.sub(r"`([^`]+)`", stash_code, text)
     work = html.escape(work)
+    work = work.replace("&lt;br&gt;", "<br>").replace("&lt;br/&gt;", "<br>").replace("&lt;br /&gt;", "<br>")
     work = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", work)
     work = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", work)
 
@@ -357,7 +363,7 @@ def _inline_md(text: str) -> str:
 
 
 def _render_picture_inline(block: str, svgs: dict[str, str]) -> str:
-    m_light = re.search(r'src="docs/assets/diagrams/([^"]+)"', block)
+    m_light = re.search(r'src="(?:docs/)?assets/diagrams/([^"]+)"', block)
     if not m_light:
         return ""
     light_name = m_light.group(1)

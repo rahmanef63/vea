@@ -2643,6 +2643,24 @@ class RightsSecretsOpsHygieneTests(unittest.TestCase):
             path = ROOT / rel
             if not path.is_file():
                 self.fail(f"tracked path missing on disk: {rel}")
+            if rel == "vea.skill":
+                import zipfile
+
+                with zipfile.ZipFile(path, "r") as zf:
+                    for member in zf.namelist():
+                        mdata = zf.read(member)
+                        try:
+                            mtext = mdata.decode("utf-8")
+                        except UnicodeDecodeError:
+                            self.fail(f"unexpected binary member inside vea.skill: {member}")
+                        _scan_for_secrets(mtext, f"vea.skill:{member}")
+                        private_match = PRIVATE_PATH_RE.search(mtext)
+                        if private_match is not None:
+                            self.fail(
+                                f"private workstation path in vea.skill:{member}: "
+                                f"{private_match.group(0)[:60]!r}"
+                            )
+                continue
             data = path.read_bytes()
             try:
                 text = data.decode("utf-8")

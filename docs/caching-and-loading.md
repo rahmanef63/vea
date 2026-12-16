@@ -63,20 +63,21 @@ On a valid cache hit (`<sha256>.blob` exists and its recomputed SHA-256 matches 
 
 ---
 
-## 4. Minimal Two-Step Sparse Checkout for the Private Repository
+## 4. Minimal Two-Step Sparse Checkout
 
-Because `https://github.com/rahmanef63/vea` is a **private** repository and `./bin/vea route` only needs lightweight metadata (while `tools/cli.py` imports the `tools/` package), start by checking out **only `bin`, `registry`, and `tools` — with zero `skills/` on disk**. Then materialize **only the skill directories listed in `selected_ids`** (for example `skills/code-review` and/or `skills/memory`):
+Because `vea route` only needs lightweight metadata (while `tools/cli.py` imports the `tools/` package), you can start by checking out **only `bin`, `registry`, `tools`, and `vea.py` — with zero `skills/` on disk**. Then materialize **only the skill directories listed in `selected_ids`** (for example `skills/code-review` and/or `skills/memory`):
 
 ```bash
-# Step 0: Minimal sparse clone with ZERO skills/ checked out (requires authorized SSH access)
-git clone --filter=blob:none --no-checkout git@github.com:rahmanef63/vea.git vea-minimal
+# Step 0: Minimal sparse clone with ZERO skills/ checked out (HTTPS; no auth once public)
+git clone --filter=blob:none --no-checkout https://github.com/rahmanef63/vea.git vea-minimal
 cd vea-minimal
 git sparse-checkout init --cone
 git sparse-checkout set bin registry tools
 git checkout main
 
 # Step 1: Route deterministically using metadata ONLY (skills/ does not exist on disk yet!)
-./bin/vea route --json \
+# (Windows: use `python vea.py` instead of `python3 vea.py`)
+python3 vea.py route --json \
   --answer needs_prior_context=yes \
   --answer needs_code_review=yes \
   --answer needs_writing_polish=no \
@@ -85,10 +86,10 @@ git checkout main
 
 # Step 2: Materialize ONLY the matched skill IDs from selected_ids and load on demand:
 git sparse-checkout add skills/code-review skills/memory
-./bin/vea load --skill code-review --skill memory
+python3 vea.py load --skill code-review --skill memory
 
 # Subsequent loads are verified content-addressed cache hits (source SKILL.md is not reopened):
-./bin/vea load --skill code-review --skill memory
+python3 vea.py load --skill code-review --skill memory
 ```
 
-> **Note:** Full `./bin/vea validate` and full test suites require a full clone (including `evals/`, `qa/`, and `ops/`). This minimal two-step sparse checkout is designed specifically for lightweight routing with zero skills fetched upfront and selective on-demand skill loading.
+> **Note:** Full `validate` and full test suites require a full clone (including `evals/`, `qa/`, and `ops/`). In cone-mode sparse checkout, root-level files such as `vea.py` are checked out automatically alongside `bin`, `registry`, and `tools`. This minimal two-step sparse checkout is designed specifically for lightweight routing with zero skills fetched upfront and selective on-demand skill loading.
