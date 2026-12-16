@@ -327,6 +327,11 @@ def load_selected_skills(
                 "skill_id": sid,
                 "version": entry.get("version"),
                 "channel": entry.get("channel"),
+                "governance_status": entry.get(
+                    "governance_status",
+                    "synthetic_test" if entry.get("synthetic") else "experimental_routing_preview",
+                ),
+                "governed_eval": bool(entry.get("governed_eval", False)),
                 "synthetic": bool(entry.get("synthetic", False)),
                 "sha256": res["sha256"],
                 "size_bytes": res["size_bytes"],

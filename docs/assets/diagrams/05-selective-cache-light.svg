@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 315" width="960" height="315" role="img" aria-label="5. Selective Loader, Bounded SHA-256 Cache &amp; Corrupt Recovery">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="315" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="36" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#0f172a">5. Selective Loader, Bounded SHA-256 Cache &amp; Corrupt Recovery</text>
+  <rect x="28" y="66" width="195" height="96" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="42" y="90" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#2563eb">./bin/vea load</text>
+  <text x="42" y="110" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Trusted skill_id only</text>
+  <text x="42" y="127" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Rejects ../ or /abs paths</text>
+  <text x="42" y="144" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Zero network downloads</text>
+  <rect x="262" y="66" width="205" height="96" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="276" y="90" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">FileLock + index.json</text>
+  <text x="276" y="110" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Checks cache index schema</text>
+  <text x="276" y="127" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Corrupt JSON -&gt; auto reset</text>
+  <text x="276" y="144" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Zero conversation data</text>
+  <rect x="506" y="66" width="205" height="96" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+  <text x="520" y="90" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#047857">Blob SHA-256 Check</text>
+  <text x="520" y="110" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">objects/&lt;sha256&gt;.blob</text>
+  <text x="520" y="127" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Hit: returns without</text>
+  <text x="520" y="144" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">reopening source SKILL.md</text>
+  <rect x="748" y="66" width="184" height="96" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="762" y="90" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Bounded LRU Evict</text>
+  <text x="762" y="110" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Enforces max_entries</text>
+  <text x="762" y="127" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Enforces max_bytes</text>
+  <text x="762" y="144" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Atomic writes only</text>
+  <line x1="223" y1="114" x2="262" y2="114" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="467" y1="114" x2="506" y2="114" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="711" y1="114" x2="748" y2="114" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <rect x="28" y="198" width="440" height="88" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+  <text x="42" y="222" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#b45309">Miss or Corrupt Blob Recovery Path</text>
+  <text x="42" y="242" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Reads local trusted skills/&lt;id&gt;/SKILL.md &amp; verifies SHA</text>
+  <text x="42" y="259" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Source hash mismatch -&gt; fails closed (ChecksumError)</text>
+  <text x="42" y="276" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Verified -&gt; atomic rewrite (status=miss or recovered)</text>
+  <rect x="506" y="198" width="426" height="88" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="520" y="222" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#2563eb">Zero-Skills-First Minimal Sparse Checkout</text>
+  <text x="520" y="242" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">1. git sparse-checkout set bin registry tools (0 skills)</text>
+  <text x="520" y="259" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">2. ./bin/vea route --json -&gt; metadata-only selection</text>
+  <text x="520" y="276" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">3. If selected: sparse-checkout add skills/&lt;id&gt; &amp; load</text>
+</svg>

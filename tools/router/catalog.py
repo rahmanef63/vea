@@ -63,10 +63,13 @@ def validate_router_catalog(catalog: Any) -> list[str]:
         errors.append("catalog missing defaults object")
         defaults = {}
     else:
-        sel = defaults.get("select_threshold", 0.65)
+        sel = defaults.get("select_threshold", 0.55)
+        base_sel = defaults.get("baseline_select_threshold")
         rej = defaults.get("reject_threshold", 0.20)
         if not _is_prob(sel):
             errors.append(f"defaults.select_threshold must be in (0, 1), got {sel!r}")
+        if base_sel is not None and not _is_prob(base_sel):
+            errors.append(f"defaults.baseline_select_threshold must be in (0, 1), got {base_sel!r}")
         if not _is_prob(rej):
             errors.append(f"defaults.reject_threshold must be in (0, 1), got {rej!r}")
         if _is_prob(sel) and _is_prob(rej) and float(rej) >= float(sel):
@@ -74,6 +77,14 @@ def validate_router_catalog(catalog: Any) -> list[str]:
         min_eer = defaults.get("min_eer_bits", 0.02)
         if not isinstance(min_eer, (int, float)) or isinstance(min_eer, bool) or float(min_eer) < 0.0:
             errors.append(f"defaults.min_eer_bits must be >= 0, got {min_eer!r}")
+        for weight_key in ("group_damping", "ai_evidence_weight"):
+            wval = defaults.get(weight_key)
+            if wval is not None and (
+                not isinstance(wval, (int, float))
+                or isinstance(wval, bool)
+                or not (0.0 < float(wval) <= 1.0)
+            ):
+                errors.append(f"defaults.{weight_key} must be in (0, 1], got {wval!r}")
         for key in ("simple_max_questions", "detailed_max_questions", "cache_max_entries", "cache_max_bytes"):
             val = defaults.get(key)
             if val is not None and (not isinstance(val, int) or isinstance(val, bool) or val < 1):
@@ -107,6 +118,9 @@ def validate_router_catalog(catalog: Any) -> list[str]:
         burden = q.get("burden", 0.0)
         if not isinstance(burden, (int, float)) or isinstance(burden, bool) or not (0.0 <= float(burden) <= 1.0):
             errors.append(f"question {qid!r} burden must be in [0, 1], got {burden!r}")
+        corr_group = q.get("correlation_group")
+        if corr_group is not None and (not isinstance(corr_group, str) or not _ID_RE.match(corr_group)):
+            errors.append(f"question {qid!r} correlation_group invalid: {corr_group!r}")
         if not isinstance(q.get("prompt_simple"), str) or not q["prompt_simple"].strip():
             errors.append(f"question {qid!r} missing prompt_simple")
         if not isinstance(q.get("prompt_detailed"), str) or not q["prompt_detailed"].strip():

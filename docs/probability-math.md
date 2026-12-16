@@ -41,18 +41,17 @@ Using the real production parameters from [`registry/router.json`](../registry/r
 - Updated log-odds:
   $$\ell = -1.098612 + 2.036882 = +0.938270$$
 - Updated score:
-  $$p = \frac{1}{1 + e^{-0.938270}} = \frac{23}{32} = 0.718750 \ge 0.65 \implies \text{selected (after } \texttt{privacy\_veto=no}\text{)}$$
+  $$p = \frac{1}{1 + e^{-0.938270}} = \frac{23}{32} = 0.718750 \ge 0.55 \implies \text{selected (after } \texttt{privacy\_veto=no}\text{; baseline policy threshold } 0.65\text{)}$$
 
-### Case B — Adding detailed evidence (`memory_action=forget_or_delete`)
+### Case B — Adding correlated detailed evidence (`memory_action=forget_or_delete`)
 
-- Metadata likelihoods: $P(\text{forget\_or\_delete} \mid \text{memory}=1) = 0.22$, $P(\text{forget\_or\_delete} \mid \text{memory}=0) = 0.02$
-- Likelihood ratio:
-  $$\text{LR} = \frac{0.22}{0.02} = 11.000, \qquad \Delta\ell = \ln(11) \approx +2.397895$$
-- Updated log-odds:
-  $$\ell = +0.938270 + 2.397895 = +3.336165$$
+- Both `needs_prior_context` and `memory_action` belong to `correlation_group = "memory_intent"`, so correlated-group damping applies ($\gamma = 0.65$ to the smaller-magnitude same-sign term).
+- Sorted by descending $|\Delta\ell|$: `memory_action=forget_or_delete` ($\Delta\ell = \ln(0.22/0.02) = +2.397895$, rank $0 \Rightarrow w = 1.0$) then `needs_prior_context=yes` ($\Delta\ell = \ln(0.92/0.12) = +2.036882$, rank $1 \Rightarrow w = 0.65$).
+- Updated damped log-odds:
+  $$\ell = -1.098612 + 2.397895 + 0.65(2.036882) = +2.623256$$
 - Updated score:
-  $$p = \frac{1}{1 + e^{-3.336165}} \approx 0.965648$$
-- **Hard privacy veto independence:** If `privacy_veto=yes` is supplied, `memory` is marked `vetoed: true`, `selected: false`, and excluded from `selected_ids` even at score `0.965648`!
+  $$p = \frac{1}{1 + e^{-2.623256}} \approx 0.932343$$
+- **Hard privacy veto independence:** If `privacy_veto=yes` is supplied, `memory` is marked `vetoed: true`, `selected: false`, and excluded from `selected_ids` even at score `0.932343`!
 
 ### Case C — General knowledge question (`needs_prior_context=no`)
 
@@ -94,7 +93,20 @@ Questions with $\text{EER}(q) < \texttt{min\_eer\_bits}$ (`0.02` bits) are skipp
 
 ---
 
-## 4. Critical Integrity & Honesty Rules
+## 4. Correlated Evidence Damping, AI Attenuation & Nonpositive Gain Skip
+
+To prevent Naive Bayes overconfidence and noisy AI guesses:
+
+1. **Correlated-group damping (`group_damping = 0.65`):** Within each `(skill_id, correlation_group, sign)` bucket, active terms are sorted deterministically by descending $|\text{raw\_log\_lr} \times \text{source\_weight}|$ (tie-broken by `question_id`), and the $k$-th same-direction cue receives weight $\gamma^k$ ($k=0 \Rightarrow 1.0$, $k=1 \Rightarrow 0.65$, $k=2 \Rightarrow 0.4225$). A single cue per group keeps full weight `1.0`.
+2. **AI evidence reliability discount (`ai_evidence_weight = 0.60`):** Unconfirmed `--ai-evidence` terms multiply `raw_log_lr` by `0.60` (confirmed human `--answer` uses `1.00`), while preserving mandatory human confirmation and privacy clearance gates.
+3. **Canonical `math.fsum` summation:** Ensures bit-identical log-odds, scores, and `route_fingerprint` across every permutation of CLI answer order.
+4. **Nonpositive net information gain skip:** Any candidate question where $\text{EER}(q) - \text{burden}(q) \le 0$ is skipped automatically instead of wasting turns.
+
+The previous `main` (`57d47b8`) undamped formula (`group_damping=1.0`, `ai_evidence_weight=1.0`) remains explicitly accessible via `--scoring-policy baseline`, and full out-of-sample synthetic benchmark comparisons (including a training-only threshold guard and precommitted blind seed) are documented in [Feedback & Calibration](feedback-and-calibration.md#4-frozen-synthetic-out-of-sample-benchmark-results).
+
+---
+
+## 5. Critical Integrity & Honesty Rules
 
 - **No duplicated evidence:** Passing `--answer needs_prior_context=yes` twice ignores the duplicate (`identical_duplicates_ignored: 1`) instead of double-adding $\Delta\ell$. Passing conflicting answers (`yes` and `no`) fails immediately with `RouterValidationError`. A human `--answer` overrides `--ai-evidence` for the same question without double-counting.
 - **No fake calibration claims:** Scores come from explicit heuristic/metadata likelihood tables, not a calibrated empirical corpus. Every score object explicitly emits `"calibrated": false` and `"score_note": "uncalibrated_independent_bayesian_odds"`.
