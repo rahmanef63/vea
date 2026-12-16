@@ -27,20 +27,89 @@ TOOLS={
 }
 
 
+COMPACT={
+    'search':('Find public skill IDs, outputs and recipes. Search also accepts aliases.',
+              dict(query=STRING,pack=STRING,offset=dict(type='integer',minimum=0)),[]),
+    'execute':('Plan public IDs or a recipe and retrieve one stage (1-based, default 1). '
+               'Use stage 0 for the schedule alone. No code, side effects or Memory.',
+               dict(TOOLS['vea_plan'][1],stage=dict(type='integer',minimum=0),
+                    plan_id=STRING,example=dict(type='boolean')),[])
+}
+
+
+def compact_call(name,args,graph,loader):
+    if name=='search':
+        query=args.get('query','').strip().lower()
+        pack=args.get('pack','')
+        offset=args.get('offset',0)
+        ids=[k for k in engine.lookup(graph,query,pack) if k!='memory']
+        recipes={k:v['title'] for k,v in CASES.items()
+                 if not pack and (query in k or query in v['title'].lower())}
+        return dict(skills={k:graph[k]['output'] for k in ids[offset:offset+8]},
+                    next_offset=offset+8 if offset+8<len(ids) else None,
+                    recipes=recipes if not offset else {})
+    opts=args.copy()
+    stage=opts.pop('stage',1)
+    prior=opts.pop('plan_id',None)
+    if opts.pop('example',False):
+        case=CASES.get(opts.get('recipe'))
+        if case is None:
+            raise ValueError('Select an example recipe')
+        preset=case.get('options',{})
+        opts['exclude']=sorted(set(opts.get('exclude',[])+preset.get('exclude',[])))
+        if preset.get('renderer'):
+            if opts.get('renderer',preset['renderer'])!=preset['renderer']:
+                raise ValueError('Renderer conflicts with the example')
+            opts['renderer']=preset['renderer']
+    plan=engine.plan(graph,**opts)
+    if prior is not None and prior!=plan['plan_id']:
+        raise ValueError('Plan changed. Start over with the new schedule.')
+    stages=plan['stages']
+    if stage>len(stages):
+        raise ValueError('Stage outside plan')
+    result=dict(plan_id=plan['plan_id'],estimated_tokens=plan['estimated_tokens'],stage=stage)
+    if not prior or not stage:
+        result['stages']=stages
+    if stage:
+        current=stages[stage-1]
+        result['instructions']={k:loader(k) for k in current}
+        result['next_stage']=stage+1 if stage<len(stages) else None
+    return result
+
+
+def definitions(compact=False):
+    tools=COMPACT if compact else TOOLS
+    return [dict(name=k,description=d,annotations=dict(readOnlyHint=True,openWorldHint=False),
+                 inputSchema=dict(type='object',properties=a,required=b,additionalProperties=False))
+            for k,(d,a,b) in tools.items()]
+
+
+def ptc_definitions():
+    return [dict(name=r['name'],description=r['description'],input_schema=r['inputSchema'],
+                 allowed_callers=['code_execution_20260120']) for r in definitions(True)]
+
+
 def valid(value,schema):
     kind=schema['type']
     if kind=='string':
         return isinstance(value,str) and len(value)<=128 and value in schema.get('enum',[value])
+    if kind=='boolean':
+        return type(value)==bool
     if kind=='integer':
         return type(value)==int and value>=schema['minimum']
     return isinstance(value,list) and len(value)<=32 and all(valid(i,STRING) for i in value)
 
 
-def call(name,args,graph,loader):
-    _,props,required=TOOLS[name]
+def call(name,args,graph,loader,compact=False):
+    tools=COMPACT if compact else TOOLS
+    if not isinstance(name,str) or name not in tools:
+        raise ValueError('Unknown tool')
+    _,props,required=tools[name]
     if (not isinstance(args,dict) or args.keys()-props.keys() or set(required)-args.keys()
             or any(not valid(v,props[k]) for k,v in args.items())):
         raise ValueError('Invalid tool arguments')
+    if compact:
+        return compact_call(name,args,graph,loader)
     if name=='vea_examples':
         return CASES[args['recipe']] if args else {k:v['title'] for k,v in CASES.items()}
     if name=='vea_list':
@@ -53,7 +122,7 @@ def call(name,args,graph,loader):
     return loader(k) if name=='vea_load' else graph[k]
 
 
-def rpc(msg,graph,loader):
+def rpc(msg,graph,loader,compact=False):
     def error(code,message):
         return dict(jsonrpc='2.0',id=ident,error=dict(code=code,message=message))
     ident=None
@@ -74,15 +143,13 @@ def rpc(msg,graph,loader):
     elif method=='ping':
         result={}
     elif method=='tools/list':
-        result=dict(tools=[dict(name=k,description=d,annotations=dict(readOnlyHint=True,openWorldHint=False),
-                                inputSchema=dict(type='object',properties=a,required=b,additionalProperties=False))
-                           for k,(d,a,b) in TOOLS.items()])
+        result=dict(tools=definitions(compact))
     elif method=='tools/call':
         name=p.get('name')
-        if not isinstance(name,str) or name not in TOOLS:
+        if not isinstance(name,str) or name not in (COMPACT if compact else TOOLS):
             return error(-32602,'Unknown tool')
         try:
-            value=call(name,p.get('arguments',{}),graph,loader)
+            value=call(name,p.get('arguments',{}),graph,loader,compact)
             output=value if isinstance(value,str) else json.dumps(value,sort_keys=True)
             failed=False
         except (ValueError,OSError,KeyError) as e:
@@ -94,16 +161,16 @@ def rpc(msg,graph,loader):
     return dict(jsonrpc='2.0',id=ident,result=result)
 
 
-def handle(raw,graph,loader):
+def handle(raw,graph,loader,compact=False):
     try:
         msg=json.loads(raw)
     except (ValueError,RecursionError):
         return {'jsonrpc':'2.0','id':None,'error':{'code':-32700,'message':'Parse error'}}
-    return rpc(msg,graph,loader)
+    return rpc(msg,graph,loader,compact)
 
 
-def stdio(graph,loader):
+def stdio(graph,loader,compact=False):
     for line in sys.stdin.buffer:
-        res=handle(line,graph,loader)
+        res=handle(line,graph,loader,compact)
         if res is not None:
             print(json.dumps(res),flush=True)

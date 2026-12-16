@@ -4,7 +4,9 @@ import itertools
 import json
 import re
 
-VERSION = '3.1.0'
+VERSION = '3.2.0'
+BATCH_GUIDANCE = {"ollama-cloud/deepseek-v4.1-flash:1017":
+                  "For a batch, check each answer against its item number before sending. Verify the required count and exact output format, including separators. Return only the requested output."}
 LIMITS = dict(parallel=4, depth=5, retries=2, replans=3, min_gain=3, percent=20)
 RECIPES = {
     'website': ('requirements write-copy code-frontend ui-audit code-review',
@@ -143,12 +145,13 @@ def plan(graph, recipe='custom', skills=None, exclude=None, context=128000, budg
     best=None
     costs={k:r['cost']+r.get('guidance',{}).get(model,r.get('fallback_cost',0) if model else 0)
            for k,r in graph.items()}
+    batch_cost=(len(BATCH_GUIDANCE.get(model,"").encode())+2)//3
     for alt, mask in itertools.product(choices,range(1<<len(options))):
         chosen=required|alt|{k for i,k in enumerate(options) if (mask>>i)&1}
         nodes=closure(graph,chosen)
         if nodes & blocked or any(nodes.intersection(graph[k].get('conflicts',[])) for k in nodes):
             continue
-        cost=sum(costs[k] for k in nodes)
+        cost=batch_cost+sum(costs[k] for k in nodes)
         if cost>cap:
             continue
         stages,deps=schedule(graph,nodes)

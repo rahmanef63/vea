@@ -1,3 +1,7 @@
+# VEA 3.2.0 · 2026-12-16
+
+All 48 guides gain task-specific checks. [Audit](docs/audit.md) links the practices to pinned sources. New optional compact MCP and PTC host adapter. Refit instruction costs and add one batch reminder for DeepSeek Flash 1017. [Results and limitations](docs/benchmark.md). Complete saved jobs on their original version or replan in a new state file.
+
 # VEA 3.1.0 · 2026-12-16
 
 16 original workflows, 8 additional recipes, 13 bilingual examples and the read-only vea_examples tool. The UI and frontend guides include regression cases. Existing 3.0 jobs must finish on their original revision or restart with a fresh plan.

@@ -1,0 +1,343 @@
+{
+  "clear-writing": {
+    "sources": [
+      "blader-humanizer",
+      "felipotr-i-have-adhd-skill"
+    ],
+    "practice": "Decision-first edit"
+  },
+  "code-review": {
+    "sources": [
+      "superpowers-systematic-debugging-obra",
+      "affaan-m-ecc",
+      "garrytan-gstack"
+    ],
+    "practice": "Prove the regression"
+  },
+  "codebase-map": {
+    "sources": [
+      "graphify-codebase-map",
+      "knowifylab-understand-anything",
+      "tt-a1i-archify"
+    ],
+    "practice": "Audit one path through the graph"
+  },
+  "concise-output": {
+    "sources": [
+      "caveman-concise-output",
+      "headroomlabs-ai-headroom",
+      "felipotr-i-have-adhd-skill"
+    ],
+    "practice": "Set a loss budget"
+  },
+  "debugging": {
+    "sources": [
+      "superpowers-systematic-debugging-obra",
+      "affaan-m-ecc"
+    ],
+    "practice": "Find the first divergence"
+  },
+  "memory": {
+    "sources": [
+      "recall-loom-frappucc1no",
+      "thedotmack-claude-mem",
+      "mem0-library"
+    ],
+    "practice": "Check a retrieval decision"
+  },
+  "requirements": {
+    "sources": [
+      "mattpocock-skills-requirements",
+      "bmad-code-org-bmad-method",
+      "open-gsd-gsd-core"
+    ],
+    "practice": "Trace a decision to acceptance"
+  },
+  "ui-audit": {
+    "sources": [
+      "impeccable-ui-audit",
+      "anthropics-skills",
+      "garrytan-gstack"
+    ],
+    "practice": "Test beyond the happy path"
+  },
+  "vea-audio-sfx": {
+    "sources": [
+      "heygen-com-hyperframes"
+    ],
+    "practice": "Spot cues against a locked cut"
+  },
+  "vea-code-animation": {
+    "sources": [
+      "heygen-com-hyperframes"
+    ],
+    "practice": "Make seeking reproducible"
+  },
+  "vea-code-frontend": {
+    "sources": [
+      "affaan-m-ecc",
+      "anthropics-skills"
+    ],
+    "practice": "Exercise a stale response"
+  },
+  "vea-code-performance": {
+    "sources": [
+      "affaan-m-ecc",
+      "garrytan-gstack"
+    ],
+    "practice": "Isolate one measurable change"
+  },
+  "vea-data-chart": {
+    "sources": [
+      "anthropics-knowledge-work-plugins",
+      "vega-vega-lite",
+      "cathrynlavery-diagram-design"
+    ],
+    "practice": "Check the encoding"
+  },
+  "vea-data-funnel": {
+    "sources": [
+      "anthropics-knowledge-work-plugins",
+      "coreyhaines31-marketingskills"
+    ],
+    "practice": "Reconcile cohort loss"
+  },
+  "vea-data-quality": {
+    "sources": [
+      "anthropics-knowledge-work-plugins",
+      "fivetran-great-expectations"
+    ],
+    "practice": "Make a validation contract"
+  },
+  "vea-design-tokens": {
+    "sources": [
+      "nextlevelbuilder-ui-ux-pro-max-skill",
+      "impeccable-ui-audit"
+    ],
+    "practice": "Test role changes"
+  },
+  "vea-design-ui": {
+    "sources": [
+      "nextlevelbuilder-ui-ux-pro-max-skill",
+      "leonxlnx-taste-skill",
+      "impeccable-ui-audit",
+      "anthropics-skills"
+    ],
+    "practice": "Choose an interaction by evidence"
+  },
+  "vea-design-visual": {
+    "sources": [
+      "leonxlnx-taste-skill",
+      "hugohe3-ppt-master",
+      "cathrynlavery-diagram-design"
+    ],
+    "practice": "Direct attention across frames"
+  },
+  "vea-education-assessment": {
+    "sources": [
+      "carpentries-instructor-training"
+    ],
+    "practice": "Make errors teachable"
+  },
+  "vea-education-lesson": {
+    "sources": [
+      "carpentries-instructor-training",
+      "felipotr-i-have-adhd-skill"
+    ],
+    "practice": "Build a recovery branch"
+  },
+  "vea-growth-seo": {
+    "sources": [
+      "coreyhaines31-marketingskills"
+    ],
+    "practice": "Separate discovery from ranking"
+  },
+  "vea-localize-interface": {
+    "sources": [
+      "i18next-i18next",
+      "anthropics-skills"
+    ],
+    "practice": "Protect the string contract"
+  },
+  "vea-ops-handoff": {
+    "sources": [
+      "anthropics-knowledge-work-plugins",
+      "felipotr-i-have-adhd-skill"
+    ],
+    "practice": "Make the next action resumable"
+  },
+  "vea-ops-sop": {
+    "sources": [
+      "anthropics-knowledge-work-plugins",
+      "open-gsd-gsd-core"
+    ],
+    "practice": "Design for interrupted work"
+  },
+  "vea-quality-responsive": {
+    "sources": [
+      "impeccable-ui-audit",
+      "anthropics-skills",
+      "garrytan-gstack"
+    ],
+    "practice": "Reproduce the exact breakpoint"
+  },
+  "vea-research-facts": {
+    "sources": [
+      "mvanhorn-last30days-skill",
+      "tt-a1i-archify",
+      "panniantong-agent-reach"
+    ],
+    "practice": "Count independent sources"
+  },
+  "vea-research-interview": {
+    "sources": [
+      "anthropics-knowledge-work-plugins",
+      "career-ops-hq-career-ops"
+    ],
+    "practice": "Seek a disconfirming event"
+  },
+  "vea-research-synthesis": {
+    "sources": [
+      "anthropics-knowledge-work-plugins",
+      "mvanhorn-last30days-skill"
+    ],
+    "practice": "Build a participant-by-theme matrix"
+  },
+  "vea-sales-discovery": {
+    "sources": [
+      "anthropics-knowledge-work-plugins",
+      "career-ops-hq-career-ops"
+    ],
+    "practice": "Trace the buying decision"
+  },
+  "vea-sales-proposal": {
+    "sources": [
+      "coreyhaines31-marketingskills",
+      "anthropics-knowledge-work-plugins"
+    ],
+    "practice": "Make scope auditable"
+  },
+  "vea-support-reply": {
+    "sources": [
+      "anthropics-knowledge-work-plugins",
+      "blader-humanizer"
+    ],
+    "practice": "Write two distinct records"
+  },
+  "vea-support-triage": {
+    "sources": [
+      "anthropics-knowledge-work-plugins"
+    ],
+    "practice": "Distinguish tickets from incidents"
+  },
+  "vea-video-analyze": {
+    "sources": [
+      "heygen-com-hyperframes",
+      "cathrynlavery-diagram-design"
+    ],
+    "practice": "Index the evidence"
+  },
+  "vea-video-audit": {
+    "sources": [
+      "heygen-com-hyperframes",
+      "affaan-m-ecc"
+    ],
+    "practice": "Separate export checks from playback"
+  },
+  "vea-video-caption": {
+    "sources": [
+      "heygen-com-hyperframes"
+    ],
+    "practice": "Rebuild captions after a cut"
+  },
+  "vea-video-clip": {
+    "sources": [
+      "heygen-com-hyperframes",
+      "blader-humanizer"
+    ],
+    "practice": "Keep the source traceable"
+  },
+  "vea-video-edit": {
+    "sources": [
+      "heygen-com-hyperframes"
+    ],
+    "practice": "Compose an editable cut"
+  },
+  "vea-video-ffmpeg": {
+    "sources": [
+      "heygen-com-hyperframes"
+    ],
+    "practice": "Verify stream selection"
+  },
+  "vea-video-generate": {
+    "sources": [
+      "heygen-com-hyperframes",
+      "nextlevelbuilder-ui-ux-pro-max-skill"
+    ],
+    "practice": "Review one shot before scaling"
+  },
+  "vea-video-motion": {
+    "sources": [
+      "heygen-com-hyperframes",
+      "cathrynlavery-diagram-design"
+    ],
+    "practice": "Separate movement from reading time"
+  },
+  "vea-video-product": {
+    "sources": [
+      "heygen-com-hyperframes",
+      "coreyhaines31-marketingskills"
+    ],
+    "practice": "Pair each promise with proof"
+  },
+  "vea-video-script": {
+    "sources": [
+      "heygen-com-hyperframes",
+      "blader-humanizer"
+    ],
+    "practice": "Track the information budget"
+  },
+  "vea-video-storyboard": {
+    "sources": [
+      "heygen-com-hyperframes",
+      "hugohe3-ppt-master"
+    ],
+    "practice": "Budget frames cumulatively"
+  },
+  "vea-video-style": {
+    "sources": [
+      "leonxlnx-taste-skill",
+      "heygen-com-hyperframes"
+    ],
+    "practice": "Test a style against content"
+  },
+  "vea-video-voice": {
+    "sources": [
+      "heygen-com-hyperframes",
+      "blader-humanizer"
+    ],
+    "practice": "Conform dialogue to picture"
+  },
+  "vea-write-copy": {
+    "sources": [
+      "coreyhaines31-marketingskills",
+      "blader-humanizer"
+    ],
+    "practice": "Match the next screen"
+  },
+  "vea-write-humanize": {
+    "sources": [
+      "blader-humanizer",
+      "felipotr-i-have-adhd-skill"
+    ],
+    "practice": "Restore voice without inventing experience"
+  },
+  "vea-write-storytelling": {
+    "sources": [
+      "blader-humanizer",
+      "coreyhaines31-marketingskills",
+      "cathrynlavery-diagram-design"
+    ],
+    "practice": "Build a causal edit"
+  }
+}

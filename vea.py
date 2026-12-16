@@ -89,6 +89,9 @@ def materialize(names, model, refs):
                 raise ValueError("Unknown reference for " + name)
             loaded.append({"name": key, "content": read_verified(item["references"][key])})
         rows.append({"skill_id": name, "content": read_verified(item), "loaded_references": loaded})
+    # One host reminder per load. Do not attach it to withheld or empty results.
+    if rows and model in engine.BATCH_GUIDANCE:
+        rows[-1]['loaded_references'].append(dict(name='batch-check',content=engine.BATCH_GUIDANCE[model]))
     return rows
 
 
@@ -173,7 +176,9 @@ def configure(sub):
     q=sub.add_parser('examples',help='Show worked examples in English and Indonesian')
     q.add_argument('recipe',nargs='?',choices=[k for k in engine.RECIPES if k!='custom'])
     q.add_argument('--json',action='store_true')
-    sub.add_parser('mcp',help='Read-only stdio MCP server')
+    sub.add_parser('mcp',help='Read-only stdio MCP server').add_argument('--compact',action='store_true')
+    sub.add_parser('ptc',help='Emit programmatic tool definitions for a compatible host')
+    sub.add_parser('dispatch',help='Run one public tool call from a JSON object on stdin')
     q=sub.add_parser('search')
     q.add_argument('query')
     sub.add_parser('info').add_argument('name')
@@ -293,8 +298,25 @@ def main(argv=None):
             for key,row in CASES.items():
                 print(f"{key:12} {row['title']}")
         return 0
-    if args.cmd=='mcp':
-        mcp.stdio(g,lambda k:read_verified(catalog()[k]))
+    if args.cmd=='ptc':
+        print(json.dumps(mcp.ptc_definitions()))
+        return 0
+    if args.cmd in ('mcp','dispatch'):
+        assets=catalog()
+        def loader(k):
+            if k=='memory':
+                raise ValueError('Memory is local only')
+            return read_verified(assets[k])
+        if args.cmd=='dispatch':
+            data=sys.stdin.buffer.read(16385)
+            if len(data)>16384:
+                raise ValueError('Input exceeds 16 KiB')
+            value=json.loads(data)
+            if not isinstance(value,dict) or set(value)!={'name','input'}:
+                raise ValueError('Expected name and input')
+            print(json.dumps(mcp.call(value['name'],value['input'],g,loader,True),sort_keys=True))
+            return 0
+        mcp.stdio(g,loader,args.compact)
         return 0
     if args.cmd not in ('list','feedback','route','run','load'):
         print(json.dumps(workflow(g,args),sort_keys=True,ensure_ascii=False))
@@ -343,7 +365,7 @@ def main(argv=None):
 def cli():
     try:
         sys.exit(main())
-    except (ValueError, KeyError, OSError) as exc:
+    except (ValueError, KeyError, OSError, RecursionError) as exc:
         print("VEA:", exc, file=sys.stderr)
         sys.exit(2)
 

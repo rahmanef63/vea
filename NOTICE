@@ -96,3 +96,105 @@ No endorsement by any upstream author or project is implied.
    Sources classified as `blocked_unclear_rights` or `blocked_restrictive` in
    `registry/sources.json` and the VEA Lab rights matrix are strictly excluded
    from copying or adaptation and are retained solely as link-only audit records.
+
+3.2 practice review
+Original checks and examples written for VEA. See docs/audit.md for changes.
+
+Superpowers (obra/superpowers) — MIT
+https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195
+
+Matt Pocock Skills (mattpocock/skills) — MIT
+https://github.com/mattpocock/skills/tree/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3
+
+ECC (affaan-m/ECC) — MIT
+https://github.com/affaan-m/ECC/tree/bf100d562a6643406a67a0ec3c63a6b68058112f
+
+Graphify (Graphify-Labs/graphify) — Apache-2.0
+https://github.com/Graphify-Labs/graphify/tree/27692ddcecec0e183315329e8f418a7c1ff62244
+
+Agent Reach (Panniantong/Agent-Reach) — MIT
+https://github.com/Panniantong/Agent-Reach/tree/3bf3f00078d32d023b3ee150906e7cd006312e8a
+
+Understand Anything (KnowifyLab/Understand-Anything) — MIT
+https://github.com/KnowifyLab/Understand-Anything/tree/c5268627d325b496b381e3ee2488a3e6a0416008
+
+Last 30 Days (mvanhorn/last30days-skill) — MIT
+https://github.com/mvanhorn/last30days-skill/tree/736e2ea715d52645f14542f448980166d49d5a05
+
+Career Ops (career-ops-hq/career-ops) — MIT
+https://github.com/career-ops-hq/career-ops/tree/a05c1ecf52cd52b9f51afb821ac5ce63c239a151
+
+gstack (garrytan/gstack) — MIT
+https://github.com/garrytan/gstack/tree/0018547dc8ae41c72dc3097e510484362f064f0d
+
+Caveman (JuliusBrussee/caveman) — Apache-2.0
+https://github.com/JuliusBrussee/caveman/tree/c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97
+
+Claude-Mem (thedotmack/claude-mem) — Apache-2.0
+https://github.com/thedotmack/claude-mem/tree/780b7497788f33795acdf4b7cb9d6c985760dbc0
+
+Headroom (headroomlabs-ai/headroom) — Apache-2.0
+https://github.com/headroomlabs-ai/headroom/tree/74a13aea52bf2075ad0f15583491803c099b89c7
+
+GSD (open-gsd/gsd-core) — MIT
+https://github.com/open-gsd/gsd-core/tree/a2f94d1233c3550f2b016f772d6b0cd1bf0152df
+
+BMAD Method (bmad-code-org/BMAD-METHOD) — MIT
+https://github.com/bmad-code-org/BMAD-METHOD/tree/466d3822ba28eeff215d08a52500b2aa4df06cf3
+
+UI UX Pro Max (nextlevelbuilder/ui-ux-pro-max-skill) — MIT
+https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/4c3e245ba35b05be63768977a7e185acb95d77d4
+
+Taste (Leonxlnx/taste-skill) — MIT
+https://github.com/Leonxlnx/taste-skill/tree/952435f63acece7d2fcb4b4d3c1786c1c43603e0
+
+Archify (tt-a1i/archify) — Apache-2.0
+https://github.com/tt-a1i/archify/tree/694919b8b402137380e97b4f65f0f9ae244cf622
+
+Impeccable (pbakaus/impeccable) — Apache-2.0
+https://github.com/pbakaus/impeccable/tree/637e3adaa1adc72a38bbb80c82e1f200f239ceec
+
+PPT Master (hugohe3/ppt-master) — MIT
+https://github.com/hugohe3/ppt-master/tree/5d146fca59fa812de134feaf4e3d8c60a4b9c0f1
+
+Diagram Design (cathrynlavery/diagram-design) — MIT
+https://github.com/cathrynlavery/diagram-design/tree/f2013f5efdaedc65706aaf4fecedce7687c1223e
+
+Anthropic Skills (anthropics/skills) — Apache-2.0 (two directories only)
+https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0
+
+HyperFrames (heygen-com/hyperframes) — Apache-2.0
+https://github.com/heygen-com/hyperframes/tree/a81aca21b25e88d5cd2ba88ab9eb04d11d36822c
+
+Humanizer (blader/humanizer) — MIT
+https://github.com/blader/humanizer/tree/a7d8ee075f06e624024beac0d4485b179a5e16ab
+
+I Have ADHD (felipotr/i-have-adhd-skill) — MIT
+https://github.com/felipotr/i-have-adhd-skill/tree/07684c4ab625dd7d1ea6e99e065f60bc0ac6a1ba
+
+Marketing Skills (coreyhaines31/marketingskills) — MIT
+https://github.com/coreyhaines31/marketingskills/tree/913b9028f33948979784d5fe012f604d42eb9b7c
+
+Knowledge Work (anthropics/knowledge-work-plugins) — Apache-2.0
+https://github.com/anthropics/knowledge-work-plugins/tree/f25a35d97b8f776bae5361a19172c4d23b7694d6
+
+Great Expectations (fivetran/great_expectations) — Apache-2.0
+https://github.com/fivetran/great_expectations/tree/8af0e83b93a538f6a7e6438efdaa892ad2fb4f00
+
+Carpentries (carpentries/instructor-training) — CC-BY-4.0 (lesson material)
+https://github.com/carpentries/instructor-training/tree/de88d17a318fe936be9ddadd5d070b496c110f30
+
+i18next (i18next/i18next) — MIT
+https://github.com/i18next/i18next/tree/cd5777939e45b9d29e31db5d4489eb5c1090e8d6
+
+Recall Loom (Frappucc1no/recall-loom) — Apache-2.0
+https://github.com/Frappucc1no/recall-loom/tree/a103b6d2083ca472fdd369427059081ec5e3df82
+
+Mem0 (mem0ai/mem0) — Apache-2.0
+https://github.com/mem0ai/mem0/tree/01e71093f862b7a76d83384433f7be3a955da06e
+
+Dataviz (vega/vega-lite) — BSD-3-Clause
+https://github.com/vega/vega-lite/tree/3b5f5d4c3f084420d8abbbfc7a8dd5bdbf7b1adc
+
+The Carpentries, Instructor Training (CC BY 4.0). New lesson and assessment exercises by VEA.
+https://creativecommons.org/licenses/by/4.0/
