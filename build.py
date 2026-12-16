@@ -1,0 +1,68 @@
+"""Build the committed catalog and deterministic, single-entry-point skill archive."""
+import hashlib
+import io
+import json
+import sys
+from pathlib import Path
+from zipfile import ZipFile, ZipInfo
+import vea
+
+MODEL = "ollama-cloud/deepseek-v4.1-flash:1214"
+PROFILE = "model-guidance-ollama-cloud-deepseek-v4.1-flash-1214.md"
+
+
+def build(root):
+    assets = {}
+    catalog = {}
+    def entry(path):
+        data = path.read_bytes()
+        digest = hashlib.sha256(data).hexdigest()
+        assets["vea/assets/blobs/" + digest] = data
+        return {"sha256": digest, "path": path.relative_to(root).as_posix()}
+
+    for name in vea.RULES:
+        folder = root / "skills" / name
+        refs = {p.name: entry(p) for p in sorted((folder/"references").glob("*.md"))}
+        row = entry(folder / "SKILL.md")
+        lines = (folder / "SKILL.md").read_text(encoding="utf8").splitlines()
+        row["description"] = next(line[13:] for line in lines if line.startswith("description: "))
+        row["references"] = refs
+        if "fallback-guidance.md" in refs:
+            row["fallback"] = ["fallback-guidance.md"]
+        if name == "concise-output":
+            if PROFILE not in refs:
+                raise ValueError("Missing profile")
+            row["profiles"] = {MODEL:[PROFILE]}
+        catalog[name] = row
+        for file in ("LICENSE", "NOTICE"):
+            if (folder/file).is_file():
+                assets[f"vea/legal/{name}/{file}"] = (folder/file).read_bytes()
+    local = json.dumps(catalog, indent=2, sort_keys=True) + "\n"
+    portable = json.loads(local)
+    for row in portable.values():
+        for ref in [row, *row["references"].values()]:
+            ref["path"] = "blobs/" + ref["sha256"]
+    assets["vea/assets/catalog.json"] = json.dumps(portable, sort_keys=True).encode()
+    assets["vea/scripts/vea_cli.py"] = (root/"vea.py").read_bytes()
+    assets["vea/SKILL.md"] = (root/"agents/vea/SKILL.md").read_bytes()
+    for file in ("LICENSE", "NOTICE", "LICENSE-APACHE-2.0"):
+        assets["vea/"+file] = (root/file).read_bytes()
+    buffer = io.BytesIO()
+    with ZipFile(buffer, "w") as out:
+        for name, data in sorted(assets.items()):
+            info = ZipInfo(name, date_time=(2026, 1, 1, 0, 0, 0))
+            info.create_system = 3
+            info.external_attr = 0o100644 << 16
+            out.writestr(info, data)
+    return {"catalog.json":local.encode(), "vea.skill":buffer.getvalue()}
+
+
+if __name__ == "__main__":
+    for name, data in build(vea.ROOT).items():
+        out = vea.ROOT / name
+        if "--check" in sys.argv:
+            if out.read_bytes() != data:
+                raise SystemExit("Rebuild " + name)
+        else:
+            out.write_bytes(data)
+        print(hashlib.sha256(data).hexdigest(), name)

@@ -1,0 +1,44 @@
+# How to read VEA results
+
+[Home](../README.md) · [Experiments and evidence](https://github.com/official-manef/vea-lab)
+
+## Five approaches on the same tasks
+
+[Interactive comparison](https://vea.manef.dev/) · [Frozen experiment and sanitized outputs](https://github.com/official-manef/vea-lab/tree/main/evals/comparative/results)
+
+DeepSeek 1214 answered ten synthetic tasks in five conditions. Each had one response per task. The menu and old router conditions included one extra model call to select workflows or infer evidence. Total usage includes those calls.
+
+| Condition | Passed | Exact skill set | Mean runtime tokens per task |
+|---|---:|---:|---:|
+| No skill | 8/10 | — | 5,824 |
+| Description proxy | 9/10 | 9/10 | 13,998 |
+| All eight | 9/10 | — | 11,746 |
+| Old router | 8/10 | 8/10 | 12,918 |
+| [Phrase prototype](https://github.com/rahmanef63/vea/tree/28f5ac0a02bbb3e09e5b57c8e4d933ee61da45c9) | 7/10 | 4/10 | 7,413 |
+
+The phrase matcher missed the Memory case even with permission. It stays opt-in as a hint. Automatic loading from a task was removed before release. The description proxy achieved 9/10 with a higher total token cost than loading every skill. Prefer existing host discovery or an explicit ID when known. No second selection call is required by the CLI.
+
+The final list matches the eight frozen descriptions. Replaying the recorded proxy selections returned the same skill text hashes. This is an offline compatibility check. Neither native client discovery nor the final release was directly measured by that proxy. The experiment does not demonstrate cross-model parity, general quality gains or guaranteed savings.
+
+## CLI overhead
+
+Run `python3 vea.py route "Review my PR"`. On Linux this produces 51 bytes of UTF-8 JSON including the newline, with no questions. The old v1 interview needed eight explicit answers. Replaying that loop over nine CLI calls printed 118,058 bytes of JSON. The v1 shortcut using AI evidence and `--stop` printed 10,542 bytes. These are stdout sizes for this case, not billed tokens or task accuracy. Hosts may filter command output.
+
+## Why the old router is optional in Lab
+
+On 180 synthetic holdout cases for three workflows, direct yes/no selection with the same privacy veto got 114 complete sets right. Default v1 scoring got 115. On 174 cases both returned the same set. These tests start with structured answers. They cannot evaluate how real prompts are interpreted.
+
+## What the model tests cover
+
+The original five-task comparison supplied the intended skill directly. DeepSeek 1214 passed 3/5 unaided and 4/5 with skill text. Neon passed 4/5 and 5/5 respectively. The gap did not close. In a separate DeepSeek follow-up a candidate checklist passed 4/4 on two new cases repeated twice. The approved version subsequently clarified authorization before access and backup. The prior 4/4 score does not measure that revision.
+
+The legacy Memory experiment tested 12 synthetic cases three times each. Its results describe that specific protocol, not general memory quality. Live runs and retrospective rescoring must be reported separately.
+
+## Reproduce local checks
+
+```sh
+python3 build.py --check
+python3 -m unittest discover -s tests
+```
+
+The product suite checks deterministic behavior, not model intelligence. Lab holds the benchmark code and the separate model comparison. No automatic model calls run on install or during weekly source monitoring.

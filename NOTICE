@@ -67,7 +67,7 @@ No endorsement by any upstream author or project is implied.
 3. Adapted Upstream Skills (Experimental, 2026-12-16):
    These five repositories were audited at pinned commits and adapted into
    original VEA prose only (zero upstream code/scripts/assets copied, zero
-   endorsement implied). Detailed audit: docs/upstream-five-audit.md.
+   endorsement implied). Audit and pins: docs/resources.md.
    - obra/superpowers @ 522986dabe61efd8bee711a6ffe30df679cf6195 — MIT
      (Copyright (c) 2025 Jesse Vincent); audited skills/systematic-debugging/SKILL.md;
      adapted as skill `debugging`.
@@ -94,5 +94,5 @@ No endorsement by any upstream author or project is implied.
 
 4. Excluded / Blocked Sources:
    Sources classified as `blocked_unclear_rights` or `blocked_restrictive` in
-   `registry/sources.json` and `research/rights/reuse-matrix.json` are strictly excluded
+   `registry/sources.json` and the VEA Lab rights matrix are strictly excluded
    from copying or adaptation and are retained solely as link-only audit records.

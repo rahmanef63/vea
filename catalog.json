@@ -1,0 +1,108 @@
+{
+  "clear-writing": {
+    "description": "Use when drafting, editing, or restructuring technical documents, guides, specifications, announcements, or concise copy so readers grasp one defensible core promise, concrete evidence, and one clear next action without hype or fabricated claims. Skip when the task is pure code execution, numerical calculation, or requires no prose drafting or revision.",
+    "path": "skills/clear-writing/SKILL.md",
+    "references": {},
+    "sha256": "d79813c477c1d95a5416a481f430816702177d192af8efb9661cac0b8306e8b2"
+  },
+  "code-review": {
+    "description": "Use when performing read-only, defect-first reviews of source code, git diffs, pull requests, security boundaries, error handling, or test coverage to report changed location, concrete trigger, impact, minimum fix, and required regression test. Skip when no code, diff, or implementation artifact is being inspected.",
+    "path": "skills/code-review/SKILL.md",
+    "references": {},
+    "sha256": "2f95ebb5f68c81d17d8087b52102af9c6a2b4409299c8a90ae320832f7c7abf9"
+  },
+  "codebase-map": {
+    "description": "Use when a task needs a navigable structural map of a codebase, architecture, cross-file relationships, call/import paths, or project-document links before answering or planning. Produces original evidence-tagged nodes, edges, hotspots, and source anchors without installing tools or building a graph for simple lookups. Skip when a single targeted file search answers the question.",
+    "fallback": [
+      "fallback-guidance.md"
+    ],
+    "path": "skills/codebase-map/SKILL.md",
+    "references": {
+      "fallback-guidance.md": {
+        "path": "skills/codebase-map/references/fallback-guidance.md",
+        "sha256": "ba1900ed7edb3cc04bdf8bae674bc21b11d2fd2be0f609faf5d7abd24181c60d"
+      }
+    },
+    "sha256": "3069c2def2beb132d7b9c3452f22d0e4b129a0da496922a05e5ac55214aa135b"
+  },
+  "concise-output": {
+    "description": "Use when the user asks for brief, terse, token-saving, answer-first output while preserving every technical fact, command, path, number, error, and negation verbatim. Compresses ceremony and filler, never payload or safety warnings, and skips persona role-play. Skip when full prose is required for safety confirmation, teaching, or user comprehension.",
+    "fallback": [
+      "fallback-guidance.md"
+    ],
+    "path": "skills/concise-output/SKILL.md",
+    "profiles": {
+      "ollama-cloud/deepseek-v4.1-flash:1214": [
+        "model-guidance-ollama-cloud-deepseek-v4.1-flash-1214.md"
+      ]
+    },
+    "references": {
+      "fallback-guidance.md": {
+        "path": "skills/concise-output/references/fallback-guidance.md",
+        "sha256": "77bfbc8bfe3391fb2c04ba77bb9cc6d6dc14788552fde351c2a5dcf33a0796c4"
+      },
+      "model-guidance-ollama-cloud-deepseek-v4.1-flash-1214.md": {
+        "path": "skills/concise-output/references/model-guidance-ollama-cloud-deepseek-v4.1-flash-1214.md",
+        "sha256": "ec092d33b717a9dbe365b68e7d9c1517e11de14c3a61d93be0da8bd37fb4b1b9"
+      }
+    },
+    "sha256": "6b8cb303df1e7938c50dcbf27abc01b5263600e41ea8c65516257b0a05c9dd38"
+  },
+  "debugging": {
+    "description": "Use when diagnosing a bug, failing test, crash, unexpected behavior, build failure, integration mismatch, or performance regression before proposing a fix. Enforces reproduce-first root-cause investigation, single-hypothesis experiments, a failing regression test, and minimal root-cause fixes. Skip when no concrete failure is being diagnosed or the task is pure feature implementation with no observed defect.",
+    "fallback": [
+      "fallback-guidance.md"
+    ],
+    "path": "skills/debugging/SKILL.md",
+    "references": {
+      "fallback-guidance.md": {
+        "path": "skills/debugging/references/fallback-guidance.md",
+        "sha256": "4ae2d2f01c2c21a651716e4dff974223d8162a5b842555023e5006577ae74d02"
+      }
+    },
+    "sha256": "2714160c1c56a4ca0b3714c5a6efb1800fbd3490305d5886e6a68c8a4c6c0441"
+  },
+  "memory": {
+    "description": "Use when a task needs user, project, or prior-session context from persistent memory \u2014 recalling preferences, facts, contacts, schedules, or prior decisions, recording user corrections, deduplicating writes, or scoped forgetting. Enforces capability and no-save gates, strict user/project isolation, untrusted-data handling, bi-temporal authority precedence, and budgeted targeted recall. Skip entirely for purely general knowledge questions or whenever no user, project, or prior-session context is relevant, so zero private memory is read.",
+    "path": "skills/memory/SKILL.md",
+    "references": {
+      "conflict-and-forgetting.md": {
+        "path": "skills/memory/references/conflict-and-forgetting.md",
+        "sha256": "cb2e9fd294b3a28f5198b288aeeaa315787a34ad2435d782b2fd3540cb94b131"
+      },
+      "privacy-and-isolation.md": {
+        "path": "skills/memory/references/privacy-and-isolation.md",
+        "sha256": "51f2757b7298fd35f94fbf2107c968ca1c19b93fad92d87113185f151e7b923b"
+      }
+    },
+    "sha256": "6064bf258f57a7914af73bc88f08dcc31d2f548bc8b89303e054d93c80d4aafd"
+  },
+  "requirements": {
+    "description": "Use when turning an existing conversation, idea, or codebase understanding into a written specification with problem statement, user stories, implementation decisions, test seams, and out-of-scope boundaries. Synthesizes what is already known without inventing facts or publishing side effects. Skip when the task is direct code editing, bug diagnosis, or a request for no written requirements artifact.",
+    "fallback": [
+      "fallback-guidance.md"
+    ],
+    "path": "skills/requirements/SKILL.md",
+    "references": {
+      "fallback-guidance.md": {
+        "path": "skills/requirements/references/fallback-guidance.md",
+        "sha256": "ce615d164458989c8e00bccb4b1b767d1ef70a860396c208c319eca0d8b46258"
+      }
+    },
+    "sha256": "177dc06c090dd115cfb0f9d8dbf263297c86e80f4708acfa69df526518ef5656"
+  },
+  "ui-audit": {
+    "description": "Use when auditing a web interface's implementation quality across accessibility, performance, theming, responsive design, and implementation integrity, producing a scored read-only report with severity-ranked evidence and no code fixes. Skip for native-only apps without web artifacts, pure visual taste critique, or when no implementation or verifiable artifact is available.",
+    "fallback": [
+      "fallback-guidance.md"
+    ],
+    "path": "skills/ui-audit/SKILL.md",
+    "references": {
+      "fallback-guidance.md": {
+        "path": "skills/ui-audit/references/fallback-guidance.md",
+        "sha256": "5ee54dd7c2e369d40340ab92170e394bc3d74d4f9c155f40769a601fa67babcb"
+      }
+    },
+    "sha256": "035a4689df3cb2559be9298fa7353f43b786a578b7fcc86e9198d8e08b9dbfce"
+  }
+}

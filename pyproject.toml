@@ -1,19 +1,24 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "vea"
-version = "0.1.0-experimental.3"
-license = {text = "MIT"}
-description = "VEA (Verify. Evolve. Adapt.) — evidence-driven portable AI skills pipeline"
-readme = "README.md"
+version = "2.0.0"
 requires-python = ">=3.10"
+description = "Local, portable workflows for AI agents"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE", "LICENSE-APACHE-2.0"]
 dependencies = []
 
 [project.scripts]
-vea = "tools.cli:main"
+vea = "vea_runtime.vea:cli"
 
-[tool.setuptools.packages.find]
-where = ["."]
-include = ["tools*"]
+[tool.setuptools]
+packages = ["vea_runtime"]
+package-dir = {vea_runtime = "."}
+include-package-data = false
+
+[tool.setuptools.package-data]
+vea_runtime = ["catalog.json", "skills/*/SKILL.md", "skills/*/NOTICE", "skills/*/LICENSE", "skills/*/references/*.md"]
