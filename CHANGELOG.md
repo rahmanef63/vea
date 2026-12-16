@@ -1,3 +1,7 @@
+# VEA 3.0.0 · 2026-12-16
+
+32 workflows, shared graph, deterministic recipes, local checkpoints and read-only MCP. The eight earlier IDs and explicit CLI remain supported. See [usage](docs/planning.md).
+
 # 2.0.0 · 2026-12-16
 
 - Use eight native skills independently or use the compact offline CLI.
