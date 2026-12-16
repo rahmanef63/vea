@@ -1,17 +1,26 @@
-# VEA 3.2
+# VEA
 
-Turn a website, launch video or writing brief into a repeatable plan, then load just the instructions your agent needs at each step.
+VEA picks the skills an AI agent needs for a task and puts them in order.
 
-**[Download vea.skill](https://github.com/rahmanef63/vea/raw/refs/heads/main/vea.skill)** · [Explore plans](https://vea.manef.dev/#planner) · [CLI & MCP](docs/planning.md) · [Compact mode](docs/compact.md) · [Sources](docs/resources.md)
+**[Download vea.skill](https://github.com/rahmanef63/vea/raw/refs/heads/main/vea.skill)** · [Try the planner](https://vea.manef.dev/#planner) · [Connect MCP](https://vea.manef.dev/#setup)
 
-## Quick start
+## Try it
 
-With Git and Python 3.10+ run this once.
+With Git and Python 3.10+ on macOS, Linux or WSL, run this once.
 
 ~~~sh
-git clone --depth 1 https://github.com/rahmanef63/vea.git && python3 vea/vea.py plan --recipe video --renderer code
+git clone --depth 1 https://github.com/rahmanef63/vea.git && python3 vea/vea.py start website
 ~~~
 
-See [13 worked examples](docs/examples.md) or run `python3 vea/vea.py examples analytics`. For a single task try `python3 vea/vea.py code review`. For a site try `python3 vea/vea.py plan --recipe website`. VEA works offline. Your agent executes and checks the work. Memory requires explicit local permission.
+You’ll see the steps, an estimated token count and the command to load the first guide.
 
-[Install one skill](docs/guide.md) · [What we tested](docs/benchmark.md) · [VEA Lab](https://github.com/official-manef/vea-lab) · [MIT](LICENSE) · [Attribution](NOTICE)
+| Question | Answer |
+|---|---|
+| What is it? | A planner and 48 guides for tasks such as building a site, editing video or analyzing data. |
+| Who uses it? | People and AI agents that work across several disciplines. |
+| When should I use it? | When a task needs multiple steps. For one job, load one skill directly. |
+| Where does it run? | Offline in the CLI or skill bundle. Public guides are also available through MCP. |
+| Why use it? | Keep unrelated instructions out of context and check each deliverable before moving on. |
+| How does it work? | VEA fits skills to your budget and orders dependencies. Your agent does the work. Memory needs explicit local permission. |
+
+[CLI and Windows](docs/guide.md) · [Examples](docs/examples.md) · [How planning works](docs/logic.md) · [Tests](docs/benchmark.md) · [Sources](docs/resources.md) · [License](LICENSE)

@@ -43,9 +43,11 @@ The diagram shows two possible paths. The CLI emits exact dependencies. Use sepa
 
 ## How a plan wins
 
+See [the scoring and batching formulas](logic.md). Use `--profile core` to skip optional additions. Use `full` to remove the default pair charge.
+
 For each recipe enumerate optional subsets and rendering alternatives. Expand requires up to five levels. Reject missing prerequisites, cycles, exclusions, conflicts, denied Memory and over-budget plans. Precedes and validates order selected work. Replaces marks alternative renderers. Shares describes useful handoffs. Repairs identifies direct repair targets. Enhances gives one point per active link.
 
-The integer utility is the sum of optional priorities and active enhancement points minus stage count, a six-point external generation penalty and the sum of each skill's estimated cost rounded up in 200-token units. Resolve ties by lower cost, fewer skills and lexicographically sorted IDs. Ready steps are sorted into groups of at most four. See [weights](../vea_engine.py) and [relations](../graph.json). Search is exhaustive over these candidates only. The weights are policy choices. Quality remains unknown until measured. Scores do not predict task success.
+The integer utility is the sum of optional priorities and active enhancement points minus the balanced pair charge, stage count, a six-point external generation penalty and the sum of each skill's estimated cost rounded up in 200-token units. Resolve ties by lower cost, fewer skills and lexicographically sorted IDs. Ready steps are sorted into groups of at most four. See [weights](../vea_engine.py) and [relations](../graph.json). Search is exhaustive over these candidates only. The weights are policy choices. Quality remains unknown until measured. Scores do not predict task success.
 
 Estimate each guide at 218 per 1,000 UTF-8 bytes and each reference at one per three bytes, rounded up per file. This fits a frozen o200k sample. Check the host tokenizer when limits are strict. The cap is the lesser of the requested budget and 20% of the provided context size (default 128000). Costs include applicable automatic references. They exclude agent messages, output and manually added references. Model keys select local guidance only. Unknown profiles use available fallback instructions. Expect the same plan for identical structured inputs, catalog and runtime. Generative outputs can vary.
 

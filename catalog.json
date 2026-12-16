@@ -139,7 +139,18 @@
     "cost": 359,
     "description": "Implement a responsive website from approved content and component states.",
     "path": "skills/vea-code-frontend/SKILL.md",
-    "references": {},
+    "profiles": {
+      "ollama-cloud/deepseek-v4.1-flash:1214": [
+        "raw-file.md"
+      ]
+    },
+    "references": {
+      "raw-file.md": {
+        "cost": 64,
+        "path": "skills/vea-code-frontend/references/raw-file.md",
+        "sha256": "4088b2d3a77b839d42400d85a72a5a6076ba8b70054b156696c364acaa1a3276"
+      }
+    },
     "sha256": "88715eeb8154988c6951a0f00545f4c5bbd4aeb5c483b9f4e5f8fa939dd1c739"
   },
   "vea-code-performance": {

@@ -1,6 +1,7 @@
 """Read-only VEA MCP adapter. No memory, files, user tasks or mutable state."""
 import json
 import sys
+import re
 if __package__:
     from . import vea_engine as engine
 else:
@@ -22,6 +23,7 @@ TOOLS={
     'vea_plan':('Compose a deterministic public workflow. Use short public IDs only.',
                 dict(recipe=dict(type='string',enum=list(engine.RECIPES)),skills=IDS,exclude=IDS,
                      renderer=dict(type='string',enum=['auto','code','generate']),
+                     profile=dict(type='string',enum=['core','balanced','full']),
                      budget=dict(type='integer',minimum=0),context=dict(type='integer',minimum=1)),[]),
     'vea_load':('Read one public workflow. Never executes it.',dict(skill=STRING),['skill'])
 }
@@ -30,10 +32,11 @@ TOOLS={
 COMPACT={
     'search':('Find public skill IDs, outputs and recipes. Search also accepts aliases.',
               dict(query=STRING,pack=STRING,offset=dict(type='integer',minimum=0)),[]),
-    'execute':('Plan public IDs or a recipe and retrieve one stage (1-based, default 1). '
-               'Use stage 0 for the schedule alone. No code, side effects or Memory.',
+    'execute':('Plan public IDs or a recipe and read stage 1 by default. Optional window batches ordered stages within a guide token estimate. known accepts SHA-256 hashes of available bodies. '
+               'Use checks_only for one acceptance review or stage 0 for the schedule alone. No code, side effects or Memory.',
                dict(TOOLS['vea_plan'][1],stage=dict(type='integer',minimum=0),
-                    plan_id=STRING,example=dict(type='boolean')),[])
+                    plan_id=STRING,checks_only=dict(type='boolean'),window=dict(type='integer',minimum=1),
+                    known=dict(type='array',maxItems=48,items=dict(type='string',pattern='^[a-f0-9]{64}$')),example=dict(type='boolean')),[])
 }
 
 
@@ -51,6 +54,9 @@ def compact_call(name,args,graph,loader):
     opts=args.copy()
     stage=opts.pop('stage',1)
     prior=opts.pop('plan_id',None)
+    checks_only=opts.pop('checks_only',False)
+    known=opts.pop('known',[])
+    window=opts.pop('window',None)
     if opts.pop('example',False):
         case=CASES.get(opts.get('recipe'))
         if case is None:
@@ -62,19 +68,7 @@ def compact_call(name,args,graph,loader):
                 raise ValueError('Renderer conflicts with the example')
             opts['renderer']=preset['renderer']
     plan=engine.plan(graph,**opts)
-    if prior is not None and prior!=plan['plan_id']:
-        raise ValueError('Plan changed. Start over with the new schedule.')
-    stages=plan['stages']
-    if stage>len(stages):
-        raise ValueError('Stage outside plan')
-    result=dict(plan_id=plan['plan_id'],estimated_tokens=plan['estimated_tokens'],stage=stage)
-    if not prior or not stage:
-        result['stages']=stages
-    if stage:
-        current=stages[stage-1]
-        result['instructions']={k:loader(k) for k in current}
-        result['next_stage']=stage+1 if stage<len(stages) else None
-    return result
+    return engine.deliver(graph,plan,stage,loader,window,known,prior,checks_only)
 
 
 def definitions(compact=False):
@@ -92,12 +86,13 @@ def ptc_definitions():
 def valid(value,schema):
     kind=schema['type']
     if kind=='string':
-        return isinstance(value,str) and len(value)<=128 and value in schema.get('enum',[value])
+        return isinstance(value,str) and len(value)<=128 and value in schema.get('enum',[value]) and (
+            'pattern' not in schema or re.fullmatch(schema['pattern'],value) is not None)
     if kind=='boolean':
         return type(value)==bool
     if kind=='integer':
         return type(value)==int and value>=schema['minimum']
-    return isinstance(value,list) and len(value)<=32 and all(valid(i,STRING) for i in value)
+    return isinstance(value,list) and len(value)<=schema['maxItems'] and all(valid(i,schema['items']) for i in value)
 
 
 def call(name,args,graph,loader,compact=False):
