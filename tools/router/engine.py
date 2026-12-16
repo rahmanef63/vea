@@ -114,6 +114,7 @@ def _score_skill(
     veto_reason: str | None,
     select_threshold: float,
     human_private_confirmed: bool,
+    privacy_clearance_required: bool,
 ) -> dict[str, Any]:
     """Compute independent Bayesian log-odds score for one skill."""
     prior = float(skill["prior"])
@@ -184,9 +185,16 @@ def _score_skill(
         and not human_positive_evidence
         and not human_private_confirmed
     )
+    needs_privacy_clearance = bool(
+        requires_private
+        and not vetoed
+        and posterior >= select_threshold
+        and privacy_clearance_required
+    )
     selected = bool(
         not vetoed
         and not needs_human_confirmation
+        and not needs_privacy_clearance
         and posterior >= select_threshold
     )
 
@@ -196,6 +204,11 @@ def _score_skill(
         reasons.append(
             f"score {posterior:.4f} >= threshold {select_threshold:.2f}, "
             "but positive evidence is AI-supplied only; awaiting explicit human confirmation"
+        )
+    elif needs_privacy_clearance:
+        reasons.append(
+            f"withheld: score {posterior:.4f} >= threshold {select_threshold:.2f}, "
+            "but explicit human privacy clearance (privacy_veto=no or confirm_private_intent=yes) is required"
         )
     elif selected:
         reasons.append(f"selected: independent score {posterior:.4f} >= threshold {select_threshold:.2f}")
@@ -219,6 +232,7 @@ def _score_skill(
         "vetoed": vetoed,
         "veto_reason": veto_reason if vetoed else None,
         "needs_human_confirmation": needs_human_confirmation,
+        "needs_privacy_clearance": needs_privacy_clearance,
         "evidence_terms": terms,
         "reasons": reasons,
     }
@@ -335,6 +349,9 @@ def route_skills(
     vetoes_triggered: list[dict[str, Any]] = []
     hard_privacy_veto = False
     veto_reason: str | None = None
+    veto_question_configured = False
+    human_veto_cleared = False
+    ai_only_veto_answer = False
     human_private_confirmed = False
     veto_question: dict[str, Any] | None = None
     confirm_question: dict[str, Any] | None = None
@@ -343,19 +360,28 @@ def route_skills(
         kind = q.get("kind", "evidence")
         qid = q["id"]
         if kind == "veto":
+            veto_question_configured = True
             veto_question = q
-            if qid in merged and merged[qid]["value"] in set(q.get("veto_values", ["yes"])):
-                hard_privacy_veto = True
-                veto_reason = f"{qid}={merged[qid]['value']}"
-                vetoes_triggered.append(
-                    {
-                        "question_id": qid,
-                        "value": merged[qid]["value"],
-                        "source": merged[qid]["source"],
-                        "scope": "requires_private_memory",
-                        "reason": "Explicit no-memory/privacy veto overrides all skill scores.",
-                    }
-                )
+            if qid in merged:
+                val = merged[qid]["value"]
+                src = merged[qid]["source"]
+                if val in set(q.get("veto_values", ["yes"])):
+                    hard_privacy_veto = True
+                    veto_reason = f"{qid}={val}"
+                    vetoes_triggered.append(
+                        {
+                            "question_id": qid,
+                            "value": val,
+                            "source": src,
+                            "scope": "requires_private_memory",
+                            "reason": "Explicit no-memory/privacy veto overrides all skill scores.",
+                        }
+                    )
+                elif val not in ("unknown", "skip"):
+                    if src == "human":
+                        human_veto_cleared = True
+                    else:
+                        ai_only_veto_answer = True
         elif kind == "confirmation":
             confirm_question = q
             if qid in merged:
@@ -375,6 +401,9 @@ def route_skills(
                         }
                     )
 
+    human_privacy_cleared = (not hard_privacy_veto) and (human_veto_cleared or human_private_confirmed)
+    privacy_clearance_required = veto_question_configured and not human_privacy_cleared
+
     # Score every skill independently (no cross-skill normalization).
     scored: list[dict[str, Any]] = [
         _score_skill(
@@ -384,6 +413,7 @@ def route_skills(
             veto_reason=veto_reason,
             select_threshold=select_threshold,
             human_private_confirmed=human_private_confirmed,
+            privacy_clearance_required=privacy_clearance_required,
         )
         for skill in catalog["skills"]
     ]
@@ -401,9 +431,15 @@ def route_skills(
     elif remaining_budget <= 0:
         stop_reason = "question_budget_exhausted"
     else:
-        # Priority 1: If any private-memory skill crossed threshold via AI-only evidence, ask human confirmation.
+        # Priority 1: Ask human confirmation if a private candidate relies on AI-only evidence
+        # or if privacy_veto was answered only via --ai-evidence without human clearance.
         any_needs_confirm = any(s["needs_human_confirmation"] for s in scored)
-        if any_needs_confirm and confirm_question is not None and confirm_question["id"] not in merged:
+        any_needs_clearance = any(s["needs_privacy_clearance"] for s in scored)
+        if (
+            confirm_question is not None
+            and confirm_question["id"] not in merged
+            and (any_needs_confirm or (ai_only_veto_answer and any_needs_clearance))
+        ):
             next_question = _format_question(
                 confirm_question,
                 mode=mode,
@@ -411,22 +447,20 @@ def route_skills(
                 confirmation_required=True,
             )
 
-        # Priority 2: If a private-memory skill is selected/candidate and privacy veto has not been checked yet,
-        # ask the simple privacy veto question before finalizing selection.
-        if next_question is None and veto_question is not None and veto_question["id"] not in merged:
-            has_private_candidate = any(
-                s["requires_private_memory"]
-                and not s["vetoed"]
-                and s["score"] >= select_threshold
-                for s in scored
+        # Priority 2: If a private-memory skill needs explicit human privacy clearance
+        # and privacy_veto has not been asked yet, ask it before finalizing selection.
+        if (
+            next_question is None
+            and veto_question is not None
+            and veto_question["id"] not in merged
+            and any_needs_clearance
+        ):
+            next_question = _format_question(
+                veto_question,
+                mode=mode,
+                eer_bits=0.0,
+                confirmation_required=False,
             )
-            if has_private_candidate:
-                next_question = _format_question(
-                    veto_question,
-                    mode=mode,
-                    eer_bits=0.0,
-                    confirmation_required=False,
-                )
 
         # Priority 3: Adaptive Expected Entropy Reduction (simple-tier first, then detailed-tier).
         if next_question is None:

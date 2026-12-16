@@ -382,6 +382,114 @@ class TestBayesianOddsAndAdaptiveQuestions(unittest.TestCase):
         self.assertEqual(res_denied["selected_ids"], [])
         self.assertTrue(res_denied["scores"][0]["vetoed"])
 
+    def test_private_candidate_withheld_without_explicit_human_privacy_clearance(self) -> None:
+        catalog = load_router_catalog(REPO_ROOT)
+
+        # 1. --stop without resolving privacy_veto must withhold memory
+        res_stop = route_skills(
+            catalog,
+            human_answers={"needs_prior_context": {"value": "yes", "source": "human"}},
+            stop=True,
+        )
+        self.assertEqual(res_stop["status"], "none")
+        self.assertEqual(res_stop["selected_ids"], [])
+        self.assertTrue(res_stop["scores"][0]["needs_privacy_clearance"])
+        self.assertFalse(res_stop["scores"][0]["selected"])
+
+        # 2. privacy_veto=skip must withhold memory
+        res_skip = route_skills(
+            catalog,
+            human_answers={
+                "needs_prior_context": {"value": "yes", "source": "human"},
+                "privacy_veto": {"value": "skip", "source": "human"},
+            },
+        )
+        self.assertEqual(res_skip["status"], "none")
+        self.assertEqual(res_skip["selected_ids"], [])
+        self.assertTrue(res_skip["scores"][0]["needs_privacy_clearance"])
+
+        # 3. privacy_veto=unknown (abstain) must withhold memory
+        res_unknown = route_skills(
+            catalog,
+            human_answers={
+                "needs_prior_context": {"value": "yes", "source": "human"},
+                "privacy_veto": {"value": "unknown", "source": "human"},
+            },
+        )
+        self.assertEqual(res_unknown["status"], "none")
+        self.assertEqual(res_unknown["selected_ids"], [])
+        self.assertTrue(res_unknown["scores"][0]["needs_privacy_clearance"])
+
+        # 4. Budget exhaustion before privacy_veto is answered must withhold memory
+        res_budget = route_skills(
+            catalog,
+            human_answers={"needs_prior_context": {"value": "yes", "source": "human"}},
+            max_questions=1,
+        )
+        self.assertEqual(res_budget["status"], "none")
+        self.assertEqual(res_budget["selected_ids"], [])
+        self.assertEqual(res_budget["stop_reason"], "question_budget_exhausted")
+        self.assertTrue(res_budget["scores"][0]["needs_privacy_clearance"])
+
+        # 5. --ai-evidence privacy_veto=no NEVER counts as human clearance
+        res_ai_veto = route_skills(
+            catalog,
+            human_answers={"needs_prior_context": {"value": "yes", "source": "human"}},
+            ai_evidence={"privacy_veto": {"value": "no", "source": "ai"}},
+        )
+        self.assertEqual(res_ai_veto["status"], "ask")
+        self.assertEqual(res_ai_veto["next_question"]["id"], "confirm_private_intent")
+        self.assertEqual(res_ai_veto["selected_ids"], [])
+
+        res_ai_veto_stop = route_skills(
+            catalog,
+            human_answers={"needs_prior_context": {"value": "yes", "source": "human"}},
+            ai_evidence={"privacy_veto": {"value": "no", "source": "ai"}},
+            stop=True,
+        )
+        self.assertEqual(res_ai_veto_stop["status"], "none")
+        self.assertEqual(res_ai_veto_stop["selected_ids"], [])
+
+        # 6. Hard veto ALWAYS wins even if confirm_private_intent=yes was also given
+        res_hard_override = route_skills(
+            catalog,
+            human_answers={
+                "needs_prior_context": {"value": "yes", "source": "human"},
+                "privacy_veto": {"value": "yes", "source": "human"},
+                "confirm_private_intent": {"value": "yes", "source": "human"},
+            },
+        )
+        self.assertEqual(res_hard_override["status"], "none")
+        self.assertEqual(res_hard_override["selected_ids"], [])
+        self.assertTrue(res_hard_override["scores"][0]["vetoed"])
+
+        # 7. Non-private skills remain eligible when private skill is withheld
+        with tempfile.TemporaryDirectory() as td:
+            _, syn_cat = _make_synthetic_multi_skill_workspace(Path(td))
+            res_multi_skip = route_skills(
+                syn_cat,
+                human_answers={
+                    "needs_prior_context": {"value": "yes", "source": "human"},
+                    "needs_tests": {"value": "yes", "source": "human"},
+                    "needs_deploy": {"value": "no", "source": "human"},
+                    "privacy_veto": {"value": "skip", "source": "human"},
+                },
+                max_questions=6,
+            )
+            self.assertEqual(res_multi_skip["status"], "ready")
+            self.assertEqual(res_multi_skip["selected_ids"], ["testing"])
+
+            res_multi_stop = route_skills(
+                syn_cat,
+                human_answers={
+                    "needs_prior_context": {"value": "yes", "source": "human"},
+                    "needs_tests": {"value": "yes", "source": "human"},
+                },
+                stop=True,
+            )
+            self.assertEqual(res_multi_stop["status"], "ready")
+            self.assertEqual(res_multi_stop["selected_ids"], ["testing"])
+
     def test_human_answer_overrides_ai_evidence_without_double_counting(self) -> None:
         catalog = load_router_catalog(REPO_ROOT)
         res = route_skills(

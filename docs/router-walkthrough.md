@@ -102,17 +102,26 @@ Result:
   ```bash
   ./bin/vea route --json --mode detailed
   ```
-- **Immediate stop (`--stop`) or custom budget (`--max-questions N`):** Finalizes immediately without asking more questions:
+- **Immediate stop (`--stop`) or custom budget (`--max-questions N`):** Finalizes immediately without asking more questions. Private-memory skills are **withheld** if explicit human privacy clearance (`privacy_veto=no` or `confirm_private_intent=yes`) has not been granted:
   ```bash
+  # With explicit human privacy clearance -> ready ["memory"]:
   ./bin/vea route --json --answer needs_prior_context=yes --answer privacy_veto=no --stop
-  ./bin/vea route --json --max-questions 1 --answer needs_prior_context=unknown
+
+  # Without human privacy clearance (--stop, skip, unknown, or exhausted budget) -> memory withheld ("none"):
+  ./bin/vea route --json --answer needs_prior_context=yes --stop
+  ./bin/vea route --json --answer needs_prior_context=yes --answer privacy_veto=skip
+  ./bin/vea route --json --max-questions 1 --answer needs_prior_context=yes
   ```
 
 ---
 
-## 5. Hard Privacy / No-Memory Veto (Independent of Scores)
+## 5. Hard Privacy Veto & Explicit Human Privacy Clearance
 
-An explicit privacy veto blocks every skill with `requires_private_memory: true` **no matter how high its Bayesian score is**:
+When a catalog configures a `veto` question (`privacy_veto`), private-memory skills (`requires_private_memory: true`) require **explicit human clearance** (`--answer privacy_veto=no` or `--answer confirm_private_intent=yes`) and **zero hard vetoes**:
+
+- **Hard veto overrides any score:** Passing `privacy_veto=yes` (or `confirm_private_intent=no`) blocks `memory` regardless of how high its Bayesian score is (even if `confirm_private_intent=yes` was also passed).
+- **Unresolved / `unknown` / `skip` / `--stop` / budget exhausted:** Private-memory candidates are **withheld** (`selected: false`, excluded from `selected_ids`), while eligible non-private skills remain selectable.
+- **`--ai-evidence` is never human clearance:** Passing `--ai-evidence privacy_veto=no` never clears a private-memory skill on its own; VEA asks `confirm_private_intent` or withholds the private skill if stopped.
 
 ```bash
 ./bin/vea route --json \

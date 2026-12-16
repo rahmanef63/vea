@@ -1,8 +1,22 @@
 # VEA — Verify. Evolve. Adapt.
 
-**VEA** turns verified techniques from independent public sources into small, portable AI skills — and provides a **deterministic, zero-dependency Python 3 CLI** that helps both **humans** and **AI agents** decide whether to load **zero, one, or multiple skills** via adaptive questions, transparent Bayesian log-odds math, hard privacy vetoes, and a SHA-256 verified bounded local cache.
+**VEA** helps you and your AI assistant pick **only the skills a task actually needs** — zero, one, or several — before loading any skill file into context. It asks short, high-value questions, shows transparent Bayesian odds and reasons, enforces a hard privacy veto for private-memory skills, and loads only the selected local `SKILL.md` with SHA-256 verification.
 
-- **Active production skill:** `memory` (`skills/memory/`, `0.1.0-experimental.3`, unpublished; prior `.1` & `.2` preserved in `dist/` for rollback testing).
+**Example task:** *"Update my project deployment schedule and remember it for future sessions."*
+
+```bash
+# 1) Ask what question matters most next (reads metadata only — never loads SKILL.md)
+./bin/vea route --json
+
+# 2) Answer that the task needs prior/project context and private memory is allowed
+./bin/vea route --json --answer needs_prior_context=yes --answer privacy_veto=no
+# -> status: "ready", selected_ids: ["memory"], score: 0.71875
+
+# 3) Explicitly load ONLY the selected local SKILL.md (SHA-256 verified + bounded cache)
+./bin/vea load --skill memory
+```
+
+- **Available experimental skill:** `memory` (`skills/memory/`, `0.1.0-experimental.3`, unpublished; prior `.1` & `.2` preserved in `dist/` for rollback testing).
 - **Runtime:** Pure Python 3 standard library (`python3 >= 3.10`, zero `pip install`, Rp0 extra budget, zero paid APIs).
 - **Repository:** `https://github.com/rahmanef63/vea` (private).
 - **License & Source Attribution:** Original work is licensed under the standard **MIT License** ([LICENSE](LICENSE), [NOTICE](NOTICE), [LICENSE-NOTICE.md](LICENSE-NOTICE.md)). Commercial use, modification, distribution, sublicensing, and resale are permitted provided that the retained copyright notice — `Copyright (c) 2026 Rahmanef (VEA, https://github.com/rahmanef63/vea)` — and the standard MIT permission notice are kept in all copies or substantial portions of the Software. Upstream attributions and license terms are kept separately in [NOTICE](NOTICE) and bundled inside `skills/memory/` (`LICENSE` + `NOTICE`).
