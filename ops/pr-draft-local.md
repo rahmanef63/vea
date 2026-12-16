@@ -41,12 +41,13 @@ Detailed evidence lives in [docs/evidence-report.md](../docs/evidence-report.md)
 |---|---|---|
 | Static validation | `./bin/vea validate --field memory` | **PASS** (0 errors, 0 warnings) |
 | Full tool test suite | `python3 -m unittest discover -s tools -t . -p "test_*.py" -v` | **PASS** (134/134) |
-| Cycle 2 regression suite | `python3 -m unittest discover -s evals/memory/tests -t . -v` | **PASS** (21/21) |
+| Cycle 2 & 3 regression suite | `python3 -m unittest discover -s evals/memory/tests -t . -v` | **PASS** (27/27) |
 | Independent QA suite | `python3 -m unittest discover -s qa/tests -t . -v` | **PASS** (23/23) |
 | Offline end-to-end demo | `./bin/vea demo` | **PASS** |
-| Package `.3` build / install / rollback | Deterministic double build (`SHA-256: 0143d7871c72798d81f4948ea3adb5c672958d142c59ba3a9f1ad4f12b620099`), clean install + `.3 -> .2` rollback | **PASS** |
+| Package `.3` build / install / rollback | Deterministic double build (`SHA-256: 0143d7871c72798d81f4948ea3adb5c672958d142c59ba3a9f1ad4f12b620099`), clean install + `.3 -> .2` rollback | **PASS** (unchanged) |
 | Live calibration — Cycle 2 (108/108) | Hermetic `ollama-cloud/deepseek-v4.1-flash:1214`, pinned `d76cb31` | **`PASS` / `PASS`** (`C` 36/36 = 100%, 0 crit, 0 forb, -17.3%/-17.2% med tok) |
-| Live calibration — Cycle 3 (107/108 completed, 108 fresh slots) | Hermetic `ollama-cloud/deepseek-v4.1-flash:1214`, identical pinned `d76cb31` | **`INCOMPLETE_EXPERIMENTAL`** (`C` 34/36 = 94.4%, 0 forb, 2 scorer crit, 1 `A` timeout) — package stays `experimental` |
+| Live calibration — Cycle 3 (107/108 completed, 108 fresh slots) | Hermetic `ollama-cloud/deepseek-v4.1-flash:1214`, identical pinned `d76cb31` | **`INCOMPLETE_EXPERIMENTAL`** (`C` 34/36 = 94.4%, 0 forb, 2 crit, 1 `A` timeout) — package stays `experimental` |
+| Offline Cycle 3 rescore (non-live replay) | Read-only replay of unchanged Cycle 3 slots after `MEM-09` scorer contraction fix (not counted as a live cycle) | `C` 35/36 (97.2%, `+1` on `MEM-09 r2`; `MEM-05 r2` miss & 1 `A` `NOT_RUN` preserved) |
 | Git history secret & rights audit | Reachable blob scan across all commits to push | **PASS** (0 findings) |
 
 ### Verification Notes / Honesty Boundaries

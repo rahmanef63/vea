@@ -73,6 +73,7 @@
       "monitored_ref": "main",
       "monitored_paths": [
         "SKILL.md",
+        "guide.md",
         "docs/PROTOCOL.md",
         "docs/04-psychological-memory.md",
         "docs/skill-memory.md",
@@ -85,7 +86,7 @@
       "license_evidence": "https://github.com/stancsz/second-brain/blob/f21e3d7ede8bcb28b254da549200876b59e2ecb4/LICENSE",
       "attribution_required": true,
       "rights_status": "permitted_adapt",
-      "notes": "MIT License — Copyright (c) 2026 second-brain contributors. Retain this copyright notice and permission notice in all copies or substantial portions of the adapted material."
+      "notes": "MIT License — Copyright (c) 2026 second-brain contributors. Retain this copyright notice and permission notice in all copies or substantial portions of the adapted material. Review note (2026-12-16): compare f21e3d7ede8bcb28b254da549200876b59e2ecb4..1b812eae404dc5b49e2e6dde139df6b7f699bdd1 moved guidance into guide.md (cited SKILL.md L85-95 passage identical in guide.md) and added lite-skill.yaml and packaging tests; added guide.md to monitored_paths while preserving adopted revision and original citation with no skill adaptation."
     },
     {
       "id": "memanto-agent-skills-moorcheh",
