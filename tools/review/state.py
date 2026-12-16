@@ -3,14 +3,13 @@ from __future__ import annotations
 
 import contextlib
 import datetime as dt
-import fcntl
 import hashlib
 import json
 import os
 import re
 from pathlib import Path
 from typing import Any, Iterator
-from zoneinfo import ZoneInfo
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from tools.common.io_utils import (
     JAKARTA_TZ,
@@ -19,6 +18,8 @@ from tools.common.io_utils import (
     atomic_write_json,
     now_iso_utc,
     read_json,
+    release_nonblocking_lock,
+    try_acquire_nonblocking_lock,
 )
 
 from . import reports as report_utils
@@ -759,23 +760,23 @@ def _pid_is_alive(pid: Any) -> bool | None:
         return False
     except PermissionError:
         return True
-    except OSError:
+    except (OSError, ValueError):
         return False
     return True
 
 
 def _os_lock_is_held(lock_path: Path) -> bool | None:
-    """Probe advisory flock state without modifying lock file content."""
+    """Probe advisory lock state without modifying lock file content."""
     try:
         with lock_path.open("a+", encoding="utf-8") as fp:
             try:
-                fcntl.flock(fp.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
-            except BlockingIOError:
+                try_acquire_nonblocking_lock(fp.fileno())
+            except LockBusyError:
                 return True
             except OSError:
                 return None
             try:
-                fcntl.flock(fp.fileno(), fcntl.LOCK_UN)
+                release_nonblocking_lock(fp.fileno())
             except OSError:
                 pass
             return False
@@ -917,14 +918,18 @@ def recover_stale_lock(
     try:
         with lock_path.open("a+", encoding="utf-8") as fp:
             try:
-                fcntl.flock(fp.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
-            except BlockingIOError:
+                try_acquire_nonblocking_lock(fp.fileno())
+            except LockBusyError:
                 return {
                     "recovered": False,
                     "removed": False,
                     "reason": "active_lock",
                     "health": health,
                 }
+            try:
+                release_nonblocking_lock(fp.fileno())
+            except OSError:
+                pass
             try:
                 lock_path.unlink()
             except FileNotFoundError:
@@ -949,7 +954,14 @@ def _schedule_tz(timezone: str | dt.tzinfo) -> dt.tzinfo:
         return timezone
     if not isinstance(timezone, str) or not timezone.strip():
         raise ValueError(f"Invalid timezone: {timezone!r}")
-    return ZoneInfo(timezone)
+    try:
+        return ZoneInfo(timezone)
+    except ZoneInfoNotFoundError:  # pragma: no cover - Windows without tzdata
+        if timezone == "Asia/Jakarta":
+            return dt.timezone(dt.timedelta(hours=7), name="WIB")
+        if timezone in ("UTC", "Etc/UTC"):
+            return dt.timezone.utc
+        raise
 
 
 def _monday_slot_at_or_before(moment: dt.datetime, tz: dt.tzinfo) -> dt.datetime:

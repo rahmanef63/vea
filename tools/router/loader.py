@@ -240,6 +240,18 @@ class SkillCache:
             }
 
 
+def _resolve_trusted_blob_path(blob_store_dir: Path, expected_sha256: str) -> Path:
+    if len(expected_sha256) != 64 or any(c not in "0123456789abcdef" for c in expected_sha256):
+        raise RouterSecurityError(f"Refusing non-SHA256 blob digest: {expected_sha256!r}")
+    base = blob_store_dir.resolve()
+    candidate = (base / f"{expected_sha256}.blob").resolve()
+    try:
+        candidate.relative_to(base)
+    except ValueError as exc:
+        raise RouterSecurityError("Resolved blob path escapes blob store directory") from exc
+    return candidate
+
+
 def load_selected_skills(
     catalog: dict[str, Any],
     *,
@@ -249,6 +261,7 @@ def load_selected_skills(
     cache_dir: str | Path | None = None,
     cache_max_entries: int | None = None,
     cache_max_bytes: int | None = None,
+    blob_store_dir: str | Path | None = None,
 ) -> dict[str, Any]:
     """Explicitly load ONLY selected local skill(s) from the trusted catalog via verified cache."""
     if not skill_ids:
@@ -259,6 +272,7 @@ def load_selected_skills(
     max_bytes = int(cache_max_bytes if cache_max_bytes is not None else defaults.get("cache_max_bytes", 262144))
     resolved_cache_dir = Path(cache_dir) if cache_dir is not None else (Path(root) / DEFAULT_CACHE_REL)
     cache = SkillCache(resolved_cache_dir, max_entries=max_entries, max_bytes=max_bytes)
+    resolved_blob_dir = Path(blob_store_dir) if blob_store_dir is not None else None
 
     skills_by_id = {s["skill_id"]: s for s in catalog["skills"]}
     requested_refs = list(dict.fromkeys(include_references or []))
@@ -284,7 +298,10 @@ def load_selected_skills(
 
     for sid in deduped_ids:
         entry = skills_by_id[sid]
-        skill_path = _resolve_trusted_local_path(root, entry["skill_md_path"], f"skills/{sid}/")
+        if resolved_blob_dir is not None:
+            skill_path = _resolve_trusted_blob_path(resolved_blob_dir, entry["skill_md_sha256"])
+        else:
+            skill_path = _resolve_trusted_local_path(root, entry["skill_md_path"], f"skills/{sid}/")
         res = cache.fetch_or_store(
             expected_sha256=entry["skill_md_sha256"],
             skill_id=sid,
@@ -302,7 +319,10 @@ def load_selected_skills(
                     f"available: {sorted(refs_meta)}"
                 )
             ref_info = refs_meta[ref_name]
-            ref_path = _resolve_trusted_local_path(root, ref_info["path"], f"skills/{sid}/references/")
+            if resolved_blob_dir is not None:
+                ref_path = _resolve_trusted_blob_path(resolved_blob_dir, ref_info["sha256"])
+            else:
+                ref_path = _resolve_trusted_local_path(root, ref_info["path"], f"skills/{sid}/references/")
             ref_res = cache.fetch_or_store(
                 expected_sha256=ref_info["sha256"],
                 skill_id=sid,
