@@ -18,9 +18,9 @@ def build(root):
         data = path.read_bytes()
         digest = hashlib.sha256(data).hexdigest()
         assets["vea/assets/blobs/" + digest] = data
-        return {"sha256": digest, "path": path.relative_to(root).as_posix()}
+        return {"sha256": digest, "cost": (len(data)+2)//3, "path": path.relative_to(root).as_posix()}
 
-    for name in vea.RULES:
+    for name in sorted(json.loads((root/'graph.json').read_text())):
         folder = root / "skills" / name
         refs = {p.name: entry(p) for p in sorted((folder/"references").glob("*.md"))}
         row = entry(folder / "SKILL.md")
@@ -43,6 +43,9 @@ def build(root):
         for ref in [row, *row["references"].values()]:
             ref["path"] = "blobs/" + ref["sha256"]
     assets["vea/assets/catalog.json"] = json.dumps(portable, sort_keys=True).encode()
+    assets["vea/assets/graph.json"] = (root/"graph.json").read_bytes()
+    for mod in ("vea_engine.py","vea_mcp.py","vea_session.py"):
+        assets["vea/scripts/"+mod]=(root/mod).read_bytes()
     assets["vea/scripts/vea_cli.py"] = (root/"vea.py").read_bytes()
     assets["vea/SKILL.md"] = (root/"agents/vea/SKILL.md").read_bytes()
     for file in ("LICENSE", "NOTICE", "LICENSE-APACHE-2.0"):

@@ -1,0 +1,17 @@
+---
+name: vea-video-clip
+description: Extract self-contained short clips from a longer recording.
+license: MIT
+---
+
+# Video Clip
+
+1. Index the transcript by source time. Find segments with a question, useful answer and verifiable context. Reject cuts that drop a qualification.
+
+2. Set in/out frames around complete thoughts. Keep handles outside the final range and include enough context to identify speakers.
+
+3. Preview the vertical crop with interface overlays. Reframe at shot boundaries and keep the active subject visible.
+
+4. Return ranked clip ranges with a standalone title, why each works and any context that must remain.
+
+**Hand off** the clip timeline, any unresolved constraints and the checks actually completed. Keep source files intact.

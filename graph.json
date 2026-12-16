@@ -1,0 +1,666 @@
+{
+  "clear-writing": {
+    "aliases": [
+      "vea-clear-writing"
+    ],
+    "id": "vea-write-clear",
+    "output": "edited draft",
+    "packs": [
+      "write"
+    ],
+    "tags": [
+      "rewrite",
+      "clarity"
+    ]
+  },
+  "code-review": {
+    "aliases": [],
+    "id": "vea-code-review",
+    "output": "review",
+    "packs": [
+      "code",
+      "website"
+    ],
+    "repairs": [
+      "vea-code-frontend"
+    ],
+    "tags": [
+      "diff",
+      "patch",
+      "pr"
+    ],
+    "validates": [
+      "vea-code-frontend"
+    ]
+  },
+  "codebase-map": {
+    "aliases": [],
+    "id": "vea-code-map",
+    "output": "dependency map",
+    "packs": [
+      "code"
+    ],
+    "tags": [
+      "repo",
+      "architecture"
+    ]
+  },
+  "concise-output": {
+    "aliases": [
+      "vea-concise-output"
+    ],
+    "id": "vea-write-concise",
+    "output": "summary",
+    "packs": [
+      "write",
+      "core"
+    ],
+    "tags": [
+      "shorten",
+      "tokens"
+    ]
+  },
+  "debugging": {
+    "aliases": [
+      "vea-code-debugging"
+    ],
+    "id": "vea-code-debug",
+    "output": "reproduction",
+    "packs": [
+      "code"
+    ],
+    "tags": [
+      "bug",
+      "error"
+    ]
+  },
+  "memory": {
+    "aliases": [
+      "vea-memory"
+    ],
+    "id": "vea-core-memory",
+    "output": "scoped decision",
+    "packs": [
+      "core"
+    ],
+    "tags": [
+      "recall",
+      "consent"
+    ]
+  },
+  "requirements": {
+    "aliases": [
+      "vea-requirements"
+    ],
+    "id": "vea-product-requirements",
+    "output": "brief",
+    "packs": [
+      "product",
+      "website",
+      "video"
+    ],
+    "precedes": [
+      "vea-research-facts",
+      "vea-design-ui",
+      "vea-video-product",
+      "vea-write-storytelling",
+      "vea-write-copy"
+    ],
+    "tags": [
+      "scope",
+      "acceptance"
+    ]
+  },
+  "ui-audit": {
+    "aliases": [
+      "vea-code-ui-audit",
+      "vea-ui-audit"
+    ],
+    "id": "vea-design-audit",
+    "output": "audit",
+    "packs": [
+      "design",
+      "website",
+      "code"
+    ],
+    "repairs": [
+      "vea-code-frontend"
+    ],
+    "tags": [
+      "accessibility",
+      "ui"
+    ],
+    "validates": [
+      "vea-code-frontend"
+    ]
+  },
+  "vea-audio-sfx": {
+    "aliases": [],
+    "id": "vea-audio-sfx",
+    "output": "sound cue sheet",
+    "packs": [
+      "audio",
+      "video"
+    ],
+    "precedes": [
+      "vea-video-edit"
+    ],
+    "tags": [
+      "sound",
+      "effects",
+      "sfx"
+    ]
+  },
+  "vea-code-animation": {
+    "aliases": [
+      "vea-video-animation"
+    ],
+    "conflicts": [
+      "vea-video-generate"
+    ],
+    "id": "vea-code-animation",
+    "output": "rendered sequence",
+    "packs": [
+      "code",
+      "video",
+      "design"
+    ],
+    "precedes": [
+      "vea-video-edit"
+    ],
+    "replaces": [
+      "vea-video-generate"
+    ],
+    "requires": [
+      "vea-video-motion"
+    ],
+    "tags": [
+      "animation",
+      "animasi",
+      "canvas",
+      "svg"
+    ]
+  },
+  "vea-code-frontend": {
+    "aliases": [
+      "vea-code-web"
+    ],
+    "id": "vea-code-frontend",
+    "output": "implemented page",
+    "packs": [
+      "code",
+      "website"
+    ],
+    "requires": [
+      "vea-design-ui"
+    ],
+    "tags": [
+      "html",
+      "css",
+      "frontend",
+      "web"
+    ]
+  },
+  "vea-code-performance": {
+    "aliases": [
+      "vea-code-perf"
+    ],
+    "id": "vea-code-performance",
+    "output": "performance report",
+    "packs": [
+      "code",
+      "website"
+    ],
+    "repairs": [
+      "vea-code-frontend"
+    ],
+    "tags": [
+      "performance",
+      "speed",
+      "web"
+    ],
+    "validates": [
+      "vea-code-frontend"
+    ]
+  },
+  "vea-design-ui": {
+    "aliases": [
+      "vea-code-ui",
+      "vea-ui"
+    ],
+    "id": "vea-design-ui",
+    "output": "layout spec",
+    "packs": [
+      "design",
+      "website",
+      "code"
+    ],
+    "precedes": [
+      "vea-code-frontend"
+    ],
+    "tags": [
+      "ui",
+      "ux",
+      "mobile",
+      "responsive"
+    ]
+  },
+  "vea-design-visual": {
+    "aliases": [],
+    "id": "vea-design-visual",
+    "output": "style sheet",
+    "packs": [
+      "design",
+      "video"
+    ],
+    "precedes": [
+      "vea-video-motion",
+      "vea-video-generate"
+    ],
+    "tags": [
+      "art",
+      "direction",
+      "assets"
+    ]
+  },
+  "vea-growth-seo": {
+    "aliases": [
+      "vea-code-seo",
+      "vea-seo"
+    ],
+    "enhances": [
+      "vea-code-frontend"
+    ],
+    "id": "vea-growth-seo",
+    "output": "search brief",
+    "packs": [
+      "growth",
+      "website",
+      "write"
+    ],
+    "precedes": [
+      "vea-code-frontend"
+    ],
+    "tags": [
+      "seo",
+      "search",
+      "metadata"
+    ]
+  },
+  "vea-research-facts": {
+    "aliases": [],
+    "enhances": [
+      "vea-write-copy",
+      "vea-video-script"
+    ],
+    "id": "vea-research-facts",
+    "output": "claim ledger",
+    "packs": [
+      "research",
+      "video",
+      "website",
+      "write"
+    ],
+    "precedes": [
+      "vea-video-product",
+      "vea-write-copy",
+      "vea-write-storytelling",
+      "vea-video-script"
+    ],
+    "tags": [
+      "evidence",
+      "sources"
+    ]
+  },
+  "vea-video-analyze": {
+    "aliases": [],
+    "id": "vea-video-analyze",
+    "output": "shot analysis",
+    "packs": [
+      "video",
+      "research"
+    ],
+    "precedes": [
+      "vea-video-style",
+      "vea-video-clip"
+    ],
+    "tags": [
+      "breakdown",
+      "shots",
+      "reference"
+    ]
+  },
+  "vea-video-audit": {
+    "aliases": [],
+    "id": "vea-video-audit",
+    "output": "delivery report",
+    "packs": [
+      "video"
+    ],
+    "repairs": [
+      "vea-video-ffmpeg",
+      "vea-video-caption",
+      "vea-video-edit",
+      "vea-code-animation",
+      "vea-video-generate",
+      "vea-video-script",
+      "vea-video-voice",
+      "vea-audio-sfx",
+      "vea-video-clip"
+    ],
+    "tags": [
+      "review",
+      "qc",
+      "duration"
+    ],
+    "validates": [
+      "vea-video-ffmpeg",
+      "vea-video-caption",
+      "vea-video-edit",
+      "vea-code-animation",
+      "vea-video-generate",
+      "vea-video-script",
+      "vea-video-voice",
+      "vea-audio-sfx",
+      "vea-video-clip"
+    ]
+  },
+  "vea-video-caption": {
+    "aliases": [
+      "vea-video-captions"
+    ],
+    "id": "vea-video-caption",
+    "output": "caption track",
+    "packs": [
+      "video",
+      "write"
+    ],
+    "precedes": [
+      "vea-video-ffmpeg"
+    ],
+    "tags": [
+      "subtitles",
+      "captions",
+      "srt"
+    ]
+  },
+  "vea-video-clip": {
+    "aliases": [
+      "vea-video-shorts"
+    ],
+    "id": "vea-video-clip",
+    "output": "clip timeline",
+    "packs": [
+      "video"
+    ],
+    "precedes": [
+      "vea-video-edit",
+      "vea-video-caption",
+      "vea-video-ffmpeg"
+    ],
+    "tags": [
+      "youtube",
+      "shorts",
+      "reels",
+      "tiktok",
+      "autoclip"
+    ]
+  },
+  "vea-video-edit": {
+    "aliases": [],
+    "id": "vea-video-edit",
+    "output": "rough cut",
+    "packs": [
+      "video"
+    ],
+    "precedes": [
+      "vea-video-caption",
+      "vea-video-ffmpeg"
+    ],
+    "tags": [
+      "edit",
+      "footage",
+      "trim",
+      "filler"
+    ]
+  },
+  "vea-video-ffmpeg": {
+    "aliases": [],
+    "id": "vea-video-ffmpeg",
+    "output": "encoded asset",
+    "packs": [
+      "video",
+      "code"
+    ],
+    "tags": [
+      "ffmpeg",
+      "export",
+      "encode"
+    ]
+  },
+  "vea-video-generate": {
+    "aliases": [],
+    "conflicts": [
+      "vea-code-animation"
+    ],
+    "id": "vea-video-generate",
+    "output": "generated sequence",
+    "packs": [
+      "video"
+    ],
+    "precedes": [
+      "vea-video-edit"
+    ],
+    "replaces": [
+      "vea-code-animation"
+    ],
+    "requires": [
+      "vea-video-storyboard"
+    ],
+    "tags": [
+      "generation",
+      "prompt",
+      "video"
+    ]
+  },
+  "vea-video-motion": {
+    "aliases": [],
+    "id": "vea-video-motion",
+    "output": "motion timeline",
+    "packs": [
+      "video",
+      "design",
+      "code"
+    ],
+    "precedes": [
+      "vea-code-animation"
+    ],
+    "tags": [
+      "graphics",
+      "keyframes",
+      "motion"
+    ]
+  },
+  "vea-video-product": {
+    "aliases": [
+      "vea-video-launch"
+    ],
+    "id": "vea-video-product",
+    "output": "demo outline",
+    "packs": [
+      "video",
+      "growth"
+    ],
+    "precedes": [
+      "vea-write-storytelling",
+      "vea-video-script"
+    ],
+    "tags": [
+      "promo",
+      "launch",
+      "product"
+    ]
+  },
+  "vea-video-script": {
+    "aliases": [],
+    "id": "vea-video-script",
+    "output": "timed script",
+    "packs": [
+      "video",
+      "write"
+    ],
+    "precedes": [
+      "vea-write-humanize",
+      "vea-video-voice",
+      "vea-video-storyboard"
+    ],
+    "requires": [
+      "vea-write-storytelling"
+    ],
+    "tags": [
+      "script",
+      "naskah",
+      "narration"
+    ]
+  },
+  "vea-video-storyboard": {
+    "aliases": [],
+    "id": "vea-video-storyboard",
+    "output": "shot list",
+    "packs": [
+      "video",
+      "design"
+    ],
+    "precedes": [
+      "vea-design-visual",
+      "vea-video-motion",
+      "vea-audio-sfx",
+      "vea-video-generate"
+    ],
+    "requires": [
+      "vea-video-script"
+    ],
+    "tags": [
+      "shot",
+      "scene",
+      "board"
+    ]
+  },
+  "vea-video-style": {
+    "aliases": [],
+    "id": "vea-video-style",
+    "output": "style brief",
+    "packs": [
+      "video",
+      "design"
+    ],
+    "precedes": [
+      "vea-design-visual"
+    ],
+    "tags": [
+      "film",
+      "styles",
+      "look"
+    ]
+  },
+  "vea-video-voice": {
+    "aliases": [],
+    "id": "vea-video-voice",
+    "output": "voice cues",
+    "packs": [
+      "video",
+      "audio"
+    ],
+    "precedes": [
+      "vea-video-edit"
+    ],
+    "requires": [
+      "vea-video-script"
+    ],
+    "tags": [
+      "voiceover",
+      "narration"
+    ]
+  },
+  "vea-write-copy": {
+    "aliases": [
+      "vea-copywriting",
+      "vea-write-copywriting"
+    ],
+    "id": "vea-write-copy",
+    "output": "page copy",
+    "packs": [
+      "write",
+      "website",
+      "growth"
+    ],
+    "precedes": [
+      "vea-write-humanize",
+      "vea-growth-seo",
+      "vea-design-ui",
+      "vea-code-frontend"
+    ],
+    "shares": [
+      "vea-video-script"
+    ],
+    "tags": [
+      "copywriting",
+      "landing",
+      "cta"
+    ]
+  },
+  "vea-write-humanize": {
+    "aliases": [
+      "vea-humanize",
+      "vea-write-humanizer"
+    ],
+    "enhances": [
+      "vea-write-copy",
+      "vea-video-script"
+    ],
+    "id": "vea-write-humanize",
+    "output": "voice edit",
+    "packs": [
+      "write",
+      "video",
+      "website"
+    ],
+    "precedes": [
+      "vea-design-ui",
+      "vea-growth-seo",
+      "vea-video-storyboard",
+      "vea-video-voice",
+      "vea-code-frontend"
+    ],
+    "tags": [
+      "humanizer",
+      "tone",
+      "natural",
+      "bahasa"
+    ]
+  },
+  "vea-write-storytelling": {
+    "aliases": [
+      "vea-storytelling"
+    ],
+    "enhances": [
+      "vea-write-copy"
+    ],
+    "id": "vea-write-storytelling",
+    "output": "beat sheet",
+    "packs": [
+      "write",
+      "video",
+      "website"
+    ],
+    "precedes": [
+      "vea-write-copy",
+      "vea-video-script"
+    ],
+    "tags": [
+      "story",
+      "narrative",
+      "cerita"
+    ]
+  }
+}

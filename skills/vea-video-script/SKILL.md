@@ -1,0 +1,17 @@
+---
+name: vea-video-script
+description: Fit a story to a duration with separate spoken, visual and sound cues.
+license: MIT
+---
+
+# Video Script
+
+1. Lock the duration, aspect ratio, language and silent or voiced format. Mark any sentence that needs a source.
+
+2. Use half-open time ranges. Assign one visible action per beat, with separate columns for words, image and sound. Reserve the last moment for a legible payoff.
+
+3. Time the spoken read with the intended voice. If it runs long, cut redundant narration before speeding it up. In silent mode test comprehension without audio.
+
+4. Sum the ranges and flag gaps, overlaps or missing proof. Hand off the exact final wording for caption alignment.
+
+**Hand off** the timed script, any unresolved constraints and the checks actually completed. Keep source files intact.

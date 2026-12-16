@@ -75,7 +75,7 @@ class Product(unittest.TestCase):
             self.assertTrue({"vea/NOTICE","vea/LICENSE","vea/LICENSE-APACHE-2.0"} <= set(z.namelist()))
             z.extractall(self.work)
         self.cli = self.work/"vea/scripts/vea_cli.py"
-        for name in vea.RULES:
+        for name in vea.catalog():
             opt = ["--allow-memory"] if name=="memory" else []
             res = json.loads(self.call("load","--skill",name,"--json",*opt))
             self.assertEqual(res["selected_ids"],[name])
@@ -96,10 +96,10 @@ class Product(unittest.TestCase):
 
     def test_description_first(self):
         menu = self.call("list")
-        self.assertEqual(len(menu.splitlines()), 8)
-        self.assertEqual(self.call("list","--ids").splitlines(),sorted(vea.RULES))
+        self.assertEqual(len(menu.splitlines()), 32)
+        self.assertEqual(self.call("list","--ids").splitlines(),sorted(vea.catalog()))
         self.assertEqual(self.call("run","Review my PR",code=2), "")
-        for name in vea.RULES:
+        for name in vea.catalog():
             body = (vea.ROOT / "skills" / name / "SKILL.md").read_text(encoding="utf8")
             self.assertIn("- "+name+": "+body.split("description: ")[1].splitlines()[0],menu)
 
@@ -108,7 +108,7 @@ class Product(unittest.TestCase):
             vea.read_verified({"path":"../outside","sha256":"0"*64})
 
     def test_catalog(self):
-        self.assertEqual(set(vea.RULES),set(vea.catalog()))
+        self.assertEqual(set(vea.graph()),set(vea.catalog()))
         sources=json.loads((vea.ROOT/"registry/sources.json").read_text(encoding="utf8"))["sources"]
         self.assertEqual(len(set(r["canonical_url"] for r in sources)),39)
         self.assertEqual(len([r for r in sources if "memory" in r["fields"]]),34)

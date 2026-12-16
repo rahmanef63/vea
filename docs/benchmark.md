@@ -1,5 +1,7 @@
 # How to read VEA results
 
+[VEA 3 planner checks](https://github.com/official-manef/vea-lab/tree/main/evals/v3) cover deterministic contracts. The earlier model study below covers eight workflows only.
+
 [Home](../README.md) · [Experiments and evidence](https://github.com/official-manef/vea-lab)
 
 ## Five approaches on the same tasks

@@ -1,4 +1,4 @@
-"""VEA v2. Offline, stateless selection and explicit access to local skill text."""
+"""VEA v3. Offline, explicit selection and explicit access to local skill text."""
 from __future__ import annotations
 
 import argparse
@@ -11,7 +11,11 @@ import sys
 ROOT = Path(__file__).resolve().parent
 if ROOT.name == "scripts" and (ROOT.parent / "assets/catalog.json").is_file():
     ROOT = ROOT.parent / "assets"
-VERSION = "2.0.0"
+if __package__:
+    from . import vea_engine as engine, vea_session as session, vea_mcp as mcp
+else:
+    import vea_engine as engine, vea_session as session, vea_mcp as mcp
+VERSION = engine.VERSION
 RULES = {
     "memory": r"remember|recall|forget|prior (?:session|decision)|my (?:usual|preferences?)|last (?:session|conversation)|memor(?:y|i)|ingat(?:kan)?|lupakan|preferensi(?:ku)?|sesi sebelumnya|keputusan (?:sebelumnya|kemarin)",
     "code-review": r"code review|review (?:my |this |the |a |kode |kodeku )?(?:pr|diff|pull request|patch|code|kode|perubahan)|pull request|audit (?:kode|code)|pr review|find (?:bugs|defects) in",
@@ -88,13 +92,174 @@ def materialize(names, model, refs):
     return rows
 
 
+def graph():
+    g=json.loads((ROOT/'graph.json').read_text(encoding='utf8'))
+    for k,item in catalog().items():
+        row=g[k]
+        row.update(description=item['description'],sha256=item['sha256'],cost=item['cost'],
+                   references={n:r['sha256'] for n,r in item['references'].items()},quality=None)
+        def extra(keys):
+            return sum(item['references'][n]['cost'] for n in keys)
+        base=extra(item.get('fallback',[]))
+        if base:
+            row['fallback_cost']=base
+        if 'profiles' in item:
+            row['guidance']={m:base+extra(keys) for m,keys in item['profiles'].items()}
+    return g
+
+
+def install(g,args):
+    import tempfile
+    import shutil
+    pack=args.pack
+    names=engine.lookup(g,pack=pack) if pack else [engine.resolve(g,x) for x in args.names]
+    names=sorted(set(names))
+    if not names or (pack and args.names):
+        raise ValueError('Choose skill IDs or a valid --pack')
+    if 'memory' in names and not args.allow_memory:
+        raise ValueError('Memory withheld')
+    target=Path(args.to)
+    source=ROOT.parent if ROOT.name=='assets' else ROOT
+    index=catalog()
+    for k in names:
+        dest=target/k
+        if dest.exists() or dest.is_symlink():
+            if args.cmd!='update' or not (dest/'.vea.json').is_file() or dest.is_symlink():
+                raise ValueError('Destination already exists. Choose a clean directory.')
+            previous=json.loads((dest/'.vea.json').read_text())
+            if previous!=fingerprint(dest):
+                raise ValueError('Local edits detected. Choose a clean directory.')
+    target.mkdir(parents=True,exist_ok=True)
+    for k in names:
+        with tempfile.TemporaryDirectory(dir=target) as tmp:
+            stage=Path(tmp)/k
+            stage.mkdir()
+            item=index[k]
+            for name,row in [('SKILL.md',item),*[(f'references/{n}',r) for n,r in item['references'].items()]]:
+                p=stage/name
+                p.parent.mkdir(exist_ok=True)
+                p.write_bytes(read_verified(row).encode())
+            for filename in ['LICENSE','NOTICE','LICENSE-APACHE-2.0']:
+                shutil.copyfile(source/filename,stage/filename)
+            for filename in ['NOTICE','LICENSE']:
+                src=source/('legal' if ROOT.name=='assets' else 'skills')/k/filename
+                if src.is_file():
+                    shutil.copyfile(src,stage/('UPSTREAM-'+filename))
+            (stage/'.vea.json').write_text(json.dumps(fingerprint(stage),sort_keys=True))
+            dest=target/k
+            old=Path(tmp)/'old'
+            if dest.exists():
+                dest.rename(old)
+            try:
+                stage.rename(dest)
+            except OSError:
+                if old.exists():
+                    old.rename(dest)
+                raise
+    return {'installed':names,'version':VERSION}
+
+
+def fingerprint(folder):
+    result={}
+    for item in sorted(folder.rglob('*')):
+        if item.is_symlink():
+            raise ValueError('Unexpected link')
+        if item.is_file() and item!=folder/'.vea.json':
+            result[item.relative_to(folder).as_posix()]=hashlib.sha256(item.read_bytes()).hexdigest()
+    return result
+
+
+def configure(sub):
+    sub.add_parser('mcp',help='Read-only stdio MCP server')
+    q=sub.add_parser('search')
+    q.add_argument('query')
+    sub.add_parser('info').add_argument('name')
+    for name in ['install','update']:
+        q=sub.add_parser(name,allow_abbrev=False)
+        q.add_argument('names',nargs='*')
+        q.add_argument('--pack')
+        q.add_argument('--to',required=True)
+        q.add_argument('--allow-memory',action='store_true')
+    q=sub.add_parser('plan',allow_abbrev=False)
+    q.add_argument('task',nargs='?',default='')
+    q.add_argument('--recipe',choices=engine.RECIPES)
+    q.add_argument('--skill',action='append',default=[])
+    q.add_argument('--exclude',action='append',default=[])
+    q.add_argument('--renderer',choices=['code','generate','auto'],default='auto')
+    q.add_argument('--budget',type=int)
+    q.add_argument('--context',type=int,default=128000)
+    q.add_argument('--model',default='')
+    q.add_argument('--allow-memory',action='store_true')
+    q.add_argument('--no-memory',action='store_true')
+    q.add_argument('--state')
+    q.add_argument('--reuse')
+    q.add_argument('--input-id',default='')
+    for name in ('next','resume','verify','repair','finish'):
+        q=sub.add_parser(name,allow_abbrev=False)
+        q.add_argument('--state',required=True)
+        if name=='verify':
+            q.add_argument('step')
+            q.add_argument('--artifact')
+            q.add_argument('--fail',action='store_true')
+            q.add_argument('--score',type=int)
+        if name=='repair':
+            q.add_argument('--target')
+
+
+def workflow(g,a):
+    if a.cmd=='info':
+        return g[engine.resolve(g,a.name)]
+    if a.cmd=='search':
+        return {k:g[k]['description'] for k in engine.lookup(g,a.query)}
+    if a.cmd in ('install','update'):
+        return install(g,a)
+    if a.cmd=='plan':
+        recipe=a.recipe or (engine.suggest(a.task) if a.task else 'custom')
+        if a.task and any(engine.resolve(g,x)=='memory' for x in a.skill):
+            raise ValueError('Use a structured local request for Memory without free text')
+        if a.reuse and not (a.input_id and a.state):
+            raise ValueError('Reuse needs --input-id and --state')
+        p=engine.plan(g,recipe,a.skill,a.exclude,a.context,a.budget,a.model,a.renderer,
+                      a.allow_memory,a.no_memory,[a.input_id,a.task] if a.input_id or a.task else '')
+        if a.state:
+            s=session.init(p)
+            if a.reuse:
+                session.reuse(s,session.read(a.reuse,g))
+            session.save(a.state,s,True)
+            return dict(p,reused=sorted(s['done']))
+        return p
+    s=session.read(a.state,g)
+    if a.cmd in ('next','resume'):
+        return session.status(s)
+    extra={}
+    if a.cmd=='verify':
+        session.verify(s,engine.resolve(g,a.step),a.artifact,a.fail,a.score)
+    if a.cmd=='repair':
+        target=engine.resolve(g,a.target) if a.target else None
+        extra['invalidated']=session.repair(s,target,g)
+    if a.cmd=='finish':
+        if session.status(s)['status']!='verified':
+            raise ValueError('Verify all steps first')
+        s['finished']=True
+    session.save(a.state,s)
+    return dict(session.status(s),**extra)
+
+
 def main(argv=None):
+    argv=list(sys.argv[1:] if argv is None else argv)
+    g=graph()
+    names=engine.index(g)
+    if len(argv)>=2 and 'vea-'+'-'.join(argv[:2]) in names:
+        argv=['load','--skill','vea-'+'-'.join(argv[:2]),*argv[2:]]
     p = argparse.ArgumentParser(description="VEA • Local agent skills")
     p.add_argument("--version", action="version", version=VERSION)
     sub = p.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("list").add_argument("--ids", action="store_true")
+    configure(sub)
+    menu=sub.add_parser("list")
+    menu.add_argument('pack',nargs='?',default='')
+    menu.add_argument("--ids", action="store_true")
     feedback = sub.add_parser("feedback", help="Opt-in local outcome logging")
-    feedback.add_argument("--skill", choices=RULES, required=True)
+    feedback.add_argument("--skill", choices=names, required=True)
     feedback.add_argument("--result", choices=["helpful", "missed", "unhelpful"], required=True)
     feedback.add_argument("--source", choices=["human", "agent"], required=True)
     for name in ("route", "load", "run"):
@@ -102,7 +267,7 @@ def main(argv=None):
         if name != "load":
             q.add_argument("task", nargs="?", default="")
             q.add_argument("--task", dest="query")
-        q.add_argument("--skill", action="append", choices=RULES, required=name!="route", default=[])
+        q.add_argument("--skill", action="append", choices=names, required=name!="route", default=[])
         q.add_argument("--allow-memory", action="store_true", help="Only after explicit human permission")
         q.add_argument("--no-memory", action="store_true")
         q.add_argument("--json", action="store_true")
@@ -111,14 +276,25 @@ def main(argv=None):
             q.add_argument("--model", help="Exact local profile key")
             q.add_argument("--ref", "--include-reference", action="append", default=[])
     args = p.parse_args(argv)
+    if args.cmd=='mcp':
+        mcp.stdio(g,lambda k:read_verified(catalog()[k]))
+        return 0
+    if args.cmd not in ('list','feedback','route','run','load'):
+        print(json.dumps(workflow(g,args),sort_keys=True,ensure_ascii=False))
+        return 0
     if args.cmd == "list":
+        keys=engine.lookup(g,pack=args.pack)
+        if not keys:
+            p.error('Unknown pack')
         if args.ids:
-            print("\n".join(sorted(RULES)))
+            print("\n".join(keys))
         else:
-            for name, row in sorted(catalog().items()):
+            for name in keys:
+                row=g[name]
                 print(f"- {name}: {row['description']}")
         return 0
     if args.cmd == "feedback":
+        args.skill=names[args.skill]
         path = Path.home() / ".vea" / "feedback.jsonl"
         path.parent.mkdir(mode=0o700, exist_ok=True)
         with path.open("a", encoding="utf8") as f:
@@ -131,6 +307,7 @@ def main(argv=None):
         task = sys.stdin.read(32001)
     if not args.skill and not task.strip():
         p.error("Supply a task, '-' for stdin or --skill ID.")
+    args.skill=[names[x] for x in args.skill]
     result = select(task, args.skill, args.allow_memory, args.no_memory, args.debug)
     if args.cmd != "route":
         result["skills"] = materialize(result["selected_ids"], args.model, args.ref)

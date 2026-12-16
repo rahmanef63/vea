@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "vea"
-version = "2.0.0"
+version = "3.0.0"
 requires-python = ">=3.10"
 description = "Local, portable workflows for AI agents"
 readme = "README.md"
@@ -21,4 +21,4 @@ package-dir = {vea_runtime = "."}
 include-package-data = false
 
 [tool.setuptools.package-data]
-vea_runtime = ["catalog.json", "skills/*/SKILL.md", "skills/*/NOTICE", "skills/*/LICENSE", "skills/*/references/*.md"]
+vea_runtime = ["LICENSE", "NOTICE", "LICENSE-APACHE-2.0", "graph.json","catalog.json", "skills/*/SKILL.md", "skills/*/NOTICE", "skills/*/LICENSE", "skills/*/references/*.md"]
