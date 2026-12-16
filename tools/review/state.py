@@ -816,7 +816,7 @@ class ReviewEngine:
                         evidence=decision_spec.get("evidence", ""),
                         next_review_date=decision_spec.get("next_review_date"),
                         reviewer=reviewer,
-                        create_proposal=True,
+                        create_proposal=not dry_run,
                     )
                     decision_results.append(outcome)
                     if outcome.get("recorded"):
@@ -867,7 +867,10 @@ class ReviewEngine:
                 next_actions=next_actions,
             )
 
-            save_state(self.state_dir, state)
-            paths = report_utils.write_weekly_reports(self.state_dir, report)
-            self.last_report_paths = paths
+            if dry_run:
+                self.last_report_paths = {}
+            else:
+                save_state(self.state_dir, state)
+                paths = report_utils.write_weekly_reports(self.state_dir, report)
+                self.last_report_paths = paths
             return report

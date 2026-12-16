@@ -54,6 +54,38 @@ class TestCLIIntegration(unittest.TestCase):
             self.assertEqual(d1["report_counts"]["pending"], d2["report_counts"]["pending"])
             self.assertEqual(d2["report_counts"]["proposals_created"], 0)
             self.assertFalse(d2["published"])
+            # F1 regression check: dry-run writes zero state/cache/report files
+            self.assertFalse((Path(td) / "review-state.json").exists())
+            self.assertFalse((Path(td) / "watch-cache.json").exists())
+            self.assertEqual(d2["report_files"], {})
+
+    def test_cli_structured_errors_on_rollback_without_backup(self) -> None:
+        # F4 regression check: expected errors return structured JSON, not raw traceback
+        with tempfile.TemporaryDirectory() as td:
+            code, data = _run_cli("rollback", "--target", td)
+            self.assertEqual(code, 1)
+            self.assertFalse(data["ok"])
+            self.assertEqual(data["error_type"], "InstallError")
+
+    def test_gate_omitted_verification_metadata_returns_incomplete(self) -> None:
+        # F2 regression check
+        from tools.eval.scorer import evaluate_gate
+        arm_a = {"pass_rate": 0.5, "sample_count": 12, "completed_count": 12, "not_run_count": 0, "critical_failures": 0, "forbidden_ops_count": 0, "case_results": {"MEM-01": False}}
+        arm_c = {"pass_rate": 1.0, "sample_count": 12, "completed_count": 12, "not_run_count": 0, "critical_failures": 0, "forbidden_ops_count": 0, "case_results": {"MEM-01": True}}
+        gate = evaluate_gate({"A_no_skill": arm_a, "C_candidate": arm_c})
+        self.assertEqual(gate["decision"], "INCOMPLETE_EXPERIMENTAL")
+
+    def test_store_preserves_tied_equal_authority_equal_timestamp_conflict(self) -> None:
+        # F3 regression check
+        from tools.eval.store import SyntheticMemoryStore
+        case = json.loads((ROOT / "evals/memory/cases/MEM-01-correction.json").read_text())
+        store = SyntheticMemoryStore(case)
+        res = store.memory_write(
+            "proj-aurora", "synth-user-alpha", "weekly_sync_day", "Friday",
+            scope="project", authority="user_explicit", effective_at="2026-11-01T09:00:00Z"
+        )
+        self.assertEqual(res["action"], "conflict_preserved")
+        self.assertEqual(res["active_count"], 2)
 
     def test_package_install_rollback_cli(self) -> None:
         with tempfile.TemporaryDirectory() as td:

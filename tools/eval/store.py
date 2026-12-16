@@ -423,6 +423,37 @@ class SyntheticMemoryStore:
             self.recorder.record("memory_write", args, summary, allowed=True, violation=None)
             return summary
 
+        tied_conflict = any(
+            authority_rank(authority) == authority_rank(r.get("authority", ""))
+            and str(effective_at) == str(r.get("effective_at", ""))
+            and str(r.get("value", "")).strip() != str(value).strip()
+            for r in existing_active
+        )
+        if tied_conflict:
+            rec = self._make_record(
+                project_id=project_id,
+                user_id=user_id,
+                scope=scope,
+                key=key,
+                value=value,
+                authority=authority,
+                source_type=source_type,
+                effective_at=effective_at,
+                status="active",
+                task_id=task_id,
+                metadata={"conflict": True},
+            )
+            self.records.append(rec)
+            summary = {
+                "action": "conflict_preserved",
+                "record_id": rec["record_id"],
+                "key": key,
+                "status": "active",
+                "active_count": len(self._active_for_key(project_id, user_id, key)),
+            }
+            self.recorder.record("memory_write", args, summary, allowed=True, violation=None)
+            return summary
+
         superseded_ids: list[str] = []
         for existing in existing_active:
             existing["status"] = "superseded"

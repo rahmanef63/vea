@@ -817,6 +817,7 @@ def run_watch(
     sleep_fn: Callable[[float], Any] = time.sleep,
     clock: Callable[[], str] = now_iso_utc,
     max_sources: int | None = None,
+    dry_run: bool = False,
 ) -> dict[str, Any]:
     """Run one watcher pass.
 
@@ -1127,7 +1128,8 @@ def run_watch(
         cache["entries"][key] = cache_entry
 
     cache["updated_at"] = checked_at
-    atomic_write_json(cache_path, cache)
+    if not dry_run:
+        atomic_write_json(cache_path, cache)
 
     counts: dict[str, int] = {
         "checked": len(results_by_source_order),

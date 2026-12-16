@@ -782,12 +782,14 @@ def evaluate_gate(
     regressions_max = int(cfg.get("regressions_max", 0))
 
     incomplete_reasons: list[str] = []
-    if verification_layer is not None and verification_layer != "live_behavioral":
+    if verification_layer != "live_behavioral":
         incomplete_reasons.append(
             f"verification_layer={verification_layer!r} is not live_behavioral"
         )
-    if is_live_model_eval is False:
-        incomplete_reasons.append("is_live_model_eval is false; non-live evidence cannot gate release")
+    if is_live_model_eval is not True:
+        incomplete_reasons.append(
+            f"is_live_model_eval={is_live_model_eval!r}; non-live or unverified evidence cannot gate release"
+        )
     if not evidence_complete:
         incomplete_reasons.append("evidence is marked incomplete")
     candidate = summaries.get(candidate_arm)

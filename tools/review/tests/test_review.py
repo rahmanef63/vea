@@ -364,10 +364,21 @@ class ReviewStateTests(unittest.TestCase):
     def test_duplicate_reruns_create_zero_duplicate_pending_or_proposals(self) -> None:
         results = [watch(observed_revision="rev-1", techniques=["tech-a"])]
         engine = ReviewEngine(self.state_dir, synthetic_demo=True)
-        report1 = engine.run_weekly(results, run_date="2026-12-16", dry_run=True)
+
+        # True dry-run must NOT write review-state.json, reports, or proposals.
+        dry1 = engine.run_weekly(results, run_date="2026-12-16", dry_run=True)
+        dry2 = engine.run_weekly(results, run_date="2026-12-16", dry_run=True)
+        self.assertEqual(dry1["counts"]["pending"], 1)
+        self.assertEqual(dry2["counts"]["pending"], 1)
+        self.assertTrue(dry1["synthetic_demo"])
+        self.assertFalse((self.state_dir / "review-state.json").exists())
+        self.assertFalse((self.state_dir / "reports").exists())
+        self.assertFalse((self.state_dir / "proposals").exists())
+
+        # Persistent reruns must deduplicate pending items and proposals cleanly.
+        report1 = engine.run_weekly(results, run_date="2026-12-16", dry_run=False)
         self.assertEqual(report1["counts"]["pending"], 1)
-        self.assertTrue(report1["synthetic_demo"])
-        report2 = engine.run_weekly(results, run_date="2026-12-16", dry_run=True)
+        report2 = engine.run_weekly(results, run_date="2026-12-16", dry_run=False)
         self.assertEqual(report2["counts"]["pending"], 1)
         state = load_state(self.state_dir)
         self.assertEqual(len(state["pending_reviews"]), 1)
@@ -384,7 +395,7 @@ class ReviewStateTests(unittest.TestCase):
             results,
             run_date="2026-12-16",
             reviewer_decisions=[decision],
-            dry_run=True,
+            dry_run=False,
         )
         self.assertEqual(report3["counts"]["proposals_created"], 1)
         self.assertEqual(report3["counts"]["pending"], 0)
@@ -392,7 +403,7 @@ class ReviewStateTests(unittest.TestCase):
             results,
             run_date="2026-12-16",
             reviewer_decisions=[decision],
-            dry_run=True,
+            dry_run=False,
         )
         self.assertEqual(report4["counts"]["proposals_created"], 0)
         self.assertEqual(report4["counts"]["pending"], 0)

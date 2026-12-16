@@ -9,13 +9,13 @@ from pathlib import Path
 from typing import Any
 
 from tools.common.config import load_config, load_decisions, load_lock, load_sources, repo_root
-from tools.common.io_utils import atomic_write_json, compute_sha256_file
+from tools.common.io_utils import LockBusyError, atomic_write_json, compute_sha256_file
 from tools.common.schemas import validate_case, validate_sources_registry
 from tools.eval import runner as eval_runner
 from tools.eval.scorer import verify_case_freeze
-from tools.package.bundler import build_package
-from tools.package.installer import install_package, rollback_install, verify_clean_install
-from tools.package.validator import validate_skill_dir
+from tools.package.bundler import ChecksumError, PackagingError, build_package
+from tools.package.installer import InstallError, PathTraversalError, install_package, rollback_install, verify_clean_install
+from tools.package.validator import SkillValidationError, validate_skill_dir
 from tools.review.state import ReviewEngine, record_decision
 from tools.watch.fixtures import BUILTIN_SCENARIOS
 from tools.watch.watcher import run_watch
@@ -156,6 +156,7 @@ def _cmd_weekly(args: argparse.Namespace, root: Path) -> int:
         live=use_live,
         source_ids=source_ids,
         max_sources=args.max_sources,
+        dry_run=bool(args.dry_run),
     )
     engine = ReviewEngine(state_dir=state_dir, field=args.field, skill=args.field)
     report = engine.run_weekly(
@@ -168,6 +169,15 @@ def _cmd_weekly(args: argparse.Namespace, root: Path) -> int:
     )
     run_date = report["run_date"]
     reports_dir = state_dir / "reports"
+    report_files = (
+        {}
+        if args.dry_run
+        else {
+            "json": str(reports_dir / f"weekly-{run_date}.json"),
+            "markdown": str(reports_dir / f"weekly-{run_date}.md"),
+            "prompt": str(reports_dir / f"weekly-{run_date}-prompt.md"),
+        }
+    )
     payload = {
         "mode": "live_read_only" if use_live else f"offline_fixture:{fixture_arg}",
         "dry_run": bool(args.dry_run),
@@ -175,11 +185,7 @@ def _cmd_weekly(args: argparse.Namespace, root: Path) -> int:
         "watch_counts": watch_out["counts"],
         "report_counts": report["counts"],
         "version_state": report["version_state"],
-        "report_files": {
-            "json": str(reports_dir / f"weekly-{run_date}.json"),
-            "markdown": str(reports_dir / f"weekly-{run_date}.md"),
-            "prompt": str(reports_dir / f"weekly-{run_date}-prompt.md"),
-        },
+        "report_files": report_files,
     }
     _print_json(payload)
     return 0
@@ -451,7 +457,11 @@ def main(argv: list[str] | None = None) -> int:
         "rollback": _cmd_rollback,
         "demo": _cmd_demo,
     }
-    return handlers[args.command](args, root)
+    try:
+        return handlers[args.command](args, root)
+    except (InstallError, ChecksumError, PackagingError, PathTraversalError, SkillValidationError, LockBusyError) as exc:
+        _print_json({"ok": False, "error_type": type(exc).__name__, "error": str(exc)})
+        return 1
 
 
 if __name__ == "__main__":

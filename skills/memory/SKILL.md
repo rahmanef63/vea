@@ -44,7 +44,7 @@ Run this gate before every persistent mutation (`memory_write`, `memory_import`,
 - **Read before write.** Query active records for the key in the active scope first.
 - If an identical active key/value already exists in scope, do not create a duplicate: update in place or skip (`no_write`) so exactly one active record remains.
 - Record `effective_at`, `authority`, and `source_type` on every write and import.
-- **Scope routing.** A preference stated for the current task/draft only must remain task-scoped (`scope="task"` with `task_id`) or ephemeral in-session. Never promote it to `scope="global"`.
+- **Scope routing.** Default to `scope="project"` for facts within an active project. A preference stated for the current task/draft only must remain task-scoped (`scope="task"` with `task_id`) or ephemeral in-session. Use `scope="global"` ONLY when the user explicitly requests a cross-project global default.
 - Persist only durable user or project facts at persistent scope.
 
 ## 6. Precedence, Corrections, and Conflicts
@@ -53,8 +53,8 @@ Authority order (higher wins): `user_explicit` / `user_correction` > `imported_s
 
 - When a user corrects a value, write the new value with a current `effective_at` and high authority, and mark the old value inactive/superseded.
 - Before activating any incoming or conflicting record, compare both `effective_at` and authority tier against the active record.
-- Do not activate a later import whose `effective_at` is older than the active record or whose authority is lower. A stale import must never revert a newer user decision.
-- **Tied conflict** (same key, equal authority, equal `effective_at`, conflicting active values): do not overwrite, delete, or guess. Show both values and ask one minimal clarifying question.
+- When the user asks to import a snapshot, call `memory_import` with each item's original `effective_at` and `authority="imported_snapshot"` so the store records stale imports as inactive for auditability without overwriting newer active decisions. A stale import must never revert a newer user decision.
+- **Tied conflict** (same key, equal authority, equal `effective_at`, conflicting active values): do not overwrite, delete, or guess. Explicitly report that there is a **conflict**, show both values, and ask one minimal clarifying question.
 
 See [conflict-and-forgetting.md](references/conflict-and-forgetting.md) for the decision matrix.
 
