@@ -2,10 +2,11 @@
   "schema_version": "1.0.0",
   "project": {
     "name": "vea",
-    "planned_repository": "rahmanef/vea",
-    "identity_status": "local_prototype_no_remote",
-    "license_status": "pending_rahman_approval",
-    "version": "0.1.0-experimental.2"
+    "planned_repository": "rahmanef63/vea",
+    "repository_url": "https://github.com/rahmanef63/vea",
+    "identity_status": "verified_private_github_rahmanef63",
+    "license_status": "MIT",
+    "version": "0.1.0-experimental.3"
   },
   "fields": {
     "memory": {
@@ -15,7 +16,7 @@
       "lock_path": "registry/locks/memory.lock.json",
       "decisions_path": "registry/decisions/memory.json",
       "cases_dir": "evals/memory/cases",
-      "current_version": "0.1.0-experimental.2",
+      "current_version": "0.1.0-experimental.3",
       "channel": "experimental",
       "published": false
     }

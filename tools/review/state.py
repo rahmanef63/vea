@@ -559,6 +559,25 @@ def _ingest_into_state(
                     triggers.append(classification)
                 if result.get("license_changed"):
                     triggers.append("license_changed")
+                # Supersede any older undecided pending item for the same (source_id, skill, technique_id)
+                # so unresolved queue never grows unboundedly with stale revisions.
+                superseded_revisions: list[str] = []
+                stale_keys = [
+                    existing_key
+                    for existing_key, existing_item in state["pending_reviews"].items()
+                    if existing_key != key
+                    and existing_item.get("source_id") == source_id
+                    and existing_item.get("skill") == skill
+                    and existing_item.get("technique_id") == technique_id
+                ]
+                for stale_key in stale_keys:
+                    old_item = state["pending_reviews"].pop(stale_key)
+                    for prev_rev in old_item.get("superseded_revisions") or []:
+                        if prev_rev not in superseded_revisions:
+                            superseded_revisions.append(prev_rev)
+                    old_rev = old_item.get("revision")
+                    if old_rev and old_rev not in superseded_revisions:
+                        superseded_revisions.append(old_rev)
                 state["pending_reviews"][key] = {
                     "dedupe_key": key,
                     "source_id": source_id,
@@ -572,6 +591,7 @@ def _ingest_into_state(
                     "history_rewritten": bool(result.get("history_rewritten")),
                     "diff_truncated": bool(result.get("diff_truncated")),
                     "requires_full_review": bool(result.get("requires_full_review")),
+                    "superseded_revisions": superseded_revisions,
                     "reason": f"Upstream {classification} requires review ({', '.join(sorted(set(triggers))) or classification})",
                     "evidence": (
                         f"{result.get('canonical_url', source_id)}@{pending_revision}; "

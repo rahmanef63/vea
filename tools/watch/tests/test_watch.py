@@ -1005,6 +1005,80 @@ class WatchTestCase(unittest.TestCase):
         self.assertEqual(second["results"][0]["http_status"], 304)
         self.assertEqual(second["results"][0]["change_classification"], "unchanged")
 
+    def test_generic_html_cold_baseline_and_dynamic_nonce_no_false_churn(self) -> None:
+        source = make_fixture_source(
+            "dynamic-html-spec",
+            canonical_url="https://example.invalid/memory-spec",
+            monitored_ref="live",
+            revision="2026-12-16",
+            monitored_paths=["https://example.invalid/memory-spec"],
+        )
+        calls = {"count": 0}
+
+        def handler(method, url, headers, timeout):
+            calls["count"] += 1
+            if calls["count"] == 1:
+                body = (
+                    b"<html><head><script nonce='n1'>window.__BUILD='a'</script></head>"
+                    b"<body><h1>Memory Spec</h1><p>Stable rule text.</p></body></html>"
+                )
+                return {"status": 200, "headers": {"Last-Modified": "Wed, 16 Dec 2026 07:00:00 GMT"}, "body": body}
+            if calls["count"] == 2:
+                # Same visible text, different script nonce and volatile Last-Modified header.
+                body = (
+                    b"<html><head><script nonce='n2'>window.__BUILD='b'</script></head>"
+                    b"<body><h1>Memory Spec</h1><p>Stable rule text.</p></body></html>"
+                )
+                return {"status": 200, "headers": {"Last-Modified": "Wed, 16 Dec 2026 08:00:00 GMT"}, "body": body}
+            # Real visible content change on third fetch.
+            body = (
+                b"<html><head><script nonce='n3'>window.__BUILD='c'</script></head>"
+                b"<body><h1>Memory Spec</h1><p>Updated rule text v2.</p></body></html>"
+            )
+            return {"status": 200, "headers": {"Last-Modified": "Wed, 16 Dec 2026 09:00:00 GMT"}, "body": body}
+
+        fetcher = RecordingFetcher(handler)
+        first = run_watch(
+            root=REPO_ROOT,
+            sources=[source],
+            config=FAST_CONFIG,
+            state_dir=self.state_dir,
+            fetcher=fetcher,
+            sleep_fn=self.sleep_fn,
+            clock=lambda: CLOCK_1,
+        )
+        self.assertEqual(first["results"][0]["change_classification"], "unchanged")
+
+        second = run_watch(
+            root=REPO_ROOT,
+            sources=[source],
+            config=FAST_CONFIG,
+            state_dir=self.state_dir,
+            fetcher=fetcher,
+            sleep_fn=self.sleep_fn,
+            clock=lambda: CLOCK_2,
+        )
+        self.assertEqual(second["results"][0]["change_classification"], "unchanged")
+        self.assertEqual(
+            first["results"][0]["observed_revision"],
+            second["results"][0]["observed_revision"],
+        )
+
+        third = run_watch(
+            root=REPO_ROOT,
+            sources=[source],
+            config=FAST_CONFIG,
+            state_dir=self.state_dir,
+            fetcher=fetcher,
+            sleep_fn=self.sleep_fn,
+            clock=lambda: "2026-12-16T09:00:00Z",
+        )
+        self.assertEqual(third["results"][0]["change_classification"], "relevant_update")
+        self.assertNotEqual(
+            second["results"][0]["observed_revision"],
+            third["results"][0]["observed_revision"],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -412,7 +412,7 @@ def build_parser() -> argparse.ArgumentParser:
     pwk.add_argument("--fixtures", default=None, help="Offline fixture scenario or JSON path (default: unchanged when not --live)")
     pwk.add_argument("--live", action="store_true", help="Live read-only public source check")
     pwk.add_argument("--source-ids", default=None)
-    pwk.add_argument("--max-sources", type=int, default=3)
+    pwk.add_argument("--max-sources", type=int, default=None)
     pwk.add_argument("--state-dir", default=None)
     pwk.add_argument("--date", default=None)
     pwk.add_argument("--reviewer-unavailable", action="store_true")

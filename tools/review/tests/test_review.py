@@ -933,6 +933,30 @@ class ReviewStateTests(unittest.TestCase):
         self.assertEqual(len(due), 1)
         self.assertEqual(due[0]["dedupe_key"], key)
 
+    def test_newer_revision_supersedes_stale_undecided_pending_preventing_queue_growth(self) -> None:
+        engine = ReviewEngine(self.state_dir)
+        r1 = engine.run_weekly(
+            [watch(observed_revision="rev-1", techniques=["unclassified-relevant_update"])],
+            run_date="2026-12-16",
+        )
+        self.assertEqual(r1["counts"]["pending"], 1)
+        # Re-running identical revision keeps exact same key and count 1.
+        r1_dup = engine.run_weekly(
+            [watch(observed_revision="rev-1", techniques=["unclassified-relevant_update"])],
+            run_date="2026-12-16",
+        )
+        self.assertEqual(r1_dup["counts"]["pending"], 1)
+        # Observing a newer revision before rev-1 is decided supersedes rev-1 instead of growing queue to 2.
+        r2 = engine.run_weekly(
+            [watch(observed_revision="rev-2", techniques=["unclassified-relevant_update"])],
+            run_date="2026-12-16",
+        )
+        self.assertEqual(r2["counts"]["pending"], 1)
+        state = load_state(self.state_dir)
+        keys = list(state["pending_reviews"].keys())
+        self.assertEqual(keys, [make_dedupe_key("example-source", "rev-2", "memory", "unclassified-relevant_update")])
+        self.assertEqual(state["pending_reviews"][keys[0]]["superseded_revisions"], ["rev-1"])
+
 
 if __name__ == "__main__":
     unittest.main()

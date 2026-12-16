@@ -27,6 +27,7 @@ from tools.package.bundler import (
 )
 from tools.package.validator import (
     PERMITTED_DIRS,
+    PERMITTED_TOP_LEVEL_FILES,
     find_forbidden_files,
     is_forbidden_relative_path,
     validate_skill_dir,
@@ -130,7 +131,10 @@ def _validate_safe_parts(name: str, allow_dir_trailing_slash: bool = False) -> l
 
 def _validate_allowed_file_path(rel_path: str, forbidden_patterns: list[str]) -> str:
     parts = _validate_safe_parts(rel_path)
-    if not (parts == ["SKILL.md"] or (len(parts) >= 2 and parts[0] in PERMITTED_DIRS)):
+    if not (
+        (len(parts) == 1 and parts[0] in PERMITTED_TOP_LEVEL_FILES)
+        or (len(parts) >= 2 and parts[0] in PERMITTED_DIRS)
+    ):
         raise PathTraversalError(f"Disallowed file path in package: {rel_path!r}")
     if is_forbidden_relative_path(rel_path, forbidden_patterns):
         raise PathTraversalError(f"Forbidden file path in package: {rel_path!r}")

@@ -20,6 +20,7 @@ from tools.common.io_utils import (
 )
 from tools.package.validator import (
     PERMITTED_DIRS,
+    PERMITTED_TOP_LEVEL_FILES,
     SkillValidationError,
     validate_skill_dir,
 )
@@ -105,8 +106,12 @@ def verify_package_checksum(
 
 def _collect_package_files(skill_dir: Path) -> list[tuple[str, bytes]]:
     entries: list[tuple[str, bytes]] = []
-    skill_md = skill_dir / "SKILL.md"
-    entries.append(("SKILL.md", skill_md.read_bytes()))
+    for fname in PERMITTED_TOP_LEVEL_FILES:
+        fpath = skill_dir / fname
+        if fname == "SKILL.md" or (fpath.is_file() and not fpath.is_symlink()):
+            if fpath.is_symlink():
+                raise PackagingError(f"Symlink not allowed in package: {fpath}")
+            entries.append((fname, fpath.read_bytes()))
     for dir_name in PERMITTED_DIRS:
         subdir = skill_dir / dir_name
         if not subdir.is_dir() or subdir.is_symlink():

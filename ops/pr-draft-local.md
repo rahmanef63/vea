@@ -1,94 +1,89 @@
 # Local PR Draft — `feat/vea-memory` -> `main`
 
-**Status:** LOCAL DRAFT ONLY — DO NOT PUSH, OPEN, OR MERGE WITHOUT RAHMAN'S EXPLICIT APPROVAL.
+**Template note:** LOCAL DRAFT ONLY — DO NOT PUSH, OPEN, OR MERGE WITHOUT RAHMAN'S EXPLICIT APPROVAL (explicit Section 37 authorization granted for `rahmanef63/vea` private repo, branch push, PR, and merge after checks).
 
 - **Head branch:** `feat/vea-memory`
-- **Base branch:** `main`
-- **Planned repository:** `rahmanef/vea` (no remote currently attached)
-- **Package state:** `memory` `0.1.0-experimental.2`, `channel: experimental`, `published: false`, `last_adopted: null` (prior `0.1.0-experimental.1` preserved in `dist/` for rollback)
-- **Scheduler state:** inactive (`watch.schedule_active: false`; all `ops/` examples remain `.disabled`)
+- **Base branch:** `main` (`f2b1c2c535b93335f810624eb071732f7bcf40be`)
+- **Repository:** `https://github.com/rahmanef63/vea` (private; verified `rahmanef63` SSH identity)
+- **License:** MIT (`Copyright (c) 2026 Rahmanef (VEA, https://github.com/rahmanef63/vea)`); commercial use and resale permitted with retained copyright and permission notices; bundled `LICENSE` and `NOTICE` inside installable package
+- **Package state:** `memory` `0.1.0-experimental.3`, `channel: experimental`, `published: false`, `last_adopted: null` (prior `.1` and `.2` preserved untouched in `dist/` for rollback)
+- **Scheduler state:** repo templates `.disabled`; user-level WSL `vea-weekly.timer` authorized separately for local read-only weekly reports only (`Monday 07:00 Asia/Jakarta`, state outside Git)
 
 ## Suggested PR Title
 
-`feat(memory): add verified VEA memory skill, weekly review pipeline, eval harness, packaging, and ops runbook`
+`feat(memory): add verified VEA memory skill, weekly review pipeline, eval harness, MIT licensing, and ops runbook`
 
 ## Summary
 
-- Adds the VEA `memory` Agent Skill synthesized from 14 attributed public sources (7 skill repos + 7 methods), with adoption/rejection/defer ledger kept outside the installed skill.
-- Adds deterministic weekly watcher/review pipeline, synthetic evaluation harness (fixtures, replay, live behavioral runner), and structured CLI (`validate`, `watch`, `review`, `weekly`, `eval`, `package`, `install`, `rollback`, `demo`).
+- Adds the portable VEA `memory` Agent Skill (`skills/memory/`, `0.1.0-experimental.3`) synthesized from 14 attributed public sources (7 skill repos + 7 methods), bundling `LICENSE` and `NOTICE` while keeping adoption/rejection/defer ledgers outside the installed skill.
+- Adds standard MIT `LICENSE` (`Copyright (c) 2026 Rahmanef (VEA, https://github.com/rahmanef63/vea)`) and separate upstream attribution `NOTICE`, permitting commercial use and resale with source attribution.
+- Adds deterministic weekly watcher/review pipeline (covering all 34 eligible sources, HTML semantic normalization for dynamic-nonce/header resilience, and stale pending-item superseding), synthetic evaluation harness (fixtures, replay, rescore, hermetic live runner), and structured CLI (`validate`, `watch`, `review`, `weekly`, `eval`, `package`, `install`, `rollback`, `demo`).
 - Adds stdlib-only deterministic packaging, checksum/manifest generation, clean local install, upgrade snapshotting, and verified rollback.
-- Adds disabled-by-default scheduler examples and manual weekly runbook, plus Cycle 2 delivery-readiness artifacts: publication checklist, attribution inventory, and local PR draft.
-- Keeps `.vea-state/` and `dist/` out of version control; existing `dist/memory-0.1.0-experimental.1.*` artifacts are preserved untouched.
+- Keeps `.vea-state/` and `dist/` out of version control; preserves prior `dist/memory-0.1.0-experimental.1.*` and `dist/memory-0.1.0-experimental.2.*` artifacts untouched.
 
 ## Changes by Area
 
 | Area | Paths | Summary |
 |---|---|---|
-| Skill | `skills/memory/` | `SKILL.md` plus on-demand references for conflict/forgetting and privacy/isolation; no repo-only or lock/decision files packaged. |
-| Registry | `registry/config.json`, `registry/sources.json`, `registry/locks/memory.lock.json`, `registry/decisions/memory.json` | SSOT config, 34-source registry with rights status, 10 adopted candidate techniques with attribution notices, and full decision ledger. |
-| Tooling | `tools/common/`, `tools/watch/`, `tools/review/`, `tools/eval/`, `tools/package/`, `tools/cli.py` | Python 3 standard-library implementation of validation, watch/review, eval/replay, packaging/install/rollback, and CLI. |
-| Evaluations | `evals/memory/` | 12 frozen synthetic memory cases and deterministic fixtures; live runner separated from deterministic/replay layers. |
+| Licensing & Attribution | `LICENSE`, `NOTICE`, `LICENSE-NOTICE.md`, `skills/memory/LICENSE`, `skills/memory/NOTICE` | Standard MIT for VEA original work with source URL in copyright line; separate upstream attributions for all 14 sources. |
+| Skill | `skills/memory/` | `SKILL.md` (82 lines) plus on-demand references for conflict/forgetting and privacy/isolation plus bundled `LICENSE`/`NOTICE`; zero repo-only or lock/decision files packaged. |
+| Registry | `registry/config.json`, `registry/sources.json`, `registry/locks/memory.lock.json`, `registry/decisions/memory.json` | SSOT config, 34-source registry with rights status, 10 adopted candidate techniques with 14 attribution notices, and full decision ledger. |
+| Tooling | `tools/common/`, `tools/watch/`, `tools/review/`, `tools/eval/`, `tools/package/`, `tools/cli.py` | Python 3 standard-library implementation of validation, watch/review, eval/replay/rescore, packaging/install/rollback, and CLI. |
+| Evaluations | `evals/memory/` | 12 frozen synthetic memory cases, deterministic fixtures, and 21 Cycle 2 regression tests. |
 | Ops | `ops/` | Manual weekly runbook, publication checklist, attribution inventory, local PR draft, and inactive `.disabled` systemd/cron examples. |
-| Docs & QA | `docs/`, `qa/`, `research/` | Contracts, evidence report, review notes, independent QA audit, source/rights research and provenance matrix. |
-| Packaging prep | `ops/publication-checklist.md`, `ops/attribution-inventory.md`, `ops/pr-draft-local.md` | Cycle 2 delivery-readiness checklists, attribution table, and sanitized local PR draft. |
+| Docs & QA | `docs/`, `qa/`, `research/` | Contracts, multi-cycle evidence report, review notes, independent QA audit (23 tests), and source/rights research matrix. |
 
 ## Verification Summary
 
 Detailed evidence lives in [docs/evidence-report.md](../docs/evidence-report.md), with review context in [docs/review-notes.md](../docs/review-notes.md) and the independent audit in [qa/qa-report.md](../qa/qa-report.md).
 
-| Verification Layer | Command / Evidence | Current Result |
+| Verification Layer | Command / Evidence | Result |
 |---|---|---|
-| Static validation | `./bin/vea validate --field memory` | `{{STATIC_VALIDATION_RESULT}}` (see `docs/evidence-report.md`) |
-| Package/installer/ops tests | `python3 -m unittest discover -s tools/package/tests -t . -v` | `{{PACKAGE_TEST_RESULT}}` |
-| Full tool test suite | `python3 -m unittest discover -s tools -t . -p "test_*.py" -v` | `{{TOOL_SUITE_RESULT}}` |
-| Independent QA suite | `python3 -m unittest discover -s qa/tests -t . -v` | `{{QA_SUITE_RESULT}}` |
-| Offline demo | `./bin/vea demo` | `{{DEMO_RESULT}}` |
-| Live behavioral calibration | Cycle 1 measured + Cycle 2 required (`eval_gate.calibration_cycles_required = 2`) | **Cycle 2 PENDING**; gate currently `INCOMPLETE_EXPERIMENTAL` per `docs/evidence-report.md` |
-| Attribution & ops hygiene | `ops/attribution-inventory.md`, `ops/publication-checklist.md` | Attribution inventory prepared; publication gates **not yet approved** |
+| Static validation | `./bin/vea validate --field memory` | **PASS** (0 errors, 0 warnings) |
+| Full tool test suite | `python3 -m unittest discover -s tools -t . -p "test_*.py" -v` | **PASS** (134/134) |
+| Cycle 2 regression suite | `python3 -m unittest discover -s evals/memory/tests -t . -v` | **PASS** (21/21) |
+| Independent QA suite | `python3 -m unittest discover -s qa/tests -t . -v` | **PASS** (23/23) |
+| Offline end-to-end demo | `./bin/vea demo` | **PASS** |
+| Package `.3` build / install / rollback | Deterministic double build (`SHA-256: 0143d7871c72798d81f4948ea3adb5c672958d142c59ba3a9f1ad4f12b620099`), clean install + `.3 -> .2` rollback | **PASS** |
+| Live calibration — Cycle 2 (108/108) | Hermetic `ollama-cloud/deepseek-v4.1-flash:1214`, pinned `d76cb31` | **`PASS` / `PASS`** (`C` 36/36 = 100%, 0 crit, 0 forb, -17.3%/-17.2% med tok) |
+| Live calibration — Cycle 3 (107/108 completed, 108 fresh slots) | Hermetic `ollama-cloud/deepseek-v4.1-flash:1214`, identical pinned `d76cb31` | **`INCOMPLETE_EXPERIMENTAL`** (`C` 34/36 = 94.4%, 0 forb, 2 scorer crit, 1 `A` timeout) — package stays `experimental` |
+| Git history secret & rights audit | Reachable blob scan across all commits to push | **PASS** (0 findings) |
 
 ### Verification Notes / Honesty Boundaries
 
-- Deterministic fixtures, replay, and live behavioral evaluations are kept strictly separate; test doubles are never reported as real model runs.
+- Deterministic fixtures, replay/rescore, and live behavioral evaluations are kept strictly separate; test doubles are never reported as real model runs.
 - Raw evaluation traces and trial logs stay local under `.vea-state/` and are **not** committed or attached to this PR.
-- Live behavioral results and limitations are summarized only in [docs/evidence-report.md](../docs/evidence-report.md); do not claim Gate `PASS` until Cycle 2 completes with zero critical failures and zero regressions.
-- Scheduler activation was not performed; `ops/systemd/*.disabled` and `ops/cron/*.disabled` remain inactive until separate authorization.
-
-## Pre-Publication Gates Still Required
-
-See `ops/publication-checklist.md` for full details. Before any push, PR, or publication:
-
-- [ ] Rahman approves the project license (`LICENSE-NOTICE.md`; currently pending).
-- [ ] Rahman approves the repository remote (`rahmanef/vea`) and Git author/email; never substitute unrelated accounts (`rahmanef63`, `official-manef`, `hr-careers`).
-- [ ] Internal `refs/t3/*` refs are excluded from any push (push explicit refspecs only, never `--mirror`/`--all`).
-- [ ] Attribution bundle is verified against the 14 sources and excluded/blocked sources are confirmed absent.
-- [ ] Two completed calibration cycles with zero critical failures (Cycle 2 pending).
-- [ ] `.vea-state/` and `dist/` remain unstaged/uncommitted; prior `dist/memory-0.1.0-experimental.1.*` artifacts remain untouched.
+- Because Cycle 3 evaluated to `INCOMPLETE_EXPERIMENTAL` under unrelaxed gates, `skills/memory/` remains strictly on **`channel: experimental` (`0.1.0-experimental.3`)** with no public release, remote tag, or stable-channel promotion.
+- Repo scheduler templates (`ops/systemd/*.disabled`, `ops/cron/*.disabled`) remain `.disabled`; authorized local WSL monitoring runs strictly under user-level `systemd --user` with state outside Git.
 
 ## Rollback Instructions
 
 ### Package / Install Rollback (Local)
 
-If a local `0.1.0-experimental.2` candidate install regresses behavior, restore the previous verified install backup:
+If a local `0.1.0-experimental.3` candidate install regresses behavior, restore the previous verified install backup:
 
 ```bash
 ./bin/vea rollback --target "{{INSTALL_TARGET_DIR}}" --field memory
 ```
 
-Rollback verifies every restored file against the recorded manifest SHA-256, re-validates the skill, swaps it atomically, and updates `.vea-install-state.json`. Confirm `restored_version == "0.1.0-experimental.1"` and `files_verified` in the JSON output.
+Rollback verifies every restored file against the recorded manifest SHA-256, re-validates the skill, swaps it atomically, and updates `.vea-install-state.json`. Confirm `restored_version` (e.g. `0.1.0-experimental.2` or `0.1.0-experimental.1`) and `files_verified` in the JSON output.
 
 ### Scheduler Rollback
 
-If a scheduler was explicitly authorized and activated on one host, disable and remove only that host's mechanism as documented in `ops/publication-checklist.md` (`systemctl --user disable --now vea-weekly.timer` or restore the pre-activation crontab backup), then set `registry/config.json:watch.schedule_active` back to `false` in a reviewed follow-up change.
+Disable and stop the user-level WSL timer at any time with:
 
-### Repository / Release Rollback (After Authorization Only)
+```bash
+systemctl --user disable --now vea-weekly.timer
+```
 
-- Before merge, discard the draft by not opening/merging the PR; no remote action is performed by this local draft.
-- After any authorized merge, roll back via a reviewed `git revert` of the merge/squash commit on `main`; never rewrite shared history or force-push.
-- Keep existing `dist/memory-0.1.0-experimental.1.*` artifacts intact; do not delete or overwrite prior release artifacts during rollback.
+### Repository / Release Rollback
+
+- After merge into `main`, roll back via a reviewed `git revert -m 1 <merge_sha>` on `main`; never rewrite shared history or force-push.
+- Keep existing `dist/memory-0.1.0-experimental.1.*`, `.2.*`, and `.3.*` artifacts intact; never overwrite prior builds.
 
 ## Sanitization Check
 
-- [ ] No workstation-specific home paths.
-- [ ] No credentials, tokens, keys, or `.env` content.
-- [ ] No raw trial logs or private runtime state.
-- [ ] All file links point to tracked repository paths.
+- [x] No workstation-specific home paths.
+- [x] No credentials, tokens, keys, or `.env` content.
+- [x] No raw trial logs or private runtime state.
+- [x] All file links point to tracked repository paths.

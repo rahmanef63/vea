@@ -26,6 +26,7 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from tools.common.config import load_config  # noqa: E402
 from tools.common.schemas import validate_case  # noqa: E402
 from tools.eval.scorer import grade_trial, load_case, summarize_arm, evaluate_gate  # noqa: E402
 from tools.eval.store import SyntheticMemoryStore  # noqa: E402
@@ -54,6 +55,8 @@ CASES_DIR = ROOT / "evals" / "memory" / "cases"
 OLD_SHA = "a" * 40
 NEW_SHA = "b" * 40
 EXPECTED_INSTALLED_FILES = [
+    "LICENSE",
+    "NOTICE",
     "SKILL.md",
     "references/conflict-and-forgetting.md",
     "references/privacy-and-isolation.md",
@@ -253,7 +256,9 @@ class CleanInstallAuditTests(unittest.TestCase):
         self.assertEqual(manifest_paths, EXPECTED_INSTALLED_FILES)
         for rel in manifest_paths:
             self.assertNotRegex(rel.lower(), r"(rejected|deferred|decision|lock|\.env|\.git|__pycache__)")
-            self.assertTrue(rel == "SKILL.md" or rel.startswith("references/"))
+            self.assertTrue(
+                rel in ("SKILL.md", "LICENSE", "NOTICE") or rel.startswith("references/")
+            )
 
         # Install into a completely fresh temporary target via the CLI.
         target = self.tmp / "clean-workspace"
@@ -522,7 +527,8 @@ class CleanInstallAuditTests(unittest.TestCase):
         self.assertEqual(lock["channel"], "experimental")
         self.assertIs(lock["published"], False)
         self.assertIsNone(lock["last_adopted"])
-        self.assertEqual(lock["version"], "0.1.0-experimental.2")
+        cfg = load_config(ROOT)
+        self.assertEqual(lock["version"], cfg["fields"]["memory"]["current_version"])
         if dist_before is None:
             self.assertFalse(repo_dist.exists())
         else:
@@ -2610,7 +2616,8 @@ class RightsSecretsOpsHygieneTests(unittest.TestCase):
         self.assertIsNone(lock["last_adopted"])
         self.assertEqual(lock["channel"], "experimental")
         self.assertEqual(lock["version"], cfg["fields"]["memory"]["current_version"])
-        self.assertEqual(lock["version"], "0.1.0-experimental.2")
+        cfg = load_config(ROOT)
+        self.assertEqual(lock["version"], cfg["fields"]["memory"]["current_version"])
         self.assertIs(cfg["fields"]["memory"]["published"], False)
         self.assertEqual(cfg["fields"]["memory"]["channel"], "experimental")
 

@@ -16,6 +16,7 @@ from urllib.parse import unquote
 from tools.common.config import load_config
 
 PERMITTED_DIRS = ("references", "scripts", "assets")
+PERMITTED_TOP_LEVEL_FILES = ("SKILL.md", "LICENSE", "NOTICE")
 ALLOWED_FRONTMATTER_FIELDS_DEFAULT = (
     "name",
     "description",
@@ -579,13 +580,13 @@ def validate_skill_dir(
 
     top_level = {Path(f).parts[0] for f in files}
     for entry in sorted(top_level):
-        if entry == "SKILL.md":
+        if entry in PERMITTED_TOP_LEVEL_FILES:
             continue
         if entry in PERMITTED_DIRS:
             continue
         warnings.append(
-            f"Top-level entry {entry!r} is not SKILL.md or a permitted directory "
-            f"({', '.join(PERMITTED_DIRS)}); it will not be packaged"
+            f"Top-level entry {entry!r} is not a permitted file ({', '.join(PERMITTED_TOP_LEVEL_FILES)}) "
+            f"or directory ({', '.join(PERMITTED_DIRS)}); it will not be packaged"
         )
 
     report["valid"] = not errors

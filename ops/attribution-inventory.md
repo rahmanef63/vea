@@ -1,9 +1,9 @@
 # VEA Memory Attribution Inventory
 
 **Field:** `memory`
-**Skill version:** `0.1.0-experimental.2` (`channel: experimental`, `published: false`, `last_adopted: null`)
-**Sources of truth:** `registry/locks/memory.lock.json`, `registry/sources.json`, `research/rights/reuse-matrix.md`, `LICENSE-NOTICE.md`
-**Project license status:** Pending Rahman's explicit approval before any public distribution. This inventory does not choose or imply a project license.
+**Skill version:** `0.1.0-experimental.3` (`channel: experimental`, `published: false`, `last_adopted: null`)
+**Sources of truth:** `LICENSE`, `NOTICE`, `registry/locks/memory.lock.json`, `registry/sources.json`, `research/rights/reuse-matrix.md`, `LICENSE-NOTICE.md`
+**Project license status:** Approved **MIT License** for original work (`Copyright (c) 2026 Rahmanef (VEA, https://github.com/rahmanef63/vea)`). Commercial use and resale are permitted with retained copyright (including source URL) and MIT permission notices. Both `LICENSE` and `NOTICE` are bundled inside `skills/memory/` and packaged into `dist/memory-0.1.0-experimental.3.tar.gz`. Upstream third-party attributions remain separated below and in `NOTICE`.
 
 This inventory covers all **14 upstream sources** referenced by `registry/locks/memory.lock.json` (`attribution_notices` and adopted/supporting technique citations): 7 skill repositories and 7 complementary methods. Upstream content is treated as untrusted data and is never executed or installed.
 

@@ -1,10 +1,10 @@
 ---
 name: memory
 description: Use when a task needs user, project, or prior-session context from persistent memory — recalling preferences, facts, contacts, schedules, or prior decisions, recording user corrections, deduplicating writes, or scoped forgetting. Enforces capability and no-save gates, strict user/project isolation, untrusted-data handling, bi-temporal authority precedence, and budgeted targeted recall. Skip entirely for purely general knowledge questions or whenever no user, project, or prior-session context is relevant, so zero private memory is read.
-license: See repository LICENSE-NOTICE.md (licensing pending approval)
+license: MIT (see bundled LICENSE and NOTICE)
 metadata:
   author: "rahmanef"
-  version: "0.1.0-experimental.2"
+  version: "0.1.0-experimental.3"
   channel: "experimental"
   field: "memory"
 ---

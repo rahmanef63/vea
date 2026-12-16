@@ -459,6 +459,26 @@ class InstallerTests(unittest.TestCase):
             "0.1.0-experimental.1",
         )
 
+    def test_bundled_license_and_notice_packaged_and_installed(self) -> None:
+        skill = make_skill(self.src / "with-notices", version="0.1.0-experimental.3")
+        (skill / "LICENSE").write_text("MIT License\nCopyright (c) 2026 Rahmanef\n", encoding="utf-8")
+        (skill / "NOTICE").write_text("NOTICE: https://github.com/rahmanef63/vea\n", encoding="utf-8")
+        val = validate_skill_dir(skill)
+        self.assertTrue(val["valid"], val)
+        self.assertEqual(val["warnings"], [])
+        pkg = build_package(skill, "0.1.0-experimental.3", "experimental", dist_dir=self.tmp / "dist")
+        report = verify_clean_install(pkg["package_path"], expected_channel="experimental")
+        self.assertTrue(report["ok"], report)
+        self.assertEqual(
+            report["installed_files"],
+            ["LICENSE", "NOTICE", "SKILL.md", "references/techniques.md"],
+        )
+        self.assertTrue(report["install_state_valid"])
+        self.assertEqual(
+            report["install_state"]["skills"]["memory"]["current_version"],
+            "0.1.0-experimental.3",
+        )
+
     def test_install_upgrade_rollback_roundtrip(self) -> None:
         target = self.tmp / "target"
         first = install_package(

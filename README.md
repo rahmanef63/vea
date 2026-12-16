@@ -2,10 +2,11 @@
 
 VEA turns verified techniques from multiple independent public sources into one small, portable AI skill per field. A new upstream commit triggers review; only demonstrated improvements qualify for adoption; a weekly run ending with no skill change is a normal, valid outcome.
 
-- **Active field:** `memory` (`skills/memory/`, currently `0.1.0-experimental.2`, unpublished; prior `0.1.0-experimental.1` preserved in `dist/` for rollback testing)
+- **Active field:** `memory` (`skills/memory/`, currently `0.1.0-experimental.3`, unpublished; prior `.1` & `.2` preserved in `dist/` for rollback testing)
 - **Next fields:** Add a new entry in `registry/config.json`, reuse `registry/sources.json`, `registry/locks/<field>.lock.json`, `registry/decisions/<field>.json`, `evals/<field>/cases/`, and the same watch/review/eval/package CLI.
 - **Runtime:** Pure Python 3 standard library (`python3 >= 3.10`, zero pip installs, Rp0 paid APIs).
-- **Repository & License status:** Isolated local prototype (planned naming `rahmanef/vea`, no remote attached). Project licensing is **pending Rahman's explicit approval before public distribution** (see [LICENSE-NOTICE.md](LICENSE-NOTICE.md)).
+- **Repository:** `https://github.com/rahmanef63/vea` (private).
+- **License & Source Attribution:** Original work is licensed under the standard **MIT License** ([LICENSE](LICENSE), [NOTICE](NOTICE), [LICENSE-NOTICE.md](LICENSE-NOTICE.md)). Commercial use, modification, distribution, sublicensing, and resale are permitted provided that the retained copyright notice — `Copyright (c) 2026 Rahmanef (VEA, https://github.com/rahmanef63/vea)` — and the standard MIT permission notice are kept in all copies or substantial portions of the Software. Upstream third-party attributions and license terms are kept separately in [NOTICE](NOTICE) and bundled inside the installable `skills/memory/` package (`LICENSE` + `NOTICE`).
 
 ---
 
@@ -134,7 +135,7 @@ Live public read-only GitHub source check (unauthenticated HTTPS with conditiona
 
 ## Authorization & Safety Boundaries
 
-- **Local-only:** No remote repository creation, push, PR, merge to `main`, branch deletion, history rewrite, remote release, or publication has been performed.
-- **Schedulers disabled:** `registry/config.json:watch.schedule_active` is `false`; all files under `ops/systemd/` and `ops/cron/` carry `.disabled` suffixes and have NOT been installed or enabled.
+- **Private repository & controlled release:** `https://github.com/rahmanef63/vea` is private; no public release, remote tag, or stable-channel promotion is performed automatically.
+- **Repo scheduler templates disabled by default:** `registry/config.json:watch.schedule_active` stays `false` and repo files under `ops/systemd/` and `ops/cron/` carry `.disabled` suffixes so fresh clones never auto-activate timers. Host-specific user-level monitoring (when explicitly authorized) writes local reports only outside Git (`~/.local/state/vea`) and never auto-modifies skills, pushes, opens PRs, or publishes.
 - **Untrusted upstream data:** Upstream scripts are never executed and upstream dependencies are never installed.
 - **Zero secrets & synthetic eval data:** All evaluation fixtures use synthetic users, projects, domains (`*.example.test`), and phone numbers (`555-01xx`).

@@ -641,16 +641,45 @@ def _base_headers(is_github_api: bool) -> dict[str, str]:
     return headers
 
 
-def _compute_generic_revision(response: HttpResponse) -> str:
-    body = response.body
+_HTML_STRIP_BLOCKS_RE = re.compile(
+    r"(?is)<(script|style|noscript|template)\b[^>]*>.*?</\1>|<!--.*?-->"
+)
+_HTML_TAG_RE = re.compile(r"(?s)<[^>]+>")
+_WHITESPACE_RE = re.compile(r"\s+")
+
+
+def _is_http_fingerprint(value: Any) -> bool:
+    if not isinstance(value, str):
+        return False
+    v = value.strip()
+    return v.startswith("sha256:") or v.startswith('"') or v.startswith('W/"')
+
+
+def _normalize_generic_body(body: Any) -> bytes:
     if isinstance(body, bytes):
-        payload = body
+        try:
+            text = body.decode("utf-8")
+        except UnicodeDecodeError:
+            return body
     elif isinstance(body, str):
-        payload = body.encode("utf-8")
+        text = body
     elif body is None:
-        payload = b""
+        return b""
     else:
-        payload = json.dumps(body, sort_keys=True, ensure_ascii=False).encode("utf-8")
+        return json.dumps(body, sort_keys=True, ensure_ascii=False).encode("utf-8")
+
+    # Normalize HTML pages to semantic text so dynamic script nonces / CDN timestamps
+    # do not create false-positive churn while real documentation text edits still hash differently.
+    if "<html" in text.lower() or "<!doctype html" in text.lower() or "<body" in text.lower():
+        cleaned = _HTML_STRIP_BLOCKS_RE.sub(" ", text)
+        cleaned = _HTML_TAG_RE.sub(" ", cleaned)
+        cleaned = _WHITESPACE_RE.sub(" ", cleaned).strip()
+        return cleaned.encode("utf-8")
+    return text.encode("utf-8")
+
+
+def _compute_generic_revision(response: HttpResponse) -> str:
+    payload = _normalize_generic_body(response.body)
     return "sha256:" + hashlib.sha256(payload).hexdigest()
 
 
@@ -743,11 +772,13 @@ def _fetch_observation(
             )
         observed_revision = sha.strip()
     else:
-        observed_revision = (
-            response_etag
-            or response_last_modified
-            or _compute_generic_revision(response)
-        )
+        has_body = bool(response.body)
+        if response_etag:
+            observed_revision = response_etag
+        elif has_body:
+            observed_revision = _compute_generic_revision(response)
+        else:
+            observed_revision = response_last_modified or _compute_generic_revision(response)
 
     return Observation(
         fetch_status=FETCH_STATUS_OK,
@@ -985,9 +1016,21 @@ def run_watch(
                 )
             else:
                 observed_revision = observation.observed_revision
-                if (
-                    previous_revision is not None
-                    and observed_revision == previous_revision
+                github = _github_repo(canonical_url)
+                # For non-GitHub HTTP pages, compare against cached HTTP fingerprint when present;
+                # on cold first observation where registry revision is a human/dated/arXiv locator,
+                # establish the baseline cleanly as unchanged instead of false-positive churn.
+                effective_prev = previous_revision
+                cold_generic_baseline = False
+                if github is None:
+                    cached_obs = cache_entry.get("last_observed_revision")
+                    if cached_obs is not None:
+                        effective_prev = cached_obs
+                    elif previous_revision is not None and not _is_http_fingerprint(previous_revision):
+                        cold_generic_baseline = True
+                if cold_generic_baseline or (
+                    effective_prev is not None
+                    and observed_revision == effective_prev
                 ):
                     result = _success_result(
                         source,
@@ -1009,7 +1052,6 @@ def run_watch(
                         },
                     )
                 else:
-                    github = _github_repo(canonical_url)
                     compare_payload: Any = None
                     compare_http_status: int | None = None
                     compare_failure: dict[str, Any] | None = None
