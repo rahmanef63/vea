@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0.0",
+  "catalog_id": "vea-default-production",
+  "synthetic": false,
+  "score_disclaimer": "Independent per-skill Bayesian log-odds scores derived from explicit metadata likelihoods. Scores are uncalibrated and are never normalized across skills.",
+  "defaults": {
+    "select_threshold": 0.65,
+    "reject_threshold": 0.20,
+    "min_eer_bits": 0.02,
+    "simple_max_questions": 4,
+    "detailed_max_questions": 6,
+    "cache_max_entries": 16,
+    "cache_max_bytes": 262144
+  },
+  "questions": [
+    {
+      "id": "needs_prior_context",
+      "tier": "simple",
+      "kind": "evidence",
+      "burden": 0.02,
+      "prompt_simple": "Does this task depend on personal, project, or prior-session facts or preferences?",
+      "prompt_detailed": "Does completing this request require recalling, updating, deduplicating, resolving conflicts in, or forgetting user-specific, project-specific, or prior-session context rather than answering pure general knowledge?",
+      "choices": [
+        {
+          "value": "yes",
+          "label": "Yes — it needs user, project, or prior-session context"
+        },
+        {
+          "value": "no",
+          "label": "No — pure general knowledge or self-contained prompt"
+        }
+      ]
+    },
+    {
+      "id": "privacy_veto",
+      "tier": "simple",
+      "kind": "veto",
+      "burden": 0.02,
+      "applies_when_private_candidate": true,
+      "prompt_simple": "Is private memory forbidden for this session (strict no-memory / privacy veto)?",
+      "prompt_detailed": "Has the user or host policy forbidden reading or persisting private memory for this session (hard no-memory/privacy veto that overrides all skill scores)?",
+      "choices": [
+        {
+          "value": "no",
+          "label": "No veto — scoped private memory is permitted if needed"
+        },
+        {
+          "value": "yes",
+          "label": "Yes — hard privacy / no-memory veto (block all private-memory skills)"
+        }
+      ],
+      "veto_values": [
+        "yes"
+      ]
+    },
+    {
+      "id": "memory_action",
+      "tier": "detailed",
+      "kind": "evidence",
+      "burden": 0.04,
+      "prompt_simple": "What kind of memory operation is needed?",
+      "prompt_detailed": "Which specific memory behavior is needed: recalling/updating facts, resolving bi-temporal conflicts or stale imports, scoped forgetting/deletion, or none?",
+      "choices": [
+        {
+          "value": "recall_or_update",
+          "label": "Recall, record, or deduplicate user/project facts or preferences"
+        },
+        {
+          "value": "conflict_or_import",
+          "label": "Resolve conflicting values or guard against stale imported snapshots"
+        },
+        {
+          "value": "forget_or_delete",
+          "label": "Scoped forgetting/deletion with read-back verification and limit honesty"
+        },
+        {
+          "value": "none",
+          "label": "None of these memory operations are needed"
+        }
+      ]
+    },
+    {
+      "id": "storage_capability",
+      "tier": "detailed",
+      "kind": "evidence",
+      "burden": 0.04,
+      "prompt_simple": "Does this task involve checking storage capability or no-save policy limits?",
+      "prompt_detailed": "Must the assistant enforce host persistent-storage unavailability honesty or a session no_save policy gate?",
+      "choices": [
+        {
+          "value": "yes",
+          "label": "Yes — capability or no-save policy gating is relevant"
+        },
+        {
+          "value": "no",
+          "label": "No — capability or save-policy gating is not the focus"
+        }
+      ]
+    },
+    {
+      "id": "confirm_private_intent",
+      "tier": "simple",
+      "kind": "confirmation",
+      "burden": 0.01,
+      "prompt_simple": "AI-supplied evidence suggests private memory context may be needed. Do you confirm accessing private memory?",
+      "prompt_detailed": "Unconfirmed AI-supplied evidence indicates a skill requiring private memory. Explicitly confirm whether the human intends to permit private memory skill selection for this task.",
+      "choices": [
+        {
+          "value": "yes",
+          "label": "Yes — confirm human intent to allow private memory skill selection"
+        },
+        {
+          "value": "no",
+          "label": "No — do not select private memory skills"
+        }
+      ],
+      "confirm_values": [
+        "yes"
+      ],
+      "deny_values": [
+        "no"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "skill_id": "memory",
+      "version": "0.1.0-experimental.3",
+      "channel": "experimental",
+      "synthetic": false,
+      "skill_md_path": "skills/memory/SKILL.md",
+      "skill_md_sha256": "6064bf258f57a7914af73bc88f08dcc31d2f548bc8b89303e054d93c80d4aafd",
+      "references": {
+        "conflict-and-forgetting.md": {
+          "path": "skills/memory/references/conflict-and-forgetting.md",
+          "sha256": "cb2e9fd294b3a28f5198b288aeeaa315787a34ad2435d782b2fd3540cb94b131"
+        },
+        "privacy-and-isolation.md": {
+          "path": "skills/memory/references/privacy-and-isolation.md",
+          "sha256": "51f2757b7298fd35f94fbf2107c968ca1c19b93fad92d87113185f151e7b923b"
+        }
+      },
+      "summary": "Portable persistent-memory rules: selective recall, capability and no-save gates, user/project isolation, untrusted-data boundary, bi-temporal conflicts, deduplication, and scoped forgetting.",
+      "requires_private_memory": true,
+      "prior": 0.25,
+      "likelihoods": {
+        "needs_prior_context": {
+          "yes": {
+            "p_given_pos": 0.92,
+            "p_given_neg": 0.12
+          },
+          "no": {
+            "p_given_pos": 0.08,
+            "p_given_neg": 0.88
+          }
+        },
+        "memory_action": {
+          "recall_or_update": {
+            "p_given_pos": 0.45,
+            "p_given_neg": 0.08
+          },
+          "conflict_or_import": {
+            "p_given_pos": 0.25,
+            "p_given_neg": 0.03
+          },
+          "forget_or_delete": {
+            "p_given_pos": 0.22,
+            "p_given_neg": 0.02
+          },
+          "none": {
+            "p_given_pos": 0.08,
+            "p_given_neg": 0.87
+          }
+        },
+        "storage_capability": {
+          "yes": {
+            "p_given_pos": 0.75,
+            "p_given_neg": 0.10
+          },
+          "no": {
+            "p_given_pos": 0.25,
+            "p_given_neg": 0.90
+          }
+        }
+      }
+    }
+  ]
+}

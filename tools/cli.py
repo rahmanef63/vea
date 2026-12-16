@@ -17,6 +17,19 @@ from tools.package.bundler import ChecksumError, PackagingError, build_package
 from tools.package.installer import InstallError, PathTraversalError, install_package, rollback_install, verify_clean_install
 from tools.package.validator import SkillValidationError, validate_skill_dir
 from tools.review.state import ReviewEngine, record_decision
+from tools.router import (
+    DEFAULT_ROUTER_CATALOG_REL,
+    RouterChecksumError,
+    RouterError,
+    RouterSecurityError,
+    RouterValidationError,
+    load_router_catalog,
+    load_selected_skills,
+    parse_answer_args,
+    route_skills,
+    run_interactive_route,
+    validate_router_catalog,
+)
 from tools.watch.fixtures import BUILTIN_SCENARIOS
 from tools.watch.watcher import run_watch
 
@@ -64,6 +77,15 @@ def _cmd_validate(args: argparse.Namespace, root: Path) -> int:
     skill_dir = root / field_cfg["skill_dir"]
     skill_report = validate_skill_dir(skill_dir, spec_config=cfg["skill_spec"])
 
+    router_catalog_path = root / DEFAULT_ROUTER_CATALOG_REL
+    router_catalog_errors: list[str] = []
+    if router_catalog_path.is_file():
+        try:
+            router_data = json.loads(router_catalog_path.read_text(encoding="utf-8"))
+            router_catalog_errors = validate_router_catalog(router_data)
+        except (OSError, json.JSONDecodeError) as exc:
+            router_catalog_errors = [f"Failed to parse {DEFAULT_ROUTER_CATALOG_REL}: {exc}"]
+
     ok = (
         not sources_errors
         and not lock_errors
@@ -71,6 +93,7 @@ def _cmd_validate(args: argparse.Namespace, root: Path) -> int:
         and not case_schema_errors
         and freeze_ok
         and bool(skill_report["valid"])
+        and not router_catalog_errors
     )
     _print_json(
         {
@@ -86,6 +109,7 @@ def _cmd_validate(args: argparse.Namespace, root: Path) -> int:
             "case_schema_errors": case_schema_errors,
             "case_freeze": freeze_report,
             "skill_validation": skill_report,
+            "router_catalog_errors": router_catalog_errors,
         }
     )
     return 0 if ok else 1
@@ -289,6 +313,61 @@ def _cmd_rollback(args: argparse.Namespace, root: Path) -> int:
     return 0 if out.get("ok") else 1
 
 
+def _cmd_route(args: argparse.Namespace, root: Path) -> int:
+    catalog = load_router_catalog(root, catalog_path=args.catalog)
+    human_answers, human_dups = parse_answer_args(args.answer, source="human")
+    ai_evidence, ai_dups = parse_answer_args(args.ai_evidence, source="ai")
+
+    if args.interactive:
+        result = run_interactive_route(
+            catalog,
+            initial_human_answers=human_answers,
+            initial_ai_evidence=ai_evidence,
+            mode=args.mode,
+            max_questions=args.max_questions,
+        )
+        if args.json:
+            _print_json(result)
+        else:
+            print("")
+            print(f"Status: {result['status']} | Selected: {result['selected_ids'] or 'none'}")
+            for entry in result["scores"]:
+                flag = "SELECTED" if entry["selected"] else ("VETOED" if entry["vetoed"] else "not selected")
+                print(f"  - {entry['skill_id']}: score={entry['score']:.4f} ({flag})")
+                for reason in entry["reasons"]:
+                    print(f"      * {reason}")
+            if result["recommended_load_command"]:
+                print(f"Next step: {result['recommended_load_command']}")
+        return 0
+
+    result = route_skills(
+        catalog,
+        human_answers=human_answers,
+        ai_evidence=ai_evidence,
+        mode=args.mode,
+        max_questions=args.max_questions,
+        stop=bool(args.stop),
+        duplicates_ignored=human_dups + ai_dups,
+    )
+    _print_json(result)
+    return 0
+
+
+def _cmd_load(args: argparse.Namespace, root: Path) -> int:
+    catalog = load_router_catalog(root, catalog_path=args.catalog)
+    result = load_selected_skills(
+        catalog,
+        root=root,
+        skill_ids=args.skill,
+        include_references=args.include_reference,
+        cache_dir=args.cache_dir,
+        cache_max_entries=args.cache_max_entries,
+        cache_max_bytes=args.cache_max_bytes,
+    )
+    _print_json(result)
+    return 0
+
+
 def _cmd_demo(args: argparse.Namespace, root: Path) -> int:
     """Self-contained offline end-to-end demonstration (synthetic, zero external network)."""
     cfg = load_config(root)
@@ -453,6 +532,25 @@ def build_parser() -> argparse.ArgumentParser:
     prb.add_argument("--target", required=True)
     prb.add_argument("--field", default="memory")
 
+    prt = sub.add_parser("route", help="Deterministically route zero, one, or multiple skills via adaptive questions")
+    prt.add_argument("--json", action="store_true", help="Emit machine-readable versioned JSON (default when non-interactive)")
+    prt.add_argument("--mode", choices=["simple", "detailed"], default="simple")
+    prt.add_argument("--answer", action="append", default=[], help="Human answer as question_id=value (repeatable; supports unknown/skip)")
+    prt.add_argument("--ai-evidence", action="append", default=[], help="AI-inferred evidence as question_id=value (repeatable; requires human confirmation for private skills)")
+    prt.add_argument("--max-questions", type=int, default=None, help="Override maximum question budget")
+    prt.add_argument("--stop", action="store_true", help="Stop asking immediately and finalize current selection")
+    prt.add_argument("--interactive", action="store_true", help="Run interactive terminal prompt loop for humans")
+    prt.add_argument("--catalog", default=None, help="Optional routing catalog JSON path (defaults to registry/router.json)")
+
+    pld = sub.add_parser("load", help="Explicitly load selected local SKILL.md on demand via SHA-256 verified bounded cache")
+    pld.add_argument("--skill", action="append", required=True, help="Registered skill_id to load (repeatable)")
+    pld.add_argument("--include-reference", action="append", default=[], help="Optional registered reference filename to load on demand (repeatable)")
+    pld.add_argument("--catalog", default=None, help="Optional routing catalog JSON path (defaults to registry/router.json)")
+    pld.add_argument("--cache-dir", default=None, help="Local content-addressed cache directory (defaults to .vea-state/skill-cache)")
+    pld.add_argument("--cache-max-entries", type=int, default=None, help="Maximum cached entries before deterministic LRU eviction")
+    pld.add_argument("--cache-max-bytes", type=int, default=None, help="Maximum total cached bytes before deterministic LRU eviction")
+    pld.add_argument("--json", action="store_true", help="Emit machine-readable JSON (default)")
+
     sub.add_parser("demo", help="Run full offline end-to-end demonstration in a temporary workspace")
     return p
 
@@ -470,11 +568,24 @@ def main(argv: list[str] | None = None) -> int:
         "package": _cmd_package,
         "install": _cmd_install,
         "rollback": _cmd_rollback,
+        "route": _cmd_route,
+        "load": _cmd_load,
         "demo": _cmd_demo,
     }
     try:
         return handlers[args.command](args, root)
-    except (InstallError, ChecksumError, PackagingError, PathTraversalError, SkillValidationError, LockBusyError) as exc:
+    except (
+        InstallError,
+        ChecksumError,
+        PackagingError,
+        PathTraversalError,
+        SkillValidationError,
+        LockBusyError,
+        RouterError,
+        RouterValidationError,
+        RouterSecurityError,
+        RouterChecksumError,
+    ) as exc:
         _print_json({"ok": False, "error_type": type(exc).__name__, "error": str(exc)})
         return 1
 
