@@ -64,7 +64,35 @@ No endorsement by any upstream author or project is implied.
    - Anthropic Memory Tool Documentation (https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool,
      All rights reserved, accessed 2026-12-16)
 
-3. Excluded / Blocked Sources:
+3. Adapted Upstream Skills (Experimental, 2026-12-16):
+   These five repositories were audited at pinned commits and adapted into
+   original VEA prose only (zero upstream code/scripts/assets copied, zero
+   endorsement implied). Detailed audit: docs/upstream-five-audit.md.
+   - obra/superpowers @ 522986dabe61efd8bee711a6ffe30df679cf6195 — MIT
+     (Copyright (c) 2025 Jesse Vincent); audited skills/systematic-debugging/SKILL.md;
+     adapted as skill `debugging`.
+   - mattpocock/skills @ 0cf239c83ccd814b53e8d526dd7bef0e9a49aca3 — MIT
+     (Copyright (c) 2026 Matt Pocock); audited skills/engineering/to-spec/SKILL.md
+     and skills/engineering/grill-with-docs/SKILL.md; adapted as skill `requirements`.
+   - Graphify-Labs/graphify @ 27692ddcecec0e183315329e8f418a7c1ff62244 —
+     Apache-2.0 (Copyright 2026 Safi Shamsi and Graphify contributors; upstream
+     NOTICE retains pre-relicensing MIT terms in LICENSE-MIT); audited
+     graphify/skill.md; adapted as skill `codebase-map`; full Apache-2.0 text in
+     LICENSE-APACHE-2.0.
+   - JuliusBrussee/caveman @ c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97 —
+     Apache-2.0 (Copyright 2026 Julius Brussee; upstream NOTICE retains MIT terms
+     for pre-3.0.0 non-engine parts and lists third-party engine/CLI/font/browser
+     components that are excluded entirely and not included); audited
+     skills/caveman/SKILL.md; adapted as skill `concise-output`; full Apache-2.0
+     text in LICENSE-APACHE-2.0.
+   - pbakaus/impeccable @ 637e3adaa1adc72a38bbb80c82e1f200f239ceec —
+     Apache-2.0 (Copyright the Impeccable contributors; upstream NOTICE.md lists
+     third-party limits: platform-design-skills MIT for ios/android references,
+     extension fonts SIL OFL 1.1, autoconsent rules MPL-2.0 — none included);
+     audited .claude/skills/impeccable/reference/audit.md; adapted as skill
+     `ui-audit`; full Apache-2.0 text in LICENSE-APACHE-2.0.
+
+4. Excluded / Blocked Sources:
    Sources classified as `blocked_unclear_rights` or `blocked_restrictive` in
    `registry/sources.json` and `research/rights/reuse-matrix.json` are strictly excluded
    from copying or adaptation and are retained solely as link-only audit records.

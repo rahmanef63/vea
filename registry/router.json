@@ -1,17 +1,17 @@
 {
   "schema_version": "1.0.0",
-  "catalog_id": "vea-default-catalog-v2",
+  "catalog_id": "vea-default-catalog-v3",
   "synthetic": false,
-  "score_disclaimer": "Independent per-skill Bayesian log-odds scores derived from explicit metadata likelihoods with deterministic correlated-group damping and AI-evidence reliability discounting. Default scores are uncalibrated unless an opt-in verified calibration artifact is supplied; scores are never normalized across skills.",
+  "score_disclaimer": "Independent per-skill Bayesian log-odds scores derived from explicit metadata likelihoods with deterministic correlated-group damping and AI-evidence reliability discounting. Default scores are uncalibrated unless an opt-in verified calibration artifact is supplied; scores are never normalized across skills. Model-specific guidance is on-demand metadata for loading and never changes routing selection.",
   "defaults": {
     "select_threshold": 0.55,
     "baseline_select_threshold": 0.65,
-    "reject_threshold": 0.20,
+    "reject_threshold": 0.2,
     "min_eer_bits": 0.02,
-    "simple_max_questions": 5,
-    "detailed_max_questions": 8,
+    "simple_max_questions": 10,
+    "detailed_max_questions": 14,
     "group_damping": 0.65,
-    "ai_evidence_weight": 0.60,
+    "ai_evidence_weight": 0.6,
     "cache_max_entries": 16,
     "cache_max_bytes": 262144
   },
@@ -210,6 +210,101 @@
           "label": "No prose drafting or editing is needed"
         }
       ]
+    },
+    {
+      "id": "needs_debugging",
+      "tier": "simple",
+      "kind": "evidence",
+      "correlation_group": "debugging_intent",
+      "burden": 0.02,
+      "prompt_simple": "Does this task involve diagnosing a bug, failing test, crash, unexpected behavior, or performance regression before fixing it?",
+      "prompt_detailed": "Does completing this request require reproducing a concrete failure, tracing its root cause, and verifying a minimal fix with a regression test?",
+      "choices": [
+        {
+          "value": "yes",
+          "label": "Yes — diagnosing or fixing a concrete failure is part of the task"
+        },
+        {
+          "value": "no",
+          "label": "No — no failure investigation is needed"
+        }
+      ]
+    },
+    {
+      "id": "needs_requirements",
+      "tier": "simple",
+      "kind": "evidence",
+      "correlation_group": "requirements_intent",
+      "burden": 0.02,
+      "prompt_simple": "Does this task involve turning a discussion, idea, or codebase context into a written specification, plan, or acceptance criteria?",
+      "prompt_detailed": "Does completing this request require synthesizing known context into a structured spec with user stories, implementation and testing decisions, out-of-scope boundaries, and open questions?",
+      "choices": [
+        {
+          "value": "yes",
+          "label": "Yes — writing or refining a specification is part of the task"
+        },
+        {
+          "value": "no",
+          "label": "No — no specification artifact is needed"
+        }
+      ]
+    },
+    {
+      "id": "needs_codebase_map",
+      "tier": "simple",
+      "kind": "evidence",
+      "correlation_group": "codebase_map_intent",
+      "burden": 0.02,
+      "prompt_simple": "Does this task need a structural map of a codebase, architecture, cross-file relationships, or dependency overview?",
+      "prompt_detailed": "Does completing this request require evidence-tagged nodes and edges, call/import paths, hotspots, or doc-to-code links across a corpus rather than one local lookup?",
+      "choices": [
+        {
+          "value": "yes",
+          "label": "Yes — mapping codebase structure or relationships is part of the task"
+        },
+        {
+          "value": "no",
+          "label": "No — no structural codebase map is needed"
+        }
+      ]
+    },
+    {
+      "id": "needs_concise_output",
+      "tier": "simple",
+      "kind": "evidence",
+      "correlation_group": "concise_output_intent",
+      "burden": 0.02,
+      "prompt_simple": "Does this task require terse, answer-first output that saves tokens while preserving exact technical payloads?",
+      "prompt_detailed": "Does completing this request require compressing ceremony and filler while keeping commands, paths, numbers, errors, negations, and safety warnings intact?",
+      "choices": [
+        {
+          "value": "yes",
+          "label": "Yes — concise, answer-first technical output is required"
+        },
+        {
+          "value": "no",
+          "label": "No — ordinary or detailed prose is fine"
+        }
+      ]
+    },
+    {
+      "id": "needs_ui_audit",
+      "tier": "simple",
+      "kind": "evidence",
+      "correlation_group": "ui_audit_intent",
+      "burden": 0.02,
+      "prompt_simple": "Does this task require a read-only technical audit of a web interface's accessibility, performance, theming, responsiveness, or implementation integrity?",
+      "prompt_detailed": "Does completing this request require scoring those five web UI dimensions 0-4 and reporting verified, severity-ranked findings with evidence and honest gaps?",
+      "choices": [
+        {
+          "value": "yes",
+          "label": "Yes — auditing web UI implementation quality is part of the task"
+        },
+        {
+          "value": "no",
+          "label": "No — no web UI audit is needed"
+        }
+      ]
     }
   ],
   "skills": [
@@ -267,11 +362,11 @@
         "storage_capability": {
           "yes": {
             "p_given_pos": 0.75,
-            "p_given_neg": 0.10
+            "p_given_neg": 0.1
           },
           "no": {
             "p_given_pos": 0.25,
-            "p_given_neg": 0.90
+            "p_given_neg": 0.9
           }
         }
       }
@@ -292,12 +387,12 @@
       "likelihoods": {
         "needs_writing_polish": {
           "yes": {
-            "p_given_pos": 0.90,
-            "p_given_neg": 0.10
+            "p_given_pos": 0.9,
+            "p_given_neg": 0.1
           },
           "no": {
-            "p_given_pos": 0.10,
-            "p_given_neg": 0.90
+            "p_given_pos": 0.1,
+            "p_given_neg": 0.9
           }
         },
         "writing_focus": {
@@ -332,17 +427,17 @@
       "likelihoods": {
         "needs_code_review": {
           "yes": {
-            "p_given_pos": 0.90,
-            "p_given_neg": 0.10
+            "p_given_pos": 0.9,
+            "p_given_neg": 0.1
           },
           "no": {
-            "p_given_pos": 0.10,
-            "p_given_neg": 0.90
+            "p_given_pos": 0.1,
+            "p_given_neg": 0.9
           }
         },
         "review_focus": {
           "correctness_or_tests": {
-            "p_given_pos": 0.50,
+            "p_given_pos": 0.5,
             "p_given_neg": 0.07
           },
           "security_or_isolation": {
@@ -352,6 +447,248 @@
           "none": {
             "p_given_pos": 0.08,
             "p_given_neg": 0.88
+          }
+        }
+      }
+    },
+    {
+      "skill_id": "debugging",
+      "version": "0.1.0-experimental.1",
+      "channel": "experimental",
+      "governance_status": "experimental_adapted",
+      "governed_eval": false,
+      "synthetic": false,
+      "skill_md_path": "skills/debugging/SKILL.md",
+      "skill_md_sha256": "2714160c1c56a4ca0b3714c5a6efb1800fbd3490305d5886e6a68c8a4c6c0441",
+      "references": {
+        "fallback-guidance.md": {
+          "path": "skills/debugging/references/fallback-guidance.md",
+          "sha256": "4ae2d2f01c2c21a651716e4dff974223d8162a5b842555023e5006577ae74d02"
+        }
+      },
+      "model_guidance": {
+        "fallback": "fallback-guidance.md",
+        "profiles": {}
+      },
+      "provenance": {
+        "upstream_repo": "https://github.com/obra/superpowers",
+        "upstream_commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+        "upstream_files": [
+          "skills/systematic-debugging/SKILL.md"
+        ],
+        "audited_file": "skills/systematic-debugging/SKILL.md",
+        "upstream_license": "MIT",
+        "notice_path": "skills/debugging/NOTICE",
+        "original_prose": true
+      },
+      "summary": "Diagnose concrete failures root-cause-first: reproduce, trace data, one hypothesis, failing regression test, minimal fix, and escalation after three failed fixes.",
+      "requires_private_memory": false,
+      "prior": 0.25,
+      "likelihoods": {
+        "needs_debugging": {
+          "yes": {
+            "p_given_pos": 0.88,
+            "p_given_neg": 0.1
+          },
+          "no": {
+            "p_given_pos": 0.12,
+            "p_given_neg": 0.9
+          }
+        }
+      }
+    },
+    {
+      "skill_id": "requirements",
+      "version": "0.1.0-experimental.1",
+      "channel": "experimental",
+      "governance_status": "experimental_adapted",
+      "governed_eval": false,
+      "synthetic": false,
+      "skill_md_path": "skills/requirements/SKILL.md",
+      "skill_md_sha256": "177dc06c090dd115cfb0f9d8dbf263297c86e80f4708acfa69df526518ef5656",
+      "references": {
+        "fallback-guidance.md": {
+          "path": "skills/requirements/references/fallback-guidance.md",
+          "sha256": "ce615d164458989c8e00bccb4b1b767d1ef70a860396c208c319eca0d8b46258"
+        }
+      },
+      "model_guidance": {
+        "fallback": "fallback-guidance.md",
+        "profiles": {}
+      },
+      "provenance": {
+        "upstream_repo": "https://github.com/mattpocock/skills",
+        "upstream_commit": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
+        "upstream_files": [
+          "skills/engineering/to-spec/SKILL.md",
+          "skills/engineering/grill-with-docs/SKILL.md"
+        ],
+        "audited_file": "skills/engineering/to-spec/SKILL.md",
+        "upstream_license": "MIT",
+        "notice_path": "skills/requirements/NOTICE",
+        "original_prose": true
+      },
+      "summary": "Synthesize existing context into a structured specification with problem, solution, user stories, implementation and testing decisions, out-of-scope boundaries, and explicit open questions.",
+      "requires_private_memory": false,
+      "prior": 0.25,
+      "likelihoods": {
+        "needs_requirements": {
+          "yes": {
+            "p_given_pos": 0.88,
+            "p_given_neg": 0.1
+          },
+          "no": {
+            "p_given_pos": 0.12,
+            "p_given_neg": 0.9
+          }
+        }
+      }
+    },
+    {
+      "skill_id": "codebase-map",
+      "version": "0.1.0-experimental.1",
+      "channel": "experimental",
+      "governance_status": "experimental_adapted",
+      "governed_eval": false,
+      "synthetic": false,
+      "skill_md_path": "skills/codebase-map/SKILL.md",
+      "skill_md_sha256": "3069c2def2beb132d7b9c3452f22d0e4b129a0da496922a05e5ac55214aa135b",
+      "references": {
+        "fallback-guidance.md": {
+          "path": "skills/codebase-map/references/fallback-guidance.md",
+          "sha256": "ba1900ed7edb3cc04bdf8bae674bc21b11d2fd2be0f609faf5d7abd24181c60d"
+        }
+      },
+      "model_guidance": {
+        "fallback": "fallback-guidance.md",
+        "profiles": {}
+      },
+      "provenance": {
+        "upstream_repo": "https://github.com/Graphify-Labs/graphify",
+        "upstream_commit": "27692ddcecec0e183315329e8f418a7c1ff62244",
+        "upstream_files": [
+          "graphify/skill.md",
+          "NOTICE",
+          "LICENSE-MIT"
+        ],
+        "audited_file": "graphify/skill.md",
+        "upstream_license": "Apache-2.0",
+        "notice_path": "skills/codebase-map/NOTICE",
+        "original_prose": true
+      },
+      "summary": "Build evidence-tagged structural maps of codebases (nodes, edges, hotspots, anchors) with extraction/inference labels and direct-lookup fallback.",
+      "requires_private_memory": false,
+      "prior": 0.25,
+      "likelihoods": {
+        "needs_codebase_map": {
+          "yes": {
+            "p_given_pos": 0.88,
+            "p_given_neg": 0.1
+          },
+          "no": {
+            "p_given_pos": 0.12,
+            "p_given_neg": 0.9
+          }
+        }
+      }
+    },
+    {
+      "skill_id": "concise-output",
+      "version": "0.1.0-experimental.1",
+      "channel": "experimental",
+      "governance_status": "experimental_adapted",
+      "governed_eval": false,
+      "synthetic": false,
+      "skill_md_path": "skills/concise-output/SKILL.md",
+      "skill_md_sha256": "6b8cb303df1e7938c50dcbf27abc01b5263600e41ea8c65516257b0a05c9dd38",
+      "references": {
+        "fallback-guidance.md": {
+          "path": "skills/concise-output/references/fallback-guidance.md",
+          "sha256": "77bfbc8bfe3391fb2c04ba77bb9cc6d6dc14788552fde351c2a5dcf33a0796c4"
+        },
+        "model-guidance-ollama-cloud-deepseek-v4.1-flash-1214.md": {
+          "path": "skills/concise-output/references/model-guidance-ollama-cloud-deepseek-v4.1-flash-1214.md",
+          "sha256": "ec092d33b717a9dbe365b68e7d9c1517e11de14c3a61d93be0da8bd37fb4b1b9"
+        }
+      },
+      "model_guidance": {
+        "fallback": "fallback-guidance.md",
+        "profiles": {
+          "ollama-cloud/deepseek-v4.1-flash:1214": "model-guidance-ollama-cloud-deepseek-v4.1-flash-1214.md"
+        }
+      },
+      "provenance": {
+        "upstream_repo": "https://github.com/JuliusBrussee/caveman",
+        "upstream_commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+        "upstream_files": [
+          "skills/caveman/SKILL.md",
+          "NOTICE",
+          "LICENSE-MIT"
+        ],
+        "audited_file": "skills/caveman/SKILL.md",
+        "upstream_license": "Apache-2.0",
+        "notice_path": "skills/concise-output/NOTICE",
+        "original_prose": true
+      },
+      "summary": "Produce terse, answer-first technical output that removes ceremony while preserving commands, paths, numbers, errors, negations, and safety warnings verbatim.",
+      "requires_private_memory": false,
+      "prior": 0.25,
+      "likelihoods": {
+        "needs_concise_output": {
+          "yes": {
+            "p_given_pos": 0.88,
+            "p_given_neg": 0.1
+          },
+          "no": {
+            "p_given_pos": 0.12,
+            "p_given_neg": 0.9
+          }
+        }
+      }
+    },
+    {
+      "skill_id": "ui-audit",
+      "version": "0.1.0-experimental.1",
+      "channel": "experimental",
+      "governance_status": "experimental_adapted",
+      "governed_eval": false,
+      "synthetic": false,
+      "skill_md_path": "skills/ui-audit/SKILL.md",
+      "skill_md_sha256": "035a4689df3cb2559be9298fa7353f43b786a578b7fcc86e9198d8e08b9dbfce",
+      "references": {
+        "fallback-guidance.md": {
+          "path": "skills/ui-audit/references/fallback-guidance.md",
+          "sha256": "5ee54dd7c2e369d40340ab92170e394bc3d74d4f9c155f40769a601fa67babcb"
+        }
+      },
+      "model_guidance": {
+        "fallback": "fallback-guidance.md",
+        "profiles": {}
+      },
+      "provenance": {
+        "upstream_repo": "https://github.com/pbakaus/impeccable",
+        "upstream_commit": "637e3adaa1adc72a38bbb80c82e1f200f239ceec",
+        "upstream_files": [
+          ".claude/skills/impeccable/reference/audit.md",
+          "NOTICE.md"
+        ],
+        "audited_file": ".claude/skills/impeccable/reference/audit.md",
+        "upstream_license": "Apache-2.0",
+        "notice_path": "skills/ui-audit/NOTICE",
+        "original_prose": true
+      },
+      "summary": "Read-only web UI technical audit scoring accessibility, performance, theming, responsive design, and implementation integrity 0-4 with severity-ranked verified findings and honest gaps.",
+      "requires_private_memory": false,
+      "prior": 0.25,
+      "likelihoods": {
+        "needs_ui_audit": {
+          "yes": {
+            "p_given_pos": 0.88,
+            "p_given_neg": 0.1
+          },
+          "no": {
+            "p_given_pos": 0.12,
+            "p_given_neg": 0.9
           }
         }
       }

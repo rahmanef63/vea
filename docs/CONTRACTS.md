@@ -229,6 +229,7 @@ Persistent state file (`.vea-state/review-state.json`, written atomically via te
   - `last_reviewed`: advances ONLY after every relevant change for that revision has a recorded disposition
   - `last_adopted`: per `(source_id, skill)` — advances ONLY after actual release of that technique for that skill (stays `null` for unpublished candidates)
 - Deduplication key: `f"{source_id}::{revision}::{skill}::{technique_id}"`
+- Source-to-skill routing: review ingestion maps a result's `source_id` through `registry/sources.json` `fields[0]` (falling back to the CLI `--field` skill for unknown/test sources). The 34 Memory refs keep `fields: ["memory"]`; the 5 adapted skill sources use `fields: ["debugging"]`, `["requirements"]`, `["codebase-map"]`, `["concise-output"]`, `["ui-audit"]`, so even the existing scheduled `weekly --live --field memory` run routes each change to its correct skill for local human review only.
 - Allowed decisions: `ADOPT`, `REJECT`, `DEFER`, `IGNORE`.
   - `DEFER` MUST include `next_review_date` (`YYYY-MM-DD`) and enters durable `deferred_queue`, which is checked on every weekly run even when upstream sources are unchanged.
   - `ADOPT` creates a local review proposal under `.vea-state/proposals/` — it NEVER publishes or overwrites a stable install.
@@ -237,6 +238,16 @@ Persistent state file (`.vea-state/review-state.json`, written atomically via te
   - Version state (`current_version`, `channel`, `published`, `last_adopted`)
   - Generated Neon weekly review prompt (`weekly-YYYY-MM-DD-prompt.md`)
   - Clear `synthetic_demo: true|false` banner/field.
+
+---
+
+## 6.1 Router, Loader & On-Demand Model Guidance Contract (`tools/router/`)
+
+- `registry/router.json` registers 8 real skills; simple evidence questions cover every skill and budgets (`simple_max_questions: 10`, `detailed_max_questions: 14`) cover all simple questions plus privacy gates so interactive discovery never misses a skill due to budget truncation. `unknown`/`skip` stay neutral; `privacy_veto`/`confirm_private_intent` safety gates and hard vetoes are preserved.
+- Optional per-skill `model_guidance` catalog metadata: `{"fallback": "<reference-name>", "profiles": {"<exact-model-key>": "<reference-name>"}}`; every referenced filename must exist in that skill's SHA-256-verified `references` map.
+- `load --skill <id> [--model <profile-key>]`: without `--model`, no guidance is loaded. With `--model`, the loader adds the registered fallback reference (always, for unknown/new profiles) and any matched profile reference, verifies each SHA-256 like other references, and records `model_guidance` metadata (`matched_profile`, `profile_key`, loaded names). The model string is **strictly a local profile key** and never selects, switches, or invokes a model; router selection is model-independent.
+- Extracted `vea.skill` bundle schema `1.1.0`: deterministic ZIP containing `vea/SKILL.md` (only auto-discoverable skill), `vea/LICENSE`, `vea/LICENSE-APACHE-2.0`, `vea/NOTICE`, `vea/scripts/vea_cli.py` (route/load/feedback/calibrate including `load --model`), runtime `registry/router.json`, and SHA-256 blobs for all 8 skills and guidance references.
+- Benchmark contract (`tools/eval/skill_benchmark.py`): deterministic fixture layer (`evals/skills/frozen-tasks.json`, `deterministic-fixtures.json`) and separate bounded live CLI layer (`evals/skills/results/`) using only approved existing runtimes (`ollama-cloud/deepseek-v4.1-flash:1214`, exact `gemini-4-neon`), independent fresh synthetic scratch, no delegation, no retries for valid failures; scoring checks inspect actual output fields, not SKILL.md text.
 
 ---
 

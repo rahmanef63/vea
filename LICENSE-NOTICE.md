@@ -6,7 +6,7 @@ Original work in **VEA (Verify. Evolve. Adapt.)** is licensed under the standard
 
 - **Retained Copyright Notice:** `Copyright (c) 2026 Rahmanef (VEA, https://github.com/rahmanef63/vea)`
 - **Commercial Use & Resale:** Expressly permitted under the MIT License, provided that the retained copyright notice (including the source URL `https://github.com/rahmanef63/vea`) and the standard MIT permission notice are included in all copies or substantial portions of the Software.
-- **Bundled Skill Notices:** Installable skill packages (`skills/memory/`) bundle both `LICENSE` and `NOTICE` directly inside the package archive so downstream recipients receive full original and upstream attribution.
+- **Bundled Skill Notices:** Installable skill packages (`skills/memory/` and the five adapted experimental skills under `skills/{debugging,requirements,codebase-map,concise-output,ui-audit}/`) bundle `LICENSE` and `NOTICE` inside each skill directory; the portable `vea.skill` bundle includes the root `LICENSE`, `NOTICE`, and `LICENSE-APACHE-2.0` so downstream recipients receive full original and upstream attribution. Adapted MIT/Apache-2.0 upstream limits are detailed in [`docs/upstream-five-audit.md`](docs/upstream-five-audit.md).
 
 ## Upstream Sources & Third-Party Rights (Kept Separate)
 

@@ -2,7 +2,7 @@
 
 [Back to README](../README.md) · [Feedback & Calibration](feedback-and-calibration.md) · [Skill Catalog](skill-catalog.md) · [Probability Math](probability-math.md) · [Caching & Loading](caching-and-loading.md) · [Weekly Lifecycle](weekly-lifecycle.md)
 
-This walkthrough demonstrates how both **humans** and **AI agents** use `./bin/vea route` and `./bin/vea load` across VEA's **3 registered local skills** (`memory` governed experimental, plus `clear-writing` and `code-review` experimental routing previews) with zero paid APIs and zero full-body reading during routing.
+This walkthrough demonstrates how both **humans** and **AI agents** use `./bin/vea route` and `./bin/vea load` across VEA's **8 registered local skills** (`memory` governed experimental; `clear-writing` and `code-review` experimental routing previews; `debugging`, `requirements`, `codebase-map`, `concise-output`, and `ui-audit` experimental adapted skills) with zero paid APIs and zero full-body reading during routing.
 
 ---
 
@@ -13,7 +13,7 @@ This walkthrough demonstrates how both **humans** and **AI agents** use `./bin/v
 
 ---
 
-## 2. Real End-to-End Walkthrough (All 3 Registered Skills)
+## 2. Real End-to-End Walkthrough (Registered Skills)
 
 ### Step 1 — Ask the First High-Information Question (Zero Hints)
 
@@ -22,9 +22,9 @@ This walkthrough demonstrates how both **humans** and **AI agents** use `./bin/v
 ```
 
 Key fields returned (`schema_version: "1.0.0"`):
-- `status`: `"ask"`, `catalog_skills_indexed`: `3`, `thresholds.select_threshold`: `0.55`
+- `status`: `"ask"`, `catalog_skills_indexed`: `8`, `thresholds.select_threshold`: `0.55`
 - `next_question.id`: `"needs_code_review"` (`tier: "simple"`, `expected_entropy_reduction_bits: 0.427038`, `net_information_gain_bits: 0.407038`)
-- `scores`: all 3 skills start at prior `0.25` (`selected: false`, `calibrated: false`, `normalized_across_skills: false`)
+- `scores`: all 8 skills start at prior `0.25` (`selected: false`, `calibrated: false`, `normalized_across_skills: false`)
 - `route_fingerprint`: `"rfp-v1:<64-hex>"`
 - `safety`: `permissions_granted: false`, `skills_executed: false`, `skill_bodies_loaded: false`, `conversation_persisted: false`
 
@@ -34,6 +34,11 @@ Key fields returned (`schema_version: "1.0.0"`):
 ./bin/vea route --json \
   --answer needs_code_review=yes \
   --answer needs_writing_polish=no \
+  --answer needs_debugging=no \
+  --answer needs_requirements=no \
+  --answer needs_codebase_map=no \
+  --answer needs_concise_output=no \
+  --answer needs_ui_audit=no \
   --answer needs_prior_context=yes
 ```
 
@@ -48,6 +53,11 @@ Key fields returned:
 ./bin/vea route --json \
   --answer needs_code_review=yes \
   --answer needs_writing_polish=no \
+  --answer needs_debugging=no \
+  --answer needs_requirements=no \
+  --answer needs_codebase_map=no \
+  --answer needs_concise_output=no \
+  --answer needs_ui_audit=no \
   --answer needs_prior_context=yes \
   --answer privacy_veto=no
 ```
@@ -81,8 +91,32 @@ Optional on-demand reference loading for `memory` (only when needed):
 ./bin/vea route --json \
   --answer needs_prior_context=no \
   --answer needs_code_review=yes \
-  --answer needs_writing_polish=yes
+  --answer needs_writing_polish=yes \
+  --answer needs_debugging=no \
+  --answer needs_requirements=no \
+  --answer needs_codebase_map=no \
+  --answer needs_concise_output=no \
+  --answer needs_ui_audit=no
 # -> status: "ready", selected_ids: ["clear-writing", "code-review"] (each scores 0.75; sum 1.50 > 1.0)
+```
+
+### Adapted Experimental Skills + Optional Model Guidance
+
+```bash
+./bin/vea route --json \
+  --answer needs_prior_context=no \
+  --answer needs_code_review=yes \
+  --answer needs_writing_polish=no \
+  --answer needs_debugging=yes \
+  --answer needs_requirements=no \
+  --answer needs_codebase_map=no \
+  --answer needs_concise_output=yes \
+  --answer needs_ui_audit=no
+# -> status: "ready", selected_ids: ["code-review", "concise-output", "debugging"]
+
+# Optional on-demand model guidance; --model is a local profile key only (never switches models).
+# Unknown keys return only the concise fallback checklist.
+./bin/vea load --skill debugging --skill concise-output --model some-unknown-profile
 ```
 
 ### No-Match (Pure General Knowledge)
@@ -91,7 +125,12 @@ Optional on-demand reference loading for `memory` (only when needed):
 ./bin/vea route --json \
   --answer needs_prior_context=no \
   --answer needs_code_review=no \
-  --answer needs_writing_polish=no
+  --answer needs_writing_polish=no \
+  --answer needs_debugging=no \
+  --answer needs_requirements=no \
+  --answer needs_codebase_map=no \
+  --answer needs_concise_output=no \
+  --answer needs_ui_audit=no
 # -> status: "none", selected_ids: [], zero privacy questions asked, recommended_load_command: null
 ```
 
@@ -104,30 +143,40 @@ Optional on-demand reference loading for `memory` (only when needed):
   ./bin/vea route --json \
     --answer needs_prior_context=unknown \
     --answer needs_code_review=no \
-    --answer needs_writing_polish=no
+    --answer needs_writing_polish=no \
+    --answer needs_debugging=no \
+    --answer needs_requirements=no \
+    --answer needs_codebase_map=no \
+    --answer needs_concise_output=no \
+    --answer needs_ui_audit=no
   # -> escalates to detailed tier: memory_action
   ```
 - **Skip (`skip`):** Skips a question with neutral `LR = 1.0` without re-asking it:
   ```bash
-  ./bin/vea route --json --max-questions 6 \
+  ./bin/vea route --json --max-questions 14 \
     --answer needs_prior_context=unknown \
     --answer needs_code_review=no \
     --answer needs_writing_polish=no \
+    --answer needs_debugging=no \
+    --answer needs_requirements=no \
+    --answer needs_codebase_map=no \
+    --answer needs_concise_output=no \
+    --answer needs_ui_audit=no \
     --answer memory_action=skip
   # -> advances to: storage_capability
   ```
-- **Detailed mode (`--mode detailed`):** Uses expanded question phrasing and an 8-question budget (`5` in `simple`):
+- **Detailed mode (`--mode detailed`):** Uses expanded question phrasing and a 14-question budget (`10` in `simple`; enough for all 8 simple questions plus safety gates so no skill is missed to budget truncation):
   ```bash
   ./bin/vea route --json --mode detailed
   ```
 - **Immediate stop (`--stop`) or custom budget (`--max-questions N`):** Finalizes immediately without asking more questions. Private-memory skills (`memory`) are **withheld** if explicit human privacy clearance (`privacy_veto=no` or `confirm_private_intent=yes`) has not been granted, while non-private skills stay eligible:
   ```bash
   # With explicit human privacy clearance -> ready ["memory"]:
-  ./bin/vea route --json --answer needs_prior_context=yes --answer needs_code_review=no --answer needs_writing_polish=no --answer privacy_veto=no --stop
+  ./bin/vea route --json --answer needs_prior_context=yes --answer needs_code_review=no --answer needs_writing_polish=no --answer needs_ui_audit=no --answer needs_concise_output=no --answer needs_codebase_map=no --answer needs_requirements=no --answer needs_debugging=no --answer privacy_veto=no --stop
 
   # Without human privacy clearance (--stop, skip, unknown, or exhausted budget) -> memory withheld ("none"):
   ./bin/vea route --json --answer needs_prior_context=yes --stop
-  ./bin/vea route --json --answer needs_prior_context=yes --answer needs_code_review=no --answer needs_writing_polish=no --answer privacy_veto=skip
+  ./bin/vea route --json --answer needs_prior_context=yes --answer needs_code_review=no --answer needs_writing_polish=no --answer needs_ui_audit=no --answer needs_concise_output=no --answer needs_codebase_map=no --answer needs_requirements=no --answer needs_debugging=no --answer privacy_veto=skip
   ./bin/vea route --json --max-questions 1 --answer needs_prior_context=yes
   ```
 
@@ -146,6 +195,11 @@ When a catalog configures a `veto` question (`privacy_veto`), private-memory ski
   --answer needs_prior_context=yes \
   --answer needs_code_review=yes \
   --answer needs_writing_polish=no \
+  --answer needs_debugging=no \
+  --answer needs_requirements=no \
+  --answer needs_codebase_map=no \
+  --answer needs_concise_output=no \
+  --answer needs_ui_audit=no \
   --answer memory_action=forget_or_delete \
   --answer privacy_veto=yes
 # -> status: "ready", selected_ids: ["code-review"], memory.vetoed: true
@@ -162,6 +216,11 @@ AI agents can pass observed signals via `--ai-evidence id=value` (automatically 
 ./bin/vea route --json \
   --answer needs_code_review=no \
   --answer needs_writing_polish=no \
+  --answer needs_debugging=no \
+  --answer needs_requirements=no \
+  --answer needs_codebase_map=no \
+  --answer needs_concise_output=no \
+  --answer needs_ui_audit=no \
   --ai-evidence needs_prior_context=yes \
   --ai-evidence memory_action=forget_or_delete \
   --ai-evidence privacy_veto=no
@@ -171,6 +230,11 @@ AI agents can pass observed signals via `--ai-evidence id=value` (automatically 
 ./bin/vea route --json \
   --answer needs_code_review=no \
   --answer needs_writing_polish=no \
+  --answer needs_debugging=no \
+  --answer needs_requirements=no \
+  --answer needs_codebase_map=no \
+  --answer needs_concise_output=no \
+  --answer needs_ui_audit=no \
   --ai-evidence needs_prior_context=yes \
   --ai-evidence memory_action=forget_or_delete \
   --ai-evidence privacy_veto=no \
@@ -189,11 +253,11 @@ Attempting `--ai-evidence confirm_private_intent=yes` is rejected with `RouterVa
 ./bin/vea route --interactive
 
 # Compare against previous main (57d47b8) undamped formula & original 0.65 threshold
-./bin/vea route --json --scoring-policy baseline --answer needs_prior_context=yes --answer needs_code_review=no --answer needs_writing_polish=no --answer privacy_veto=no
+./bin/vea route --json --scoring-policy baseline --answer needs_prior_context=yes --answer needs_code_review=no --answer needs_writing_polish=no --answer needs_ui_audit=no --answer needs_concise_output=no --answer needs_codebase_map=no --answer needs_requirements=no --answer needs_debugging=no --answer privacy_veto=no
 ```
 
 ---
 
 ## 8. Synthetic Multi-Skill Unit-Test Catalog *(Labeled Synthetic)*
 
-In addition to the 3 real registered skills (`memory`, `clear-writing`, `code-review`), offline unit tests in [`tools/router/tests/test_router.py`](../tools/router/tests/test_router.py) use a clearly labeled **synthetic** 3-skill catalog (`synthetic: true`, containing `deployment`, `testing`, and `memory`) to test deterministic tie-breaking (`["deployment", "testing", "memory"]`), bounded LRU eviction, and corrupt cache recovery without altering production files.
+In addition to the 8 real registered skills, offline unit tests in [`tools/router/tests/test_router.py`](../tools/router/tests/test_router.py) use a clearly labeled **synthetic** 3-skill catalog (`synthetic: true`, containing `deployment`, `testing`, and `memory`) to test deterministic tie-breaking (`["deployment", "testing", "memory"]`), bounded LRU eviction, and corrupt cache recovery without altering production files.

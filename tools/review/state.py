@@ -432,14 +432,37 @@ def _apply_decision(
     }
 
 
+def _load_source_skill_map() -> dict[str, str]:
+    """Map registered source IDs to their target skill ID (non-memory fields stay distinct)."""
+    try:
+        from tools.common.config import load_sources, repo_root
+
+        sources = load_sources(repo_root()).get("sources", [])
+    except Exception:
+        return {}
+    mapping: dict[str, str] = {}
+    for source in sources:
+        if not isinstance(source, dict):
+            continue
+        sid = source.get("id")
+        fields = source.get("fields")
+        if isinstance(sid, str) and sid and isinstance(fields, list) and fields:
+            target = str(fields[0]).strip()
+            if target:
+                mapping[sid] = target
+    return mapping
+
+
 def _ingest_into_state(
     state: dict[str, Any],
     watch_results: list[dict[str, Any]] | None,
     *,
     skill: str,
     techniques_by_source: dict[str, list[str]] | None = None,
+    skills_by_source: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     results = list(watch_results or [])
+    source_skill_map = skills_by_source if skills_by_source is not None else _load_source_skill_map()
     summary: dict[str, Any] = {
         "checked": len(results),
         "unchanged": 0,
@@ -475,6 +498,7 @@ def _ingest_into_state(
             )
             continue
 
+        item_skill = source_skill_map.get(source_id, skill)
         fetch_status = result.get("fetch_status", "ok")
         if fetch_status not in SUCCESS_FETCH_STATUSES:
             # Never advance last_seen or last_reviewed on failed observations.
@@ -523,7 +547,7 @@ def _ingest_into_state(
             summary["unchanged"] += 1
             # Cosmetic-only changes are auto-ignored without dropping license/history triggers.
             for technique_id in _extract_technique_ids(result, techniques_by_source):
-                key = make_dedupe_key(source_id, revision, skill, technique_id)
+                key = make_dedupe_key(source_id, revision, item_skill, technique_id)
                 if key in state["decisions"] or key in state["pending_reviews"]:
                     continue
                 changed_files = result.get("changed_files") or []
@@ -549,7 +573,7 @@ def _ingest_into_state(
                 or "unknown"
             )
             for technique_id in _extract_technique_ids(result, techniques_by_source):
-                key = make_dedupe_key(source_id, pending_revision, skill, technique_id)
+                key = make_dedupe_key(source_id, pending_revision, item_skill, technique_id)
                 if key in state["decisions"]:
                     continue
                 if key in state["pending_reviews"]:
@@ -568,7 +592,7 @@ def _ingest_into_state(
                     for existing_key, existing_item in state["pending_reviews"].items()
                     if existing_key != key
                     and existing_item.get("source_id") == source_id
-                    and existing_item.get("skill") == skill
+                    and existing_item.get("skill") == item_skill
                     and existing_item.get("technique_id") == technique_id
                 ]
                 for stale_key in stale_keys:
@@ -583,7 +607,7 @@ def _ingest_into_state(
                     "dedupe_key": key,
                     "source_id": source_id,
                     "revision": pending_revision,
-                    "skill": skill,
+                    "skill": item_skill,
                     "technique_id": technique_id,
                     "change_classification": classification,
                     "changed_files": changed_files,

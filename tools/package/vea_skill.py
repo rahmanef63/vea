@@ -27,7 +27,7 @@ from tools.package.validator import validate_skill_dir
 from tools.router.catalog import DEFAULT_ROUTER_CATALOG_REL, load_router_catalog
 
 FIXED_ZIP_TIME = (2026, 1, 1, 0, 0, 0)
-BUNDLE_SCHEMA_VERSION = "1.0.0"
+BUNDLE_SCHEMA_VERSION = "1.1.1"
 CANONICAL_SOURCE_REL = Path("agents") / "vea"
 DEFAULT_OUTPUT_NAME = "vea.skill"
 
@@ -166,6 +166,7 @@ def _cmd_load(args: argparse.Namespace) -> int:
             cache_max_entries=args.cache_max_entries,
             cache_max_bytes=args.cache_max_bytes,
             blob_store_dir=blob_dir,
+            model_profile=args.model,
         )
         if args.json:
             _print_json(res)
@@ -283,6 +284,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_load.add_argument("--cache-dir", default=None)
     p_load.add_argument("--cache-max-entries", type=int, default=None)
     p_load.add_argument("--cache-max-bytes", type=int, default=None)
+    p_load.add_argument("--model", default=None, help="Optional local model-guidance profile key (never invokes a model)")
     p_load.add_argument("--json", action="store_true")
     p_load.set_defaults(func=_cmd_load)
 
@@ -375,6 +377,9 @@ def collect_vea_skill_entries(root: Path) -> tuple[dict[str, tuple[bytes, int]],
 
     # 2. License & upstream attribution notice
     entries["vea/LICENSE"] = ((root / "LICENSE").read_bytes(), 0o644)
+    apache_license = root / "LICENSE-APACHE-2.0"
+    if apache_license.is_file():
+        entries["vea/LICENSE-APACHE-2.0"] = (apache_license.read_bytes(), 0o644)
     entries["vea/NOTICE"] = ((root / "NOTICE").read_bytes(), 0o644)
 
     # 3. Standalone cross-platform CLI script
@@ -420,6 +425,7 @@ def collect_vea_skill_entries(root: Path) -> tuple[dict[str, tuple[bytes, int]],
                 "governance_status": skill.get("governance_status"),
                 "skill_md_sha256": actual_sha,
                 "references": ref_hashes,
+                "model_guidance": skill.get("model_guidance", {}),
             }
         )
 

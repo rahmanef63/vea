@@ -12,6 +12,11 @@ python3 vea.py route --json \
   --answer needs_prior_context=yes \
   --answer needs_code_review=yes \
   --answer needs_writing_polish=no \
+  --answer needs_debugging=no \
+  --answer needs_requirements=no \
+  --answer needs_codebase_map=no \
+  --answer needs_concise_output=no \
+  --answer needs_ui_audit=no \
   --answer privacy_veto=no > "$ROUTE_TMP"
 # -> status: "ready", selected_ids: ["code-review", "memory"], select_threshold: 0.55
 
@@ -29,7 +34,7 @@ rm -f "$ROUTE_TMP"
 python3 vea.py feedback summary
 ```
 
-- **Available experimental skills:** `memory` (`0.1.0-experimental.3`, governed with 12 frozen eval cases, unpublished) plus two unverified experimental routing previews: `clear-writing` & `code-review` (`0.1.0-preview.1`, zero fake evals), and the standalone router skill bundle [`vea.skill`](../vea.skill) (plain source: [`agents/vea/SKILL.md`](../agents/vea/SKILL.md)).
+- **Available experimental skills:** `memory` (`0.1.0-experimental.3`, governed with 12 frozen eval cases, unpublished); two experimental routing previews: `clear-writing` & `code-review` (`0.1.0-preview.1`, zero fake evals); five adapted experimental skills (`debugging`, `requirements`, `codebase-map`, `concise-output`, `ui-audit`, `0.1.0-experimental.1`, original prose with upstream audit, deterministic fixtures, bounded live benchmark, and optional on-demand model guidance via `load --model <profile-key>`); and the standalone router skill bundle [`vea.skill`](../vea.skill) (plain source: [`agents/vea/SKILL.md`](../agents/vea/SKILL.md)).
 - **Runtime:** Pure Python 3 standard library (`python3 >= 3.10`, zero `pip install`, zero paid APIs, no PyPI/Bun package yet). Cross-platform launcher [`vea.py`](../vea.py) works on Linux, macOS, WSL, and Windows (`python vea.py ...`); `./bin/vea` remains available on POSIX shells.
 - **Standalone offline HTML guide:** Open [`docs/vea-guide.html`](vea-guide.html) locally in any browser (interactive keyboard-accessible tabs, inline light/dark SVGs, zero CDN, zero repo files required once downloaded).
 - **Repository:** `https://github.com/rahmanef63/vea`.
@@ -93,6 +98,11 @@ python3 vea.py route --json \
   --answer needs_prior_context=yes \
   --answer needs_code_review=yes \
   --answer needs_writing_polish=no \
+  --answer needs_debugging=no \
+  --answer needs_requirements=no \
+  --answer needs_codebase_map=no \
+  --answer needs_concise_output=no \
+  --answer needs_ui_audit=no \
   --answer privacy_veto=no
 # -> status: "ready", selected_ids: ["code-review", "memory"]
 
@@ -111,9 +121,9 @@ On subsequent `load --skill ...` calls, verified SHA-256 cache hits return direc
 <details open>
 <summary><strong>Tab A — Human Owner Workflow (Interactive or CLI)</strong></summary>
 
-1. Run `python3 vea.py route --interactive` (or `--mode detailed` for fuller prompts and an 8-question budget).
+1. Run `python3 vea.py route --interactive` (or `--mode detailed` for fuller prompts and a 14-question budget; simple mode allows 10).
 2. Answer short, high-information questions (`1`/`2`, `u` = unknown/abstain, `s` = skip, `q` = stop).
-3. If private memory is forbidden for this session, answer `privacy_veto=yes` — a **hard veto** blocks `memory` regardless of score while keeping non-private skills (`clear-writing`, `code-review`) selectable.
+3. If private memory is forbidden for this session, answer `privacy_veto=yes` — a **hard veto** blocks `memory` regardless of score while keeping non-private skills (`clear-writing`, `code-review`, `debugging`, `requirements`, `codebase-map`, `concise-output`, `ui-audit`) selectable.
 4. When `status` is `ready`, run `python3 vea.py load --skill <id>` for each selected skill, complete the task, and optionally log local-only outcome labels via `python3 vea.py feedback record`.
 
 </details>
@@ -143,7 +153,12 @@ On subsequent `load --skill ...` calls, verified SHA-256 cache hits return direc
 python3 vea.py route --json \
   --answer needs_prior_context=no \
   --answer needs_code_review=yes \
-  --answer needs_writing_polish=yes
+  --answer needs_writing_polish=yes \
+  --answer needs_debugging=no \
+  --answer needs_requirements=no \
+  --answer needs_codebase_map=no \
+  --answer needs_concise_output=no \
+  --answer needs_ui_audit=no
 ```
 
 Result:
@@ -164,6 +179,11 @@ python3 vea.py route --json \
   --answer needs_prior_context=yes \
   --answer needs_code_review=yes \
   --answer needs_writing_polish=no \
+  --answer needs_debugging=no \
+  --answer needs_requirements=no \
+  --answer needs_codebase_map=no \
+  --answer needs_concise_output=no \
+  --answer needs_ui_audit=no \
   --answer privacy_veto=no > "$ROUTE_TMP"
 
 python3 vea.py load --skill code-review --skill memory
@@ -190,7 +210,12 @@ python3 vea.py feedback summary --label-origin human
 python3 vea.py route --json \
   --answer needs_prior_context=no \
   --answer needs_code_review=no \
-  --answer needs_writing_polish=no
+  --answer needs_writing_polish=no \
+  --answer needs_debugging=no \
+  --answer needs_requirements=no \
+  --answer needs_codebase_map=no \
+  --answer needs_concise_output=no \
+  --answer needs_ui_audit=no
 # -> status: "none", selected_ids: [], zero privacy questions asked, zero skills loaded
 ```
 
@@ -204,6 +229,11 @@ python3 vea.py route --json \
   --answer needs_prior_context=yes \
   --answer needs_code_review=yes \
   --answer needs_writing_polish=no \
+  --answer needs_debugging=no \
+  --answer needs_requirements=no \
+  --answer needs_codebase_map=no \
+  --answer needs_concise_output=no \
+  --answer needs_ui_audit=no \
   --answer privacy_veto=yes
 # -> status: "ready", selected_ids: ["code-review"], memory.vetoed: true
 ```
@@ -393,7 +423,7 @@ flowchart TD
 flowchart LR
     Feedback["Local Post-Task Feedback (.vea-state/feedback/records.json)"] --> Summary["Deterministic Summary (Brier, precision, recall, safe nulls)"]
     Summary --> Cal["Opt-In Human Calibration (holdout gate + rollback)"]
-    Sources["34 Audited Public Sources (registry/sources.json)"] --> Watch["tools/watch (ETag 304 + HTML norm + classify)"]
+    Sources["39 Monitored Sources (34 Memory + 5 Adapted Skills)"] --> Watch["tools/watch (ETag 304 + HTML norm + classify)"]
     Watch --> Review["tools/review (dedupe + supersede stale pending + FileLock)"]
     Review --> Report["Local Weekly Reports Only -> Human Review -> Evals -> Package/Rollback"]
 ```
@@ -408,7 +438,7 @@ flowchart LR
 - **Local-only post-task feedback:** `python3 vea.py feedback record` links tasks via versioned `route_fingerprint` (`rfp-v1:...`) and opaque `--task-id` (atomic dedupe, zero prompts/raw answers/secrets, excluded from Git). `python3 vea.py feedback summary` computes Brier score, precision, recall, F1, FPR, and optional token deltas with safe `null` values.
 - **Opt-in deterministic calibration:** `python3 vea.py calibrate fit --activate` uses **explicit `human` labels only**, enforces minimum sample & held-out validation gates (rejecting bad or insufficient fits), keeps metadata priors transparent, and supports verified `python3 vea.py calibrate rollback`.
 - **Default improved policy (`select_threshold = 0.55`, `group_damping = 0.65`, `ai_evidence_weight = 0.60`):** Applies the training-derived `0.55` threshold (selected strictly on the 120-case synthetic training split, never on holdout/blind cases) while `--scoring-policy baseline` preserves the original `main` (`57d47b8`) undamped formula and `0.65` threshold. AI-only evidence for private memory still requires explicit human confirmation (`confirm_private_intent`).
-- **Frozen synthetic out-of-sample benchmark (90 holdout cases + 90 precommitted blind cases; baseline = previous `main` `57d47b8` formula on the new 3-skill catalog):**
+- **Frozen synthetic out-of-sample benchmark (historical 3-skill catalog: 90 holdout cases + 90 precommitted blind cases; baseline = previous `main` `57d47b8` formula; preserved unchanged, new adapted skills not selected when unanswered):**
   - Holdout (`seed=20261216`): Brier improved `0.1374 -> 0.1220` (`95% CI [+0.0050, +0.0289]`); at unchanged `0.65`, recall dropped `90.7% -> 82.6%` (`+7` misses vs `-4` FP); with the training-only guarded threshold (`0.55`, fit strictly on 120 train cases), recall stayed `89.5%`, precision improved `69.0% -> 70.0%`, and FP dropped `35 -> 33`.
   - Precommitted blind seed (`seed=20261231`, zero tuning): Brier improved `0.1287 -> 0.1118` (`95% CI [+0.0053, +0.0293]`), train-guarded `0.55` achieved `71.7%` precision (`+1.1pp`), `87.7%` recall (`-1.2pp`), FP `30 -> 28`.
   - Full tables, tradeoffs, and limitations: [feedback-and-calibration.md](feedback-and-calibration.md).
@@ -423,6 +453,13 @@ flowchart LR
 | `memory` | `0.1.0-experimental.3` | **Governed experimental** | 12 frozen cases (Cycles 1–3) | **Yes** | `python3 vea.py load --skill memory` |
 | `clear-writing` | `0.1.0-preview.1` | **Experimental routing preview** | None yet (no fake evals) | No | `python3 vea.py load --skill clear-writing` |
 | `code-review` | `0.1.0-preview.1` | **Experimental routing preview** | None yet (no fake evals) | No | `python3 vea.py load --skill code-review` |
+| `debugging` | `0.1.0-experimental.1` | **Experimental adapted** | Deterministic fixtures + bounded live benchmark | No | `python3 vea.py load --skill debugging` |
+| `requirements` | `0.1.0-experimental.1` | **Experimental adapted** | Deterministic fixtures + bounded live benchmark | No | `python3 vea.py load --skill requirements` |
+| `codebase-map` | `0.1.0-experimental.1` | **Experimental adapted** | Deterministic fixtures + bounded live benchmark | No | `python3 vea.py load --skill codebase-map` |
+| `concise-output` | `0.1.0-experimental.1` | **Experimental adapted** | Deterministic fixtures + bounded live benchmark | No | `python3 vea.py load --skill concise-output` |
+| `ui-audit` | `0.1.0-experimental.1` | **Experimental adapted** | Deterministic fixtures + bounded live benchmark | No | `python3 vea.py load --skill ui-audit` |
+
+Optional on-demand model guidance for adapted skills: pass `load --model <profile-key>` (for example `concise-output --model ollama-cloud/deepseek-v4.1-flash:1214` for the validated exact-model safe-removal profile) or `--include-reference fallback-guidance.md`. Unknown keys return only the concise fallback checklist; `--model` never selects or switches an operator model. See [model-guidance.md](model-guidance.md).
 
 Read-only inventory context and full multi-skill examples live in [skill-catalog.md](skill-catalog.md). For the standalone portable router meta-skill, see [`vea.skill`](../vea.skill) and [`agents/vea/SKILL.md`](../agents/vea/SKILL.md).
 
@@ -468,14 +505,16 @@ python3 vea.py rollback --target .vea-state/installed --field memory
 | Guide | What You Will Find |
 |---|---|
 | [vea-guide.html](vea-guide.html) | Offline standalone HTML guide (keyboard-accessible tabs, inline light/dark SVGs, zero CDN, single-file downloadable) |
-| [resources.md](resources.md) | First-party VEA skills, distinct 34-source Memory upstream registry link, and dated reference-only external resources catalog |
+| [resources.md](resources.md) | First-party VEA skills (8 total), 39 monitored sources (34 Memory + 5 adapted) with Memory refs kept distinct, and dated external resources catalog |
+| [model-guidance.md](model-guidance.md) | Core + optional on-demand model guidance design, measurable model-agnostic objective, and bounded live benchmark results |
+| [upstream-five-audit.md](upstream-five-audit.md) | Pinned upstream file/license/NOTICE audit for the five adapted experimental skills |
 | [router-walkthrough.md](router-walkthrough.md) | Complete CLI walkthrough (human interactive, AI JSON loop, `simple`/`detailed`, `unknown`/`skip`/`--stop`, privacy clearance, hard veto) |
 | [feedback-and-calibration.md](feedback-and-calibration.md) | Local post-task feedback CLI, deterministic metrics, opt-in human calibration, rollback, and frozen synthetic out-of-sample + blind benchmarks |
-| [skill-catalog.md](skill-catalog.md) | Registered skills (`memory`, `clear-writing`, `code-review`), governance separation, and read-only local skill inventory summary |
+| [skill-catalog.md](skill-catalog.md) | All 8 registered skills (`memory`, 2 previews, 5 adapted experimental), governance separation, routing examples, and optional model guidance |
 | [probability-math.md](probability-math.md) | Step-by-step Bayesian log-odds, correlated damping, AI reliability discount, Expected Entropy Reduction, and non-normalization rules |
 | [caching-and-loading.md](caching-and-loading.md) | On-demand `load`, SHA-256 verification, bounded LRU atomic cache, corrupt cache recovery, minimal zero-skills sparse checkout |
 | [extending-vea.md](extending-vea.md) | Adding a new skill field, authoring routing metadata & likelihoods, preserving skill portability |
-| [weekly-lifecycle.md](weekly-lifecycle.md) | Upstream watch (34 sources), review queue & superseding, local reports only, disabled templates vs opt-in local timer |
+| [weekly-lifecycle.md](weekly-lifecycle.md) | Upstream watch (39 sources: 34 Memory refs distinct + 5 adapted skill sources), review queue & superseding, source-to-skill routing, local reports only, disabled templates vs opt-in local timer |
 | [future-mcp.md](future-mcp.md) | Planned / not-yet-implemented roadmap for future `manef.dev` MCP tool exposure |
 | [CONTRACTS.md](CONTRACTS.md) | Shared interfaces, schemas, and change-classification contracts |
 | [evidence-report.md](evidence-report.md) | Multi-cycle live calibration results for `memory` (Cycles 1–3), separate offline rescore notes, and hash parity proof |
@@ -492,9 +531,11 @@ python3 vea.py rollback --target .vea-state/installed --field memory
 | `vea.skill`, `agents/vea/` | Deterministic standalone portable `vea.skill` ZIP bundle + canonical plain `agents/vea/SKILL.md` source |
 | `registry/config.json` | SSOT for project metadata, fields, Agent Skills spec limits, eval gate thresholds, watch schedule, and packaging rules |
 | `registry/router.json` | Lightweight metadata-only routing index & Bayesian likelihood catalog (`memory` + preview `clear-writing`, `code-review`) |
-| `registry/sources.json`, `registry/locks/memory.lock.json`, `registry/decisions/memory.json` | Governed upstream provenance (34 sources), adopted candidate techniques, and full decision ledger (kept **outside** `skills/`) |
+| `registry/sources.json`, `registry/locks/memory.lock.json`, `registry/decisions/memory.json` | Versioned upstream provenance (39 monitored sources total; 34 governed Memory refs kept distinct + 5 adapted skill upstreams), adopted candidate techniques, and full decision ledger (kept **outside** `skills/`) |
 | `skills/memory/` | Governed experimental Agent Skills package (`0.1.0-experimental.3`, byte-identical) |
 | `skills/clear-writing/`, `skills/code-review/` | Original portable English experimental routing previews (`0.1.0-preview.1`) |
+| `skills/{debugging,requirements,codebase-map,concise-output,ui-audit}/` | Five adapted experimental skills (`0.1.0-experimental.1`) with original core prose, pinned upstream NOTICE/LICENSE, fallback checklist, and optional evidenced model guidance |
+| `evals/skills/` | Frozen synthetic tasks, deterministic fixtures, sanitized benchmark results, and `tools/eval/skill_benchmark.py` runner |
 | `tools/router/` | Deterministic router (`catalog.py`, `engine.py`), bounded SHA-256 loader (`loader.py`), feedback (`feedback.py`), opt-in calibration (`calibration.py`), frozen benchmark (`benchmark.py`), and tests |
 | `tools/docs/` | Reproducible stdlib SVG & standalone offline HTML renderer (`render_docs.py`) and drift tests |
 | `tools/watch/`, `tools/review/`, `tools/eval/`, `tools/package/` | Upstream watcher, atomic review state, synthetic eval harness, and deterministic packager (`bundler.py`, `vea_skill.py`)/installer/rollback |

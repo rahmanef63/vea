@@ -26,10 +26,12 @@ Use `--json` instead of `--interactive` for agents. To download only selected sk
 
 ## Try it
 
-Ask your agent to **review a code change and rewrite the release note without using private memory**. VEA can recommend both [code-review](skills/code-review/SKILL.md) and [clear-writing](skills/clear-writing/SKILL.md). [Memory](skills/memory/SKILL.md) needs your explicit permission. All three skills are experimental.
+Ask your agent to **review a code change, diagnose a failing test, or tighten output without using private memory**. VEA can recommend among [code-review](skills/code-review/SKILL.md), [clear-writing](skills/clear-writing/SKILL.md), [debugging](skills/debugging/SKILL.md), [requirements](skills/requirements/SKILL.md), [codebase-map](skills/codebase-map/SKILL.md), [concise-output](skills/concise-output/SKILL.md), and [ui-audit](skills/ui-audit/SKILL.md). [Memory](skills/memory/SKILL.md) needs your explicit permission. All eight skills are experimental.
+
+Optional on-demand model guidance: `load --skill <id> --model <profile-key>` (a local lookup key only; unknown keys use the fallback checklist). [Model guidance](docs/model-guidance.md) · [Five-skill audit](docs/upstream-five-audit.md).
 
 ## Latest update · 16 Dec 2026
 
-Added the portable bundle, a cross-platform launcher and [33 resource entries](docs/resources.md) with upstream dates where verified. Read the [offline HTML guide](docs/vea-guide.html) or [full changelog](CHANGELOG.md).
+Added five adapted experimental skills (original prose, audits, notices, benchmarks), model-guidance support, and weekly monitoring for 39 sources (34 Memory refs + 5 adapted). Read the [offline HTML guide](docs/vea-guide.html), [resources](docs/resources.md), or [full changelog](CHANGELOG.md).
 
 [MIT license](LICENSE) · [Attribution](NOTICE)

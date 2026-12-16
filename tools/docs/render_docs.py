@@ -223,7 +223,7 @@ def render_diagram_04(t: dict[str, str]) -> str:
     s += _arrow(470, 114, 506, 114, t)
     s += _arrow(711, 114, 748, 114, t)
 
-    s += _box(28, 194, 442, 86, "Multi-Label Independence (3 Real Skills)", ["memory (governed): 0.7188 | code-review (preview): 0.7500", "clear-writing: 0.0357 -> selected: [code-review, memory]", "Sum > 1.0 is normal (independent binary odds)"], t, "good")
+    s += _box(28, 194, 442, 86, "Multi-Label Independence (8 Real Skills)", ["memory (governed): 0.7188 | code-review (preview): 0.7500", "clear-writing: 0.0357 -> selected: [code-review, memory]", "Sum > 1.0 is normal (independent binary odds)"], t, "good")
     s += _box(506, 194, 426, 86, "Hard Privacy Veto Independence", ["privacy_veto=yes blocks memory even at score 0.93+", "Non-private code-review & clear-writing stay unaffected", "Baseline (0.65) available via --scoring-policy baseline"], t, "danger")
     s.append("</svg>")
     return "\n".join(s) + "\n"
@@ -259,7 +259,7 @@ def render_diagram_06(t: dict[str, str]) -> str:
     s += _arrow(473, 114, 513, 114, t)
     s += _arrow(718, 114, 758, 114, t)
 
-    s += _box(28, 198, 904, 88, "Governed Upstream Weekly Lifecycle (Separated from Experimental Routing Previews)", ["34 audited sources (registry/sources.json) -> tools/watch (ETag 304 + HTML norm) -> tools/review (dedupe + supersede)", "Local weekly reports only (~/.local/state/vea/reports/) -> human review -> separated evals -> package & rollback", "skills/memory/ (0.1.0-experimental.3) stays governed & byte-identical; clear-writing & code-review are previews"], t, "card")
+    s += _box(28, 198, 904, 88, "Monitored Upstream Weekly Lifecycle (Memory + Adapted Skills)", ["39 monitored sources (34 Memory refs + 5 adapted skills) -> tools/watch -> tools/review (dedupe + supersede)", "Local weekly reports only (~/.local/state/vea/reports/) -> human review -> separated evals -> package & rollback", "8 local skills: memory governed byte-identical; 2 previews; 5 adapted experimental with source routing"], t, "card")
     s.append("</svg>")
     return "\n".join(s) + "\n"
 
@@ -294,6 +294,7 @@ TAB_DOCS: list[tuple[str, str, Path]] = [
     ("math", "Probability Math", REPO_ROOT / "docs" / "probability-math.md"),
     ("cache", "Caching & Sparse Checkout", REPO_ROOT / "docs" / "caching-and-loading.md"),
     ("weekly", "Weekly Lifecycle", REPO_ROOT / "docs" / "weekly-lifecycle.md"),
+    ("guidance", "Model Guidance & Five-Skill Audit", REPO_ROOT / "docs" / "model-guidance.md"),
     ("extending", "Extending VEA", REPO_ROOT / "docs" / "extending-vea.md"),
     ("mcp", "Future MCP", REPO_ROOT / "docs" / "future-mcp.md"),
 ]
@@ -317,6 +318,10 @@ LINK_TO_TAB: dict[str, str] = {
     "caching-and-loading.md": "cache",
     "docs/weekly-lifecycle.md": "weekly",
     "weekly-lifecycle.md": "weekly",
+    "docs/model-guidance.md": "guidance",
+    "model-guidance.md": "guidance",
+    "docs/upstream-five-audit.md": "guidance",
+    "upstream-five-audit.md": "guidance",
     "docs/extending-vea.md": "extending",
     "extending-vea.md": "extending",
     "docs/future-mcp.md": "mcp",

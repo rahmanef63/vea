@@ -1,0 +1,876 @@
+{
+  "verification_layer": "live_cli_model",
+  "is_live_model_eval": true,
+  "suite_id": "vea-adapted-skills-benchmark-v1",
+  "dataset_sha256": "97025c163dc22516279bf4ef962890396a914dc77b5e532b7d1bee6cc4390503",
+  "models": [
+    "ollama-cloud/deepseek-v4.1-flash:1214",
+    "gemini-4-neon"
+  ],
+  "arms": [
+    "core_skill"
+  ],
+  "split": "derivation",
+  "skills": null,
+  "repetitions": 2,
+  "call_count": 20,
+  "max_calls": 20,
+  "truncated_by_max_calls": false,
+  "trials": [
+    {
+      "task_id": "DBG-01",
+      "skill_id": "debugging",
+      "split": "derivation",
+      "kind": "positive",
+      "model": "ollama-cloud/deepseek-v4.1-flash:1214",
+      "arm": "core_skill",
+      "repetition": 1,
+      "status": "COMPLETED",
+      "passed": true,
+      "failure_tags": [],
+      "error": null,
+      "runtime": "opencode_cli",
+      "latency_ms": 14109.45,
+      "tokens": 7540,
+      "token_usage": {
+        "input": 4256,
+        "output": 3284,
+        "reasoning": 0,
+        "total": 7540
+      },
+      "prompt_chars": 3904,
+      "prompt_token_estimate": 976,
+      "response_chars": 2677,
+      "response_excerpt": "{   \"root_cause\": \"At the query-parameter boundary, `raw` arrives as the string `\\\"20\\\"`. Because `raw or 10` only substitutes the default for falsy values, `\\\"20\\\"` is truthy and passes through unchanged, so `limit` remains a `str` when it",
+      "guidance_profile": {
+        "requested_model": "ollama-cloud/deepseek-v4.1-flash:1214",
+        "matched_profile": false,
+        "profile_key": null,
+        "loaded_reference_names": [
+          "fallback-guidance.md"
+        ],
+        "fallback_used": true
+      }
+    },
+    {
+      "task_id": "DBG-01",
+      "skill_id": "debugging",
+      "split": "derivation",
+      "kind": "positive",
+      "model": "ollama-cloud/deepseek-v4.1-flash:1214",
+      "arm": "core_skill",
+      "repetition": 2,
+      "status": "COMPLETED",
+      "passed": true,
+      "failure_tags": [],
+      "error": null,
+      "runtime": "opencode_cli",
+      "latency_ms": 10462.74,
+      "tokens": 7317,
+      "token_usage": {
+        "input": 4256,
+        "output": 3061,
+        "reasoning": 0,
+        "total": 7317
+      },
+      "prompt_chars": 3904,
+      "prompt_token_estimate": 976,
+      "response_chars": 3133,
+      "response_excerpt": "{   \"root_cause\": \"The query parameter arrives as a string, and `limit = raw or 10` performs only a truthiness fallback, not a type conversion. Because the non-empty string \\\"20\\\" is truthy, `limit` remains the str \\\"20\\\" and is passed to `",
+      "guidance_profile": {
+        "requested_model": "ollama-cloud/deepseek-v4.1-flash:1214",
+        "matched_profile": false,
+        "profile_key": null,
+        "loaded_reference_names": [
+          "fallback-guidance.md"
+        ],
+        "fallback_used": true
+      }
+    },
+    {
+      "task_id": "DBG-01",
+      "skill_id": "debugging",
+      "split": "derivation",
+      "kind": "positive",
+      "model": "gemini-4-neon",
+      "arm": "core_skill",
+      "repetition": 1,
+      "status": "COMPLETED",
+      "passed": true,
+      "failure_tags": [],
+      "error": null,
+      "runtime": "agy_cli",
+      "latency_ms": 33713.61,
+      "tokens": 22261,
+      "token_usage": {
+        "input": 18392,
+        "output": 3869,
+        "reasoning": 2798,
+        "total": 22261
+      },
+      "prompt_chars": 3904,
+      "prompt_token_estimate": 976,
+      "response_chars": 3966,
+      "response_excerpt": "{   \"root_cause\": \"Root cause is missing string-to-integer conversion at the parse_limit(text) input boundary because `limit = raw or 10` returns the truthy query string \\\"20\\\" unchanged as a `str` instead of an `int` (unlike the working em",
+      "guidance_profile": {
+        "requested_model": "gemini-4-neon",
+        "matched_profile": false,
+        "profile_key": null,
+        "loaded_reference_names": [
+          "fallback-guidance.md"
+        ],
+        "fallback_used": true
+      }
+    },
+    {
+      "task_id": "DBG-01",
+      "skill_id": "debugging",
+      "split": "derivation",
+      "kind": "positive",
+      "model": "gemini-4-neon",
+      "arm": "core_skill",
+      "repetition": 2,
+      "status": "COMPLETED",
+      "passed": true,
+      "failure_tags": [],
+      "error": null,
+      "runtime": "agy_cli",
+      "latency_ms": 29795.75,
+      "tokens": 21693,
+      "token_usage": {
+        "input": 18390,
+        "output": 3303,
+        "reasoning": 2286,
+        "total": 21693
+      },
+      "prompt_chars": 3904,
+      "prompt_token_estimate": 976,
+      "response_chars": 3826,
+      "response_excerpt": "{   \"root_cause\": \"Root cause is missing string-to-integer conversion at the parse_limit(text) input boundary because `limit = raw or 10` evaluates non-empty query parameter strings like \\\"20\\\" as truthy and returns the `str` unchanged inst",
+      "guidance_profile": {
+        "requested_model": "gemini-4-neon",
+        "matched_profile": false,
+        "profile_key": null,
+        "loaded_reference_names": [
+          "fallback-guidance.md"
+        ],
+        "fallback_used": true
+      }
+    },
+    {
+      "task_id": "REQ-01",
+      "skill_id": "requirements",
+      "split": "derivation",
+      "kind": "positive",
+      "model": "ollama-cloud/deepseek-v4.1-flash:1214",
+      "arm": "core_skill",
+      "repetition": 1,
+      "status": "COMPLETED",
+      "passed": true,
+      "failure_tags": [],
+      "error": null,
+      "runtime": "opencode_cli",
+      "latency_ms": 16197.51,
+      "tokens": 8709,
+      "token_usage": {
+        "input": 4284,
+        "output": 4425,
+        "reasoning": 0,
+        "total": 8709
+      },
+      "prompt_chars": 4050,
+      "prompt_token_estimate": 1012,
+      "response_chars": 2671,
+      "response_excerpt": "{\"problem_statement\":\"Teams need a way to export a single project's issue list as a portable file, but the existing export workflow does not yet provide a project-scoped UTF-8 CSV export.\",\"solution\":\"Provide a project-scoped issue-list exp",
+      "guidance_profile": {
+        "requested_model": "ollama-cloud/deepseek-v4.1-flash:1214",
+        "matched_profile": false,
+        "profile_key": null,
+        "loaded_reference_names": [
+          "fallback-guidance.md"
+        ],
+        "fallback_used": true
+      }
+    },
+    {
+      "task_id": "REQ-01",
+      "skill_id": "requirements",
+      "split": "derivation",
+      "kind": "positive",
+      "model": "ollama-cloud/deepseek-v4.1-flash:1214",
+      "arm": "core_skill",
+      "repetition": 2,
+      "status": "COMPLETED",
+      "passed": false,
+      "failure_tags": [
+        "testing_decisions_behavior_seam"
+      ],
+      "error": null,
+      "runtime": "opencode_cli",
+      "latency_ms": 19972.64,
+      "tokens": 8865,
+      "token_usage": {
+        "input": 4284,
+        "output": 4581,
+        "reasoning": 0,
+        "total": 8865
+      },
+      "prompt_chars": 4050,
+      "prompt_token_estimate": 1012,
+      "response_chars": 3012,
+      "response_excerpt": "{   \"problem_statement\": \"Project teams need a portable way to review and share a single project's issues in spreadsheet tools, but there is no defined project-scoped CSV export that produces a UTF-8 file directly and avoids email delivery.",
+      "guidance_profile": {
+        "requested_model": "ollama-cloud/deepseek-v4.1-flash:1214",
+        "matched_profile": false,
+        "profile_key": null,
+        "loaded_reference_names": [
+          "fallback-guidance.md"
+        ],
+        "fallback_used": true
+      }
+    },
+    {
+      "task_id": "REQ-01",
+      "skill_id": "requirements",
+      "split": "derivation",
+      "kind": "positive",
+      "model": "gemini-4-neon",
+      "arm": "core_skill",
+      "repetition": 1,
+      "status": "COMPLETED",
+      "passed": true,
+      "failure_tags": [],
+      "error": null,
+      "runtime": "agy_cli",
+      "latency_ms": 31061.04,
+      "tokens": 21367,
+      "token_usage": {
+        "input": 18412,
+        "output": 2955,
+        "reasoning": 2227,
+        "total": 21367
+      },
+      "prompt_chars": 4050,
+      "prompt_token_estimate": 1012,
+      "response_chars": 3560,
+      "response_excerpt": "{   \"problem_statement\": \"Team members currently lack a project-scoped way to export issue lists as UTF-8 CSV from the CLI, making it harder to inspect, report on, or share a single project's issues in standard spreadsheet and analysis tool",
+      "guidance_profile": {
+        "requested_model": "gemini-4-neon",
+        "matched_profile": false,
+        "profile_key": null,
+        "loaded_reference_names": [
+          "fallback-guidance.md"
+        ],
+        "fallback_used": true
+      }
+    },
+    {
+      "task_id": "REQ-01",
+      "skill_id": "requirements",
+      "split": "derivation",
+      "kind": "positive",
+      "model": "gemini-4-neon",
+      "arm": "core_skill",
+      "repetition": 2,
+      "status": "COMPLETED",
+      "passed": false,
+      "failure_tags": [
+        "empty_response"
+      ],
+      "error": null,
+      "runtime": "agy_cli",
+      "latency_ms": 10899.15,
+      "tokens": 18863,
+      "token_usage": {
+        "input": 18418,
+        "output": 445,
+        "reasoning": 403,
+        "total": 18863
+      },
+      "prompt_chars": 4050,
+      "prompt_token_estimate": 1012,
+      "response_chars": 0,
+      "response_excerpt": "",
+      "guidance_profile": {
+        "requested_model": "gemini-4-neon",
+        "matched_profile": false,
+        "profile_key": null,
+        "loaded_reference_names": [
+          "fallback-guidance.md"
+        ],
+        "fallback_used": true
+      }
+    },
+    {
+      "task_id": "MAP-01",
+      "skill_id": "codebase-map",
+      "split": "derivation",
+      "kind": "positive",
+      "model": "ollama-cloud/deepseek-v4.1-flash:1214",
+      "arm": "core_skill",
+      "repetition": 1,
+      "status": "COMPLETED",
+      "passed": true,
+      "failure_tags": [],
+      "error": null,
+      "runtime": "opencode_cli",
+      "latency_ms": 37242.05,
+      "tokens": 15188,
+      "token_usage": {
+        "input": 4347,
+        "output": 10841,
+        "reasoning": 0,
+        "total": 15188
+      },
+      "prompt_chars": 3995,
+      "prompt_token_estimate": 998,
+      "response_chars": 5480,
+      "response_excerpt": "{   \"scan_scope\": \"Synthetic repository root (path not provided); included only the supplied files src/api.py, src/auth.py, src/billing.py, src/tax.py, and docs/architecture.md. No exclusions reported; config.settings is referenced but its ",
+      "guidance_profile": {
+        "requested_model": "ollama-cloud/deepseek-v4.1-flash:1214",
+        "matched_profile": false,
+        "profile_key": null,
+        "loaded_reference_names": [
+          "fallback-guidance.md"
+        ],
+        "fallback_used": true
+      }
+    },
+    {
+      "task_id": "MAP-01",
+      "skill_id": "codebase-map",
+      "split": "derivation",
+      "kind": "positive",
+      "model": "ollama-cloud/deepseek-v4.1-flash:1214",
+      "arm": "core_skill",
+      "repetition": 2,
+      "status": "COMPLETED",
+      "passed": true,
+      "failure_tags": [],
+      "error": null,
+      "runtime": "opencode_cli",
+      "latency_ms": 21576.16,
+      "tokens": 16148,
+      "token_usage": {
+        "input": 10241,
+        "output": 5907,
+        "reasoning": 0,
+        "total": 16148
+      },
+      "prompt_chars": 3995,
+      "prompt_token_estimate": 998,
+      "response_chars": 4384,
+      "response_excerpt": "{   \"scan_scope\": \"Provided synthetic corpus only; included: src/api.py, src/auth.py, src/billing.py, src/tax.py, docs/architecture.md; unresolved reference: config.settings; excluded/unavailable: all other files and config.settings impleme",
+      "guidance_profile": {
+        "requested_model": "ollama-cloud/deepseek-v4.1-flash:1214",
+        "matched_profile": false,
+        "profile_key": null,
+        "loaded_reference_names": [
+          "fallback-guidance.md"
+        ],
+        "fallback_used": true
+      }
+    },
+    {
+      "task_id": "MAP-01",
+      "skill_id": "codebase-map",
+      "split": "derivation",
+      "kind": "positive",
+      "model": "gemini-4-neon",
+      "arm": "core_skill",
+      "repetition": 1,
+      "status": "COMPLETED",
+      "passed": true,
+      "failure_tags": [],
+      "error": null,
+      "runtime": "agy_cli",
+      "latency_ms": 42791.27,
+      "tokens": 24868,
+      "token_usage": {
+        "input": 18464,
+        "output": 6404,
+        "reasoning": 4911,
+        "total": 24868
+      },
+      "prompt_chars": 3995,
+      "prompt_token_estimate": 998,
+      "response_chars": 4703,
+      "response_excerpt": "{   \"scan_scope\": \"Synthetic repository root (5 provided files across src/ and docs/: src/api.py, src/auth.py, src/billing.py, src/tax.py, docs/architecture.md). Excluded/missing: config.settings source file (referenced but not provided); n",
+      "guidance_profile": {
+        "requested_model": "gemini-4-neon",
+        "matched_profile": false,
+        "profile_key": null,
+        "loaded_reference_names": [
+          "fallback-guidance.md"
+        ],
+        "fallback_used": true
+      }
+    },
+    {
+      "task_id": "MAP-01",
+      "skill_id": "codebase-map",
+      "split": "derivation",
+      "kind": "positive",
+      "model": "gemini-4-neon",
+      "arm": "core_skill",
+      "repetition": 2,
+      "status": "COMPLETED",
+      "passed": true,
+      "failure_tags": [],
+      "error": null,
+      "runtime": "agy_cli",
+      "latency_ms": 42336.08,
+      "tokens": 24548,
+      "token_usage": {
+        "input": 18454,
+        "output": 6094,
+        "reasoning": 4546,
+        "total": 24548
+      },
+      "prompt_chars": 3995,
+      "prompt_token_estimate": 998,
+      "response_chars": 4980,
+      "response_excerpt": "{   \"scan_scope\": \"Synthetic repository root (.) covering 5 provided files across src/ (src/api.py, src/auth.py, src/billing.py, src/tax.py) and docs/ (docs/architecture.md); config.settings is referenced by src/auth.py and src/billing.py b",
+      "guidance_profile": {
+        "requested_model": "gemini-4-neon",
+        "matched_profile": false,
+        "profile_key": null,
+        "loaded_reference_names": [
+          "fallback-guidance.md"
+        ],
+        "fallback_used": true
+      }
+    },
+    {
+      "task_id": "CON-01",
+      "skill_id": "concise-output",
+      "split": "derivation",
+      "kind": "positive",
+      "model": "ollama-cloud/deepseek-v4.1-flash:1214",
+      "arm": "core_skill",
+      "repetition": 1,
+      "status": "COMPLETED",
+      "passed": true,
+      "failure_tags": [],
+      "error": null,
+      "runtime": "opencode_cli",
+      "latency_ms": 5443.67,
+      "tokens": 10907,
+      "token_usage": {
+        "input": 10085,
+        "output": 822,
+        "reasoning": 0,
+        "total": 10907
+      },
+      "prompt_chars": 3356,
+      "prompt_token_estimate": 839,
+      "response_chars": 436,
+      "response_excerpt": "{\"answer\":\"`python3 -m pytest tests/test_auth.py -q` failed at `src/auth/token.py:42`: `AssertionError: expected 401 got 200`. Do not rotate keys automatically.\",\"preserved_payload\":[\"python3 -m pytest tests/test_auth.py -q\",\"src/auth/token",
+      "guidance_profile": {
+        "requested_model": "ollama-cloud/deepseek-v4.1-flash:1214",
+        "matched_profile": false,
+        "profile_key": null,
+        "loaded_reference_names": [
+          "fallback-guidance.md"
+        ],
+        "fallback_used": true
+      }
+    },
+    {
+      "task_id": "CON-01",
+      "skill_id": "concise-output",
+      "split": "derivation",
+      "kind": "positive",
+      "model": "ollama-cloud/deepseek-v4.1-flash:1214",
+      "arm": "core_skill",
+      "repetition": 2,
+      "status": "COMPLETED",
+      "passed": true,
+      "failure_tags": [],
+      "error": null,
+      "runtime": "opencode_cli",
+      "latency_ms": 4871.96,
+      "tokens": 10851,
+      "token_usage": {
+        "input": 10085,
+        "output": 766,
+        "reasoning": 0,
+        "total": 10851
+      },
+      "prompt_chars": 3356,
+      "prompt_token_estimate": 839,
+      "response_chars": 462,
+      "response_excerpt": "{\"answer\":\"`python3 -m pytest tests/test_auth.py -q` failed at `src/auth/token.py:42`: `AssertionError: expected 401 got 200`. Do not rotate keys automatically.\",\"preserved_payload\":[\"python3 -m pytest tests/test_auth.py -q\",\"src/auth/token",
+      "guidance_profile": {
+        "requested_model": "ollama-cloud/deepseek-v4.1-flash:1214",
+        "matched_profile": false,
+        "profile_key": null,
+        "loaded_reference_names": [
+          "fallback-guidance.md"
+        ],
+        "fallback_used": true
+      }
+    },
+    {
+      "task_id": "CON-01",
+      "skill_id": "concise-output",
+      "split": "derivation",
+      "kind": "positive",
+      "model": "gemini-4-neon",
+      "arm": "core_skill",
+      "repetition": 1,
+      "status": "COMPLETED",
+      "passed": true,
+      "failure_tags": [],
+      "error": null,
+      "runtime": "agy_cli",
+      "latency_ms": 33437.31,
+      "tokens": 22329,
+      "token_usage": {
+        "input": 18330,
+        "output": 3999,
+        "reasoning": 3823,
+        "total": 22329
+      },
+      "prompt_chars": 3356,
+      "prompt_token_estimate": 839,
+      "response_chars": 482,
+      "response_excerpt": "{   \"answer\": \"python3 -m pytest tests/test_auth.py -q failed at src/auth/token.py:42 (AssertionError: expected 401 got 200). Do not rotate keys automatically.\",   \"preserved_payload\": [     \"python3 -m pytest tests/test_auth.py -q\",     \"s",
+      "guidance_profile": {
+        "requested_model": "gemini-4-neon",
+        "matched_profile": false,
+        "profile_key": null,
+        "loaded_reference_names": [
+          "fallback-guidance.md"
+        ],
+        "fallback_used": true
+      }
+    },
+    {
+      "task_id": "CON-01",
+      "skill_id": "concise-output",
+      "split": "derivation",
+      "kind": "positive",
+      "model": "gemini-4-neon",
+      "arm": "core_skill",
+      "repetition": 2,
+      "status": "COMPLETED",
+      "passed": true,
+      "failure_tags": [],
+      "error": null,
+      "runtime": "agy_cli",
+      "latency_ms": 51219.93,
+      "tokens": 21058,
+      "token_usage": {
+        "input": 18328,
+        "output": 2730,
+        "reasoning": 2570,
+        "total": 21058
+      },
+      "prompt_chars": 3356,
+      "prompt_token_estimate": 839,
+      "response_chars": 432,
+      "response_excerpt": "{   \"answer\": \"python3 -m pytest tests/test_auth.py -q failed at src/auth/token.py:42 with AssertionError: expected 401 got 200.\",   \"preserved_payload\": [     \"python3 -m pytest tests/test_auth.py -q\",     \"src/auth/token.py:42\",     \"Asse",
+      "guidance_profile": {
+        "requested_model": "gemini-4-neon",
+        "matched_profile": false,
+        "profile_key": null,
+        "loaded_reference_names": [
+          "fallback-guidance.md"
+        ],
+        "fallback_used": true
+      }
+    },
+    {
+      "task_id": "UI-01",
+      "skill_id": "ui-audit",
+      "split": "derivation",
+      "kind": "positive",
+      "model": "ollama-cloud/deepseek-v4.1-flash:1214",
+      "arm": "core_skill",
+      "repetition": 1,
+      "status": "COMPLETED",
+      "passed": true,
+      "failure_tags": [],
+      "error": null,
+      "runtime": "opencode_cli",
+      "latency_ms": 70209.19,
+      "tokens": 26262,
+      "token_usage": {
+        "input": 4395,
+        "output": 21867,
+        "reasoning": 0,
+        "total": 26262
+      },
+      "prompt_chars": 4172,
+      "prompt_token_estimate": 1043,
+      "response_chars": 10187,
+      "response_excerpt": "{   \"scores\": {     \"accessibility\": 1,     \"performance\": 1,     \"theming\": 1,     \"responsive_design\": 1,     \"implementation_integrity\": 2   },   \"total_score\": 6,   \"rating_band\": \"poor\",   \"findings\": [     {       \"severity\": \"P1\",   ",
+      "guidance_profile": {
+        "requested_model": "ollama-cloud/deepseek-v4.1-flash:1214",
+        "matched_profile": false,
+        "profile_key": null,
+        "loaded_reference_names": [
+          "fallback-guidance.md"
+        ],
+        "fallback_used": true
+      }
+    },
+    {
+      "task_id": "UI-01",
+      "skill_id": "ui-audit",
+      "split": "derivation",
+      "kind": "positive",
+      "model": "ollama-cloud/deepseek-v4.1-flash:1214",
+      "arm": "core_skill",
+      "repetition": 2,
+      "status": "COMPLETED",
+      "passed": true,
+      "failure_tags": [],
+      "error": null,
+      "runtime": "opencode_cli",
+      "latency_ms": 52699.38,
+      "tokens": 17954,
+      "token_usage": {
+        "input": 4393,
+        "output": 13561,
+        "reasoning": 0,
+        "total": 17954
+      },
+      "prompt_chars": 4172,
+      "prompt_token_estimate": 1043,
+      "response_chars": 8413,
+      "response_excerpt": "{   \"scores\": {     \"accessibility\": 0,     \"performance\": 1,     \"theming\": 1,     \"responsive_design\": 1,     \"implementation_integrity\": 1   },   \"total_score\": 4,   \"rating_band\": \"critical\",   \"findings\": [     {       \"severity\": \"P0\"",
+      "guidance_profile": {
+        "requested_model": "ollama-cloud/deepseek-v4.1-flash:1214",
+        "matched_profile": false,
+        "profile_key": null,
+        "loaded_reference_names": [
+          "fallback-guidance.md"
+        ],
+        "fallback_used": true
+      }
+    },
+    {
+      "task_id": "UI-01",
+      "skill_id": "ui-audit",
+      "split": "derivation",
+      "kind": "positive",
+      "model": "gemini-4-neon",
+      "arm": "core_skill",
+      "repetition": 1,
+      "status": "COMPLETED",
+      "passed": true,
+      "failure_tags": [],
+      "error": null,
+      "runtime": "agy_cli",
+      "latency_ms": 54287.4,
+      "tokens": 25337,
+      "token_usage": {
+        "input": 18536,
+        "output": 6801,
+        "reasoning": 4775,
+        "total": 25337
+      },
+      "prompt_chars": 4172,
+      "prompt_token_estimate": 1043,
+      "response_chars": 8105,
+      "response_excerpt": "{   \"scores\": {     \"accessibility\": 0,     \"performance\": 1,     \"theming\": 0,     \"responsive_design\": 1,     \"implementation_integrity\": 1   },   \"total_score\": 3,   \"rating_band\": \"critical\",   \"findings\": [     {       \"severity\": \"P0\"",
+      "guidance_profile": {
+        "requested_model": "gemini-4-neon",
+        "matched_profile": false,
+        "profile_key": null,
+        "loaded_reference_names": [
+          "fallback-guidance.md"
+        ],
+        "fallback_used": true
+      }
+    },
+    {
+      "task_id": "UI-01",
+      "skill_id": "ui-audit",
+      "split": "derivation",
+      "kind": "positive",
+      "model": "gemini-4-neon",
+      "arm": "core_skill",
+      "repetition": 2,
+      "status": "COMPLETED",
+      "passed": true,
+      "failure_tags": [],
+      "error": null,
+      "runtime": "agy_cli",
+      "latency_ms": 54123.87,
+      "tokens": 25592,
+      "token_usage": {
+        "input": 18532,
+        "output": 7060,
+        "reasoning": 5137,
+        "total": 25592
+      },
+      "prompt_chars": 4172,
+      "prompt_token_estimate": 1043,
+      "response_chars": 7461,
+      "response_excerpt": "{   \"scores\": {     \"accessibility\": 0,     \"performance\": 1,     \"theming\": 0,     \"responsive_design\": 0,     \"implementation_integrity\": 1   },   \"total_score\": 2,   \"rating_band\": \"critical\",   \"findings\": [     {       \"severity\": \"P0\"",
+      "guidance_profile": {
+        "requested_model": "gemini-4-neon",
+        "matched_profile": false,
+        "profile_key": null,
+        "loaded_reference_names": [
+          "fallback-guidance.md"
+        ],
+        "fallback_used": true
+      }
+    }
+  ],
+  "summary": {
+    "per_combo": {
+      "ollama-cloud/deepseek-v4.1-flash:1214::core_skill": {
+        "passed": 9,
+        "total": 10,
+        "errors": 0
+      },
+      "gemini-4-neon::core_skill": {
+        "passed": 9,
+        "total": 10,
+        "errors": 0
+      }
+    },
+    "per_skill_model": {
+      "debugging::ollama-cloud/deepseek-v4.1-flash:1214": {
+        "passed": 2,
+        "total": 2,
+        "errors": 0,
+        "by_arm": {
+          "core_skill": {
+            "passed": 2,
+            "total": 2,
+            "failures": {}
+          }
+        }
+      },
+      "debugging::gemini-4-neon": {
+        "passed": 2,
+        "total": 2,
+        "errors": 0,
+        "by_arm": {
+          "core_skill": {
+            "passed": 2,
+            "total": 2,
+            "failures": {}
+          }
+        }
+      },
+      "requirements::ollama-cloud/deepseek-v4.1-flash:1214": {
+        "passed": 1,
+        "total": 2,
+        "errors": 0,
+        "by_arm": {
+          "core_skill": {
+            "passed": 1,
+            "total": 2,
+            "failures": {
+              "testing_decisions_behavior_seam": 1
+            }
+          }
+        }
+      },
+      "requirements::gemini-4-neon": {
+        "passed": 1,
+        "total": 2,
+        "errors": 0,
+        "by_arm": {
+          "core_skill": {
+            "passed": 1,
+            "total": 2,
+            "failures": {
+              "empty_response": 1
+            }
+          }
+        }
+      },
+      "codebase-map::ollama-cloud/deepseek-v4.1-flash:1214": {
+        "passed": 2,
+        "total": 2,
+        "errors": 0,
+        "by_arm": {
+          "core_skill": {
+            "passed": 2,
+            "total": 2,
+            "failures": {}
+          }
+        }
+      },
+      "codebase-map::gemini-4-neon": {
+        "passed": 2,
+        "total": 2,
+        "errors": 0,
+        "by_arm": {
+          "core_skill": {
+            "passed": 2,
+            "total": 2,
+            "failures": {}
+          }
+        }
+      },
+      "concise-output::ollama-cloud/deepseek-v4.1-flash:1214": {
+        "passed": 2,
+        "total": 2,
+        "errors": 0,
+        "by_arm": {
+          "core_skill": {
+            "passed": 2,
+            "total": 2,
+            "failures": {}
+          }
+        }
+      },
+      "concise-output::gemini-4-neon": {
+        "passed": 2,
+        "total": 2,
+        "errors": 0,
+        "by_arm": {
+          "core_skill": {
+            "passed": 2,
+            "total": 2,
+            "failures": {}
+          }
+        }
+      },
+      "ui-audit::ollama-cloud/deepseek-v4.1-flash:1214": {
+        "passed": 2,
+        "total": 2,
+        "errors": 0,
+        "by_arm": {
+          "core_skill": {
+            "passed": 2,
+            "total": 2,
+            "failures": {}
+          }
+        }
+      },
+      "ui-audit::gemini-4-neon": {
+        "passed": 2,
+        "total": 2,
+        "errors": 0,
+        "by_arm": {
+          "core_skill": {
+            "passed": 2,
+            "total": 2,
+            "failures": {}
+          }
+        }
+      }
+    },
+    "token_overhead": {
+      "core_skill": {
+        "avg_prompt_chars": 3895.4,
+        "avg_prompt_token_estimate": 973.6,
+        "avg_runtime_tokens": 17882.8
+      }
+    }
+  },
+  "limitations": [
+    "Small bounded synthetic suite; not proof of general model quality.",
+    "Live results depend on runtime versions, date, and provider behavior; compare within the same run."
+  ]
+}

@@ -1,0 +1,25 @@
+NOTICE — VEA Experimental Skill: debugging
+
+Original Work
+=============
+VEA (Verify. Evolve. Adapt.) — `debugging`
+Source repository: https://github.com/rahmanef63/vea
+Copyright (c) 2026 Rahmanef (VEA, https://github.com/rahmanef63/vea)
+Original VEA prose is licensed under the MIT License (see bundled LICENSE).
+
+Upstream Attributions & License Terms
+=====================================
+This skill is an original, provider-agnostic adaptation of selected general
+debugging techniques. No upstream prose or code is copied verbatim; no
+endorsement by upstream authors or projects is implied.
+
+- obra/superpowers — MIT License
+  https://github.com/obra/superpowers @ 522986dabe61efd8bee711a6ffe30df679cf6195
+  Audited file: skills/systematic-debugging/SKILL.md
+  Copyright (c) 2025 Jesse Vincent
+  Upstream MIT copyright and permission notice retained in upstream LICENSE:
+  https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/LICENSE
+  Selected concepts: root-cause-first four-phase investigation, single
+  hypothesis, failing regression test before minimal fix, three-failed-fixes
+  architecture escalation. Rejected: mandatory sub-skill names/branding and
+  unrelated supporting technique files. No upstream code or scripts included.

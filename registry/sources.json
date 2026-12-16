@@ -2,10 +2,10 @@
   "schema_version": "1.0.0",
   "updated_at": "2026-12-16T00:00:00Z",
   "counts": {
-    "total": 34,
-    "skill_repos": 17,
+    "total": 39,
+    "skill_repos": 22,
     "methods": 17,
-    "permitted_adapt": 20,
+    "permitted_adapt": 25,
     "permitted_reference_only": 8,
     "blocked_unclear_rights": 4,
     "blocked_restrictive": 2
@@ -821,6 +821,122 @@
       "attribution_required": true,
       "rights_status": "permitted_adapt",
       "notes": "Apache License 2.0 — retain all copyright, patent, trademark, and attribution notices; include a copy of the Apache-2.0 license; state changes if modified. No root NOTICE file found at pinned SHA (HTTP 404)."
+    },
+    {
+      "id": "superpowers-systematic-debugging-obra",
+      "fields": [
+        "debugging"
+      ],
+      "canonical_url": "https://github.com/obra/superpowers",
+      "kind": "skill_repo",
+      "author": "obra",
+      "origin_family": "obra",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "skills/systematic-debugging/SKILL.md",
+        "LICENSE"
+      ],
+      "revision": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "access_date": "2026-12-16",
+      "license": "MIT",
+      "license_evidence": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "MIT License, Copyright (c) 2025 Jesse Vincent. Audited focused file skills/systematic-debugging/SKILL.md; original VEA debugging guidance adapted concepts only without verbatim copying or upstream branding; no scripts/sub-skills included. Tracked by the single existing weekly watcher; changes route to skill debugging for local human review only."
+    },
+    {
+      "id": "mattpocock-skills-requirements",
+      "fields": [
+        "requirements"
+      ],
+      "canonical_url": "https://github.com/mattpocock/skills",
+      "kind": "skill_repo",
+      "author": "mattpocock",
+      "origin_family": "mattpocock",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "skills/engineering/to-spec/SKILL.md",
+        "skills/engineering/grill-with-docs/SKILL.md",
+        "LICENSE"
+      ],
+      "revision": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
+      "access_date": "2026-12-16",
+      "license": "MIT",
+      "license_evidence": "https://github.com/mattpocock/skills/blob/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "MIT License, Copyright (c) 2026 Matt Pocock. Audited skills/engineering/to-spec/SKILL.md and skills/engineering/grill-with-docs/SKILL.md; original VEA requirements guidance excludes issue-tracker publishing, labels, setup plugins, and nested skill calls. Tracked by the single existing weekly watcher; changes route to skill requirements for local human review only."
+    },
+    {
+      "id": "graphify-codebase-map",
+      "fields": [
+        "codebase-map"
+      ],
+      "canonical_url": "https://github.com/Graphify-Labs/graphify",
+      "kind": "skill_repo",
+      "author": "Graphify-Labs",
+      "origin_family": "graphify-labs",
+      "monitored_ref": "v8",
+      "monitored_paths": [
+        "graphify/skill.md",
+        "NOTICE",
+        "LICENSE",
+        "LICENSE-MIT"
+      ],
+      "revision": "27692ddcecec0e183315329e8f418a7c1ff62244",
+      "access_date": "2026-12-16",
+      "license": "Apache-2.0",
+      "license_evidence": "https://github.com/Graphify-Labs/graphify/blob/27692ddcecec0e183315329e8f418a7c1ff62244/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "Apache License 2.0, Copyright 2026 Safi Shamsi and Graphify contributors; upstream NOTICE notes pre-relicensing portions remain under MIT (LICENSE-MIT retained). Audited graphify/skill.md only; original VEA codebase-map guidance includes no upstream engine, installer, subagents, MCP server, or external services. Tracked by the single existing weekly watcher; changes route to skill codebase-map for local human review only."
+    },
+    {
+      "id": "caveman-concise-output",
+      "fields": [
+        "concise-output"
+      ],
+      "canonical_url": "https://github.com/JuliusBrussee/caveman",
+      "kind": "skill_repo",
+      "author": "JuliusBrussee",
+      "origin_family": "juliusbrussee",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "skills/caveman/SKILL.md",
+        "NOTICE",
+        "LICENSE",
+        "LICENSE-MIT"
+      ],
+      "revision": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+      "access_date": "2026-12-16",
+      "license": "Apache-2.0",
+      "license_evidence": "https://github.com/JuliusBrussee/caveman/blob/c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "Apache License 2.0, Copyright 2026 Julius Brussee; upstream NOTICE notes pre-3.0.0 non-engine parts remain under MIT (LICENSE-MIT retained) and lists third-party engine/CLI/font/browser components that are excluded entirely. Audited skills/caveman/SKILL.md only; original VEA concise-output guidance excludes persona role-play, hooks, CLI, engine, and assets. Tracked by the single existing weekly watcher; changes route to skill concise-output for local human review only."
+    },
+    {
+      "id": "impeccable-ui-audit",
+      "fields": [
+        "ui-audit"
+      ],
+      "canonical_url": "https://github.com/pbakaus/impeccable",
+      "kind": "skill_repo",
+      "author": "pbakaus",
+      "origin_family": "pbakaus",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        ".claude/skills/impeccable/reference/audit.md",
+        "NOTICE.md",
+        "LICENSE"
+      ],
+      "revision": "637e3adaa1adc72a38bbb80c82e1f200f239ceec",
+      "access_date": "2026-12-16",
+      "license": "Apache-2.0",
+      "license_evidence": "https://github.com/pbakaus/impeccable/blob/637e3adaa1adc72a38bbb80c82e1f200f239ceec/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "Apache License 2.0, Copyright the Impeccable contributors. Upstream NOTICE.md third-party limits: platform-design-skills MIT applies to ios/android references, extension fonts SIL OFL 1.1, autoconsent rules MPL-2.0; none are included. Audited .claude/skills/impeccable/reference/audit.md only; original VEA ui-audit guidance excludes detector scripts, report storage, slash commands, and native routing. Tracked by the single existing weekly watcher; changes route to skill ui-audit for local human review only."
     }
   ]
 }

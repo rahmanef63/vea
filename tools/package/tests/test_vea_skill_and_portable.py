@@ -133,6 +133,16 @@ class TestVeaSkillAndPortableInstall(unittest.TestCase):
                     "--answer",
                     "needs_prior_context=yes",
                     "--answer",
+                    "needs_debugging=no",
+                    "--answer",
+                    "needs_requirements=no",
+                    "--answer",
+                    "needs_codebase_map=no",
+                    "--answer",
+                    "needs_concise_output=no",
+                    "--answer",
+                    "needs_ui_audit=no",
+                    "--answer",
                     "privacy_veto=no",
                 ],
                 cwd=td,
@@ -261,6 +271,16 @@ class TestVeaSkillAndPortableInstall(unittest.TestCase):
                     "needs_code_review=no",
                     "--answer",
                     "needs_prior_context=no",
+                    "--answer",
+                    "needs_debugging=no",
+                    "--answer",
+                    "needs_requirements=no",
+                    "--answer",
+                    "needs_codebase_map=no",
+                    "--answer",
+                    "needs_concise_output=no",
+                    "--answer",
+                    "needs_ui_audit=no",
                 ],
                 cwd=bundle_dir,
                 env=env,
@@ -296,6 +316,16 @@ class TestVeaSkillAndPortableInstall(unittest.TestCase):
                     "needs_code_review=no",
                     "--answer",
                     "needs_prior_context=no",
+                    "--answer",
+                    "needs_debugging=no",
+                    "--answer",
+                    "needs_requirements=no",
+                    "--answer",
+                    "needs_codebase_map=no",
+                    "--answer",
+                    "needs_concise_output=no",
+                    "--answer",
+                    "needs_ui_audit=no",
                 ],
                 cwd=other_cwd,
                 env=env,
@@ -325,6 +355,16 @@ class TestVeaSkillAndPortableInstall(unittest.TestCase):
                     "needs_code_review=no",
                     "--answer",
                     "needs_prior_context=no",
+                    "--answer",
+                    "needs_debugging=no",
+                    "--answer",
+                    "needs_requirements=no",
+                    "--answer",
+                    "needs_codebase_map=no",
+                    "--answer",
+                    "needs_concise_output=no",
+                    "--answer",
+                    "needs_ui_audit=no",
                 ],
                 cwd=REPO_ROOT,
                 env=env,
@@ -347,6 +387,16 @@ class TestVeaSkillAndPortableInstall(unittest.TestCase):
                     "needs_code_review=no",
                     "--answer",
                     "needs_prior_context=no",
+                    "--answer",
+                    "needs_debugging=no",
+                    "--answer",
+                    "needs_requirements=no",
+                    "--answer",
+                    "needs_codebase_map=no",
+                    "--answer",
+                    "needs_concise_output=no",
+                    "--answer",
+                    "needs_ui_audit=no",
                 ],
                 cwd=REPO_ROOT,
                 env=env,
@@ -369,6 +419,16 @@ class TestVeaSkillAndPortableInstall(unittest.TestCase):
                     "needs_code_review=no",
                     "--answer",
                     "needs_prior_context=no",
+                    "--answer",
+                    "needs_debugging=no",
+                    "--answer",
+                    "needs_requirements=no",
+                    "--answer",
+                    "needs_codebase_map=no",
+                    "--answer",
+                    "needs_concise_output=no",
+                    "--answer",
+                    "needs_ui_audit=no",
                 ],
                 cwd=REPO_ROOT,
                 env=env,
@@ -419,6 +479,9 @@ class TestVeaSkillAndPortableInstall(unittest.TestCase):
                 "tools/cli.py",
                 "tools/router/__init__.py",
                 "tools/router/engine.py",
+                "tools/router/catalog.py",
+                "tools/router/loader.py",
+                "registry/router.json",
             ):
                 (checkout_dir / rel_sync).write_text(
                     (REPO_ROOT / rel_sync).read_text(encoding="utf-8"),
@@ -440,6 +503,16 @@ class TestVeaSkillAndPortableInstall(unittest.TestCase):
                     "needs_writing_polish=no",
                     "--answer",
                     "needs_prior_context=yes",
+                    "--answer",
+                    "needs_debugging=no",
+                    "--answer",
+                    "needs_requirements=no",
+                    "--answer",
+                    "needs_codebase_map=no",
+                    "--answer",
+                    "needs_concise_output=no",
+                    "--answer",
+                    "needs_ui_audit=no",
                     "--answer",
                     "privacy_veto=no",
                 ],
@@ -514,6 +587,114 @@ class TestVeaSkillAndPortableInstall(unittest.TestCase):
             )
             route_tmp.unlink()
             self.assertTrue(json.loads(p_fb.stdout)["ok"])
+
+    def test_extracted_bundle_routes_all_eight_skills_and_loads_model_guidance(self) -> None:
+        env = _clean_env()
+        with tempfile.TemporaryDirectory() as td:
+            extract_root = Path(td) / "bundle with spaces v1.1"
+            extract_root.mkdir(parents=True, exist_ok=True)
+            with zipfile.ZipFile(REPO_ROOT / "vea.skill", "r") as zf:
+                zf.extractall(extract_root)
+            bundle = extract_root / "vea"
+            cli_script = bundle / "scripts" / "vea_cli.py"
+            manifest = json.loads((bundle / "manifest.json").read_text(encoding="utf-8"))
+            self.assertEqual(manifest["schema_version"], "1.1.1")
+            self.assertEqual(manifest["version"], "0.1.0-experimental.3")
+            self.assertEqual(
+                sorted(s["skill_id"] for s in manifest["bundled_selectable_skills"]),
+                ["clear-writing", "code-review", "codebase-map", "concise-output", "debugging", "memory", "requirements", "ui-audit"],
+            )
+            self.assertIn("vea/LICENSE-APACHE-2.0", [f["path"] for f in manifest["files"]])
+
+            route_cmd = [
+                sys.executable,
+                str(cli_script),
+                "route",
+                "--json",
+                "--answer",
+                "needs_prior_context=yes",
+                "--answer",
+                "needs_code_review=yes",
+                "--answer",
+                "needs_writing_polish=yes",
+                "--answer",
+                "needs_debugging=yes",
+                "--answer",
+                "needs_requirements=yes",
+                "--answer",
+                "needs_codebase_map=yes",
+                "--answer",
+                "needs_concise_output=yes",
+                "--answer",
+                "needs_ui_audit=yes",
+                "--answer",
+                "privacy_veto=no",
+            ]
+            p_route = subprocess.run(route_cmd, cwd=extract_root, env=env, capture_output=True, text=True, check=True)
+            d_route = json.loads(p_route.stdout)
+            self.assertEqual(d_route["status"], "ready")
+            self.assertEqual(
+                sorted(d_route["selected_ids"]),
+                ["clear-writing", "code-review", "codebase-map", "concise-output", "debugging", "memory", "requirements", "ui-audit"],
+            )
+
+            p_load = subprocess.run(
+                [
+                    sys.executable,
+                    str(cli_script),
+                    "load",
+                    "--skill",
+                    "debugging",
+                    "--model",
+                    "unknown-profile-key",
+                    "--json",
+                ],
+                cwd=extract_root,
+                env=env,
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            d_load = json.loads(p_load.stdout)
+            self.assertTrue(d_load["ok"])
+            self.assertIn("# Debugging", d_load["skills"][0]["content"])
+            self.assertEqual(
+                [r["name"] for r in d_load["skills"][0]["loaded_references"]],
+                ["fallback-guidance.md"],
+            )
+            self.assertFalse(d_load["skills"][0]["model_guidance"]["matched_profile"])
+            ref_sha = d_load["skills"][0]["loaded_references"][0]["sha256"]
+            self.assertIn(f"vea/assets/runtime/blobs/{ref_sha}.blob", [f["path"] for f in manifest["files"]])
+
+            p_profile = subprocess.run(
+                [
+                    sys.executable,
+                    str(cli_script),
+                    "load",
+                    "--skill",
+                    "concise-output",
+                    "--model",
+                    "ollama-cloud/deepseek-v4.1-flash:1214",
+                    "--json",
+                ],
+                cwd=extract_root,
+                env=env,
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            d_profile = json.loads(p_profile.stdout)
+            self.assertTrue(d_profile["ok"])
+            self.assertTrue(d_profile["skills"][0]["model_guidance"]["matched_profile"])
+            names = [r["name"] for r in d_profile["skills"][0]["loaded_references"]]
+            self.assertIn("fallback-guidance.md", names)
+            self.assertIn("model-guidance-ollama-cloud-deepseek-v4.1-flash-1214.md", names)
+            profile_ref = next(
+                r for r in d_profile["skills"][0]["loaded_references"]
+                if r["name"] == "model-guidance-ollama-cloud-deepseek-v4.1-flash-1214.md"
+            )
+            self.assertIn("Restorative backup first", profile_ref["content"])
+            self.assertIn(f"vea/assets/runtime/blobs/{profile_ref['sha256']}.blob", [f["path"] for f in manifest["files"]])
 
     def test_windows_msvcrt_lock_and_zoneinfo_fallbacks(self) -> None:
         fake_msvcrt = types.SimpleNamespace(

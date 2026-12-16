@@ -1,0 +1,27 @@
+NOTICE — VEA Experimental Skill: requirements
+
+Original Work
+=============
+VEA (Verify. Evolve. Adapt.) — `requirements`
+Source repository: https://github.com/rahmanef63/vea
+Copyright (c) 2026 Rahmanef (VEA, https://github.com/rahmanef63/vea)
+Original VEA prose is licensed under the MIT License (see bundled LICENSE).
+
+Upstream Attributions & License Terms
+=====================================
+This skill is an original, provider-agnostic adaptation of selected requirements
+synthesis techniques. No upstream prose or code is copied verbatim; no
+endorsement by upstream authors or projects is implied.
+
+- mattpocock/skills — MIT License
+  https://github.com/mattpocock/skills @ 0cf239c83ccd814b53e8d526dd7bef0e9a49aca3
+  Audited files: skills/engineering/to-spec/SKILL.md and
+  skills/engineering/grill-with-docs/SKILL.md
+  Copyright (c) 2026 Matt Pocock
+  Upstream MIT copyright and permission notice retained in upstream LICENSE:
+  https://github.com/mattpocock/skills/blob/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3/LICENSE
+  Selected concepts: synthesize existing conversation into a spec without
+  re-interviewing, fixed spec sections, highest test seam, decisions without
+  brittle paths, explicit out-of-scope. Rejected: automatic issue-tracker
+  publishing, triage-label side effects, plugin setup dependency, nested
+  skill-call delegation. No upstream code or scripts included.

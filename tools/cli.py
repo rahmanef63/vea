@@ -103,11 +103,21 @@ def _cmd_validate(args: argparse.Namespace, root: Path) -> int:
         and bool(skill_report["valid"])
         and not router_catalog_errors
     )
+    memory_sources_count = sum(
+        1 for s in sources["sources"] if isinstance(s, dict) and "memory" in (s.get("fields") or [])
+    )
+    adapted_skill_sources_count = sum(
+        1
+        for s in sources["sources"]
+        if isinstance(s, dict) and any(f in {"debugging", "requirements", "codebase-map", "concise-output", "ui-audit"} for f in (s.get("fields") or []))
+    )
     _print_json(
         {
             "ok": ok,
             "field": field,
             "sources_count": len(sources["sources"]),
+            "memory_sources_count": memory_sources_count,
+            "adapted_skill_sources_count": adapted_skill_sources_count,
             "sources_errors": sources_errors,
             "lock_techniques_count": len(lock.get("adopted_techniques", [])),
             "lock_errors": lock_errors,
@@ -446,6 +456,7 @@ def _cmd_load(args: argparse.Namespace, root: Path) -> int:
         cache_dir=args.cache_dir,
         cache_max_entries=args.cache_max_entries,
         cache_max_bytes=args.cache_max_bytes,
+        model_profile=args.model,
     )
     _print_json(result)
     return 0
@@ -673,6 +684,7 @@ def build_parser() -> argparse.ArgumentParser:
     pld.add_argument("--cache-dir", default=None, help="Local content-addressed cache directory (defaults to .vea-state/skill-cache)")
     pld.add_argument("--cache-max-entries", type=int, default=None, help="Maximum cached entries before deterministic LRU eviction")
     pld.add_argument("--cache-max-bytes", type=int, default=None, help="Maximum total cached bytes before deterministic LRU eviction")
+    pld.add_argument("--model", default=None, help="Optional local model-guidance profile key (never selects or switches a model; unknown keys use fallback checklist)")
     pld.add_argument("--json", action="store_true", help="Emit machine-readable JSON (default)")
 
     sub.add_parser("demo", help="Run full offline end-to-end demonstration in a temporary workspace")

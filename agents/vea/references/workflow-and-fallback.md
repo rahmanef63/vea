@@ -18,10 +18,16 @@ python3 scripts/vea_cli.py route --json \
   --answer needs_code_review=yes \
   --answer needs_writing_polish=no \
   --answer needs_prior_context=yes \
+  --answer needs_debugging=no \
+  --answer needs_requirements=no \
+  --answer needs_codebase_map=no \
+  --answer needs_concise_output=no \
+  --answer needs_ui_audit=no \
   --answer privacy_veto=no > "$ROUTE_TMP"
 
 # 3) Load ONLY the matched skills (SHA-256 verified from nested runtime blobs)
-python3 scripts/vea_cli.py load --skill code-review --skill memory
+# Optional model guidance: add --model <profile-key>; unknown keys use the fallback checklist.
+python3 scripts/vea_cli.py load --skill code-review --skill memory --model unknown-profile
 
 # 4) Optional: record real post-task feedback, then remove the ephemeral file
 python3 scripts/vea_cli.py feedback record \
@@ -46,9 +52,14 @@ try {
     --answer needs_code_review=yes `
     --answer needs_writing_polish=no `
     --answer needs_prior_context=yes `
+    --answer needs_debugging=no `
+    --answer needs_requirements=no `
+    --answer needs_codebase_map=no `
+    --answer needs_concise_output=no `
+    --answer needs_ui_audit=no `
     --answer privacy_veto=no | Set-Content -Encoding utf8 $RouteTmp
 
-  # 3) Load ONLY matched skills
+  # 3) Load ONLY matched skills (optional model guidance: --model <profile-key>)
   python scripts\vea_cli.py load --skill code-review --skill memory
 
   # 4) Optional: record real post-task feedback
@@ -76,6 +87,11 @@ If your agent environment has **no shell or Python execution**:
    - Pure general knowledge task? Load **zero** skills and answer directly.
    - Code diff/PR defect review? Consider `code-review` (experimental routing preview).
    - Writing/editing/copy clarity? Consider `clear-writing` (experimental routing preview).
+   - Bug/failing test/regression? Consider `debugging` (experimental adapted).
+   - Turning context into a spec? Consider `requirements` (experimental adapted).
+   - Mapping architecture/cross-file relationships? Consider `codebase-map` (experimental adapted).
+   - Terse answer-first technical output? Consider `concise-output` (experimental adapted).
+   - Read-only web UI quality audit? Consider `ui-audit` (experimental adapted).
    - Needs user/project preferences, prior decisions, corrections, or scoped forgetting? Ask the human explicitly whether private memory is permitted for this session **before** reading or writing any private memory (`memory`, governed experimental).
 3. **Respect privacy vetoes strictly:** If the human says "do not store/use memory" or leaves private intent ambiguous, withhold private memory while still helping with non-private tasks.
 4. **Never guess feedback metrics:** Skip feedback recording rather than inventing outcomes or token counts.

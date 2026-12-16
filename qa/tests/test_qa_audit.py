@@ -1750,14 +1750,14 @@ class HeldOutCycle2AuditTests(unittest.TestCase):
                 self.assertIs(second["version_state"]["published"], False)
                 self.assertIsNone(second["version_state"]["last_adopted"])
 
-    def test_heldout_full_34_source_watch_coverage_and_partial_failure_isolation(self) -> None:
+    def test_heldout_full_39_source_watch_coverage_and_partial_failure_isolation(self) -> None:
         registry = json.loads(
             (ROOT / "registry" / "sources.json").read_text(encoding="utf-8")
         )
         sources = registry["sources"]
-        self.assertEqual(len(sources), 34)
+        self.assertEqual(len(sources), 39)
         eligible = eligible_monitored_sources(sources)
-        self.assertEqual(len(eligible), 34)
+        self.assertEqual(len(eligible), 39)
         self.assertEqual(
             [source["id"] for source in eligible],
             [source["id"] for source in sources],
@@ -1766,12 +1766,12 @@ class HeldOutCycle2AuditTests(unittest.TestCase):
             (source["canonical_url"].strip().rstrip("/"), source["monitored_ref"])
             for source in sources
         }
-        self.assertEqual(len(unique_refs), 34)
+        self.assertEqual(len(unique_refs), 39)
         expected_urls = {}
         for source in sources:
             fetch_url = _fetch_url_for_source(source)
             expected_urls[fetch_url] = source
-        self.assertEqual(len(expected_urls), 34)
+        self.assertEqual(len(expected_urls), 39)
 
         fast_config = {
             "watch": {
@@ -1818,19 +1818,19 @@ class HeldOutCycle2AuditTests(unittest.TestCase):
             sleep_fn=lambda _delay: None,
             clock=lambda: "2027-01-11T00:00:00Z",
         )
-        self.assertEqual(len(out1["results"]), 34)
+        self.assertEqual(len(out1["results"]), 39)
         self.assertEqual(
             [r["source_id"] for r in out1["results"]],
             [source["id"] for source in sources],
         )
-        self.assertEqual(len(calls1), 34)
+        self.assertEqual(len(calls1), 39)
         self.assertTrue(all(method == "GET" for method, _, _ in calls1))
         self.assertEqual(
             sorted(url for _, url, _ in calls1), sorted(expected_urls.keys())
         )
-        self.assertEqual(out1["counts"]["checked"], 34)
+        self.assertEqual(out1["counts"]["checked"], 39)
         self.assertEqual(out1["counts"]["failed"], 0)
-        self.assertEqual(out1["counts"]["unchanged"], 34)
+        self.assertEqual(out1["counts"]["unchanged"], 39)
         self.assertEqual(out1["counts"]["unknown_fetch_failed"], 0)
         for result in out1["results"]:
             self.assertEqual(result["fetch_status"], "ok")
@@ -1841,7 +1841,7 @@ class HeldOutCycle2AuditTests(unittest.TestCase):
             self.assertEqual(result["observed_revision"], source["revision"])
         cache_path = state_dir / "watch-cache.json"
         cache1 = json.loads(cache_path.read_text(encoding="utf-8"))
-        self.assertEqual(len(cache1["entries"]), 34)
+        self.assertEqual(len(cache1["entries"]), 39)
         for source in sources:
             cache_key = (
                 f"{source['canonical_url'].strip().rstrip('/')}::{source['monitored_ref']}"
@@ -1852,7 +1852,7 @@ class HeldOutCycle2AuditTests(unittest.TestCase):
                 source["revision"],
             )
 
-        # Second pass: network error + 429 + one conditional 304 + 31 unchanged.
+        # Second pass: network error + 429 + one conditional 304 + 36 unchanged.
         fail_network_id = sources[0]["id"]
         fail_rate_id = sources[1]["id"]
         conditional_id = next(
@@ -1894,16 +1894,16 @@ class HeldOutCycle2AuditTests(unittest.TestCase):
             sleep_fn=lambda _delay: None,
             clock=lambda: "2027-01-11T00:05:00Z",
         )
-        self.assertEqual(len(out2["results"]), 34)
+        self.assertEqual(len(out2["results"]), 39)
         self.assertEqual(
             [r["source_id"] for r in out2["results"]],
             [source["id"] for source in sources],
         )
         # One extra call for the bounded retry of the network failure only.
-        self.assertEqual(len(calls2), 35)
-        self.assertEqual(out2["counts"]["checked"], 34)
+        self.assertEqual(len(calls2), 40)
+        self.assertEqual(out2["counts"]["checked"], 39)
         self.assertEqual(out2["counts"]["failed"], 2)
-        self.assertEqual(out2["counts"]["unchanged"], 32)
+        self.assertEqual(out2["counts"]["unchanged"], 37)
         self.assertEqual(out2["counts"]["unknown_fetch_failed"], 2)
         self.assertEqual(out2["counts"]["relevant_update"], 0)
         by_id = {r["source_id"]: r for r in out2["results"]}
@@ -1925,7 +1925,7 @@ class HeldOutCycle2AuditTests(unittest.TestCase):
         self.assertEqual(not_modified["observed_revision"], source_cond["revision"])
 
         cache2 = json.loads(cache_path.read_text(encoding="utf-8"))
-        self.assertEqual(len(cache2["entries"]), 34)
+        self.assertEqual(len(cache2["entries"]), 39)
         for source in sources:
             sid = source["id"]
             cache_key = (

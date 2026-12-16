@@ -22,6 +22,11 @@ trap 'rm -f "$ROUTE_TMP"' EXIT
   --answer needs_prior_context=yes \
   --answer needs_code_review=yes \
   --answer needs_writing_polish=no \
+  --answer needs_debugging=no \
+  --answer needs_requirements=no \
+  --answer needs_codebase_map=no \
+  --answer needs_concise_output=no \
+  --answer needs_ui_audit=no \
   --answer privacy_veto=no > "$ROUTE_TMP"
 
 # 2) Load selected skills and complete your task
