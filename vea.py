@@ -92,17 +92,17 @@ def main(argv=None):
     p = argparse.ArgumentParser(description="VEA • Local agent skills")
     p.add_argument("--version", action="version", version=VERSION)
     sub = p.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("list")
+    sub.add_parser("list").add_argument("--ids", action="store_true")
     feedback = sub.add_parser("feedback", help="Opt-in local outcome logging")
     feedback.add_argument("--skill", choices=RULES, required=True)
     feedback.add_argument("--result", choices=["helpful", "missed", "unhelpful"], required=True)
     feedback.add_argument("--source", choices=["human", "agent"], required=True)
     for name in ("route", "load", "run"):
-        q = sub.add_parser(name, allow_abbrev=False, help={"run":"Select and print instructions in one step", "route":"Show matching IDs", "load":"Print named skills"}[name])
+        q = sub.add_parser(name, allow_abbrev=False, help={"run":"Print explicitly selected instructions for a task", "route":"Experimental suggestions only", "load":"Print named skills"}[name])
         if name != "load":
             q.add_argument("task", nargs="?", default="")
             q.add_argument("--task", dest="query")
-        q.add_argument("--skill", action="append", choices=RULES, required=name=="load", default=[])
+        q.add_argument("--skill", action="append", choices=RULES, required=name!="route", default=[])
         q.add_argument("--allow-memory", action="store_true", help="Only after explicit human permission")
         q.add_argument("--no-memory", action="store_true")
         q.add_argument("--json", action="store_true")
@@ -112,7 +112,11 @@ def main(argv=None):
             q.add_argument("--ref", "--include-reference", action="append", default=[])
     args = p.parse_args(argv)
     if args.cmd == "list":
-        print("\n".join(RULES))
+        if args.ids:
+            print("\n".join(sorted(RULES)))
+        else:
+            for name, row in sorted(catalog().items()):
+                print(f"- {name}: {row['description']}")
         return 0
     if args.cmd == "feedback":
         path = Path.home() / ".vea" / "feedback.jsonl"

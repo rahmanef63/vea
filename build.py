@@ -24,6 +24,8 @@ def build(root):
         folder = root / "skills" / name
         refs = {p.name: entry(p) for p in sorted((folder/"references").glob("*.md"))}
         row = entry(folder / "SKILL.md")
+        lines = (folder / "SKILL.md").read_text(encoding="utf8").splitlines()
+        row["description"] = next(line[13:] for line in lines if line.startswith("description: "))
         row["references"] = refs
         if "fallback-guidance.md" in refs:
             row["fallback"] = ["fallback-guidance.md"]

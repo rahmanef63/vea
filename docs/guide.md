@@ -20,13 +20,13 @@ if ($LASTEXITCODE -eq 0) { py -3 vea/vea.py route "Review my PR" }
 ```sh
 python3 vea.py list
 python3 vea.py route "Review PR saya dan debug failing test"
-python3 vea.py run "Rewrite this announcement" --json
+python3 vea.py run --skill clear-writing "Rewrite this announcement" --json
 python3 vea.py load --skill debugging --skill code-review
 python3 vea.py route "Recall my last session"
-python3 vea.py run "Review PR saya" --no-memory
+python3 vea.py run --skill code-review "Review PR saya" --no-memory
 ```
 
-Use `route` for compact IDs, `load` for specific instructions or `run` for both in one call. Pass `-` to read a short, non-sensitive task from stdin. The matcher uses English and Indonesian phrases, so a paraphrase, quotation or negation can be misread. Explicit IDs override matching. A task with no match needs no extra workflow. Use `--debug` for method and version.
+Prefer native descriptions or `list` and then `load --skill ID`. The optional `route` command only suggests IDs. It missed six of ten exact sets during testing. Both `load` and `run` require explicit IDs. The latter also accepts a task to check for Memory denial. Pass `-` to read a short, non-sensitive task from stdin. The matcher uses English and Indonesian phrases, so a paraphrase, quotation or negation can be misread. Explicit IDs override matching. A task with no match needs no extra workflow. Use `--debug` for method and version.
 
 ## Consent
 

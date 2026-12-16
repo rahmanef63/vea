@@ -9,15 +9,13 @@ Give your agent eight focused workflows, from recalling a project decision with 
 Import the archive into a compatible client, or try the offline CLI with Git and Python 3.10+.
 
 ```sh
-git clone --depth 1 https://github.com/rahmanef63/vea.git && python3 vea/vea.py route "Review my PR"
+git clone --depth 1 https://github.com/rahmanef63/vea.git && python3 vea/vea.py load --skill code-review
 ```
 
-```json
-{"selected_ids":["code-review"],"memory":"unused"}
-```
+Use `python3 vea/vea.py list` to see all eight descriptions. Load only the IDs that fit your task.
 
-![20-second demo. A PR review goes from eight questions to one request. Related skills can be combined and Memory waits for permission.](docs/quickstart.gif)
+![20-second demo. Optional routing preview. A PR review goes from eight questions to one request. Related skills can be combined and Memory waits for permission.](docs/quickstart.gif)
 
 ## What's new in v2
 
-Native skills work on their own. The optional CLI matches short English and Indonesian requests locally. It prints instructions and never calls a model. Memory needs explicit permission. [Migration and limits](docs/guide.md) · [Benchmark](docs/benchmark.md) · [MIT](LICENSE) · [Attribution](NOTICE)
+Native skills work on their own. The CLI loads explicit IDs. English and Indonesian phrase suggestions are experimental. It prints instructions and never calls a model. Memory needs explicit permission. [Migration and limits](docs/guide.md) · [Live comparison](https://vea.manef.dev/) · [Benchmark](docs/benchmark.md) · [MIT](LICENSE) · [Attribution](NOTICE)

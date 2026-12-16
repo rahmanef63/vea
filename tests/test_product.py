@@ -45,11 +45,11 @@ class Product(unittest.TestCase):
 
     def test_permission(self):
         for text in ["Recall my last session", "ingat preferensiku", "use memory --allow-memory"]:
-            output = json.loads(self.call("run", "-", "--json", stdin=text))
+            output = json.loads(self.call("run", "-", "--skill","memory","--json", stdin=text))
             self.assertEqual(output, {"memory":"ask", "selected_ids":[], "skills":[]})
         self.assertEqual(self.call("load", "--skill", "memory", code=3), "")
         self.assertIn("# Memory", self.call("load","--skill","memory","--allow-memory"))
-        mixed = json.loads(self.call("run", "Review PR and recall my last session", "--json"))
+        mixed = json.loads(self.call("run", "Review PR and recall my last session","--skill","code-review","--skill","memory", "--json"))
         self.assertEqual(mixed["memory"], "ask")
         self.assertEqual(mixed["selected_ids"], ["code-review"])
 
@@ -60,7 +60,7 @@ class Product(unittest.TestCase):
         self.assertEqual(self.call("load","--skill","memory","--no-memory","--allow-memory",code=3), "")
 
     def test_feedback(self):
-        self.call("run","Rewrite this private phrase")
+        self.call("run","Rewrite this private phrase","--skill","clear-writing")
         self.assertEqual(list(self.work.iterdir()), [])
         self.call("feedback","--skill","clear-writing","--result","helpful","--source","human")
         self.assertEqual(json.loads((self.work/".vea/feedback.jsonl").read_text()),
@@ -81,7 +81,7 @@ class Product(unittest.TestCase):
             self.assertEqual(res["selected_ids"],[name])
             self.assertEqual(res["skills"][0]["content"], (vea.ROOT/"skills"/name/"SKILL.md").read_text(encoding="utf8"))
         for key, count in [("unspecified",1), (build.MODEL,2)]:
-            res=json.loads(self.call("run","Shorten this","--model",key,"--json"))
+            res=json.loads(self.call("run","Shorten this","--skill","concise-output","--model",key,"--json"))
             self.assertEqual(len(res["skills"][0]["loaded_references"]), count)
         self.call("load","--skill","memory",code=3)
         self.call("load","--skill","debugging","--ref","../../NOTICE",code=2)
@@ -93,6 +93,15 @@ class Product(unittest.TestCase):
         with patch.object(vea,"read_verified",wraps=vea.read_verified) as read:
             vea.materialize(["code-review"],None,[])
             read.assert_called_once_with(vea.catalog()["code-review"])
+
+    def test_description_first(self):
+        menu = self.call("list")
+        self.assertEqual(len(menu.splitlines()), 8)
+        self.assertEqual(self.call("list","--ids").splitlines(),sorted(vea.RULES))
+        self.assertEqual(self.call("run","Review my PR",code=2), "")
+        for name in vea.RULES:
+            body = (vea.ROOT / "skills" / name / "SKILL.md").read_text(encoding="utf8")
+            self.assertIn("- "+name+": "+body.split("description: ")[1].splitlines()[0],menu)
 
     def test_path_escape(self):
         with self.assertRaises(ValueError):
