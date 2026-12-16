@@ -284,6 +284,30 @@ class TestModelGuidanceLoader(unittest.TestCase):
         self.assertEqual([r["name"] for r in data["skills"][0]["loaded_references"]], ["fallback-guidance.md"])
         self.assertIn("no model was selected", data["model_profile_note"].lower())
 
+    def test_production_deepseek_concise_profile_loads_with_fallback(self) -> None:
+        catalog = load_router_catalog(REPO_ROOT)
+        with tempfile.TemporaryDirectory() as td:
+            res = load_selected_skills(
+                catalog,
+                root=REPO_ROOT,
+                skill_ids=["concise-output"],
+                cache_dir=td,
+                model_profile="ollama-cloud/deepseek-v4.1-flash:1214",
+            )
+        skill = res["skills"][0]
+        self.assertTrue(skill["model_guidance"]["matched_profile"])
+        self.assertEqual(skill["model_guidance"]["profile_key"], "ollama-cloud/deepseek-v4.1-flash:1214")
+        names = [r["name"] for r in skill["loaded_references"]]
+        self.assertEqual(
+            names,
+            [
+                "fallback-guidance.md",
+                "model-guidance-ollama-cloud-deepseek-v4.1-flash-1214.md",
+            ],
+        )
+        self.assertIn("Restorative backup first", skill["loaded_references"][1]["content"])
+        self.assertEqual(skill["loaded_references"][1]["sha256"], "40cf80acfa1585302e300273d126f65fcea846808daaae6366803905fb5e7d45")
+
     def test_exact_profile_match_loads_fallback_plus_profile_verifiably(self) -> None:
         from tools.router import validate_router_catalog
 

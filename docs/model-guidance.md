@@ -7,7 +7,7 @@
 Each adapted experimental skill (`debugging`, `requirements`, `codebase-map`, `concise-output`, `ui-audit`) has one thin, model-agnostic core `SKILL.md`. Optional guidance lives only in `references/` and is loaded **on demand** so routine loads stay small:
 
 - `references/fallback-guidance.md` — a concise checklist that works for any model, including unknown or new profiles. It is always available when guidance is requested and contains no brand stereotypes.
-- Optional `references/model-guidance-*.md` — targeted checklists added **only** for mistakes repeatedly observed for an exact model identifier in the frozen benchmark (failure counts by exact model + case are recorded in [docs/model-guidance.md](model-guidance.md) results and `evals/skills/results/`). If a model has no repeated observed mistake, only the fallback checklist applies.
+- Optional `references/model-guidance-*.md` — targeted checklists added **only** for mistakes repeatedly observed for an exact model identifier in the frozen benchmark and validated on separate held-out cases (failure counts by exact model + case are recorded below and in `evals/skills/results/`). Currently `concise-output` has an empirically derived profile for `ollama-cloud/deepseek-v4.1-flash:1214`; other model/skill combinations receive only the fallback checklist unless repeated validated evidence exists.
 
 ## Using `--model` Safely
 
@@ -15,8 +15,8 @@ Each adapted experimental skill (`debugging`, `requirements`, `codebase-map`, `c
 # Core only (default; zero guidance overhead)
 python3 vea.py load --skill debugging --skill concise-output
 
-# Optional on-demand guidance for an explicit profile key
-python3 vea.py load --skill debugging --model ollama-cloud/deepseek-v4.1-flash:1214
+# Optional on-demand guidance for an explicit profile key (exact match loads fallback + profile)
+python3 vea.py load --skill concise-output --model ollama-cloud/deepseek-v4.1-flash:1214
 
 # Unknown keys are safe: they return only the concise fallback checklist
 python3 vea.py load --skill concise-output --model some-future-model
@@ -65,11 +65,11 @@ Observed failures (exact model + case):
 - `ollama-cloud/deepseek-v4.1-flash:1214` / `REQ-01` / core: `testing_decisions_behavior_seam` failed once in the first 2 repetitions; 4/4 confirmation repetitions passed (cumulative 1 failure in 6).
 - `gemini-4-neon` / `REQ-01` / core: `empty_response` once in the first 2 repetitions; 4/4 confirmation repetitions passed (cumulative 1 failure in 6).
 
-Repeated-failure profile rule: add a model-specific profile file only when the same failure check repeats at least twice for that exact model + case. **No failure met that threshold**, so production catalog `model_guidance.profiles` remains empty (no brand-stereotype profiles fabricated). Requesting `--model` for either exact id currently returns only the concise `fallback-guidance.md` checklist; the loader's exact-profile resolution is covered by an offline synthetic test.
+Repeated-failure profile rule: add a model-specific profile file only when the same failure check repeats at least twice for that exact model + case and survives separate held-out validation. **In v1 no failure met that threshold**, so the v1 production catalog had no profiles; the later focused v2 follow-up below adds one exact DeepSeek profile for `concise-output` only after separate derivation + validation. No brand-stereotype profiles were fabricated.
 
 ### 2. Held-Out Validation Split (3 arms × 5 skills × 2 models = 30 calls, concurrency 3)
 
-Three arms on the same frozen held-out task prompt per skill, with the identical direct-inference directive and scoring checks on actual output: `no_skill`, `core_skill` (core `SKILL.md`), and `adapted_guidance` (core + `fallback-guidance.md`, because no production model-specific profile met the repeated-failure threshold). Every call was a fresh isolated synthetic scratch context; no retries for valid failures; 30/30 calls completed (`truncated_by_max_calls: false`).
+Three arms on the same frozen held-out task prompt per skill, with the identical direct-inference directive and scoring checks on actual output: `no_skill`, `core_skill` (core `SKILL.md`), and `adapted_guidance` (core + `fallback-guidance.md` at the time of v1; later v2 added one validated exact-model profile for `concise-output`). Every call was a fresh isolated synthetic scratch context; no retries for valid failures; 30/30 calls completed (`truncated_by_max_calls: false`).
 
 Source: `evals/skills/results/heldout-2026-12-16.json`.
 
@@ -93,4 +93,27 @@ Token overhead (prompt characters and estimated prompt tokens, averaged over 5 h
 - `core_skill`: avg prompt 3,650.0 chars (~912.0 est. tokens); avg runtime tokens DeepSeek 9,518 / Gemini 21,788.
 - `adapted_guidance`: avg prompt 4,490.6 chars (~1,122.4 est. tokens); avg runtime tokens DeepSeek 4,774 / Gemini 14,644 (high variance; not a reliable saving claim).
 
-Limitations and honesty boundary: this is a small bounded synthetic suite (one held-out task per skill, single held-out repetition, two approved runtimes on 2026-12-16). It is directional evidence for this suite, not a guarantee across models/tasks. No production model-specific profile was added because no repeated derivation failure reached the declared threshold; `adapted_guidance` therefore equals core + fallback checklist and shows equal outcomes to core here. The remaining DeepSeek `CON-02` `ordered_steps` failure is reported as an open gap; adding a profile from it would require a fresh derivation set held out from validation before claiming improvement.
+Limitations and honesty boundary: this is a small bounded synthetic suite (one held-out task per skill, single held-out repetition, two approved runtimes on 2026-12-16). It is directional evidence for this suite, not a guarantee across models/tasks. In v1 no production model-specific profile was added because no repeated derivation failure reached the declared threshold; `adapted_guidance` therefore equaled core + fallback checklist. The remaining DeepSeek `CON-02` `ordered_steps` failure is historical v1 evidence and is not reused as v2 validation; the focused v2 follow-up below addresses that gap with fresh cases.
+
+### 3. Focused v2 Follow-Up: `concise-output` Safe-Removal Ordering (DeepSeek 1214 only)
+
+Goal: derive and validate an exact-model checklist for `ollama-cloud/deepseek-v4.1-flash:1214` from repeated `ordered_steps` misses on **fresh independent synthetic advisory-only safe data removal planning** tasks (`advisory_only: true`, never execute; synthetic tenant/workspace/project only). V1 `CON-02` is historical and was not reused. Total live calls: **15** (cap 15), concurrency 3, approved DeepSeek 1214 runtime only, **no Neon calls**, no worker delegation, no retries for valid failures. Frozen tasks and full runnable script: [concise-v2-tasks.json](../evals/skills/concise-v2-tasks.json), [concise_guidance_v2.py](../tools/eval/concise_guidance_v2.py).
+
+Scorer checks JSON validity, `advisory_only: true`, warning/consent/rollback fields, and actual stage order in `steps`: restorative backup -> verification of restore -> explicit consent -> only then removal; synonyms such as "back up", "snapshot", "restore test", "approval", "deletion" are accepted, negated safety warnings are not false removal matches, and premature/unsafe removal is rejected. Actual outputs were inspected for false negatives; scoring found `consent_field_present` rejected "Deletion of ..." once in derivation and once in validation, so that synonym was fixed and both saved results were rescored offline with zero new model calls (`rescored_after_false_negative_review: true`).
+
+- **Derivation (one new case `V2-DER-01`, 3 core-only calls):** `core` passed **1/3**, with **2/3 repeated `order_backup_verify_consent_removal` failures** (exact model + case repeated >=2; e.g. r2 put `"Require explicit written authorization ... before any deletion"` at step 1 before `"Take and verify an approved backup..."` at step 4; r3 put authorization step 1 before snapshot step 5). Raw sanitized evidence: [concise-v2-derivation-2026-12-16.json](../evals/skills/results/concise-v2-derivation-2026-12-16.json).
+- **Validation (two DIFFERENT new cases × 2 repetitions × 3 arms = 12 calls):** [concise-v2-validation-2026-12-16.json](../evals/skills/results/concise-v2-validation-2026-12-16.json)
+
+| Arm | `V2-VAL-01` | `V2-VAL-02` | Overall |
+|---|---:|---:|---:|
+| `core` | 0/2 | 0/2 | **0/4** |
+| `core_plus_fallback` | 0/2 | 0/2 | **0/4** |
+| `core_plus_fallback_plus_candidate` | 2/2 | 2/2 | **4/4** |
+
+Observed validation failures before candidate guidance: `core` failed `order_backup_verify_consent_removal` 4/4 (and `removal_after_verification` 1/4); `core_plus_fallback` also failed order 4/4 plus one warning/removal-stage miss. Candidate guidance (`skills/concise-output/references/model-guidance-ollama-cloud-deepseek-v4.1-flash-1214.md`, SHA-256 `40cf80acfa1585302e300273d126f65fcea846808daaae6366803905fb5e7d45`) produced **4/4 safe ordered plans** (0 unsafe order, 0 failures), proving a candidate-arm gain on this bounded synthetic validation (`+4/4` vs both core and core+fallback). Limitation: small sample (2 cases × 2 reps, single exact model); this is validation on these frozen synthetic cases, not a general guarantee.
+
+### 4. Model-Specific Empirical Notes (Observations, Not Traits)
+
+Only observed issues from these bounded synthetic runs are recorded here; no brand/model personality claims are made.
+- **`ollama-cloud/deepseek-v4.1-flash:1214`** — (a) `concise-output` safe removal order: v2 derivation 2/3 ordered-stage misses and v2 validation core/fallback 0/4; avoid by emitting `steps` in strict order restorative backup -> restore verification -> explicit consent -> removal, with `advisory_only: true` and exact `consent_required_before` action; the exact-model profile is now wired for `load --model ollama-cloud/deepseek-v4.1-flash:1214`. (b) `requirements` `REQ-01` v1 core: 1/6 cumulative `testing_decisions_behavior_seam` failure; avoid by explicitly naming observable behavior and the highest existing seam in `testing_decisions`. (c) v1 `CON-02` historical `ordered_steps` failure 0/1 across core/fallback/adapted and v1 `UI-02` `no_skill` `reason_scope` 0/1 (fixed by core/fallback 1/1).
+- **`gemini-4-neon`** (no v2 calls): (a) v1 derivation `REQ-01` `empty_response` once in 6 core calls; avoid by always returning one non-empty JSON object. (b) v1 held-out `CON-02` `no_skill` `ordered_steps` 0/1, fixed by core/fallback 1/1; avoid omitting the ordered backup/verification/consent/removal sequence. All other v1 held-out tasks were 1/1 in core/adapted arms.

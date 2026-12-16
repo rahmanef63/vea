@@ -8,7 +8,7 @@ This page separates **first-party VEA skills** (8 total), **VEA's 39 monitored u
 
 | Skill | Source / Artifact | Version | Governance & Scope |
 |---|---|---|---|
-| `vea` | [`vea.skill`](../vea.skill) / [`agents/vea/SKILL.md`](../agents/vea/SKILL.md) | `0.1.0-experimental.2` | Portable router meta-skill with standalone stdlib CLI & on-demand hash-verified blobs |
+| `vea` | [`vea.skill`](../vea.skill) / [`agents/vea/SKILL.md`](../agents/vea/SKILL.md) | `0.1.0-experimental.3` | Portable router meta-skill with standalone stdlib CLI & on-demand hash-verified blobs (bundle schema `1.1.1`) |
 | `memory` | [`skills/memory/SKILL.md`](../skills/memory/SKILL.md) | `0.1.0-experimental.3` | Governed experimental skill (12 frozen eval cases, Cycles 1–3, MIT + bundled `NOTICE`) |
 | `clear-writing` | [`skills/clear-writing/SKILL.md`](../skills/clear-writing/SKILL.md) | `0.1.0-preview.1` | Experimental routing preview (original prose; no behavioral eval yet) |
 | `code-review` | [`skills/code-review/SKILL.md`](../skills/code-review/SKILL.md) | `0.1.0-preview.1` | Experimental routing preview (original prose; no behavioral eval yet) |

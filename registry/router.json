@@ -605,11 +605,17 @@
         "fallback-guidance.md": {
           "path": "skills/concise-output/references/fallback-guidance.md",
           "sha256": "77bfbc8bfe3391fb2c04ba77bb9cc6d6dc14788552fde351c2a5dcf33a0796c4"
+        },
+        "model-guidance-ollama-cloud-deepseek-v4.1-flash-1214.md": {
+          "path": "skills/concise-output/references/model-guidance-ollama-cloud-deepseek-v4.1-flash-1214.md",
+          "sha256": "40cf80acfa1585302e300273d126f65fcea846808daaae6366803905fb5e7d45"
         }
       },
       "model_guidance": {
         "fallback": "fallback-guidance.md",
-        "profiles": {}
+        "profiles": {
+          "ollama-cloud/deepseek-v4.1-flash:1214": "model-guidance-ollama-cloud-deepseek-v4.1-flash-1214.md"
+        }
       },
       "provenance": {
         "upstream_repo": "https://github.com/JuliusBrussee/caveman",

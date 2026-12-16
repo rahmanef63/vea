@@ -4,7 +4,7 @@ description: Use when a user or AI agent needs to decide which local skills (zer
 license: MIT (see bundled LICENSE and NOTICE)
 metadata:
   author: "rahmanef"
-  version: "0.1.0-experimental.2"
+  version: "0.1.0-experimental.3"
   channel: "experimental"
   field: "router"
   source: "https://github.com/rahmanef63/vea"

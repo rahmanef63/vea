@@ -4,6 +4,12 @@ All notable changes to VEA (Verify. Evolve. Adapt.) are documented in this file.
 
 ## [0.1.0-experimental] — 2026-12-16
 
+### v2 Concise-Output Safe-Removal Model Guidance (DeepSeek 1214)
+- Added frozen fresh synthetic advisory-only safe data removal tasks ([`evals/skills/concise-v2-tasks.json`](evals/skills/concise-v2-tasks.json)) and runnable DeepSeek-only derivation/validation script ([`tools/eval/concise_guidance_v2.py`](tools/eval/concise_guidance_v2.py)) with robust JSON stage-order scoring (restorative backup -> restore verification -> explicit consent -> removal, synonym-tolerant, rejects unsafe order; v1 `CON-02` kept historical and not reused).
+- Derivation: 1 case × 3 core calls showed repeated `order_backup_verify_consent_removal` misses (2/3; rescored offline after consent-field synonym false-negative review, zero extra calls). Validation: 2 different fresh cases × 2 reps × 3 arms (12 calls, total cap 15, concurrency 3, DeepSeek 1214 only, no Neon) — core 0/4, core+fallback 0/4, core+fallback+candidate **4/4**.
+- Added validated exact-model profile `skills/concise-output/references/model-guidance-ollama-cloud-deepseek-v4.1-flash-1214.md` and wired it in `registry/router.json` for `load --skill concise-output --model ollama-cloud/deepseek-v4.1-flash:1214`; unknown profiles still return fallback only. Added empirical observations for DeepSeek/Neon in [`docs/model-guidance.md`](docs/model-guidance.md).
+- Bumped bundle schema to `1.1.1` and `vea` meta-skill version to `0.1.0-experimental.3`; rebuilt deterministic `vea.skill`, regenerated docs/HTML, and added v2 tests.
+
 ### Five Adapted Experimental Skills, Model Guidance & Expanded Weekly Watch
 - Added five original experimental skills (`debugging`, `requirements`, `codebase-map`, `concise-output`, `ui-audit`, `0.1.0-experimental.1`) with thin `SKILL.md` files, consistent goal/inputs/procedure/verification/stop-abstain/failure checks, concise `fallback-guidance.md` references, bundled `LICENSE`/`NOTICE`, and upstream provenance documented in [`docs/upstream-five-audit.md`](docs/upstream-five-audit.md). Existing `skills/memory/` bytes remain unchanged.
 - Registered all **8 skills** in [`registry/router.json`](registry/router.json) (`vea-default-catalog-v3`) with simple-tier questions for every skill, budgets `10` (simple) / `14` (detailed) that avoid budget-truncated missed skills, preserved skip/unknown/privacy-veto semantics, and unchanged historical 3-skill benchmark numbers.

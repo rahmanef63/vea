@@ -459,7 +459,7 @@ flowchart LR
 | `concise-output` | `0.1.0-experimental.1` | **Experimental adapted** | Deterministic fixtures + bounded live benchmark | No | `python3 vea.py load --skill concise-output` |
 | `ui-audit` | `0.1.0-experimental.1` | **Experimental adapted** | Deterministic fixtures + bounded live benchmark | No | `python3 vea.py load --skill ui-audit` |
 
-Optional on-demand model guidance for adapted skills: pass `load --model <profile-key>` (for example an exact evaluated model id) or `--include-reference fallback-guidance.md`. Unknown keys return only the concise fallback checklist; `--model` never selects or switches an operator model. See [model-guidance.md](model-guidance.md).
+Optional on-demand model guidance for adapted skills: pass `load --model <profile-key>` (for example `concise-output --model ollama-cloud/deepseek-v4.1-flash:1214` for the validated exact-model safe-removal profile) or `--include-reference fallback-guidance.md`. Unknown keys return only the concise fallback checklist; `--model` never selects or switches an operator model. See [model-guidance.md](model-guidance.md).
 
 Read-only inventory context and full multi-skill examples live in [skill-catalog.md](skill-catalog.md). For the standalone portable router meta-skill, see [`vea.skill`](../vea.skill) and [`agents/vea/SKILL.md`](../agents/vea/SKILL.md).
 

@@ -598,7 +598,8 @@ class TestVeaSkillAndPortableInstall(unittest.TestCase):
             bundle = extract_root / "vea"
             cli_script = bundle / "scripts" / "vea_cli.py"
             manifest = json.loads((bundle / "manifest.json").read_text(encoding="utf-8"))
-            self.assertEqual(manifest["schema_version"], "1.1.0")
+            self.assertEqual(manifest["schema_version"], "1.1.1")
+            self.assertEqual(manifest["version"], "0.1.0-experimental.3")
             self.assertEqual(
                 sorted(s["skill_id"] for s in manifest["bundled_selectable_skills"]),
                 ["clear-writing", "code-review", "codebase-map", "concise-output", "debugging", "memory", "requirements", "ui-audit"],
@@ -664,6 +665,36 @@ class TestVeaSkillAndPortableInstall(unittest.TestCase):
             self.assertFalse(d_load["skills"][0]["model_guidance"]["matched_profile"])
             ref_sha = d_load["skills"][0]["loaded_references"][0]["sha256"]
             self.assertIn(f"vea/assets/runtime/blobs/{ref_sha}.blob", [f["path"] for f in manifest["files"]])
+
+            p_profile = subprocess.run(
+                [
+                    sys.executable,
+                    str(cli_script),
+                    "load",
+                    "--skill",
+                    "concise-output",
+                    "--model",
+                    "ollama-cloud/deepseek-v4.1-flash:1214",
+                    "--json",
+                ],
+                cwd=extract_root,
+                env=env,
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            d_profile = json.loads(p_profile.stdout)
+            self.assertTrue(d_profile["ok"])
+            self.assertTrue(d_profile["skills"][0]["model_guidance"]["matched_profile"])
+            names = [r["name"] for r in d_profile["skills"][0]["loaded_references"]]
+            self.assertIn("fallback-guidance.md", names)
+            self.assertIn("model-guidance-ollama-cloud-deepseek-v4.1-flash-1214.md", names)
+            profile_ref = next(
+                r for r in d_profile["skills"][0]["loaded_references"]
+                if r["name"] == "model-guidance-ollama-cloud-deepseek-v4.1-flash-1214.md"
+            )
+            self.assertIn("Restorative backup first", profile_ref["content"])
+            self.assertIn(f"vea/assets/runtime/blobs/{profile_ref['sha256']}.blob", [f["path"] for f in manifest["files"]])
 
     def test_windows_msvcrt_lock_and_zoneinfo_fallbacks(self) -> None:
         fake_msvcrt = types.SimpleNamespace(

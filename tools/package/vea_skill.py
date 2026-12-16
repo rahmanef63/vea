@@ -27,7 +27,7 @@ from tools.package.validator import validate_skill_dir
 from tools.router.catalog import DEFAULT_ROUTER_CATALOG_REL, load_router_catalog
 
 FIXED_ZIP_TIME = (2026, 1, 1, 0, 0, 0)
-BUNDLE_SCHEMA_VERSION = "1.1.0"
+BUNDLE_SCHEMA_VERSION = "1.1.1"
 CANONICAL_SOURCE_REL = Path("agents") / "vea"
 DEFAULT_OUTPUT_NAME = "vea.skill"
 
