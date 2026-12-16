@@ -96,7 +96,7 @@ class Product(unittest.TestCase):
 
     def test_description_first(self):
         menu = self.call("list")
-        self.assertEqual(len(menu.splitlines()), 32)
+        self.assertEqual(len(menu.splitlines()), 48)
         self.assertEqual(self.call("list","--ids").splitlines(),sorted(vea.catalog()))
         self.assertEqual(self.call("run","Review my PR",code=2), "")
         for name in vea.catalog():

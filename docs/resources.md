@@ -1,6 +1,6 @@
 # Workflows and sources
 
-VEA 3 adds 24 original workflows, all with vea- IDs in [the catalog](../graph.json). These have no imported third-party code or assets. The earlier source review below covers the initial eight.
+VEA 3.1 now includes 40 original workflows, all with vea- IDs in [the catalog](../graph.json). These have no imported third-party code or assets. The earlier source review below covers the initial eight.
 
 [Home](../README.md) · [Guide](guide.md) · [VEA Lab](https://github.com/official-manef/vea-lab)
 

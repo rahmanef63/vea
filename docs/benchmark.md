@@ -1,6 +1,6 @@
 # How to read VEA results
 
-[VEA 3 planner checks](https://github.com/official-manef/vea-lab/tree/main/evals/v3) cover deterministic contracts. The earlier model study below covers eight workflows only.
+[VEA 3 planner checks](https://github.com/official-manef/vea-lab/tree/main/evals/v3_1) cover deterministic contracts. The earlier model study below covers eight workflows only.
 
 [Home](../README.md) · [Experiments and evidence](https://github.com/official-manef/vea-lab)
 
@@ -20,7 +20,7 @@ DeepSeek 1214 answered ten synthetic tasks in five conditions. Each had one resp
 
 The phrase matcher missed the Memory case even with permission. It stays opt-in as a hint. Automatic loading from a task was removed before release. The description proxy achieved 9/10 with a higher total token cost than loading every skill. Prefer existing host discovery or an explicit ID when known. No second selection call is required by the CLI.
 
-The final list matches the eight frozen descriptions. Replaying the recorded proxy selections returned the same skill text hashes. This is an offline compatibility check. Neither native client discovery nor the final release was directly measured by that proxy. The experiment does not demonstrate cross-model parity, general quality gains or guaranteed savings.
+The earlier v2 list matched the eight frozen descriptions. Replaying the recorded proxy selections returned the same skill text hashes. This is an offline compatibility check. Neither native client discovery nor the final release was directly measured by that proxy. The experiment does not demonstrate cross-model parity, general quality gains or guaranteed savings.
 
 ## CLI overhead
 

@@ -79,4 +79,4 @@ For local stdio point your client at an absolute path.
 {"mcpServers":{"vea":{"command":"python3","args":["/absolute/path/to/vea/vea.py","mcp"]}}}
 ~~~
 
-For Streamable HTTP use https://vea.manef.dev/api/mcp in a compatible client. Both transports expose vea_list, vea_info, vea_plan and vea_load. Try vea_plan with `{"recipe":"video","renderer":"code"}`. Use only public IDs and parameters. Hosting providers may log traffic. The service accepts no Memory consent, local paths for loading, command execution or state changes. Private workflows stay in the local CLI. HTTP serves JSON responses without a long-lived event stream.
+For Streamable HTTP use https://vea.manef.dev/api/mcp in a compatible client. Both transports expose vea_examples, vea_list, vea_info, vea_plan and vea_load. Try vea_plan with `{"recipe":"video","renderer":"code"}`. Use only public IDs and parameters. Hosting providers may log traffic. The service accepts no Memory consent, local paths for loading, command execution or state changes. Private workflows stay in the local CLI. HTTP serves JSON responses without a long-lived event stream.

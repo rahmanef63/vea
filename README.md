@@ -1,4 +1,4 @@
-# VEA 3.0
+# VEA 3.1
 
 Turn a website, launch video or writing brief into a repeatable plan, then load just the instructions your agent needs at each step.
 
@@ -12,6 +12,6 @@ With Git and Python 3.10+ run this once.
 git clone --depth 1 https://github.com/rahmanef63/vea.git && python3 vea/vea.py plan --recipe video --renderer code
 ~~~
 
-For a single task try `python3 vea/vea.py code review`. For a site try `python3 vea/vea.py plan --recipe website`. VEA works offline. Your agent executes and checks the work. Memory requires explicit local permission.
+See [13 worked examples](docs/examples.md) or run `python3 vea/vea.py examples analytics`. For a single task try `python3 vea/vea.py code review`. For a site try `python3 vea/vea.py plan --recipe website`. VEA works offline. Your agent executes and checks the work. Memory requires explicit local permission.
 
 [Install one skill](docs/guide.md) · [What we tested](docs/benchmark.md) · [VEA Lab](https://github.com/official-manef/vea-lab) · [MIT](LICENSE) · [Attribution](NOTICE)

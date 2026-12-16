@@ -170,6 +170,9 @@ def fingerprint(folder):
 
 
 def configure(sub):
+    q=sub.add_parser('examples',help='Show worked examples in English and Indonesian')
+    q.add_argument('recipe',nargs='?',choices=[k for k in engine.RECIPES if k!='custom'])
+    q.add_argument('--json',action='store_true')
     sub.add_parser('mcp',help='Read-only stdio MCP server')
     q=sub.add_parser('search')
     q.add_argument('query')
@@ -276,6 +279,20 @@ def main(argv=None):
             q.add_argument("--model", help="Exact local profile key")
             q.add_argument("--ref", "--include-reference", action="append", default=[])
     args = p.parse_args(argv)
+    if args.cmd=='examples':
+        if __package__:
+            from .vea_cases import CASES
+        else:
+            from vea_cases import CASES
+        if args.json:
+            print(json.dumps(CASES[args.recipe] if args.recipe else CASES,ensure_ascii=False))
+        elif args.recipe:
+            row=CASES[args.recipe]
+            print('\n\n'.join(row[k] for k in ('title','brief','prompt_id','sample','check','command')))
+        else:
+            for key,row in CASES.items():
+                print(f"{key:12} {row['title']}")
+        return 0
     if args.cmd=='mcp':
         mcp.stdio(g,lambda k:read_verified(catalog()[k]))
         return 0

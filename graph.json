@@ -8,6 +8,9 @@
     "packs": [
       "write"
     ],
+    "precedes": [
+      "vea-education-assessment"
+    ],
     "tags": [
       "rewrite",
       "clarity"
@@ -26,8 +29,10 @@
     ],
     "tags": [
       "diff",
+      "kode",
       "patch",
-      "pr"
+      "pr",
+      "tinjau"
     ],
     "validates": [
       "vea-code-frontend"
@@ -100,11 +105,13 @@
       "video"
     ],
     "precedes": [
-      "vea-research-facts",
+      "vea-design-tokens",
       "vea-design-ui",
+      "vea-ops-sop",
+      "vea-research-facts",
       "vea-video-product",
-      "vea-write-storytelling",
-      "vea-write-copy"
+      "vea-write-copy",
+      "vea-write-storytelling"
     ],
     "tags": [
       "scope",
@@ -124,14 +131,20 @@
       "code"
     ],
     "repairs": [
-      "vea-code-frontend"
+      "vea-code-frontend",
+      "vea-design-tokens",
+      "vea-design-ui",
+      "vea-localize-interface"
     ],
     "tags": [
       "accessibility",
       "ui"
     ],
     "validates": [
-      "vea-code-frontend"
+      "vea-code-frontend",
+      "vea-design-tokens",
+      "vea-design-ui",
+      "vea-localize-interface"
     ]
   },
   "vea-audio-sfx": {
@@ -223,6 +236,93 @@
       "vea-code-frontend"
     ]
   },
+  "vea-data-chart": {
+    "aliases": [],
+    "id": "vea-data-chart",
+    "output": "annotated chart",
+    "packs": [
+      "data",
+      "design"
+    ],
+    "precedes": [
+      "concise-output"
+    ],
+    "tags": [
+      "chart",
+      "graph",
+      "grafik",
+      "visualisasi",
+      "dashboard"
+    ]
+  },
+  "vea-data-funnel": {
+    "aliases": [],
+    "id": "vea-data-funnel",
+    "output": "funnel comparison",
+    "packs": [
+      "data",
+      "growth",
+      "product"
+    ],
+    "precedes": [
+      "concise-output",
+      "vea-data-chart"
+    ],
+    "tags": [
+      "conversion",
+      "konversi",
+      "activation",
+      "dropoff",
+      "corong"
+    ]
+  },
+  "vea-data-quality": {
+    "aliases": [
+      "vea-data-audit"
+    ],
+    "id": "vea-data-quality",
+    "output": "quality report",
+    "packs": [
+      "data",
+      "research"
+    ],
+    "precedes": [
+      "vea-data-funnel"
+    ],
+    "tags": [
+      "analytics",
+      "csv",
+      "duplicates",
+      "audit",
+      "kualitas",
+      "data"
+    ]
+  },
+  "vea-design-tokens": {
+    "aliases": [
+      "vea-code-tokens"
+    ],
+    "id": "vea-design-tokens",
+    "output": "token map",
+    "packs": [
+      "design",
+      "code",
+      "website"
+    ],
+    "precedes": [
+      "vea-design-ui"
+    ],
+    "tags": [
+      "tokens",
+      "spacing",
+      "typography",
+      "theme",
+      "dark",
+      "mode",
+      "warna",
+      "tipografi"
+    ]
+  },
   "vea-design-ui": {
     "aliases": [
       "vea-code-ui",
@@ -236,13 +336,17 @@
       "code"
     ],
     "precedes": [
-      "vea-code-frontend"
+      "vea-code-frontend",
+      "vea-localize-interface"
     ],
     "tags": [
-      "ui",
-      "ux",
+      "antarmuka",
+      "desain",
       "mobile",
-      "responsive"
+      "responsive",
+      "tampilan",
+      "ui",
+      "ux"
     ]
   },
   "vea-design-visual": {
@@ -261,6 +365,55 @@
       "art",
       "direction",
       "assets"
+    ]
+  },
+  "vea-education-assessment": {
+    "aliases": [
+      "vea-education-quiz"
+    ],
+    "id": "vea-education-assessment",
+    "output": "answer key and rubric",
+    "packs": [
+      "education",
+      "quality"
+    ],
+    "repairs": [
+      "vea-education-lesson"
+    ],
+    "tags": [
+      "rubric",
+      "quiz",
+      "kuis",
+      "soal",
+      "asesmen",
+      "exam"
+    ],
+    "validates": [
+      "vea-education-lesson"
+    ]
+  },
+  "vea-education-lesson": {
+    "aliases": [
+      "vea-teach-lesson"
+    ],
+    "id": "vea-education-lesson",
+    "output": "lesson plan",
+    "packs": [
+      "education",
+      "write"
+    ],
+    "precedes": [
+      "clear-writing",
+      "vea-education-assessment",
+      "vea-write-humanize"
+    ],
+    "tags": [
+      "lesson",
+      "modul",
+      "kelas",
+      "pelajaran",
+      "course",
+      "pengajaran"
     ]
   },
   "vea-growth-seo": {
@@ -282,9 +435,104 @@
       "vea-code-frontend"
     ],
     "tags": [
-      "seo",
+      "metadata",
+      "pencarian",
       "search",
-      "metadata"
+      "seo"
+    ]
+  },
+  "vea-localize-interface": {
+    "aliases": [
+      "vea-write-translate"
+    ],
+    "id": "vea-localize-interface",
+    "output": "localized string table",
+    "packs": [
+      "localization",
+      "write",
+      "design"
+    ],
+    "precedes": [
+      "vea-code-frontend"
+    ],
+    "tags": [
+      "translation",
+      "bahasa",
+      "indonesia",
+      "terjemahan",
+      "i18n",
+      "locale"
+    ]
+  },
+  "vea-ops-handoff": {
+    "aliases": [],
+    "id": "vea-ops-handoff",
+    "output": "shift handoff",
+    "packs": [
+      "ops",
+      "support",
+      "write"
+    ],
+    "tags": [
+      "handover",
+      "shift",
+      "serah",
+      "terima",
+      "escalation"
+    ]
+  },
+  "vea-ops-sop": {
+    "aliases": [
+      "vea-ops-runbook"
+    ],
+    "id": "vea-ops-sop",
+    "output": "operating procedure",
+    "packs": [
+      "ops",
+      "support"
+    ],
+    "precedes": [
+      "vea-ops-handoff"
+    ],
+    "tags": [
+      "procedure",
+      "sop",
+      "prosedur",
+      "runbook",
+      "operasional"
+    ]
+  },
+  "vea-quality-responsive": {
+    "aliases": [
+      "vea-design-responsive"
+    ],
+    "id": "vea-quality-responsive",
+    "output": "viewport test log",
+    "packs": [
+      "quality",
+      "design",
+      "code",
+      "website"
+    ],
+    "repairs": [
+      "vea-code-frontend",
+      "vea-design-tokens",
+      "vea-design-ui",
+      "vea-localize-interface"
+    ],
+    "tags": [
+      "mobile",
+      "keyboard",
+      "accessibility",
+      "responsive",
+      "audit",
+      "ponsel"
+    ],
+    "validates": [
+      "vea-code-frontend",
+      "vea-design-tokens",
+      "vea-design-ui",
+      "vea-localize-interface"
     ]
   },
   "vea-research-facts": {
@@ -302,14 +550,137 @@
       "write"
     ],
     "precedes": [
+      "vea-education-lesson",
+      "vea-ops-sop",
+      "vea-sales-proposal",
       "vea-video-product",
+      "vea-video-script",
       "vea-write-copy",
-      "vea-write-storytelling",
-      "vea-video-script"
+      "vea-write-storytelling"
     ],
     "tags": [
       "evidence",
       "sources"
+    ]
+  },
+  "vea-research-interview": {
+    "aliases": [],
+    "id": "vea-research-interview",
+    "output": "interview guide",
+    "packs": [
+      "research",
+      "product"
+    ],
+    "precedes": [
+      "vea-research-synthesis"
+    ],
+    "tags": [
+      "interview",
+      "wawancara",
+      "discovery",
+      "ux"
+    ]
+  },
+  "vea-research-synthesis": {
+    "aliases": [],
+    "id": "vea-research-synthesis",
+    "output": "evidence map",
+    "packs": [
+      "research",
+      "product",
+      "write"
+    ],
+    "precedes": [
+      "concise-output",
+      "requirements"
+    ],
+    "tags": [
+      "insight",
+      "customer",
+      "themes",
+      "riset",
+      "sintesis"
+    ]
+  },
+  "vea-sales-discovery": {
+    "aliases": [],
+    "id": "vea-sales-discovery",
+    "output": "discovery notes",
+    "packs": [
+      "sales",
+      "growth",
+      "research"
+    ],
+    "precedes": [
+      "vea-sales-proposal"
+    ],
+    "tags": [
+      "b2b",
+      "client",
+      "prospect",
+      "penjualan",
+      "meeting",
+      "klien"
+    ]
+  },
+  "vea-sales-proposal": {
+    "aliases": [],
+    "id": "vea-sales-proposal",
+    "output": "proposal draft",
+    "packs": [
+      "sales",
+      "write"
+    ],
+    "precedes": [
+      "vea-write-humanize"
+    ],
+    "tags": [
+      "proposal",
+      "sponsorship",
+      "penawaran",
+      "scope",
+      "bid"
+    ]
+  },
+  "vea-support-reply": {
+    "aliases": [],
+    "id": "vea-support-reply",
+    "output": "customer reply",
+    "packs": [
+      "support",
+      "write"
+    ],
+    "precedes": [
+      "vea-ops-handoff",
+      "vea-write-humanize"
+    ],
+    "tags": [
+      "customer",
+      "email",
+      "response",
+      "balasan",
+      "pelanggan",
+      "komplain"
+    ]
+  },
+  "vea-support-triage": {
+    "aliases": [],
+    "id": "vea-support-triage",
+    "output": "ticket brief",
+    "packs": [
+      "support",
+      "ops"
+    ],
+    "precedes": [
+      "vea-support-reply"
+    ],
+    "tags": [
+      "support",
+      "customer",
+      "layanan",
+      "pelanggan",
+      "ticket",
+      "tiket"
     ]
   },
   "vea-video-analyze": {
@@ -399,11 +770,14 @@
       "vea-video-ffmpeg"
     ],
     "tags": [
-      "youtube",
-      "shorts",
+      "autoclip",
+      "klip",
+      "pendek",
+      "potong",
       "reels",
+      "shorts",
       "tiktok",
-      "autoclip"
+      "youtube"
     ]
   },
   "vea-video-edit": {
@@ -518,9 +892,10 @@
       "vea-write-storytelling"
     ],
     "tags": [
-      "script",
+      "narration",
       "naskah",
-      "narration"
+      "script",
+      "skrip"
     ]
   },
   "vea-video-storyboard": {
@@ -605,8 +980,10 @@
     ],
     "tags": [
       "copywriting",
+      "cta",
       "landing",
-      "cta"
+      "penulisan",
+      "promosi"
     ]
   },
   "vea-write-humanize": {
@@ -626,17 +1003,21 @@
       "website"
     ],
     "precedes": [
+      "vea-code-frontend",
       "vea-design-ui",
       "vea-growth-seo",
+      "vea-localize-interface",
+      "vea-ops-handoff",
       "vea-video-storyboard",
-      "vea-video-voice",
-      "vea-code-frontend"
+      "vea-video-voice"
     ],
     "tags": [
+      "bahasa",
       "humanizer",
-      "tone",
+      "luwes",
+      "manusiawi",
       "natural",
-      "bahasa"
+      "tone"
     ]
   },
   "vea-write-storytelling": {
@@ -658,9 +1039,10 @@
       "vea-video-script"
     ],
     "tags": [
-      "story",
+      "alur",
+      "cerita",
       "narrative",
-      "cerita"
+      "story"
     ]
   }
 }

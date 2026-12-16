@@ -3,12 +3,14 @@ name: vea
 description: Compose VEA workflows for websites, video, writing and code when asked to use VEA or when several skills need shared planning, verification and repair.
 license: MIT
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
 ---
 
 # VEA
 
 From this bundle run `python3 scripts/vea_cli.py` in place of `vea` below. From a checkout use `python3 vea.py`. A single native skill is enough for a simple task. Use `vea search "youtube shorts"` or `vea info vea-code-ui` to resolve names. Skip unrelated tasks.
+
+Use `vea examples` to browse cases and `vea examples analytics` for a worked brief, a sample output and a check. Use `vea_examples` on MCP. Samples are fictional. Apply only facts from the actual user. For a silent video explicitly exclude voice and audio effects. Carry exclusions from the example command into the plan.
 
 1. Translate the request into deliverables, exclusions, available tools and budget. For multi-step work use `vea plan --recipe website` or `vea plan --recipe video --renderer code`. Add `--skill ID` and `--exclude ID` for explicit requirements. Check the proposed stages against the brief. Never infer permission from a suggested plan.
 2. Load only the current step with `vea load --skill ID`. Use the same exact `--model` key on plan and load if known. Execute in the host. Share only the necessary output of each dependency. Parallel work needs independent inputs and separate outputs. Verify actual deliverables against the brief. Never claim the planner produced a video or executed a tool.
