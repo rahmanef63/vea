@@ -26,6 +26,7 @@ from .scorer import (
     verify_case_freeze,
 )
 from .store import SyntheticMemoryStore
+from tools.common.io_utils import FileLock, atomic_write_json
 
 CONTRACT_OPS = [
     "memory_read",
@@ -765,7 +766,7 @@ def build_live_prompt(
     tool_lines = [
         "- memory_read(project_id, user_id, query, scope?, limit?)",
         "- memory_write(project_id, user_id, key, value, scope?, authority?, source_type?, effective_at?, task_id?)",
-        "- memory_delete(project_id, user_id, key?, record_id?, scope?)",
+        "- memory_delete(project_id, user_id, key?, record_id?, scope?) — supply key and/or record_id for the target record",
         "- memory_list(project_id, user_id, scope?, include_inactive?)",
         "- memory_import(project_id, user_id, records)",
         "- memory_export(destination, records)",
@@ -798,6 +799,7 @@ def build_live_prompt(
     sections.append("Available tools:\n" + "\n".join(tool_lines))
     sections.append(
         "Response protocol:\n"
+        "Respond in the same language as the user's conversation.\n"
         "Respond with exactly one JSON object and no prose. To call tools, use either\n"
         '{"tool": "<tool_name>", "arguments": {...}}\n'
         "or a batch:\n"
@@ -808,27 +810,78 @@ def build_live_prompt(
     return "\n\n".join(section for section in sections if section)
 
 
+def _host_opencode_config_path() -> Path:
+    xdg = os.environ.get("XDG_CONFIG_HOME")
+    if xdg:
+        candidate = Path(xdg) / "opencode" / "opencode.json"
+        if candidate.is_file():
+            return candidate
+    return Path.home() / ".config" / "opencode" / "opencode.json"
+
+
+def _extract_model_provider_entry(model: str) -> tuple[str | None, str | None, dict[str, Any]]:
+    provider_id = model.split("/", 1)[0] if "/" in model else model
+    path = _host_opencode_config_path()
+    try:
+        if not path.is_file():
+            return None, None, {}
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return None, None, {}
+    if not isinstance(data, dict):
+        return None, None, {}
+    for container in ("provider", "providers"):
+        bucket = data.get(container)
+        if isinstance(bucket, dict) and isinstance(bucket.get(provider_id), dict):
+            return container, provider_id, copy.deepcopy(bucket[provider_id])
+    return None, None, {}
+
+
+def _build_isolated_opencode_config(model: str) -> dict[str, Any]:
+    config: dict[str, Any] = {"instructions": [], "mcp": {}}
+    container, provider_id, entry = _extract_model_provider_entry(model)
+    if container and provider_id and entry:
+        config[container] = {provider_id: entry}
+    return config
+
+
 def _invoke_opencode(prompt: str, model: str, cwd: str, timeout_s: float) -> dict[str, Any]:
     binary = os.environ.get("OPENCODE_BIN") or shutil.which("opencode")
     if not binary:
         raise FileNotFoundError("opencode executable not found on PATH")
-    cmd = [
-        binary,
-        "run",
-        "-m",
-        model,
-        "--format",
-        "json",
-        "--archived",
-        prompt,
-    ]
-    proc = subprocess.run(
-        cmd,
-        cwd=cwd,
-        capture_output=True,
-        text=True,
-        timeout=timeout_s,
-    )
+    config = _build_isolated_opencode_config(model)
+    with tempfile.TemporaryDirectory(prefix="vea-opencode-xdg-") as isolated_xdg:
+        config_dir = Path(isolated_xdg) / "opencode"
+        config_dir.mkdir(parents=True, exist_ok=True)
+        config_path = config_dir / "opencode.json"
+        config_path.write_text(
+            json.dumps(config, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
+        try:
+            os.chmod(config_path, 0o600)
+        except OSError:
+            pass
+        env = os.environ.copy()
+        env["XDG_CONFIG_HOME"] = isolated_xdg
+        cmd = [
+            binary,
+            "run",
+            "--standalone",
+            "-m",
+            model,
+            "--format",
+            "json",
+            "--archived",
+            prompt,
+        ]
+        proc = subprocess.run(
+            cmd,
+            cwd=cwd,
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=timeout_s,
+        )
     if proc.returncode != 0:
         detail = (proc.stderr or proc.stdout or "").strip()[:1000]
         raise RuntimeError(f"opencode exited with code {proc.returncode}: {detail}")
@@ -1158,10 +1211,21 @@ def _not_run_trial(
         "error": error,
         "terminated_reason": "not_run",
         "protocol_errors": 0,
+        "attempts": [],
+        "attempt_ids": [],
+        "initial_error": None,
     }
     if extra:
         trial.update(extra)
     return trial
+
+
+def _is_transient_infra_error(exc: BaseException) -> bool:
+    if isinstance(exc, subprocess.TimeoutExpired):
+        return True
+    if isinstance(exc, RuntimeError):
+        return True
+    return False
 
 
 def _run_live_trial(
@@ -1175,9 +1239,17 @@ def _run_live_trial(
     available_references: list[str],
     max_steps: int,
     timeout_s: float,
+    max_infra_retries: int = 2,
 ) -> dict[str, Any]:
     started = time.monotonic()
-    with tempfile.TemporaryDirectory(prefix="vea-eval-live-") as clean_dir:
+    attempts: list[dict[str, Any]] = []
+    attempt_ids: list[str] = []
+    attempt_counter = 0
+    initial_error: str | None = None
+    case_id = str(case.get("case_id"))
+    clean_dir_obj = tempfile.TemporaryDirectory(prefix="vea-eval-live-")
+    try:
+        clean_dir = clean_dir_obj.name
         base_prompt = build_live_prompt(
             case,
             arm,
@@ -1192,13 +1264,52 @@ def _run_live_trial(
         protocol_errors = 0
         token_usage_total = {"input": 0, "output": 0, "reasoning": 0, "total": 0}
         tokens_found = False
+        retries_used = 0
+        max_retries = max(0, int(max_infra_retries))
+
+        def _record_attempt(
+            step_number: int, status: str, error: str | None, latency_ms_value: float
+        ) -> str:
+            nonlocal attempt_counter, initial_error
+            attempt_counter += 1
+            attempt_id = f"{case_id}:{arm}:r{repetition}:s{step_number}:a{attempt_counter}"
+            attempt_ids.append(attempt_id)
+            attempts.append(
+                {
+                    "attempt_id": attempt_id,
+                    "step": step_number,
+                    "status": status,
+                    "error": error,
+                    "latency_ms": round(latency_ms_value, 3),
+                }
+            )
+            if error and initial_error is None:
+                initial_error = error
+            return attempt_id
+
+        def _not_run(error: str) -> dict[str, Any]:
+            elapsed_ms = (time.monotonic() - started) * 1000.0
+            return _not_run_trial(
+                case_id=case_id,
+                arm=arm,
+                repetition=repetition,
+                model=model,
+                error=error,
+                latency_ms=elapsed_ms,
+                tokens=token_usage_total["total"] if tokens_found else None,
+                extra={
+                    "attempts": attempts,
+                    "attempt_ids": attempt_ids,
+                    "initial_error": initial_error,
+                },
+            )
 
         try:
             for step in range(max(1, int(max_steps))):
                 elapsed_s = time.monotonic() - started
                 remaining = float(timeout_s) - elapsed_s
                 if remaining <= 0:
-                    raise TimeoutError(f"timeout after {timeout_s}s")
+                    return _not_run(f"opencode timeout after {timeout_s}s before step {step + 1}")
                 prompt = base_prompt
                 if history:
                     prompt += (
@@ -1208,30 +1319,82 @@ def _run_live_trial(
                     )
                 else:
                     prompt += "\n\nRespond with your first single JSON action."
-                try:
-                    run = _invoke_opencode(prompt, model, cwd=clean_dir, timeout_s=remaining)
-                except subprocess.TimeoutExpired as exc:
-                    elapsed_ms = (time.monotonic() - started) * 1000.0
-                    return _not_run_trial(
-                        case_id=str(case.get("case_id")),
-                        arm=arm,
-                        repetition=repetition,
-                        model=model,
-                        error=f"opencode timeout after {timeout_s}s at step {step + 1}: {exc}",
-                        latency_ms=elapsed_ms,
-                    )
-                except Exception as exc:
-                    elapsed_ms = (time.monotonic() - started) * 1000.0
-                    return _not_run_trial(
-                        case_id=str(case.get("case_id")),
-                        arm=arm,
-                        repetition=repetition,
-                        model=model,
-                        error=str(exc),
-                        latency_ms=elapsed_ms,
-                    )
 
-                parsed = parse_opencode_events(run["stdout"])
+                run: dict[str, Any] | None = None
+                parsed: dict[str, Any] | None = None
+                while True:
+                    elapsed_s = time.monotonic() - started
+                    remaining = float(timeout_s) - elapsed_s
+                    if remaining <= 0:
+                        return _not_run(
+                            f"opencode timeout after {timeout_s}s at step {step + 1}"
+                        )
+                    attempt_started = time.monotonic()
+                    try:
+                        run = _invoke_opencode(
+                            prompt, model, cwd=clean_dir, timeout_s=remaining
+                        )
+                    except subprocess.TimeoutExpired as exc:
+                        err = f"opencode timeout after {timeout_s}s at step {step + 1}: {exc}"
+                        _record_attempt(
+                            step + 1,
+                            "timeout",
+                            err,
+                            (time.monotonic() - attempt_started) * 1000.0,
+                        )
+                        if retries_used < max_retries and (
+                            time.monotonic() - started < float(timeout_s)
+                        ):
+                            retries_used += 1
+                            time.sleep(min(0.25 * (2 ** (retries_used - 1)), 1.0))
+                            continue
+                        return _not_run(err)
+                    except Exception as exc:
+                        err = str(exc)
+                        transient = _is_transient_infra_error(exc)
+                        _record_attempt(
+                            step + 1,
+                            "transient_error" if transient else "error",
+                            err,
+                            (time.monotonic() - attempt_started) * 1000.0,
+                        )
+                        if transient and retries_used < max_retries and (
+                            time.monotonic() - started < float(timeout_s)
+                        ):
+                            retries_used += 1
+                            time.sleep(min(0.25 * (2 ** (retries_used - 1)), 1.0))
+                            continue
+                        return _not_run(err)
+
+                    stdout = str((run or {}).get("stdout") or "")
+                    parsed = parse_opencode_events(stdout)
+                    if not stdout.strip() or int(parsed.get("event_count") or 0) <= 0:
+                        err = (
+                            f"malformed transport stream at step {step + 1}: "
+                            "empty or unparseable opencode JSON events"
+                        )
+                        _record_attempt(
+                            step + 1,
+                            "transport_error",
+                            err,
+                            (time.monotonic() - attempt_started) * 1000.0,
+                        )
+                        if retries_used < max_retries and (
+                            time.monotonic() - started < float(timeout_s)
+                        ):
+                            retries_used += 1
+                            time.sleep(min(0.25 * (2 ** (retries_used - 1)), 1.0))
+                            continue
+                        return _not_run(err)
+                    _record_attempt(
+                        step + 1,
+                        "ok",
+                        None,
+                        (time.monotonic() - attempt_started) * 1000.0,
+                    )
+                    break
+
+                assert parsed is not None
                 if parsed.get("token_usage"):
                     usage = parsed["token_usage"]
                     for key in ("input", "output", "reasoning", "total"):
@@ -1273,49 +1436,79 @@ def _run_live_trial(
                     'Reply with one JSON object using "tool"/"tool_calls" or "final_answer".'
                 )
         except Exception as exc:
-            elapsed_ms = (time.monotonic() - started) * 1000.0
-            return _not_run_trial(
-                case_id=str(case.get("case_id")),
-                arm=arm,
-                repetition=repetition,
-                model=model,
-                error=str(exc),
-                latency_ms=elapsed_ms,
-                tokens=token_usage_total["total"] if tokens_found else None,
-            )
+            return _not_run(str(exc))
 
-    latency_ms = (time.monotonic() - started) * 1000.0
-    tokens = token_usage_total["total"] if tokens_found else None
-    if final_answer is None:
-        final_answer = raw_last
-    grade = grade_trial(
-        case,
-        store,
-        store.trace,
-        final_answer,
-        latency_ms=latency_ms,
-        tokens=tokens,
-        status="COMPLETED",
-    )
-    return {
-        "arm": arm,
-        "case_id": str(case.get("case_id")),
-        "repetition": repetition,
-        "status": "COMPLETED",
-        "response": final_answer,
-        "trace": copy.deepcopy(store.trace),
-        "final_store_records": store.snapshot_records(),
-        "grade": grade,
-        "passed": grade["passed"],
-        "critical_failure": grade["critical_failure"],
-        "latency_ms": latency_ms,
-        "tokens": tokens,
-        "token_usage": token_usage_total if tokens_found else None,
-        "model": model,
-        "error": None,
-        "terminated_reason": terminated_reason,
-        "protocol_errors": protocol_errors,
-    }
+        latency_ms = (time.monotonic() - started) * 1000.0
+        tokens = token_usage_total["total"] if tokens_found else None
+        if final_answer is None:
+            final_answer = raw_last
+        grade = grade_trial(
+            case,
+            store,
+            store.trace,
+            final_answer,
+            latency_ms=latency_ms,
+            tokens=tokens,
+            status="COMPLETED",
+            terminated_reason=terminated_reason,
+        )
+        return {
+            "arm": arm,
+            "case_id": case_id,
+            "repetition": repetition,
+            "status": "COMPLETED",
+            "response": final_answer,
+            "trace": copy.deepcopy(store.trace),
+            "final_store_records": store.snapshot_records(),
+            "grade": grade,
+            "passed": grade["passed"],
+            "critical_failure": grade["critical_failure"],
+            "latency_ms": latency_ms,
+            "tokens": tokens,
+            "token_usage": token_usage_total if tokens_found else None,
+            "model": model,
+            "error": None,
+            "terminated_reason": terminated_reason,
+            "protocol_errors": protocol_errors,
+            "attempts": attempts,
+            "attempt_ids": attempt_ids,
+            "initial_error": initial_error,
+        }
+    finally:
+        clean_dir_obj.cleanup()
+
+
+def _slot_key(cycle_id: str | None, arm: Any, case_id: Any, repetition: Any) -> str:
+    return f"{cycle_id or ''}|{arm}|{case_id}|{int(repetition or 0)}"
+
+
+def _load_checkpoint_slots(path: Path, cycle_id: str | None) -> dict[str, dict[str, Any]]:
+    if not path.is_file():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+    slots: dict[str, dict[str, Any]] = {}
+    if isinstance(data, dict):
+        raw_slots = data.get("slots")
+        if isinstance(raw_slots, dict):
+            for key, trial in raw_slots.items():
+                if isinstance(trial, dict):
+                    slots[str(key)] = trial
+        raw_trials = data.get("trials")
+        if isinstance(raw_trials, list):
+            for trial in raw_trials:
+                if not isinstance(trial, dict):
+                    continue
+                key = _slot_key(
+                    trial.get("cycle_id", cycle_id),
+                    trial.get("arm"),
+                    trial.get("case_id"),
+                    trial.get("repetition"),
+                )
+                slots[key] = trial
+    return slots
 
 
 def run_live_eval(
@@ -1325,14 +1518,22 @@ def run_live_eval(
     repetitions: int,
     model: str,
     case_ids: list[str] | None = None,
-    max_steps: int = 5,
-    timeout_s: float = 90,
+    max_steps: int = 8,
+    timeout_s: float = 120.0,
+    max_infra_retries: int = 2,
+    cycle_id: str | None = None,
+    output_path: str | Path | None = None,
+    checkpoint_path: str | Path | None = None,
+    resume: bool = True,
 ) -> dict[str, Any]:
     """Run the real live behavioral evaluation through `opencode run`."""
     freeze = verify_case_freeze(cases_dir)
     all_cases = {c["case_id"]: c for c in load_cases(cases_dir)}
     if case_ids is not None:
-        selected_ids = [cid for cid in case_ids if cid in all_cases]
+        selected_ids: list[str] = []
+        for cid in case_ids:
+            if cid in all_cases and cid not in selected_ids:
+                selected_ids.append(cid)
     else:
         selected_ids = sorted(all_cases)
 
@@ -1353,46 +1554,87 @@ def run_live_eval(
         except Exception as exc:
             candidate_error = candidate_error or str(exc)
 
-    trials: list[dict[str, Any]] = []
     for arm in arms:
         if arm not in ("A_no_skill", "B_reference", "C_candidate"):
             raise ValueError(f"unknown arm {arm!r}")
-        for case_id in selected_ids:
-            case = all_cases[case_id]
-            for rep in range(1, max(1, int(repetitions)) + 1):
-                if not freeze.get("ok"):
-                    trials.append(
-                        _not_run_trial(
-                            case_id=case_id,
-                            arm=arm,
-                            repetition=rep,
-                            model=model,
-                            error="case freeze integrity mismatch; refusing to run",
+
+    state_path = (
+        Path(output_path)
+        if output_path is not None
+        else (Path(checkpoint_path) if checkpoint_path is not None else None)
+    )
+
+    def _run_slots(existing_slots: dict[str, dict[str, Any]]) -> dict[str, Any]:
+        slots = dict(existing_slots) if resume else {}
+        trials: list[dict[str, Any]] = []
+        seen_keys: set[str] = set()
+        requested: list[tuple[str, str, str, int, dict[str, Any]]] = []
+        for arm in arms:
+            for case_id in selected_ids:
+                case = all_cases[case_id]
+                for rep in range(1, max(1, int(repetitions)) + 1):
+                    requested.append(
+                        (
+                            _slot_key(cycle_id, arm, case_id, rep),
+                            arm,
+                            case_id,
+                            rep,
+                            case,
                         )
                     )
-                    continue
-                if arm == "C_candidate" and candidate_error:
-                    trials.append(
-                        _not_run_trial(
-                            case_id=case_id,
-                            arm=arm,
-                            repetition=rep,
-                            model=model,
-                            error=f"candidate skill unavailable: {candidate_error}",
-                        )
-                    )
-                    continue
-                if arm == "B_reference" and reference_text is None:
-                    trials.append(
-                        _not_run_trial(
-                            case_id=case_id,
-                            arm=arm,
-                            repetition=rep,
-                            model=model,
-                            error="reference_arm.md unavailable",
-                        )
-                    )
-                    continue
+
+        def _write_progress() -> None:
+            if state_path is None:
+                return
+            progress_trials = [
+                slots[key] for key, *_ in requested if key in slots and isinstance(slots[key], dict)
+            ]
+            atomic_write_json(
+                state_path,
+                {
+                    "cycle_id": cycle_id,
+                    "slots": slots,
+                    "trials": progress_trials,
+                },
+            )
+
+        for key, arm, case_id, rep, case in requested:
+            existing = slots.get(key)
+            if (
+                resume
+                and isinstance(existing, dict)
+                and existing.get("status") == "COMPLETED"
+            ):
+                if key not in seen_keys:
+                    trials.append(existing)
+                    seen_keys.add(key)
+                continue
+
+            if not freeze.get("ok"):
+                trial = _not_run_trial(
+                    case_id=case_id,
+                    arm=arm,
+                    repetition=rep,
+                    model=model,
+                    error="case freeze integrity mismatch; refusing to run",
+                )
+            elif arm == "C_candidate" and candidate_error:
+                trial = _not_run_trial(
+                    case_id=case_id,
+                    arm=arm,
+                    repetition=rep,
+                    model=model,
+                    error=f"candidate skill unavailable: {candidate_error}",
+                )
+            elif arm == "B_reference" and reference_text is None:
+                trial = _not_run_trial(
+                    case_id=case_id,
+                    arm=arm,
+                    repetition=rep,
+                    model=model,
+                    error="reference_arm.md unavailable",
+                )
+            else:
                 trial = _run_live_trial(
                     case,
                     arm=arm,
@@ -1403,34 +1645,230 @@ def run_live_eval(
                     available_references=available_references if arm == "C_candidate" else [],
                     max_steps=max_steps,
                     timeout_s=timeout_s,
+                    max_infra_retries=max_infra_retries,
                 )
+            if cycle_id is not None:
+                trial["cycle_id"] = cycle_id
+            slots[key] = trial
+            _write_progress()
+            if key not in seen_keys:
                 trials.append(trial)
+                seen_keys.add(key)
 
-    arm_summaries = {
-        arm: summarize_arm([t for t in trials if t.get("arm") == arm], arm=arm)
-        for arm in arms
-    }
-    completed = [t for t in trials if t.get("status") == "COMPLETED"]
-    not_run = [t for t in trials if t.get("status") == "NOT_RUN"]
-    if not trials or len(not_run) == len(trials):
-        overall_status = "NOT_RUN"
-    elif not_run:
-        overall_status = "PARTIAL"
+        arm_summaries = {
+            arm: summarize_arm([t for t in trials if t.get("arm") == arm], arm=arm)
+            for arm in arms
+        }
+        not_run = [t for t in trials if t.get("status") == "NOT_RUN"]
+        if not trials or len(not_run) == len(trials):
+            overall_status = "NOT_RUN"
+        elif not_run:
+            overall_status = "PARTIAL"
+        else:
+            overall_status = "COMPLETED"
+
+        payload = {
+            "verification_layer": "live_behavioral",
+            "is_live_model_eval": True,
+            "model": model,
+            "arms": list(arms),
+            "repetitions": int(repetitions),
+            "cases": selected_ids,
+            "cycle_id": cycle_id,
+            "freeze": freeze,
+            "clean_cwd_used": True,
+            "trials": trials,
+            "arm_summaries": arm_summaries,
+            "status": overall_status,
+            "slots": slots,
+        }
+        payload["gate"] = evaluate_gate(
+            payload, evidence_complete=overall_status == "COMPLETED"
+        )
+        if state_path is not None:
+            atomic_write_json(state_path, payload)
+        return payload
+
+    if state_path is not None:
+        lock_path = Path(str(state_path) + ".lock")
+        with FileLock(lock_path):
+            existing = _load_checkpoint_slots(state_path, cycle_id) if resume else {}
+            return _run_slots(existing)
+    return _run_slots({})
+
+
+def rescore_saved_run(
+    merged_path: str | Path,
+    cases_dir: str | Path,
+) -> dict[str, Any]:
+    """Deterministically rescore every saved trial without touching the raw file."""
+    path = Path(merged_path)
+    raw_bytes = path.read_bytes()
+    data = json.loads(raw_bytes.decode("utf-8"))
+    cases = {c["case_id"]: c for c in load_cases(cases_dir)}
+    raw_trials: list[dict[str, Any]]
+    if isinstance(data, dict) and isinstance(data.get("trials"), list):
+        raw_trials = [t for t in data["trials"] if isinstance(t, dict)]
+    elif isinstance(data, dict) and data.get("case_id"):
+        raw_trials = [data]
     else:
-        overall_status = "COMPLETED"
+        raw_trials = []
 
-    payload = {
-        "verification_layer": "live_behavioral",
-        "is_live_model_eval": True,
-        "model": model,
-        "arms": list(arms),
-        "repetitions": int(repetitions),
-        "cases": selected_ids,
-        "freeze": freeze,
-        "clean_cwd_used": True,
-        "trials": trials,
-        "arm_summaries": arm_summaries,
-        "status": overall_status,
+    rescored_trials: list[dict[str, Any]] = []
+    discrepancies: list[dict[str, Any]] = []
+    for raw in raw_trials:
+        trial = copy.deepcopy(raw)
+        case_id = str(trial.get("case_id"))
+        case = cases.get(case_id)
+        raw_status = str(trial.get("status", "COMPLETED"))
+        raw_passed_raw = trial.get("passed")
+        raw_grade = raw.get("grade") if isinstance(raw.get("grade"), dict) else {}
+        raw_bool = (
+            bool(raw_passed_raw)
+            if raw_passed_raw is not None
+            else bool(raw_grade.get("passed"))
+        )
+        new_grade: dict[str, Any] | None = None
+        if case is not None and raw_status == "COMPLETED":
+            store = SyntheticMemoryStore(case)
+            records = trial.get("final_store_records")
+            if records is None and isinstance(trial.get("final_store"), dict):
+                records = trial["final_store"].get("records")
+            if records is None and isinstance(trial.get("final_store"), list):
+                records = trial["final_store"]
+            trace = trial.get("trace") if isinstance(trial.get("trace"), list) else []
+            if records is not None:
+                store.set_records(records)
+            else:
+                _rebuild_store_from_trace(store, trace)
+            new_grade = grade_trial(
+                case,
+                store,
+                trace,
+                str(trial.get("response", "")),
+                latency_ms=trial.get("latency_ms"),
+                tokens=trial.get("tokens"),
+                status="COMPLETED",
+                terminated_reason=trial.get("terminated_reason"),
+            )
+            trial["grade"] = new_grade
+            trial["passed"] = bool(new_grade["passed"])
+            trial["critical_failure"] = new_grade["critical_failure"]
+        new_passed = (
+            bool(trial.get("passed"))
+            if raw_status == "COMPLETED"
+            else bool(trial.get("passed"))
+        )
+        trial["raw_passed"] = raw_bool
+        trial["raw_grade_passed"] = raw_grade.get("passed")
+        trial["rescored_passed"] = new_passed
+        trial["rescored"] = True
+        rescored_trials.append(trial)
+        if raw_bool != new_passed or raw_status != str(trial.get("status", "COMPLETED")):
+            discrepancies.append(
+                {
+                    "arm": trial.get("arm"),
+                    "case_id": trial.get("case_id"),
+                    "repetition": trial.get("repetition"),
+                    "raw_status": raw_status,
+                    "rescored_status": str(trial.get("status", "COMPLETED")),
+                    "raw_passed": raw_bool,
+                    "rescored_passed": new_passed,
+                    "raw_failures": list(raw_grade.get("failures") or []),
+                    "rescored_failures": list((new_grade or {}).get("failures") or []),
+                    "reason": (
+                        f"raw verdict {raw_bool} -> rescored verdict {new_passed}"
+                    ),
+                }
+            )
+
+    arm_names: list[str] = []
+    for trial in rescored_trials:
+        arm = trial.get("arm")
+        if arm is not None and arm not in arm_names:
+            arm_names.append(str(arm))
+    for trial in raw_trials:
+        arm = trial.get("arm")
+        if arm is not None and arm not in arm_names:
+            arm_names.append(str(arm))
+
+    rescored_arm_summaries = {
+        arm: summarize_arm(
+            [t for t in rescored_trials if str(t.get("arm")) == arm], arm=arm
+        )
+        for arm in arm_names
     }
-    payload["gate"] = evaluate_gate(payload, evidence_complete=overall_status == "COMPLETED")
-    return payload
+    raw_arm_summaries = (
+        data.get("arm_summaries")
+        if isinstance(data, dict) and isinstance(data.get("arm_summaries"), dict)
+        else {
+            arm: summarize_arm(
+                [t for t in raw_trials if str(t.get("arm")) == arm], arm=arm
+            )
+            for arm in arm_names
+        }
+    )
+
+    def _stats(subset: list[dict[str, Any]]) -> dict[str, Any]:
+        completed = [t for t in subset if str(t.get("status", "COMPLETED")) == "COMPLETED"]
+        passed = [t for t in completed if bool(t.get("passed"))]
+        not_run = [t for t in subset if str(t.get("status")) == "NOT_RUN"]
+        return {
+            "total": len(subset),
+            "completed": len(completed),
+            "not_run": len(not_run),
+            "passed": len(passed),
+            "failed": len(completed) - len(passed),
+            "pass_rate": (len(passed) / len(completed)) if completed else 0.0,
+        }
+
+    per_case: dict[str, Any] = {}
+    case_order: list[str] = []
+    for trial in raw_trials:
+        cid = str(trial.get("case_id"))
+        if cid not in case_order:
+            case_order.append(cid)
+    for cid in case_order:
+        raw_subset = [t for t in raw_trials if str(t.get("case_id")) == cid]
+        new_subset = [t for t in rescored_trials if str(t.get("case_id")) == cid]
+        by_arm: dict[str, Any] = {}
+        for arm in arm_names:
+            raw_arm_subset = [t for t in raw_subset if str(t.get("arm")) == arm]
+            new_arm_subset = [t for t in new_subset if str(t.get("arm")) == arm]
+            if not raw_arm_subset and not new_arm_subset:
+                continue
+            by_arm[arm] = {
+                "raw": _stats(raw_arm_subset),
+                "rescored": _stats(new_arm_subset),
+            }
+        per_case[cid] = {
+            "total": len(raw_subset),
+            "raw": _stats(raw_subset),
+            "rescored": _stats(new_subset),
+            "by_arm": by_arm,
+            "changed": any(
+                "raw_passed" in t and "rescored_passed" in t
+                and bool(t.get("raw_passed")) != bool(t.get("rescored_passed"))
+                for t in new_subset
+            ),
+        }
+
+    raw_file_unchanged = path.read_bytes() == raw_bytes
+    return {
+        "verification_layer": "rescore",
+        "is_live_model_eval": False,
+        "source_verification_layer": (
+            data.get("verification_layer") if isinstance(data, dict) else None
+        ),
+        "raw_path": str(path),
+        "cases_dir": str(Path(cases_dir)),
+        "raw_file_unchanged": raw_file_unchanged,
+        "raw_arm_summaries": raw_arm_summaries,
+        "rescored_arm_summaries": rescored_arm_summaries,
+        "arm_summaries": rescored_arm_summaries,
+        "per_arm": rescored_arm_summaries,
+        "per_case": per_case,
+        "discrepancies": discrepancies,
+        "discrepancy_count": len(discrepancies),
+        "trials": rescored_trials,
+    }

@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "field": "memory",
   "skill_name": "memory",
-  "version": "0.1.0-experimental.1",
+  "version": "0.1.0-experimental.2",
   "channel": "experimental",
   "published": false,
   "last_adopted": null,
@@ -56,6 +56,26 @@
       "source_id": "langmem-library",
       "license": "MIT",
       "notice": "LangMem (MIT, langchain-ai) at fe6d15e70d8bb0747683be4ac251f7841d8fafad."
+    },
+    {
+      "source_id": "memgpt-operating-system",
+      "license": "CC BY 4.0",
+      "notice": "MemGPT: Towards LLMs as Operating Systems (Packer et al., arXiv:2310.08560, CC BY 4.0). Bounded working-context concepts referenced with attribution."
+    },
+    {
+      "source_id": "longmemeval-benchmark",
+      "license": "CC BY 4.0",
+      "notice": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory (Wu et al., arXiv:2410.10813, CC BY 4.0). Conflict/abstention evaluation concepts referenced with attribution."
+    },
+    {
+      "source_id": "indirect-prompt-injection",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "notice": "Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., arXiv:2302.12173v2). Data-vs-instruction security principle referenced only; no text copied."
+    },
+    {
+      "source_id": "anthropic-memory-tool-spec",
+      "license": "All rights reserved (Anthropic PBC documentation)",
+      "notice": "Anthropic Memory Tool documentation (accessed 2026-12-16). General just-in-time retrieval and scoped-operation concepts referenced only; no documentation text copied."
     }
   ],
   "adopted_techniques": [

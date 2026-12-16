@@ -5,7 +5,9 @@ import json
 import sys
 import tempfile
 import unittest
+from collections import Counter
 from pathlib import Path
+from urllib.parse import quote
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 if str(REPO_ROOT) not in sys.path:
@@ -23,9 +25,11 @@ from tools.watch.fixtures import (  # noqa: E402
     load_builtin_fixture,
     make_fixture_source,
 )
+from tools.common.config import load_sources  # noqa: E402
 from tools.watch.watcher import (  # noqa: E402
     WATCH_USER_AGENT,
     NetworkError,
+    eligible_monitored_sources,
     run_watch,
 )
 
@@ -703,6 +707,264 @@ class WatchTestCase(unittest.TestCase):
                 sleep_fn=self.sleep_fn,
                 clock=lambda: CLOCK_1,
             )
+
+    # ------------------------------------------------------------------
+    # Registry-wide coverage, partial-failure isolation, dry-run
+    # ------------------------------------------------------------------
+    def test_full_registry_coverage_all_eligible_sources_visited_once(self):
+        registry = load_sources(REPO_ROOT)
+        sources = registry["sources"]
+        self.assertEqual(len(sources), 34)
+
+        eligible = eligible_monitored_sources(sources)
+        self.assertEqual(len(eligible), 34)
+        self.assertEqual(
+            [source["id"] for source in eligible],
+            [source["id"] for source in sources],
+        )
+        # Static/dated non-HTTP locators are not eligible.
+        self.assertEqual(
+            eligible_monitored_sources(
+                [
+                    {"id": "static", "canonical_url": "local://archive/2026-12-16", "monitored_ref": "2026-12-16"},
+                    {"id": "dated", "canonical_url": "2026-12-16", "monitored_ref": "dated"},
+                    {"id": "http", "canonical_url": "https://example.invalid/x", "monitored_ref": "live"},
+                ]
+            ),
+            [{"id": "http", "canonical_url": "https://example.invalid/x", "monitored_ref": "live"}],
+        )
+
+        expected_urls = {}
+        for source in sources:
+            url = source["canonical_url"].strip()
+            parsed_github = url.rstrip("/").split("/")
+            if parsed_github[2].lower() in ("github.com", "www.github.com"):
+                owner, repo = parsed_github[3], parsed_github[4]
+                fetch_url = (
+                    f"https://api.github.com/repos/{quote(owner, safe='')}/"
+                    f"{quote(repo, safe='')}/commits/"
+                    f"{quote(source['monitored_ref'], safe='/')}"
+                )
+            else:
+                fetch_url = url
+            expected_urls[fetch_url] = source
+
+        unique_keys = {
+            (source["canonical_url"].strip().rstrip("/"), source["monitored_ref"])
+            for source in sources
+        }
+        self.assertEqual(len(unique_keys), 34)
+
+        def handler(method, url, headers, timeout):
+            self.assertEqual(method, "GET")
+            source = expected_urls[url]
+            if url.startswith("https://api.github.com/"):
+                return commit_response(source["revision"], headers={"ETag": f'"etag-{source["id"]}"'})
+            return {
+                "status": 200,
+                "headers": {"ETag": f'"etag-{source["id"]}"', "Last-Modified": LAST_MODIFIED_VALUE},
+                "body": b"offline synthetic body",
+            }
+
+        fetcher = RecordingFetcher(handler)
+        output = run_watch(
+            root=REPO_ROOT,
+            config=FAST_CONFIG,
+            state_dir=self.state_dir,
+            fetcher=fetcher,
+            live=True,
+            max_sources=None,
+            sleep_fn=self.sleep_fn,
+            clock=lambda: CLOCK_1,
+        )
+        self.assertEqual(len(output["results"]), 34)
+        self.assertEqual(
+            [result["source_id"] for result in output["results"]],
+            [source["id"] for source in sources],
+        )
+        self.assertEqual(len(fetcher.calls), 34)
+        call_counts = Counter(call["url"] for call in fetcher.calls)
+        self.assertEqual(set(call_counts), set(expected_urls))
+        self.assertTrue(all(count == 1 for count in call_counts.values()))
+        self.assertEqual(output["counts"]["checked"], 34)
+        self.assertEqual(output["counts"]["failed"], 0)
+
+        cache = json.loads((self.state_dir / "watch-cache.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(cache["entries"]), 34)
+
+    def test_mixed_partial_failure_rate_limit_and_304_isolated(self):
+        sources = [
+            make_fixture_source(
+                "source-a",
+                canonical_url="https://example.invalid/source-a",
+                monitored_ref="live",
+                revision='"etag-a"',
+                monitored_paths=["https://example.invalid/source-a"],
+            ),
+            make_fixture_source(
+                "source-b",
+                canonical_url="https://example.invalid/source-b",
+                monitored_ref="live",
+                revision='"etag-b"',
+                monitored_paths=["https://example.invalid/source-b"],
+            ),
+            make_fixture_source(
+                "source-c",
+                canonical_url="https://example.invalid/source-c",
+                monitored_ref="live",
+                revision='"etag-c"',
+                monitored_paths=["https://example.invalid/source-c"],
+            ),
+        ]
+        etags = {
+            "https://example.invalid/source-a": '"etag-a"',
+            "https://example.invalid/source-b": '"etag-b"',
+            "https://example.invalid/source-c": '"etag-c"',
+        }
+
+        def initial_handler(method, url, headers, timeout):
+            return {
+                "status": 200,
+                "headers": {"ETag": etags[url], "Last-Modified": LAST_MODIFIED_VALUE},
+                "body": b"initial",
+            }
+
+        first = run_watch(
+            root=REPO_ROOT,
+            sources=sources,
+            config=FAST_CONFIG,
+            state_dir=self.state_dir,
+            fetcher=RecordingFetcher(initial_handler),
+            sleep_fn=self.sleep_fn,
+            clock=lambda: CLOCK_1,
+        )
+        self.assertEqual(first["counts"]["checked"], 3)
+        cache_path = self.state_dir / "watch-cache.json"
+        cache1 = json.loads(cache_path.read_text(encoding="utf-8"))
+
+        def mixed_handler(method, url, headers, timeout):
+            if url == "https://example.invalid/source-a":
+                raise NetworkError("source A offline")
+            if url == "https://example.invalid/source-b":
+                return {
+                    "status": 429,
+                    "headers": {"Retry-After": "60"},
+                    "body": {"message": "rate limit"},
+                }
+            if url == "https://example.invalid/source-c":
+                self.assertEqual(headers.get("If-None-Match"), '"etag-c"')
+                return {"status": 304, "headers": {"ETag": '"etag-c"'}, "body": b""}
+            raise AssertionError(f"Unexpected URL: {url}")
+
+        fetcher = RecordingFetcher(mixed_handler)
+        second = run_watch(
+            root=REPO_ROOT,
+            sources=sources,
+            config=FAST_CONFIG,
+            state_dir=self.state_dir,
+            fetcher=fetcher,
+            sleep_fn=self.sleep_fn,
+            clock=lambda: CLOCK_2,
+        )
+        results = {result["source_id"]: result for result in second["results"]}
+        self.assertEqual(results["source-a"]["fetch_status"], "network_error")
+        self.assertEqual(results["source-a"]["change_classification"], "unknown_fetch_failed")
+        self.assertEqual(results["source-b"]["fetch_status"], "rate_limited")
+        self.assertEqual(results["source-b"]["http_status"], 429)
+        self.assertEqual(results["source-b"]["change_classification"], "unknown_fetch_failed")
+        self.assertEqual(results["source-c"]["fetch_status"], "not_modified")
+        self.assertEqual(results["source-c"]["http_status"], 304)
+        self.assertEqual(results["source-c"]["change_classification"], "unchanged")
+        self.assertEqual(results["source-c"]["observed_revision"], '"etag-c"')
+        self.assertEqual(second["counts"]["checked"], 3)
+        self.assertEqual(second["counts"]["failed"], 2)
+        self.assertEqual(second["counts"]["unchanged"], 1)
+        self.assertEqual(self.sleeps, [0.1, 0.2, 0.4])  # only source A retries
+
+        cache2 = json.loads(cache_path.read_text(encoding="utf-8"))
+        key_a = "https://example.invalid/source-a::live"
+        key_b = "https://example.invalid/source-b::live"
+        key_c = "https://example.invalid/source-c::live"
+        for key in (key_a, key_b):
+            self.assertEqual(cache2["entries"][key]["etag"], cache1["entries"][key]["etag"])
+            self.assertEqual(
+                cache2["entries"][key]["last_modified"],
+                cache1["entries"][key]["last_modified"],
+            )
+            self.assertEqual(
+                cache2["entries"][key]["last_observed_revision"],
+                cache1["entries"][key]["last_observed_revision"],
+            )
+            self.assertEqual(cache2["entries"][key]["last_checked_at"], CLOCK_2)
+        self.assertEqual(cache2["entries"][key_c]["etag"], '"etag-c"')
+        self.assertEqual(cache2["entries"][key_c]["last_observed_revision"], '"etag-c"')
+        self.assertEqual(cache2["entries"][key_c]["last_checked_at"], CLOCK_2)
+
+    def test_dry_run_never_creates_or_modifies_cache_on_mixed_run(self):
+        sources = [
+            make_fixture_source(
+                "source-a",
+                canonical_url="https://example.invalid/dry-a",
+                monitored_ref="live",
+                revision='"etag-a"',
+                monitored_paths=["https://example.invalid/dry-a"],
+            ),
+            make_fixture_source(
+                "source-b",
+                canonical_url="https://example.invalid/dry-b",
+                monitored_ref="live",
+                revision='"etag-b"',
+                monitored_paths=["https://example.invalid/dry-b"],
+            ),
+        ]
+
+        def mixed_handler(method, url, headers, timeout):
+            if url.endswith("dry-a"):
+                raise NetworkError("offline")
+            return {"status": 429, "headers": {}, "body": {"message": "rate limit"}}
+
+        fresh_state = Path(self._tmp.name) / "dry-fresh-state"
+        output = run_watch(
+            root=REPO_ROOT,
+            sources=sources,
+            config=FAST_CONFIG,
+            state_dir=fresh_state,
+            fetcher=RecordingFetcher(mixed_handler),
+            dry_run=True,
+            sleep_fn=self.sleep_fn,
+            clock=lambda: CLOCK_1,
+        )
+        self.assertEqual(output["counts"]["failed"], 2)
+        self.assertFalse((fresh_state / "watch-cache.json").exists())
+        self.assertFalse(fresh_state.exists())
+
+        # Existing cache file must remain byte-identical under dry_run.
+        def ok_handler(method, url, headers, timeout):
+            return {"status": 200, "headers": {"ETag": f'"etag-{url[-1]}"'}, "body": b"ok"}
+
+        run_watch(
+            root=REPO_ROOT,
+            sources=sources,
+            config=FAST_CONFIG,
+            state_dir=self.state_dir,
+            fetcher=RecordingFetcher(ok_handler),
+            sleep_fn=self.sleep_fn,
+            clock=lambda: CLOCK_1,
+        )
+        cache_path = self.state_dir / "watch-cache.json"
+        before = cache_path.read_bytes()
+        output2 = run_watch(
+            root=REPO_ROOT,
+            sources=sources,
+            config=FAST_CONFIG,
+            state_dir=self.state_dir,
+            fetcher=RecordingFetcher(mixed_handler),
+            dry_run=True,
+            sleep_fn=self.sleep_fn,
+            clock=lambda: CLOCK_2,
+        )
+        self.assertEqual(output2["counts"]["failed"], 2)
+        self.assertEqual(cache_path.read_bytes(), before)
 
     def test_generic_non_github_source_conditional_304(self):
         source = make_fixture_source(

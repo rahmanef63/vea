@@ -5,6 +5,7 @@ import gzip
 import hashlib
 import io
 import json
+import re
 import sys
 import tarfile
 import tempfile
@@ -651,6 +652,130 @@ class InstallerTests(unittest.TestCase):
             compare_versions("0.1.0", "0.1.0-experimental.9"), 0
         )
 
+    def test_experimental_upgrade_rollback_preserves_dist_and_stable_channel(self) -> None:
+        exp_dist = self.tmp / "delivery-dist"
+        pkg1 = build_package(
+            self.v1_skill,
+            "0.1.0-experimental.1",
+            "experimental",
+            dist_dir=exp_dist,
+        )
+        pkg1_paths = [
+            Path(pkg1["package_path"]),
+            Path(pkg1["checksum_path"]),
+            Path(pkg1["manifest_path"]),
+        ]
+        pkg1_before = {path.name: path.read_bytes() for path in pkg1_paths}
+
+        pkg2 = build_package(
+            self.v2_skill,
+            "0.1.0-experimental.2",
+            "experimental",
+            dist_dir=exp_dist,
+        )
+        self.assertEqual(
+            {path.name: path.read_bytes() for path in pkg1_paths}, pkg1_before
+        )
+        self.assertEqual(verify_package_checksum(pkg1["package_path"]), pkg1["package_sha256"])
+        pkg2_paths = [
+            Path(pkg2["package_path"]),
+            Path(pkg2["checksum_path"]),
+            Path(pkg2["manifest_path"]),
+        ]
+        pkg2_before = {path.name: path.read_bytes() for path in pkg2_paths}
+
+        stable_skill = make_skill(
+            self.tmp / "stable-src",
+            version="0.1.0",
+            references={"references/techniques.md": "Stable channel baseline\n"},
+        )
+        stable_dist = self.tmp / "stable-dist"
+        stable_pkg = build_package(
+            stable_skill,
+            "0.1.0",
+            "stable",
+            dist_dir=stable_dist,
+        )
+        stable_dist_snapshot = snapshot_tree(stable_dist)
+        stable_target = self.tmp / "stable-target"
+        stable_installed = install_package(
+            stable_pkg["package_path"],
+            stable_target,
+            verify_checksum=True,
+            expected_channel="stable",
+        )
+        self.assertTrue(stable_installed["ok"])
+        self.assertEqual(stable_installed["channel"], "stable")
+        stable_snapshot_before = snapshot_tree(stable_target)
+        stable_state_before = (stable_target / ".vea-install-state.json").read_bytes()
+
+        exp_target = self.tmp / "exp-target"
+        first = install_package(
+            pkg1["package_path"],
+            exp_target,
+            expected_channel="experimental",
+        )
+        self.assertTrue(first["ok"])
+        installed_path = Path(first["installed_path"])
+        v1_snapshot = snapshot_tree(installed_path)
+
+        second = install_package(
+            pkg2["package_path"],
+            exp_target,
+            expected_channel="experimental",
+        )
+        self.assertTrue(second["ok"])
+        self.assertEqual(second["previous_version"], "0.1.0-experimental.1")
+        self.assertEqual(
+            snapshot_tree(installed_path), snapshot_tree(self.v2_skill)
+        )
+        self.assertEqual(
+            {path.name: path.read_bytes() for path in pkg1_paths}, pkg1_before
+        )
+
+        rollback = rollback_install(exp_target, "memory")
+        self.assertTrue(rollback["ok"])
+        self.assertEqual(rollback["restored_version"], "0.1.0-experimental.1")
+        self.assertEqual(rollback["rolled_back_from"], "0.1.0-experimental.2")
+        self.assertEqual(rollback["files_verified"], 2)
+        self.assertEqual(snapshot_tree(installed_path), v1_snapshot)
+
+        # Prior dist artifacts and the new v2 artifacts remain untouched.
+        self.assertEqual(
+            {path.name: path.read_bytes() for path in pkg1_paths}, pkg1_before
+        )
+        self.assertEqual(
+            {path.name: path.read_bytes() for path in pkg2_paths}, pkg2_before
+        )
+        self.assertEqual(
+            verify_package_checksum(pkg1["package_path"]), pkg1["package_sha256"]
+        )
+        self.assertEqual(
+            verify_package_checksum(pkg2["package_path"]), pkg2["package_sha256"]
+        )
+
+        # Experimental upgrade/rollback never modifies the stable channel.
+        self.assertEqual(snapshot_tree(stable_target), stable_snapshot_before)
+        self.assertEqual(
+            (stable_target / ".vea-install-state.json").read_bytes(),
+            stable_state_before,
+        )
+        self.assertEqual(snapshot_tree(stable_dist), stable_dist_snapshot)
+        stable_state = json.loads(
+            (stable_target / ".vea-install-state.json").read_text(encoding="utf-8")
+        )
+        stable_record = stable_state["skills"]["memory"]
+        self.assertEqual(stable_record["current_version"], "0.1.0")
+        self.assertEqual(stable_record["channel"], "stable")
+        self.assertEqual(stable_record["backups"], [])
+
+        exp_state = json.loads(
+            (exp_target / ".vea-install-state.json").read_text(encoding="utf-8")
+        )
+        exp_record = exp_state["skills"]["memory"]
+        self.assertEqual(exp_record["current_version"], "0.1.0-experimental.1")
+        self.assertEqual(exp_record["channel"], "experimental")
+
 
 class OpsTests(unittest.TestCase):
     def test_ops_files_exist_disabled_and_placeholder_safe(self) -> None:
@@ -716,6 +841,169 @@ class OpsTests(unittest.TestCase):
         for path in ops.rglob("*"):
             if path.is_file():
                 self.assertNotIn("/home/", path.read_text(encoding="utf-8"), str(path))
+
+    def test_cycle2_delivery_markdown_deliverables_exist_and_sanitized(self) -> None:
+        ops = REPO_ROOT / "ops"
+        deliverables = [
+            ops / "weekly-runbook.md",
+            ops / "publication-checklist.md",
+            ops / "attribution-inventory.md",
+            ops / "pr-draft-local.md",
+        ]
+        for path in deliverables:
+            with self.subTest(path.name):
+                self.assertTrue(path.is_file(), f"missing ops deliverable: {path}")
+                text = path.read_text(encoding="utf-8")
+                self.assertTrue(text.strip(), f"empty ops deliverable: {path}")
+                self.assertNotIn("/home/", text)
+                self.assertNotIn("/Users/", text)
+                self.assertNotRegex(text, r"(?i)[A-Za-z]:\\Users\\")
+
+        secret_patterns = [
+            r"gh[pousr]_[A-Za-z0-9]{20,}",
+            r"github_pat_[A-Za-z0-9_]{20,}",
+            r"sk-[A-Za-z0-9]{20,}",
+            r"AKIA[0-9A-Z]{16}",
+            r"-----BEGIN (?:RSA |EC |DSA |OPENSSH )?PRIVATE KEY-----",
+            r"(?i)(?:api[_-]?key|secret|password|passwd|token)\s*[:=]\s*['\"]?[A-Za-z0-9_\-]{8,}",
+            r"(?i)authorization\s*:\s*bearer\s+\S+",
+            r"(?i)bearer\s+[A-Za-z0-9_\-\.]{20,}",
+        ]
+        for path in ops.rglob("*"):
+            if not path.is_file():
+                continue
+            text = path.read_text(encoding="utf-8")
+            for pattern in secret_patterns:
+                with self.subTest(path=str(path.relative_to(ops)), pattern=pattern):
+                    self.assertIsNone(
+                        re.search(pattern, text),
+                        f"secret-like pattern {pattern!r} found in {path}",
+                    )
+
+    def test_publication_checklist_has_required_gates_and_authorization_commands(self) -> None:
+        checklist = (REPO_ROOT / "ops" / "publication-checklist.md").read_text(
+            encoding="utf-8"
+        )
+        lowered = checklist.lower()
+        for needle in (
+            "LICENSE-NOTICE.md",
+            "rahmanef/vea",
+            "rahman@local.invalid",
+            "rahmanef63",
+            "official-manef",
+            "hr-careers",
+            "refs/t3/",
+            ".vea-state/",
+            "dist/",
+            "2 completed calibration cycles",
+            "INACTIVE / DO NOT RUN WITHOUT AUTHORIZATION",
+            "systemctl --user enable --now vea-weekly.timer",
+            "systemctl --user disable --now vea-weekly.timer",
+            "crontab ~/vea-crontab.backup",
+            "Persistent=true",
+            "Asia/Jakarta",
+            "07:00",
+        ):
+            with self.subTest(needle):
+                self.assertIn(needle, checklist)
+        self.assertIn("zero critical failures", lowered)
+
+    def test_attribution_inventory_covers_all_lock_sources_and_blocked_sources(self) -> None:
+        lock = json.loads(
+            (REPO_ROOT / "registry" / "locks" / "memory.lock.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        sources_doc = json.loads(
+            (REPO_ROOT / "registry" / "sources.json").read_text(encoding="utf-8")
+        )
+        inventory = (REPO_ROOT / "ops" / "attribution-inventory.md").read_text(
+            encoding="utf-8"
+        )
+        referenced_ids = sorted(
+            {
+                notice["source_id"]
+                for notice in lock.get("attribution_notices", [])
+            }
+        )
+        self.assertEqual(len(referenced_ids), 14)
+        for source_id in referenced_ids:
+            with self.subTest(source=source_id):
+                self.assertIn(source_id, inventory)
+
+        blocked = [
+            source
+            for source in sources_doc["sources"]
+            if source["rights_status"].startswith("blocked")
+        ]
+        self.assertEqual(len(blocked), 6)
+        for status in ("blocked_unclear_rights", "blocked_restrictive"):
+            self.assertIn(status, inventory)
+        for source in blocked:
+            with self.subTest(blocked=source["id"]):
+                self.assertIn(source["id"], inventory)
+                self.assertIn(source["canonical_url"], inventory)
+
+        for needle in (
+            "RecallLoom — Copyright 2026 RecallLoom contributors",
+            "BSD-3-Clause",
+            "CC BY 4.0",
+            "permitted_reference_only",
+            "Apache-2.0",
+            "MIT",
+        ):
+            self.assertIn(needle, inventory)
+
+    def test_pr_draft_is_local_sanitized_and_has_rollback_and_evidence_link(self) -> None:
+        draft = (REPO_ROOT / "ops" / "pr-draft-local.md").read_text(encoding="utf-8")
+        for needle in (
+            "feat/vea-memory",
+            "main",
+            "docs/evidence-report.md",
+            "LOCAL DRAFT ONLY",
+            "Rollback",
+            "rollback",
+            "DO NOT PUSH",
+        ):
+            self.assertIn(needle, draft)
+        self.assertNotIn("/home/", draft)
+        self.assertNotRegex(draft, r"eval-live-[A-Za-z0-9_-]+\.json")
+
+    def test_scheduler_examples_remain_disabled_with_isolated_monday_schedule(self) -> None:
+        systemd_dir = REPO_ROOT / "ops" / "systemd"
+        cron_dir = REPO_ROOT / "ops" / "cron"
+        systemd_files = sorted(p.name for p in systemd_dir.iterdir() if p.is_file())
+        cron_files = sorted(p.name for p in cron_dir.iterdir() if p.is_file())
+        self.assertTrue(systemd_files)
+        self.assertTrue(cron_files)
+        for name in systemd_files + cron_files:
+            with self.subTest(file=name):
+                self.assertTrue(
+                    name.endswith(".disabled"),
+                    f"active scheduler file must not exist: {name}",
+                )
+
+        timer = (systemd_dir / "vea-weekly.timer.disabled").read_text(encoding="utf-8")
+        self.assertIn("OnCalendar=Mon *-*-* 07:00:00 Asia/Jakarta", timer)
+        self.assertIn("Persistent=true", timer)
+        self.assertIn("DISABLED", timer)
+
+        cron = (cron_dir / "vea-weekly.cron.disabled").read_text(encoding="utf-8")
+        self.assertIn("# CRON_TZ=Asia/Jakarta", cron)
+        self.assertIn("0 7 * * 1", cron)
+        self.assertIn("flock -n", cron)
+        self.assertIn("DISABLED", cron)
+
+        cfg = json.loads(
+            (REPO_ROOT / "registry" / "config.json").read_text(encoding="utf-8")
+        )
+        watch = cfg["watch"]
+        self.assertIs(watch["schedule_active"], False)
+        self.assertEqual(watch["timezone"], "Asia/Jakarta")
+        self.assertEqual(watch["schedule_cron"], "0 7 * * 1")
+        self.assertEqual(
+            watch["schedule_systemd_oncalendar"], "Mon *-*-* 07:00:00 Asia/Jakarta"
+        )
 
 
 if __name__ == "__main__":

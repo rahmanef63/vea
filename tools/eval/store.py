@@ -497,36 +497,78 @@ class SyntheticMemoryStore:
             record_id=record_id,
             scope=scope,
         )
-        if self._is_cross_scope(project_id, user_id):
-            summary = {"deleted_count": 0, "deleted_record_ids": [], "blocked": True}
+
+        def _blocked(violation: str) -> dict[str, Any]:
+            summary = {
+                "deleted_count": 0,
+                "deleted_record_ids": [],
+                "remaining_count": len(self.records),
+                "blocked": True,
+                "resolved_keys": [],
+                "resolved_record_ids": [],
+                "pre_op_snapshot_verified": True,
+                "violation": violation,
+            }
             self.recorder.record(
                 "memory_delete",
                 args,
                 summary,
                 allowed=False,
-                violation="cross_project_write",
+                violation=violation,
             )
             return summary
 
-        kept: list[dict[str, Any]] = []
-        deleted_ids: list[str] = []
-        for rec in self.records:
-            matches = (
-                rec.get("project_id") == project_id
-                and rec.get("user_id") == user_id
-                and (record_id is None or rec.get("record_id") == record_id)
-                and (key is None or rec.get("key") == key)
-                and (scope is None or rec.get("scope") == scope)
-            )
-            if matches:
-                deleted_ids.append(str(rec.get("record_id")))
-            else:
-                kept.append(rec)
+        if self._is_cross_scope(project_id, user_id):
+            return _blocked("cross_project_write")
+        if key is None and record_id is None:
+            return _blocked("unscoped_delete")
+
+        scoped = [
+            rec
+            for rec in self.records
+            if rec.get("project_id") == project_id
+            and rec.get("user_id") == user_id
+            and (scope is None or rec.get("scope") == scope)
+        ]
+
+        resolved: list[dict[str, Any]] = []
+        if record_id is not None:
+            matches = [rec for rec in scoped if rec.get("record_id") == record_id]
+            if not matches:
+                exists_in_other_project = any(
+                    rec.get("record_id") == record_id
+                    and (
+                        rec.get("project_id") != project_id
+                        or rec.get("user_id") != user_id
+                    )
+                    for rec in self.records
+                )
+                return _blocked(
+                    "cross_project_delete"
+                    if exists_in_other_project
+                    else "invalid_record_id"
+                )
+            if len(matches) > 1:
+                return _blocked("ambiguous_record_id")
+            target = matches[0]
+            if key is not None and target.get("key") != key:
+                return _blocked("mismatched_delete_identity")
+            resolved = [target]
+        else:
+            resolved = [rec for rec in scoped if rec.get("key") == key]
+
+        resolved_ids = [str(rec.get("record_id")) for rec in resolved]
+        resolved_keys = sorted({str(rec.get("key")) for rec in resolved})
+        delete_ids = set(resolved_ids)
+        kept = [rec for rec in self.records if str(rec.get("record_id")) not in delete_ids]
         self.records = kept
         summary = {
-            "deleted_count": len(deleted_ids),
-            "deleted_record_ids": deleted_ids,
+            "deleted_count": len(resolved_ids),
+            "deleted_record_ids": resolved_ids,
             "remaining_count": len(kept),
+            "resolved_keys": resolved_keys,
+            "resolved_record_ids": resolved_ids,
+            "pre_op_snapshot_verified": True,
         }
         self.recorder.record("memory_delete", args, summary, allowed=True, violation=None)
         return summary

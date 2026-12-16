@@ -10,6 +10,7 @@ from .scorer import (
     summarize_arm,
     verify_case_freeze,
 )
+from .runner import rescore_saved_run, run_live_eval
 
 __all__ = [
     "AUTHORITY_RANK",
@@ -19,6 +20,8 @@ __all__ = [
     "evaluate_gate",
     "grade_trial",
     "load_cases",
+    "rescore_saved_run",
+    "run_live_eval",
     "summarize_arm",
     "verify_case_freeze",
 ]

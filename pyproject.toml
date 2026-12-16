@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "vea"
-version = "0.1.0-experimental.1"
+version = "0.1.0-experimental.2"
 description = "VEA (Verify. Evolve. Adapt.) — evidence-driven portable AI skills pipeline"
 readme = "README.md"
 requires-python = ">=3.10"

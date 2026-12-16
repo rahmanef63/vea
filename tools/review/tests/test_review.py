@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 import tempfile
 import unittest
@@ -17,11 +18,14 @@ from tools.review.state import (  # noqa: E402
     ALLOWED_DECISIONS,
     ReviewEngine,
     collect_overdue_deferred,
+    evaluate_weekly_schedule_window,
     ingest_watch_results,
+    inspect_lock_health,
     load_state,
     make_dedupe_key,
     mark_released,
     record_decision,
+    recover_stale_lock,
     save_state,
 )
 
@@ -59,6 +63,17 @@ def watch(
     }
     payload.update(overrides)
     return payload
+
+
+def _dead_pid() -> int:
+    for candidate in (4_000_000, 3_999_999, 2_000_000, 999_999, 999_998, 650_000):
+        try:
+            os.kill(candidate, 0)
+        except ProcessLookupError:
+            return candidate
+        except (PermissionError, OSError):
+            continue
+    return 4_194_303
 
 
 class ReviewStateTests(unittest.TestCase):
@@ -347,6 +362,328 @@ class ReviewStateTests(unittest.TestCase):
         self.assertEqual(recovered["sources"]["example-source"]["last_seen"], "rev-recovered")
         self.assertFalse(recovery_tmp.exists())
         self.assertEqual(read_json(state_path)["sources"]["example-source"]["last_seen"], "rev-recovered")
+
+    def test_lock_health_stale_abandoned_metadata_and_active_lock(self) -> None:
+        self.state_dir.mkdir(parents=True, exist_ok=True)
+        lock_path = self.state_dir / "weekly.lock"
+
+        # Dead PID metadata with no active OS flock is stale even if age is small.
+        dead_pid = _dead_pid()
+        atomic_write_json(
+            lock_path,
+            {"pid": dead_pid, "acquired_at": "2026-12-16T00:00:00Z"},
+        )
+        health = inspect_lock_health(
+            self.state_dir,
+            lock_stale_seconds=3600,
+            now="2026-12-16T00:30:00Z",
+        )
+        self.assertTrue(health["exists"])
+        self.assertFalse(health["active"])
+        self.assertTrue(health["stale"])
+        self.assertTrue(health["recovery_recommended"])
+        self.assertEqual(health["pid"], dead_pid)
+        self.assertFalse(health["pid_alive"])
+        self.assertEqual(health["reason"], "stale_dead_pid")
+
+        recovered = recover_stale_lock(
+            self.state_dir,
+            lock_stale_seconds=3600,
+            now="2026-12-16T00:30:00Z",
+        )
+        self.assertTrue(recovered["recovered"])
+        self.assertTrue(recovered["removed"])
+        self.assertFalse(lock_path.exists())
+        self.assertFalse(inspect_lock_health(self.state_dir)["exists"])
+
+        # Alive PID but expired age without active flock is stale.
+        atomic_write_json(
+            lock_path,
+            {"pid": os.getpid(), "acquired_at": "2026-12-16T00:00:00Z"},
+        )
+        expired = inspect_lock_health(
+            self.state_dir,
+            lock_stale_seconds=3600,
+            now="2026-12-16T02:00:00Z",
+        )
+        self.assertTrue(expired["pid_alive"])
+        self.assertTrue(expired["stale"])
+        self.assertEqual(expired["reason"], "stale_expired")
+        self.assertGreater(expired["age_seconds"], 3600)
+
+        # Fresh alive metadata with no active flock is not yet considered stale.
+        fresh = inspect_lock_health(
+            self.state_dir,
+            lock_stale_seconds=3600,
+            now="2026-12-16T00:30:00Z",
+        )
+        self.assertFalse(fresh["stale"])
+        self.assertEqual(fresh["reason"], "inactive_not_expired")
+
+        # Corrupt/abandoned metadata is stale and recoverable.
+        lock_path.write_text("{not-json", encoding="utf-8")
+        corrupt = inspect_lock_health(self.state_dir, now="2026-12-16T00:30:00Z")
+        self.assertTrue(corrupt["stale"])
+        self.assertEqual(corrupt["reason"], "stale_invalid_metadata")
+        self.assertTrue(recover_stale_lock(self.state_dir)["removed"])
+
+        # A truly held lock remains active even if its metadata looks old, and
+        # still blocks concurrent ReviewEngine acquisition.
+        with ReviewEngine(self.state_dir) as engine:
+            held = engine.lock_health(
+                lock_stale_seconds=1,
+                now="2030-01-01T00:00:00Z",
+            )
+            self.assertTrue(held["exists"])
+            self.assertTrue(held["active"])
+            self.assertFalse(held["stale"])
+            self.assertEqual(held["reason"], "active_lock")
+            self.assertEqual(held["pid"], os.getpid())
+            self.assertIsNotNone(held["acquired_at"])
+
+            attempt = engine.recover_stale_lock(
+                lock_stale_seconds=1,
+                now="2030-01-01T00:00:00Z",
+            )
+            self.assertFalse(attempt["recovered"])
+            self.assertEqual(attempt["reason"], "active_lock")
+            self.assertTrue(lock_path.exists())
+            with self.assertRaises(LockBusyError):
+                with ReviewEngine(self.state_dir):
+                    pass
+
+    def test_crash_recovery_from_valid_backup_and_tmp_priority(self) -> None:
+        ingest_watch_results(self.state_dir, [watch(observed_revision="rev-1")])
+        primary = self.state_dir / "review-state.json"
+        backup = self.state_dir / "review-state.json.bak"
+        self.assertTrue(primary.is_file())
+        self.assertTrue(backup.is_file())
+        self.assertEqual(
+            read_json(backup)["sources"]["example-source"]["last_seen"],
+            "rev-1",
+        )
+
+        # Corrupt primary + invalid stale tmp + valid backup -> recover from backup.
+        primary.write_text("{corrupt", encoding="utf-8")
+        stale_tmp = self.state_dir / ".review-state.json.badc0de.tmp"
+        stale_tmp.write_text("{also corrupt", encoding="utf-8")
+        recovered = load_state(self.state_dir)
+        self.assertEqual(
+            recovered["sources"]["example-source"]["last_seen"],
+            "rev-1",
+        )
+        self.assertEqual(
+            read_json(primary)["sources"]["example-source"]["last_seen"],
+            "rev-1",
+        )
+        self.assertFalse(stale_tmp.exists())
+
+        # A complete tmp file from an interrupted write takes priority over backup.
+        good = read_json(primary)
+        good["sources"]["example-source"]["last_seen"] = "rev-2"
+        recovery_tmp = self.state_dir / ".review-state.json.feedface.tmp"
+        atomic_write_json(recovery_tmp, good)
+        primary.write_text("{corrupt-again", encoding="utf-8")
+        recovered2 = load_state(self.state_dir)
+        self.assertEqual(
+            recovered2["sources"]["example-source"]["last_seen"],
+            "rev-2",
+        )
+        self.assertEqual(
+            read_json(primary)["sources"]["example-source"]["last_seen"],
+            "rev-2",
+        )
+        self.assertEqual(
+            read_json(backup)["sources"]["example-source"]["last_seen"],
+            "rev-2",
+        )
+        self.assertFalse(recovery_tmp.exists())
+
+    def test_two_isolated_stateful_replays_adopt_single_proposal(self) -> None:
+        state_dir = Path(self._tmp.name) / "isolated-replay-state"
+        results = [watch(observed_revision="rev-1", techniques=["tech-a"])]
+        key = make_dedupe_key("example-source", "rev-1", "memory", "tech-a")
+        decision = {
+            "dedupe_key": key,
+            "decision": "ADOPT",
+            "reason": "Useful technique",
+            "evidence": "synthetic fixture evidence",
+            "reviewer": "neon",
+        }
+
+        # Replay 1 with a fresh engine/state directory.
+        report1 = ReviewEngine(state_dir, synthetic_demo=True).run_weekly(
+            results,
+            run_date="2026-12-16",
+            reviewer_decisions=[decision],
+        )
+        self.assertEqual(report1["counts"]["proposals_created"], 1)
+        self.assertEqual(report1["counts"]["pending"], 0)
+
+        # Replay 2 after simulated restart: identical watch payload + ADOPT.
+        report2 = ReviewEngine(state_dir, synthetic_demo=True).run_weekly(
+            results,
+            run_date="2026-12-16",
+            reviewer_decisions=[decision],
+        )
+        self.assertEqual(report2["counts"]["proposals_created"], 0)
+        self.assertEqual(report2["counts"]["pending"], 0)
+        self.assertEqual(report2["counts"]["decided"], 1)
+
+        state = load_state(state_dir)
+        self.assertEqual(len(state["decisions"]), 1)
+        self.assertEqual(len(state["pending_reviews"]), 0)
+        self.assertEqual(len(state["proposals"]), 1)
+        proposals = sorted((state_dir / "proposals").glob("*.json"))
+        self.assertEqual(len(proposals), 1)
+        payload = read_json(proposals[0])
+        self.assertFalse(payload["published"])
+        self.assertIsNone(payload["last_adopted"])
+        self.assertEqual(payload["dedupe_key"], key)
+        self.assertIsNone(
+            state["adopted_releases"]["example-source::memory"]["last_adopted"]
+        )
+        self.assertIsNone(report2["version_state"]["last_adopted"])
+
+    def test_multiple_overdue_deferred_surfaced_sorted_on_unchanged_week(self) -> None:
+        results = [
+            watch(observed_revision="rev-1", techniques=["tech-late"]),
+            watch(observed_revision="rev-1", techniques=["tech-early"]),
+        ]
+        ingest_watch_results(self.state_dir, results)
+        late_key = make_dedupe_key("example-source", "rev-1", "memory", "tech-late")
+        early_key = make_dedupe_key("example-source", "rev-1", "memory", "tech-early")
+        record_decision(
+            self.state_dir,
+            late_key,
+            "DEFER",
+            reason="late review",
+            evidence="fixture",
+            next_review_date="2026-12-20",
+            reviewer="neon",
+        )
+        record_decision(
+            self.state_dir,
+            early_key,
+            "DEFER",
+            reason="early review",
+            evidence="fixture",
+            next_review_date="2026-12-14",
+            reviewer="neon",
+        )
+
+        engine = ReviewEngine(self.state_dir)
+        report = engine.run_weekly(
+            [
+                watch(
+                    fetch_status="not_modified",
+                    observed_revision=None,
+                    previous_revision="rev-1",
+                    classification="unchanged",
+                    techniques=["tech-late", "tech-early"],
+                )
+            ],
+            run_date="2026-12-23",
+            as_of_date="2026-12-23",
+        )
+        self.assertEqual(report["counts"]["unchanged"], 1)
+        self.assertEqual(report["counts"]["pending"], 0)
+        self.assertEqual(report["counts"]["overdue_deferred"], 2)
+        self.assertEqual(
+            [item["dedupe_key"] for item in report["overdue_deferred_items"]],
+            [early_key, late_key],
+        )
+        markdown = engine.last_report_paths["markdown"].read_text(encoding="utf-8")
+        prompt = engine.last_report_paths["prompt"].read_text(encoding="utf-8")
+        self.assertIn(early_key, markdown)
+        self.assertIn(late_key, markdown)
+        self.assertIn(early_key, prompt)
+        self.assertIn(late_key, prompt)
+        self.assertIn("2026-12-14", prompt)
+
+    def test_monday_0700_jakarta_schedule_window_and_catch_up_limit(self) -> None:
+        before = evaluate_weekly_schedule_window(
+            "2026-12-07T07:00:00+07:00",
+            "2026-12-14T06:59:59+07:00",
+        )
+        self.assertFalse(before["due"])
+        self.assertEqual(before["missed_runs"], 0)
+        self.assertEqual(before["catch_up_runs"], 0)
+        self.assertEqual(before["timezone"], "Asia/Jakarta")
+        self.assertEqual(before["next_scheduled_run"], "2026-12-14T07:00:00+07:00")
+
+        at_slot = evaluate_weekly_schedule_window(
+            "2026-12-07T07:00:00+07:00",
+            "2026-12-14T07:00:00+07:00",
+        )
+        self.assertTrue(at_slot["due"])
+        self.assertEqual(at_slot["missed_runs"], 1)
+        self.assertEqual(at_slot["catch_up_runs"], 1)
+        self.assertFalse(at_slot["catch_up_bounded"])
+        self.assertEqual(at_slot["latest_slot"], "2026-12-14T07:00:00+07:00")
+        self.assertEqual(at_slot["next_scheduled_run"], "2026-12-21T07:00:00+07:00")
+
+        # UTC timestamp exactly at Monday 07:00 Jakarta is due as well.
+        utc_at_slot = evaluate_weekly_schedule_window(
+            "2026-12-07T00:00:00Z",
+            "2026-12-14T00:00:00Z",
+        )
+        self.assertTrue(utc_at_slot["due"])
+        self.assertEqual(utc_at_slot["missed_runs"], 1)
+        self.assertEqual(utc_at_slot["catch_up_runs"], 1)
+
+        missed_one = evaluate_weekly_schedule_window(
+            "2026-12-07T07:00:00+07:00",
+            "2026-12-15T10:00:00+07:00",
+        )
+        self.assertTrue(missed_one["due"])
+        self.assertEqual(missed_one["missed_runs"], 1)
+        self.assertEqual(missed_one["catch_up_runs"], 1)
+        self.assertEqual(missed_one["next_scheduled_run"], "2026-12-21T07:00:00+07:00")
+
+        missed_three = evaluate_weekly_schedule_window(
+            "2026-11-23T07:00:00+07:00",
+            "2026-12-16T09:00:00+07:00",
+            timezone="Asia/Jakarta",
+            catch_up_limit=1,
+        )
+        self.assertTrue(missed_three["due"])
+        self.assertEqual(missed_three["missed_runs"], 3)
+        self.assertEqual(missed_three["catch_up_runs"], 1)
+        self.assertTrue(missed_three["catch_up_bounded"])
+        self.assertEqual(missed_three["catch_up_limit"], 1)
+        self.assertEqual(missed_three["next_scheduled_run"], "2026-12-21T07:00:00+07:00")
+
+        missed_three_limit_two = evaluate_weekly_schedule_window(
+            "2026-11-23T07:00:00+07:00",
+            "2026-12-16T09:00:00+07:00",
+            catch_up_limit=2,
+        )
+        self.assertEqual(missed_three_limit_two["catch_up_runs"], 2)
+        self.assertTrue(missed_three_limit_two["catch_up_bounded"])
+
+        missed_three_limit_five = evaluate_weekly_schedule_window(
+            "2026-11-23T07:00:00+07:00",
+            "2026-12-16T09:00:00+07:00",
+            catch_up_limit=5,
+        )
+        self.assertEqual(missed_three_limit_five["catch_up_runs"], 3)
+        self.assertFalse(missed_three_limit_five["catch_up_bounded"])
+
+        after_catch_up = evaluate_weekly_schedule_window(
+            "2026-12-16T09:05:00+07:00",
+            "2026-12-16T09:10:00+07:00",
+        )
+        self.assertFalse(after_catch_up["due"])
+        self.assertEqual(after_catch_up["missed_runs"], 0)
+        self.assertEqual(after_catch_up["catch_up_runs"], 0)
+
+        with self.assertRaises(ValueError):
+            evaluate_weekly_schedule_window(
+                "2026-12-07T07:00:00+07:00",
+                "2026-12-14T07:00:00+07:00",
+                catch_up_limit=-1,
+            )
 
     def test_concurrent_invocation_blocked_by_file_lock(self) -> None:
         with ReviewEngine(self.state_dir) as engine:

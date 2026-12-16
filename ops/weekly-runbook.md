@@ -153,3 +153,5 @@ Before any scheduler can be enabled:
 4. Update `registry/config.json:watch.schedule_active` only as part of that authorized change and record the authorization in the review notes.
 
 Until that gate is satisfied, use only the manual commands in Sections 2–8. Never run `systemctl --user enable/start`, `crontab`, or publish packages on an unscheduled baseline.
+
+For the full pre-publication authorization gates and the exact single-host enable/disable/rollback commands (labeled **INACTIVE / DO NOT RUN WITHOUT AUTHORIZATION**), see `ops/publication-checklist.md`. Attribution requirements are tracked in `ops/attribution-inventory.md`, and the local PR draft is in `ops/pr-draft-local.md`.

@@ -6,6 +6,7 @@ from .watcher import (
     HttpFetcher,
     HttpResponse,
     NetworkError,
+    eligible_monitored_sources,
     run_watch,
 )
 
@@ -16,6 +17,7 @@ __all__ = [
     "HttpResponse",
     "NetworkError",
     "WATCH_USER_AGENT",
+    "eligible_monitored_sources",
     "load_builtin_fixture",
     "run_watch",
 ]

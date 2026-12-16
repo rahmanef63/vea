@@ -5,7 +5,7 @@
     "planned_repository": "rahmanef/vea",
     "identity_status": "local_prototype_no_remote",
     "license_status": "pending_rahman_approval",
-    "version": "0.1.0-experimental.1"
+    "version": "0.1.0-experimental.2"
   },
   "fields": {
     "memory": {
@@ -15,7 +15,7 @@
       "lock_path": "registry/locks/memory.lock.json",
       "decisions_path": "registry/decisions/memory.json",
       "cases_dir": "evals/memory/cases",
-      "current_version": "0.1.0-experimental.1",
+      "current_version": "0.1.0-experimental.2",
       "channel": "experimental",
       "published": false
     }

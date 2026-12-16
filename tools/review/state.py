@@ -3,11 +3,14 @@ from __future__ import annotations
 
 import contextlib
 import datetime as dt
+import fcntl
 import hashlib
 import json
+import os
 import re
 from pathlib import Path
 from typing import Any, Iterator
+from zoneinfo import ZoneInfo
 
 from tools.common.io_utils import (
     JAKARTA_TZ,
@@ -39,6 +42,8 @@ FORCE_REVIEW_FLAGS = (
 )
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 STATE_FILENAME = "review-state.json"
+BACKUP_FILENAME = f"{STATE_FILENAME}.bak"
+LOCK_FILENAME = "weekly.lock"
 
 
 def make_dedupe_key(source_id: str, revision: str, skill: str, technique_id: str) -> str:
@@ -125,13 +130,15 @@ def _state_dir_tmp_files(state_dir: Path) -> list[Path]:
 
 
 def load_state(state_dir: Path | str, field: str = "memory") -> dict[str, Any]:
-    """Load state atomically and recover from stale temp files or interrupted commits."""
+    """Load state atomically and recover from stale temp files, backup, or interrupted commits."""
     state_dir = Path(state_dir)
     state_dir.mkdir(parents=True, exist_ok=True)
     primary = state_dir / STATE_FILENAME
+    backup = state_dir / BACKUP_FILENAME
     tmp_files = _state_dir_tmp_files(state_dir)
 
     parsed: dict[str, Any] | None = None
+    recovered_from: str | None = None
     primary_existed = primary.exists()
     if primary_existed:
         data = _parse_json_file(primary)
@@ -144,14 +151,27 @@ def load_state(state_dir: Path | str, field: str = "memory") -> dict[str, Any]:
             data = _parse_json_file(candidate)
             if data is not None and "schema_version" in data:
                 parsed = _normalize_state(data, field)
-                atomic_write_json(primary, parsed)
+                recovered_from = "tmp"
                 break
+
+    if parsed is None and backup.exists():
+        data = _parse_json_file(backup)
+        if data is not None and "schema_version" in data:
+            parsed = _normalize_state(data, field)
+            recovered_from = "backup"
 
     if parsed is None:
         parsed = new_state(field)
         if primary_existed:
             # Replace corrupt state with a clean atomic file; never leave corruption behind.
             atomic_write_json(primary, parsed)
+    elif recovered_from is not None:
+        # Repair the primary (and refresh the backup) atomically after recovery.
+        atomic_write_json(primary, parsed)
+        try:
+            atomic_write_json(backup, parsed)
+        except OSError:
+            pass
 
     for candidate in tmp_files:
         try:
@@ -166,6 +186,11 @@ def save_state(state_dir: Path | str, state: dict[str, Any]) -> Path:
     state["updated_at"] = now_iso_utc()
     path = state_dir / STATE_FILENAME
     atomic_write_json(path, state)
+    backup = state_dir / BACKUP_FILENAME
+    try:
+        atomic_write_json(backup, state)
+    except OSError:
+        pass
     return path
 
 
@@ -686,6 +711,335 @@ def pending_items(state: dict[str, Any]) -> list[dict[str, Any]]:
     ]
 
 
+def _parse_iso_to_utc(value: str | dt.datetime | None) -> dt.datetime | None:
+    if value is None:
+        return None
+    if isinstance(value, dt.datetime):
+        parsed = value
+    elif isinstance(value, str):
+        text = value.strip()
+        if not text:
+            return None
+        if text.endswith("Z"):
+            text = text[:-1] + "+00:00"
+        parsed = dt.datetime.fromisoformat(text)
+    else:
+        raise ValueError(f"Unsupported timestamp: {value!r}")
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=dt.timezone.utc)
+    return parsed.astimezone(dt.timezone.utc)
+
+
+def _pid_is_alive(pid: Any) -> bool | None:
+    if not isinstance(pid, int) or isinstance(pid, bool) or pid <= 0:
+        return None
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    except OSError:
+        return False
+    return True
+
+
+def _os_lock_is_held(lock_path: Path) -> bool | None:
+    """Probe advisory flock state without modifying lock file content."""
+    try:
+        with lock_path.open("a+", encoding="utf-8") as fp:
+            try:
+                fcntl.flock(fp.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                return True
+            except OSError:
+                return None
+            try:
+                fcntl.flock(fp.fileno(), fcntl.LOCK_UN)
+            except OSError:
+                pass
+            return False
+    except OSError:
+        return None
+
+
+def inspect_lock_health(
+    state_dir: Path | str,
+    lock_stale_seconds: float = 3600,
+    *,
+    now: str | dt.datetime | None = None,
+    lock_name: str = LOCK_FILENAME,
+) -> dict[str, Any]:
+    """Inspect weekly.lock metadata and OS flock state without mutating anything.
+
+    A lock is stale only when no active OS flock is held and the recorded PID is
+    dead, the metadata is invalid, or the metadata age exceeds lock_stale_seconds.
+    """
+    state_dir = Path(state_dir)
+    lock_path = state_dir / lock_name
+    threshold = max(0.0, float(lock_stale_seconds))
+    reference = _parse_iso_to_utc(now) or dt.datetime.now(dt.timezone.utc)
+    report: dict[str, Any] = {
+        "lock_path": str(lock_path),
+        "exists": False,
+        "active": False,
+        "stale": False,
+        "reason": "absent",
+        "pid": None,
+        "pid_alive": None,
+        "acquired_at": None,
+        "age_seconds": None,
+        "stale_after_seconds": lock_stale_seconds,
+        "metadata": None,
+        "metadata_error": None,
+        "recovery_recommended": False,
+    }
+    if not lock_path.is_file():
+        return report
+
+    report["exists"] = True
+    metadata: dict[str, Any] | None = None
+    metadata_error: str | None = None
+    try:
+        raw = lock_path.read_text(encoding="utf-8")
+    except OSError as exc:
+        metadata_error = f"unreadable: {exc}"
+    else:
+        try:
+            decoded = json.loads(raw)
+        except (ValueError, json.JSONDecodeError):
+            metadata_error = "invalid_json"
+        else:
+            if isinstance(decoded, dict):
+                metadata = decoded
+            else:
+                metadata_error = "invalid_metadata"
+    report["metadata"] = metadata
+    report["metadata_error"] = metadata_error
+    if metadata is not None:
+        report["pid"] = metadata.get("pid")
+        report["acquired_at"] = metadata.get("acquired_at")
+        report["pid_alive"] = _pid_is_alive(report["pid"])
+
+    active = _os_lock_is_held(lock_path)
+    report["active"] = bool(active)
+    if active:
+        report["reason"] = "active_lock"
+        return report
+
+    if metadata is None:
+        report["stale"] = True
+        report["reason"] = "stale_invalid_metadata"
+        report["recovery_recommended"] = True
+        return report
+
+    age_seconds: float | None = None
+    acquired_parsed: dt.datetime | None = None
+    try:
+        acquired_parsed = _parse_iso_to_utc(report["acquired_at"])
+    except (ValueError, TypeError):
+        acquired_parsed = None
+    if acquired_parsed is not None:
+        age_seconds = (reference - acquired_parsed).total_seconds()
+        report["age_seconds"] = age_seconds
+
+    pid_alive = report["pid_alive"]
+    dead_pid = pid_alive is False
+    expired = age_seconds is not None and age_seconds > threshold
+    invalid_metadata = (
+        report["pid"] is None
+        or pid_alive is None
+        or acquired_parsed is None
+    )
+    stale = dead_pid or expired or invalid_metadata
+    if dead_pid and expired:
+        reason = "stale_dead_pid_expired"
+    elif dead_pid:
+        reason = "stale_dead_pid"
+    elif expired:
+        reason = "stale_expired"
+    elif invalid_metadata:
+        reason = "stale_invalid_metadata"
+    else:
+        reason = "inactive_not_expired"
+    report["stale"] = stale
+    report["reason"] = reason
+    report["recovery_recommended"] = stale
+    return report
+
+
+def recover_stale_lock(
+    state_dir: Path | str,
+    lock_stale_seconds: float = 3600,
+    *,
+    now: str | dt.datetime | None = None,
+    lock_name: str = LOCK_FILENAME,
+) -> dict[str, Any]:
+    """Remove an abandoned lock file only when no active OS flock holds it."""
+    health = inspect_lock_health(
+        state_dir,
+        lock_stale_seconds,
+        now=now,
+        lock_name=lock_name,
+    )
+    if not health["exists"]:
+        return {"recovered": False, "removed": False, "reason": "absent", "health": health}
+    if health["active"]:
+        return {"recovered": False, "removed": False, "reason": "active_lock", "health": health}
+    if not health["stale"]:
+        return {
+            "recovered": False,
+            "removed": False,
+            "reason": health["reason"],
+            "health": health,
+        }
+    lock_path = Path(health["lock_path"])
+    try:
+        with lock_path.open("a+", encoding="utf-8") as fp:
+            try:
+                fcntl.flock(fp.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                return {
+                    "recovered": False,
+                    "removed": False,
+                    "reason": "active_lock",
+                    "health": health,
+                }
+            try:
+                lock_path.unlink()
+            except FileNotFoundError:
+                pass
+            return {
+                "recovered": True,
+                "removed": True,
+                "reason": "stale_lock_removed",
+                "health": health,
+            }
+    except OSError as exc:
+        return {
+            "recovered": False,
+            "removed": False,
+            "reason": f"remove_failed: {exc}",
+            "health": health,
+        }
+
+
+def _schedule_tz(timezone: str | dt.tzinfo) -> dt.tzinfo:
+    if isinstance(timezone, dt.tzinfo):
+        return timezone
+    if not isinstance(timezone, str) or not timezone.strip():
+        raise ValueError(f"Invalid timezone: {timezone!r}")
+    return ZoneInfo(timezone)
+
+
+def _monday_slot_at_or_before(moment: dt.datetime, tz: dt.tzinfo) -> dt.datetime:
+    days_since_monday = moment.weekday()
+    slot_date = moment.date() - dt.timedelta(days=days_since_monday)
+    slot = dt.datetime.combine(slot_date, dt.time(7, 0, 0), tzinfo=tz)
+    if slot > moment:
+        slot_date -= dt.timedelta(days=7)
+        slot = dt.datetime.combine(slot_date, dt.time(7, 0, 0), tzinfo=tz)
+    return slot
+
+
+def _next_monday_slot_after(moment: dt.datetime, tz: dt.tzinfo) -> dt.datetime:
+    days_ahead = (0 - moment.weekday()) % 7
+    slot_date = moment.date() + dt.timedelta(days=days_ahead)
+    slot = dt.datetime.combine(slot_date, dt.time(7, 0, 0), tzinfo=tz)
+    while slot <= moment:
+        slot_date += dt.timedelta(days=7)
+        slot = dt.datetime.combine(slot_date, dt.time(7, 0, 0), tzinfo=tz)
+    return slot
+
+
+def _parse_schedule_iso(
+    value: str | dt.datetime,
+    tz: dt.tzinfo,
+    *,
+    label: str,
+) -> dt.datetime:
+    if isinstance(value, dt.datetime):
+        parsed = value
+    elif isinstance(value, str):
+        text = value.strip()
+        if not text:
+            raise ValueError(f"{label} must be a non-empty ISO timestamp")
+        if text.endswith("Z"):
+            text = text[:-1] + "+00:00"
+        parsed = dt.datetime.fromisoformat(text)
+    else:
+        raise ValueError(f"Unsupported {label}: {value!r}")
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=tz)
+    return parsed.astimezone(tz)
+
+
+def evaluate_weekly_schedule_window(
+    last_successful_run_iso: str | dt.datetime | None,
+    now_iso: str | dt.datetime,
+    timezone: str = "Asia/Jakarta",
+    catch_up_limit: int = 1,
+) -> dict[str, Any]:
+    """Pure deterministic Monday 07:00 local-time schedule/catch-up evaluation.
+
+    No cron/systemd calls or filesystem mutation occur here. Catch-up work is
+    bounded by catch_up_limit even when multiple weekly slots were missed.
+    """
+    if (
+        not isinstance(catch_up_limit, int)
+        or isinstance(catch_up_limit, bool)
+        or catch_up_limit < 0
+    ):
+        raise ValueError("catch_up_limit must be a non-negative integer")
+    tz = _schedule_tz(timezone)
+    now_local = _parse_schedule_iso(now_iso, tz, label="now_iso")
+    latest_slot = _monday_slot_at_or_before(now_local, tz)
+    next_slot = _next_monday_slot_after(now_local, tz)
+
+    last_local: dt.datetime | None = None
+    if last_successful_run_iso is None:
+        missed_runs = 1 if catch_up_limit >= 1 else 0
+        reason = "no_prior_success"
+    else:
+        last_local = _parse_schedule_iso(
+            last_successful_run_iso,
+            tz,
+            label="last_successful_run_iso",
+        )
+        if last_local >= latest_slot:
+            missed_runs = 0
+            reason = "up_to_date"
+        else:
+            previous_slot = _monday_slot_at_or_before(last_local, tz)
+            if previous_slot >= latest_slot:
+                missed_runs = 0
+                reason = "up_to_date"
+            else:
+                missed_runs = (latest_slot.date() - previous_slot.date()).days // 7
+                reason = "catch_up_due" if missed_runs > 1 else "due"
+
+    catch_up_runs = min(missed_runs, catch_up_limit)
+    return {
+        "timezone": timezone if isinstance(timezone, str) else str(timezone),
+        "schedule": {
+            "weekday": "Monday",
+            "weekday_index": 0,
+            "time": "07:00:00",
+            "cron": "0 7 * * 1",
+        },
+        "now": now_local.isoformat(),
+        "last_successful_run": last_local.isoformat() if last_local is not None else None,
+        "latest_slot": latest_slot.isoformat(),
+        "next_scheduled_run": next_slot.isoformat(),
+        "due": catch_up_runs > 0,
+        "missed_runs": missed_runs,
+        "catch_up_runs": catch_up_runs,
+        "catch_up_limit": catch_up_limit,
+        "catch_up_bounded": missed_runs > catch_up_limit,
+        "reason": reason,
+    }
+
+
 def _default_version_state(field: str, state: dict[str, Any]) -> dict[str, Any]:
     current_version = "0.1.0-experimental.1"
     channel = "experimental"
@@ -740,10 +1094,36 @@ class ReviewEngine:
         self.synthetic_demo = synthetic_demo
         self.timezone = timezone
         self.reviewer = reviewer
-        self.lock_path = self.state_dir / "weekly.lock"
+        self.lock_path = self.state_dir / LOCK_FILENAME
         self._lock: FileLock | None = None
         self._lock_held = False
         self.last_report_paths: dict[str, Path] | None = None
+
+    def lock_health(
+        self,
+        lock_stale_seconds: float = 3600,
+        *,
+        now: str | dt.datetime | None = None,
+    ):
+        return inspect_lock_health(
+            self.state_dir,
+            lock_stale_seconds,
+            now=now,
+            lock_name=self.lock_path.name,
+        )
+
+    def recover_stale_lock(
+        self,
+        lock_stale_seconds: float = 3600,
+        *,
+        now: str | dt.datetime | None = None,
+    ):
+        return recover_stale_lock(
+            self.state_dir,
+            lock_stale_seconds,
+            now=now,
+            lock_name=self.lock_path.name,
+        )
 
     def __enter__(self) -> "ReviewEngine":
         self._lock = FileLock(self.lock_path)

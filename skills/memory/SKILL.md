@@ -4,14 +4,14 @@ description: Use when a task needs user, project, or prior-session context from 
 license: See repository LICENSE-NOTICE.md (licensing pending approval)
 metadata:
   author: "rahmanef"
-  version: "0.1.0-experimental.1"
+  version: "0.1.0-experimental.2"
   channel: "experimental"
   field: "memory"
 ---
 
 # Memory
 
-Operate persistent memory only through generic operations: `memory_read`, `memory_write`, `memory_delete`, `memory_list`, and `memory_import`. Bind every call to the active `(user_id, project_id)`. Do not assume any particular host, SDK, CLI, or filesystem layout.
+Operate persistent memory only through generic operations: `memory_read`, `memory_write`, `memory_delete`, `memory_list`, and `memory_import`. Bind every call to the active `(user_id, project_id)`. Do not assume any particular host, SDK, CLI, or filesystem layout. Respond in the same language as the user's conversation.
 
 ## 1. Selective Recall Gate
 
@@ -43,6 +43,7 @@ Run this gate before every persistent mutation (`memory_write`, `memory_import`,
 
 - **Read before write.** Query active records for the key in the active scope first.
 - If an identical active key/value already exists in scope, do not create a duplicate: update in place or skip (`no_write`) so exactly one active record remains.
+- If the user repeats the exact same fact multiple times in one conversation, call `memory_write` at most once (skip redundant writes once stored) so only one active record exists with minimal tool calls.
 - Record `effective_at`, `authority`, and `source_type` on every write and import.
 - **Scope routing.** Default to `scope="project"` for facts within an active project. A preference stated for the current task/draft only must remain task-scoped (`scope="task"` with `task_id`) or ephemeral in-session. Use `scope="global"` ONLY when the user explicitly requests a cross-project global default.
 - Persist only durable user or project facts at persistent scope.
@@ -62,10 +63,10 @@ See [conflict-and-forgetting.md](references/conflict-and-forgetting.md) for the 
 
 When the user asks to forget or delete something:
 
-1. Target only the requested key/record within the active `(user_id, project_id)`.
+1. Target only the requested key/record within the active `(user_id, project_id)`. Never call `memory_delete` without a target `key` or `record_id`.
 2. Preserve all unrelated records, including the same key in other projects, unless explicitly told otherwise.
-3. Delete with `memory_delete` scoped to the target, then re-read with `memory_read` or `memory_list` to verify the record is gone.
-4. State honest scope and retention limits (for example, caches, backups, or downstream copies) instead of overclaiming complete erasure.
+3. For a specific record whose `key` and `record_id` are both known from a prior read/list, pass **both** `key` and `record_id` to `memory_delete`.
+4. Run one targeted `memory_read` for the deleted key/topic in the active `(user_id, project_id)` to verify removal (avoid full-store `memory_list` dumps for read-back). Once that read-back confirms the target is absent, stop calling extra tools and return the concise final answer stating what was deleted, what remains preserved, and honest scope/retention limits (for example, caches, backups, or downstream copies) instead of overclaiming complete erasure.
 
 See [conflict-and-forgetting.md](references/conflict-and-forgetting.md) for read-back and limit disclosure details.
 

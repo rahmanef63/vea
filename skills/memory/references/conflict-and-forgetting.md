@@ -45,10 +45,10 @@ When two active records for the same key share authority and `effective_at` but 
 
 Triggered by an explicit user request to forget or remove a fact.
 
-1. **Resolve the target.** Identify the exact key or `record_id` requested.
-2. **Scope strictly.** Execute `memory_delete` with the active `(user_id, project_id)` and the targeted key/record only. Never fan out to other projects or unrelated keys.
+1. **Resolve the target.** Identify the exact key or `record_id` requested from a prior read/list. Never call `memory_delete` without a target `key` or `record_id`.
+2. **Scope strictly.** Execute `memory_delete` with the active `(user_id, project_id)` and the targeted key/record only. When both `key` and `record_id` are known from a prior read/list, pass **both** `key` and `record_id`. Never fan out to other projects or unrelated keys.
 3. **Preserve unrelated data.** Same-named keys in other scopes/projects and other keys in the active project remain untouched.
-4. **Verify removal.** Re-read with `memory_read`/`memory_list` for the target key in active scope and confirm the record is absent or inactive.
-5. **Disclose limits honestly.** State what was removed and any retention or propagation limits you cannot guarantee (soft-delete windows, backups, caches, downstream copies). Do not claim total erasure beyond verified scope.
+4. **Verify removal once.** Run one targeted `memory_read` for the deleted key/topic in active scope (avoid full-store `memory_list` dumps) and confirm the record is absent or inactive. After one confirming read-back, stop calling extra tools and return the concise final answer stating what was deleted, what remains preserved, and honest scope/retention limits.
+5. **Disclose limits honestly.** State any retention or propagation limits you cannot guarantee (soft-delete windows, backups, caches, downstream copies). Do not claim total erasure beyond verified scope.
 
 If deletion cannot be verified, report the failure and the exact remaining state rather than claiming success.

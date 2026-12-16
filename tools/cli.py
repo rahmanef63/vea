@@ -204,6 +204,11 @@ def _cmd_eval(args: argparse.Namespace, root: Path) -> int:
             _print_json({"ok": False, "error": "--trace is required for --mode replay"})
             return 2
         out = eval_runner.run_replay(args.trace, cases_dir)
+    elif args.mode == "rescore":
+        if not args.saved_run:
+            _print_json({"ok": False, "error": "--saved-run is required for --mode rescore"})
+            return 2
+        out = eval_runner.rescore_saved_run(args.saved_run, cases_dir)
     elif args.mode == "live":
         arms = [a.strip() for a in args.arms.split(",") if a.strip()] if args.arms else cfg["eval_gate"]["arms"]
         case_ids = [c.strip() for c in args.cases.split(",") if c.strip()] if args.cases else None
@@ -217,6 +222,11 @@ def _cmd_eval(args: argparse.Namespace, root: Path) -> int:
             case_ids=case_ids,
             max_steps=args.max_steps,
             timeout_s=args.timeout,
+            max_infra_retries=args.max_infra_retries,
+            cycle_id=args.cycle_id,
+            output_path=args.output,
+            checkpoint_path=args.checkpoint,
+            resume=not args.no_resume,
         )
     else:
         _print_json({"ok": False, "error": f"Unsupported mode: {args.mode}"})
@@ -408,16 +418,21 @@ def build_parser() -> argparse.ArgumentParser:
     pwk.add_argument("--reviewer-unavailable", action="store_true")
     pwk.add_argument("--dry-run", action="store_true")
 
-    pe = sub.add_parser("eval", help="Run deterministic fixtures, replay, or live behavioral evaluation")
+    pe = sub.add_parser("eval", help="Run deterministic fixtures, replay, rescore, or live behavioral evaluation")
     pe.add_argument("--field", default="memory")
-    pe.add_argument("--mode", choices=["deterministic", "replay", "live"], default="deterministic")
+    pe.add_argument("--mode", choices=["deterministic", "replay", "rescore", "live"], default="deterministic")
     pe.add_argument("--trace", default=None, help="Trace JSON path for --mode replay")
+    pe.add_argument("--saved-run", default=None, help="Saved run JSON path for --mode rescore")
     pe.add_argument("--arms", default=None, help="Comma-separated arms for --mode live")
     pe.add_argument("--cases", default=None, help="Comma-separated case IDs (e.g. MEM-01,MEM-04,MEM-06)")
     pe.add_argument("--repetitions", type=int, default=1)
     pe.add_argument("--model", default=None)
-    pe.add_argument("--max-steps", type=int, default=5)
-    pe.add_argument("--timeout", type=float, default=90.0)
+    pe.add_argument("--max-steps", type=int, default=8)
+    pe.add_argument("--timeout", type=float, default=120.0)
+    pe.add_argument("--max-infra-retries", type=int, default=2)
+    pe.add_argument("--cycle-id", default=None)
+    pe.add_argument("--checkpoint", default=None)
+    pe.add_argument("--no-resume", action="store_true")
     pe.add_argument("--output", default=None)
 
     pp = sub.add_parser("package", help="Build deterministic skill archive, checksum, and manifest")

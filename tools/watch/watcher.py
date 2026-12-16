@@ -592,6 +592,29 @@ def _classify_change(
     }
 
 
+def eligible_monitored_sources(sources: list[Any] | None) -> list[dict[str, Any]]:
+    """Return every source that has a monitorable HTTP(S) locator and ref.
+
+    GitHub repositories and generic HTTP(S) sources (papers, articles, specs)
+    are both eligible. Entries without a live HTTP(S) canonical URL or without
+    a monitored ref (e.g. static/dated local locators) are excluded. Order is
+    preserved so callers can rely on registry order.
+    """
+    eligible: list[dict[str, Any]] = []
+    for source in sources or []:
+        if not isinstance(source, dict):
+            continue
+        canonical_url = str(source.get("canonical_url") or "").strip()
+        monitored_ref = str(source.get("monitored_ref") or "").strip()
+        if not canonical_url or not monitored_ref:
+            continue
+        parsed = urllib.parse.urlparse(canonical_url)
+        if parsed.scheme.lower() not in ("http", "https") or not parsed.netloc:
+            continue
+        eligible.append(source)
+    return eligible
+
+
 def _cache_key(canonical_url: str, monitored_ref: str) -> str:
     normalized_url = str(canonical_url).strip().rstrip("/")
     return f"{normalized_url}::{monitored_ref}"
@@ -824,8 +847,10 @@ def run_watch(
     - Offline fixture mode: pass ``fixtures_path=...`` (JSON file or built-in
       scenario name) or ``fixtures=...`` and/or an injectable ``fetcher``.
     - Live read-only mode: pass ``live=True`` (unauthenticated HTTPS GETs).
-      By default live mode checks at most 3 GitHub sources per pass to respect
-      the public GitHub rate limit.
+      Without ``source_ids``/``max_sources``, live mode checks every eligible
+      monitored GitHub or HTTP(S) source in registry order; no eligible source
+      is silently skipped. Callers that want a bounded pass pass
+      ``max_sources`` explicitly.
     """
     root_path = Path(root).resolve() if root is not None else repo_root()
     cfg = config if config is not None else load_config(root_path)
@@ -873,14 +898,8 @@ def run_watch(
     else:
         selected_sources = list(source_list)
         if live:
-            selected_sources = [
-                source
-                for source in selected_sources
-                if _github_repo(str(source.get("canonical_url") or "")) is not None
-            ]
+            selected_sources = eligible_monitored_sources(selected_sources)
 
-    if max_sources is None and live:
-        max_sources = 3
     if max_sources is not None and max_sources >= 0:
         selected_sources = selected_sources[:max_sources]
 
@@ -1176,5 +1195,6 @@ __all__ = [
     "HttpResponse",
     "NetworkError",
     "WATCH_USER_AGENT",
+    "eligible_monitored_sources",
     "run_watch",
 ]
