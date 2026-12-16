@@ -1,9 +1,23 @@
 # VEA
 
-Eight portable workflows for AI agents, starting with Memory. Start with [vea.skill](vea.skill) or [one native skill](skills/memory/SKILL.md).
+Give your agent eight focused workflows, from recalling a project decision with permission to finding the cause of a failing test.
+
+**[Download vea.skill](https://github.com/rahmanef63/vea/raw/refs/heads/main/vea.skill)** · [Use one skill](docs/guide.md) · [Sources](docs/resources.md) · [VEA Lab](https://github.com/official-manef/vea-lab)
+
+## Quick start
+
+Import the archive into a compatible client, or try the offline CLI with Git and Python 3.10+.
 
 ```sh
 git clone --depth 1 https://github.com/rahmanef63/vea.git && python3 vea/vea.py route "Review my PR"
 ```
 
-Experimental v2. [License](LICENSE) · [Credits](NOTICE)
+```json
+{"selected_ids":["code-review"],"memory":"unused"}
+```
+
+![20-second demo. A PR review goes from eight questions to one request. Related skills can be combined and Memory waits for permission.](docs/quickstart.gif)
+
+## What's new in v2
+
+Native skills work on their own. The optional CLI matches short English and Indonesian requests locally. It prints instructions and never calls a model. Memory needs explicit permission. [Migration and limits](docs/guide.md) · [Benchmark](docs/benchmark.md) · [MIT](LICENSE) · [Attribution](NOTICE)

@@ -22,7 +22,7 @@ RULES = {
     "clear-writing": r"rewrite|reword|rephrase|proofread|polish|edit (?:this|the|my|copy)|improve (?:the )?(?:writing|clarity)|tulis ulang|rapi(?:kan|hin)|perjelas|sunting|perbaiki (?:tulisan|kalimat|teks)",
     "concise-output": r"concis\w*|brief(?:ly)?|shorten|summari[sz]e|summary|tl[; ]?dr|ringkas\w*|singkat\w*|padatkan|persingkat|(?:under|within|max|maksimal) \d+ (?:words|kata)",
 }
-DENY = r"(?:no|without|never use|avoid|do not (?:use|read|access)|don't (?:use|read|access)|tanpa|jangan (?:pakai|baca|akses|gunakan)) (?:my |private |personal |persistent |the )?(?:memory|memori|prior context|riwayat)"
+DENY = r"(?:no|without|never use|avoid|do not (?:use|read|access)|don't (?:use|read|access)|tanpa|jangan (?:pakai|baca|akses|gunakan|ingat)|do not recall|never recall) (?:(?:my|private|personal|persistent|the|any|stored|saved|prior) ){0,5}(?:memory|memori|prior context|riwayat)"
 NEGATIVE = r"(?:do not|don't|skip|without|no|jangan|tanpa|tidak perlu)(?: a| any| the| perlu| lakukan)? $"
 
 
@@ -31,7 +31,7 @@ def catalog():
 
 
 def select(task, ids, allow, deny, debug=False):
-    text = " ".join(task.lower().split())
+    text = " ".join(task.lower().replace("’", "\x27").split())
     if len(text) > 32000:
         raise ValueError("Use a short task description (up to 32000 characters).")
     selected = list(dict.fromkeys(ids))
@@ -98,7 +98,7 @@ def main(argv=None):
     feedback.add_argument("--result", choices=["helpful", "missed", "unhelpful"], required=True)
     feedback.add_argument("--source", choices=["human", "agent"], required=True)
     for name in ("route", "load", "run"):
-        q = sub.add_parser(name, help={"run":"Select and print instructions in one step", "route":"Show matching IDs", "load":"Print named skills"}[name])
+        q = sub.add_parser(name, allow_abbrev=False, help={"run":"Select and print instructions in one step", "route":"Show matching IDs", "load":"Print named skills"}[name])
         if name != "load":
             q.add_argument("task", nargs="?", default="")
             q.add_argument("--task", dest="query")
