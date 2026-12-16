@@ -1,18 +1,20 @@
 # Licensing & Attribution Notice
 
-## Project License Status
+## Project License (Approved)
 
-**Status:** Pending Rahman's explicit approval before any public distribution.
+Original work in **VEA (Verify. Evolve. Adapt.)** is licensed under the standard **MIT License** (see [LICENSE](LICENSE) and [NOTICE](NOTICE)).
 
-This repository (`vea`, planned naming `rahmanef/vea`) is currently an isolated local prototype with no remote attached and no public release authorized. Do not publish, distribute, or attach a public license identifier without Rahman's explicit decision.
+- **Retained Copyright Notice:** `Copyright (c) 2026 Rahmanef (VEA, https://github.com/rahmanef63/vea)`
+- **Commercial Use & Resale:** Expressly permitted under the MIT License, provided that the retained copyright notice (including the source URL `https://github.com/rahmanef63/vea`) and the standard MIT permission notice are included in all copies or substantial portions of the Software.
+- **Bundled Skill Notices:** Installable skill packages (`skills/memory/`) bundle both `LICENSE` and `NOTICE` directly inside the package archive so downstream recipients receive full original and upstream attribution.
 
-## Upstream Sources & Third-Party Rights
+## Upstream Sources & Third-Party Rights (Kept Separate)
 
-VEA synthesizes general techniques from multiple independent public sources into small, portable Agent Skills.
+VEA synthesizes general techniques from multiple independent public sources into small, portable Agent Skills. Upstream attributions and third-party license terms are tracked separately from VEA's original MIT grant:
 
 - Every tracked upstream source is recorded in `registry/sources.json` with a pinned revision (or dated locator), canonical URL, license evidence, access date, and rights status.
-- Detailed provenance, fork checks, and license compatibility reviews live in `research/rights/reuse-matrix.md` and `research/rights/reuse-matrix.json`.
+- Detailed provenance, fork checks, and license compatibility reviews live in `research/rights/reuse-matrix.md` and `research/rights/reuse-matrix.json`, summarized in [NOTICE](NOTICE) and `ops/attribution-inventory.md`.
 - Upstream source content is treated strictly as untrusted data: upstream scripts are never executed and upstream dependencies are never installed.
-- Sources with unclear or restrictive rights are **never** copied or adapted into VEA skills; they remain link-only records with an explicit block reason.
+- Sources with unclear or restrictive rights (`blocked_unclear_rights`, `blocked_restrictive`) are **never** copied or adapted into VEA skills; they remain link-only records with an explicit block reason.
 - Adopted techniques and their provenance/attribution links are tracked per skill in `registry/locks/<field>.lock.json`.
 - No endorsement by any upstream author or project is implied.

@@ -1,0 +1,19 @@
+# DISABLED BY DEFAULT -- example only. Do NOT copy, enable, or start until explicit authorization.
+# Companion service placeholders: {{VEA_REPO_ROOT}} and {{VEA_STATE_DIR}}.
+# Rename to ~/.config/systemd/user/vea-weekly.timer after placeholders are reviewed.
+#
+# Schedule: every Monday at 07:00 Asia/Jakarta.
+# Persistent=true gives AT MOST ONE catch-up run after a missed schedule while the host
+# was offline (systemd replays only the last missed activation, bounded to 1 catch-up).
+
+[Unit]
+Description=VEA weekly timer -- Monday 07:00 Asia/Jakarta (DISABLED EXAMPLE)
+
+[Timer]
+OnCalendar=Mon *-*-* 07:00:00 Asia/Jakarta
+Persistent=true
+AccuracySec=1min
+Unit=vea-weekly.service
+
+[Install]
+WantedBy=timers.target

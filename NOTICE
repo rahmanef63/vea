@@ -1,0 +1,70 @@
+NOTICE — VEA (Verify. Evolve. Adapt.)
+
+Original Work & Source Attribution
+==================================
+
+VEA (Verify. Evolve. Adapt.) and its portable `memory` skill
+Source repository: https://github.com/rahmanef63/vea
+Copyright (c) 2026 Rahmanef (VEA, https://github.com/rahmanef63/vea)
+
+Licensed under the MIT License (see LICENSE). Commercial use, modification,
+distribution, sublicensing, and resale are permitted provided that the above
+copyright notice (including the source URL https://github.com/rahmanef63/vea)
+and the MIT permission notice are retained in all copies or substantial
+portions of the Software.
+
+Separated Upstream Attributions & Third-Party License Terms
+===========================================================
+
+VEA synthesizes general, provider-agnostic behavioral principles from multiple
+independent public sources. No verbatim prose or code from reference-only,
+unclear-rights, or restrictive-license sources is copied into VEA skills.
+No endorsement by any upstream author or project is implied.
+
+1. Permissive Upstream Sources (`permitted_adapt` in registry/sources.json):
+   - Recall Loom (Frappucc1no) — Apache-2.0
+     https://github.com/Frappucc1no/recall-loom @ a103b6d2083ca472fdd369427059081ec5e3df82
+     Upstream root NOTICE reviewed; general continuity and no-write judgment
+     principles synthesized into original VEA prose without verbatim copying.
+   - Operator Memory (aerovato) — BSD-3-Clause
+     https://github.com/aerovato/operator-memory @ 6724b78a6960ca17692f073237298a2910d15504
+     Partition isolation and failure-diagnostic concepts synthesized.
+   - claude-memory-skill (hanfang) — MIT
+     https://github.com/hanfang/claude-memory-skill @ c290e3eea033aede1617efdb5b7ad2f58ee0b415
+     Budgeted topic-scoped recall and explicit topic forgetting concepts synthesized.
+   - second-brain (stancsz) — MIT
+     https://github.com/stancsz/second-brain @ f21e3d7ede8bcb28b254da549200876b59e2ecb4
+     Untrusted-content recall boundary concept synthesized.
+   - memanto-agent-skills (moorcheh-ai) — MIT
+     https://github.com/moorcheh-ai/memanto-agent-skills @ 83d86e7c4e653cb2e0dd3c880f2c43d8a1ce2a20
+     Provenance precedence, tied-conflict surfacing, and read-before-write dedupe synthesized.
+   - obsidian-second-brain (eugeniughelbur) — MIT
+     https://github.com/eugeniughelbur/obsidian-second-brain @ f8245927800bf91eaa55575739ba33edd738083c
+     Bi-temporal effective_at vs recorded_at timeline concept synthesized.
+   - claude-reflect (BayramAnnakov) — MIT
+     https://github.com/BayramAnnakov/claude-reflect @ b6c42326903af3dd2bf3772b979730a44d8548ca
+     Tiered scope routing (task vs project vs global) concept synthesized.
+   - Graphiti (getzep) — Apache-2.0
+     https://github.com/getzep/graphiti @ 7a8efd5b27a24be9f9e9201568b7d3a09a67a6bf
+     Bi-temporal edge validity and contradiction guardrails referenced.
+   - Mem0 (mem0ai) — Apache-2.0
+     https://github.com/mem0ai/mem0 @ 50d6f4435b39a94fcc410fc25b45e237849d3bc5
+     Identity scoping and scoped-delete filter concepts referenced.
+   - LangMem (langchain-ai) — MIT
+     https://github.com/langchain-ai/langmem @ fe6d15e70d8bb0747683be4ac251f7841d8fafad
+     Runtime namespace binding and allowlist concepts referenced.
+   - MemGPT: Towards LLMs as Operating Systems (Packer et al.) — CC BY 4.0
+     https://arxiv.org/abs/2310.08560 (arXiv:2310.08560)
+   - LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory (Wu et al.) — CC BY 4.0
+     https://arxiv.org/abs/2410.10813 (arXiv:2410.10813)
+
+2. Reference-Only Citations (`permitted_reference_only`; ideas cited only, zero text copied):
+   - Greshake et al., "Not what you've signed up for: Compromising Real-World LLM-Integrated
+     Applications with Indirect Prompt Injection" (arXiv:2302.12173v2, arXiv perpetual license)
+   - Anthropic Memory Tool Documentation (https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool,
+     All rights reserved, accessed 2026-12-16)
+
+3. Excluded / Blocked Sources:
+   Sources classified as `blocked_unclear_rights` or `blocked_restrictive` in
+   `registry/sources.json` and `research/rights/reuse-matrix.json` are strictly excluded
+   from copying or adaptation and are retained solely as link-only audit records.

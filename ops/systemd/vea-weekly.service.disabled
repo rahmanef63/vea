@@ -1,0 +1,22 @@
+# DISABLED BY DEFAULT -- example only. Do NOT install or enable without explicit authorization.
+# Weekly VEA run is intended for Monday 07:00 Asia/Jakarta (see vea-weekly.timer.disabled).
+# Replace {{VEA_REPO_ROOT}} and {{VEA_STATE_DIR}} placeholders before copying this example
+# to ~/.config/systemd/user/vea-weekly.service and renaming away the .disabled suffix.
+#
+# Single-run protection: /usr/bin/flock -n exits immediately if another run holds the lock.
+# -E 0 makes a busy lock a clean no-op instead of a failed unit. Output is appended safely
+# to {{VEA_STATE_DIR}}/logs/weekly.log (and journal) without overwriting prior logs.
+
+[Unit]
+Description=VEA weekly source watch and review run (DISABLED EXAMPLE)
+Documentation=file://{{VEA_REPO_ROOT}}/ops/weekly-runbook.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory={{VEA_REPO_ROOT}}
+Environment=VEA_STATE_DIR={{VEA_STATE_DIR}}
+ExecStart=/usr/bin/flock -n -E 0 {{VEA_STATE_DIR}}/vea-weekly.lock /usr/bin/env bash -c "mkdir -p {{VEA_STATE_DIR}}/logs && echo VEA weekly start >> {{VEA_STATE_DIR}}/logs/weekly.log && {{VEA_REPO_ROOT}}/bin/vea weekly --state-dir {{VEA_STATE_DIR}} >> {{VEA_STATE_DIR}}/logs/weekly.log 2>&1"
+StandardOutput=journal
+StandardError=journal

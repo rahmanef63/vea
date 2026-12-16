@@ -1,0 +1,826 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-16T00:00:00Z",
+  "counts": {
+    "total": 34,
+    "skill_repos": 17,
+    "methods": 17,
+    "permitted_adapt": 20,
+    "permitted_reference_only": 8,
+    "blocked_unclear_rights": 4,
+    "blocked_restrictive": 2
+  },
+  "sources": [
+    {
+      "id": "claude-memory-skill-hanfang",
+      "fields": [
+        "memory"
+      ],
+      "canonical_url": "https://github.com/hanfang/claude-memory-skill",
+      "kind": "skill_repo",
+      "author": "hanfang",
+      "origin_family": "hanfang",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "skill/mem.md",
+        "templates/core.md",
+        "templates/me.md",
+        "LICENSE",
+        "README.md"
+      ],
+      "revision": "c290e3eea033aede1617efdb5b7ad2f58ee0b415",
+      "access_date": "2026-12-16",
+      "license": "MIT",
+      "license_evidence": "https://github.com/hanfang/claude-memory-skill/blob/c290e3eea033aede1617efdb5b7ad2f58ee0b415/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "MIT License — Copyright (c) 2024 (hanfang/claude-memory-skill). Retain this copyright notice and permission notice in all copies or substantial portions of the adapted material."
+    },
+    {
+      "id": "claude-memory-health-alexknowshtml",
+      "fields": [
+        "memory"
+      ],
+      "canonical_url": "https://github.com/alexknowshtml/claude-memory-health",
+      "kind": "skill_repo",
+      "author": "alexknowshtml",
+      "origin_family": "alexknowshtml",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "SKILL.md",
+        "README.md",
+        "cold-storage/_index.md",
+        "scripts/check-bloat.ts",
+        "scripts/check-orphans.ts"
+      ],
+      "revision": "09c5f8fd08787b680ec5717ac13334c4caaa0f7b",
+      "access_date": "2026-12-16",
+      "license": "UNKNOWN",
+      "license_evidence": "https://github.com/alexknowshtml/claude-memory-health/blob/09c5f8fd08787b680ec5717ac13334c4caaa0f7b/README.md",
+      "attribution_required": false,
+      "rights_status": "blocked_unclear_rights",
+      "notes": "No LICENSE file at repo root (codeload tree confirms absent); README has a bare 'MIT' declaration with no license text; GitHub API license is null (declaration-only). Copying or adapting is blocked."
+    },
+    {
+      "id": "second-brain-stancsz",
+      "fields": [
+        "memory"
+      ],
+      "canonical_url": "https://github.com/stancsz/second-brain",
+      "kind": "skill_repo",
+      "author": "stancsz",
+      "origin_family": "stancsz",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "SKILL.md",
+        "guide.md",
+        "docs/PROTOCOL.md",
+        "docs/04-psychological-memory.md",
+        "docs/skill-memory.md",
+        "LICENSE",
+        "README.md"
+      ],
+      "revision": "f21e3d7ede8bcb28b254da549200876b59e2ecb4",
+      "access_date": "2026-12-16",
+      "license": "MIT",
+      "license_evidence": "https://github.com/stancsz/second-brain/blob/f21e3d7ede8bcb28b254da549200876b59e2ecb4/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "MIT License — Copyright (c) 2026 second-brain contributors. Retain this copyright notice and permission notice in all copies or substantial portions of the adapted material. Review note (2026-12-16): compare f21e3d7ede8bcb28b254da549200876b59e2ecb4..1b812eae404dc5b49e2e6dde139df6b7f699bdd1 moved guidance into guide.md (cited SKILL.md L85-95 passage identical in guide.md) and added lite-skill.yaml and packaging tests; added guide.md to monitored_paths while preserving adopted revision and original citation with no skill adaptation."
+    },
+    {
+      "id": "memanto-agent-skills-moorcheh",
+      "fields": [
+        "memory"
+      ],
+      "canonical_url": "https://github.com/moorcheh-ai/memanto-agent-skills",
+      "kind": "skill_repo",
+      "author": "moorcheh-ai",
+      "origin_family": "moorcheh-ai",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "skills/memanto/SKILL.md",
+        "skills/memanto/references/conflicts.md",
+        "skills/memanto/references/expiry_policy.md",
+        "skills/memanto/references/memory_types.md",
+        "rules/memanto.mdc",
+        "LICENSE",
+        "README.md"
+      ],
+      "revision": "83d86e7c4e653cb2e0dd3c880f2c43d8a1ce2a20",
+      "access_date": "2026-12-16",
+      "license": "MIT",
+      "license_evidence": "https://github.com/moorcheh-ai/memanto-agent-skills/blob/83d86e7c4e653cb2e0dd3c880f2c43d8a1ce2a20/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "MIT License — Copyright (c) 2026 Moorcheh AI. Retain this copyright notice and permission notice in all copies or substantial portions of the adapted material."
+    },
+    {
+      "id": "mex-memory-mex",
+      "fields": [
+        "memory"
+      ],
+      "canonical_url": "https://github.com/mex-memory/mex",
+      "kind": "skill_repo",
+      "author": "mex-memory",
+      "origin_family": "mex-memory",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "templates/agent-memory/AGENTS.md",
+        "templates/agent-memory/ROUTER.md",
+        ".mex/AGENTS.md",
+        ".mex/ROUTER.md",
+        "docs/design/human-team-memory-contract-lock.md",
+        "LICENSE",
+        "README.md"
+      ],
+      "revision": "774cb9189cd89d7aae841df404597de5268cfd87",
+      "access_date": "2026-12-16",
+      "license": "MIT",
+      "license_evidence": "https://github.com/mex-memory/mex/blob/774cb9189cd89d7aae841df404597de5268cfd87/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "MIT License — Copyright (c) 2026 Daksh Jaitly. Retain this copyright notice and permission notice in all copies or substantial portions of the adapted material."
+    },
+    {
+      "id": "self-improving-agent-pskoett",
+      "fields": [
+        "memory"
+      ],
+      "canonical_url": "https://github.com/pskoett/self-improving-agent",
+      "kind": "skill_repo",
+      "author": "pskoett",
+      "origin_family": "pskoett",
+      "monitored_ref": "master",
+      "monitored_paths": [
+        "self-improving-agent/SKILL.md",
+        "self-improving-agent/assets/LEARNINGS.md",
+        "self-improving-agent/assets/ERRORS.md",
+        "self-improving-agent/assets/FEATURE_REQUESTS.md",
+        "self-improving-agent/references/maintenance-evals.md",
+        "README.md"
+      ],
+      "revision": "e958afb5bf697c7d22898f9bba53406e2e3261bd",
+      "access_date": "2026-12-16",
+      "license": "UNKNOWN",
+      "license_evidence": "https://github.com/pskoett/self-improving-agent/blob/e958afb5bf697c7d22898f9bba53406e2e3261bd/README.md",
+      "attribution_required": false,
+      "rights_status": "blocked_unclear_rights",
+      "notes": "No LICENSE file anywhere in repository tree; package.json has no license field; README has no license section (UNKNOWN). Copying or adapting is blocked."
+    },
+    {
+      "id": "obsidian-wiki-ar9av",
+      "fields": [
+        "memory"
+      ],
+      "canonical_url": "https://github.com/Ar9av/obsidian-wiki",
+      "kind": "skill_repo",
+      "author": "Ar9av",
+      "origin_family": "ar9av",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "skills/llm-wiki/SKILL.md",
+        "skills/codex-history-ingest/SKILL.md",
+        "docs/memory.md",
+        ".agent/rules/obsidian-wiki.md",
+        "LICENSE",
+        "README.md"
+      ],
+      "revision": "9882997bc454841955b5bd7eb20153e6fd60b4cc",
+      "access_date": "2026-12-16",
+      "license": "MIT",
+      "license_evidence": "https://github.com/Ar9av/obsidian-wiki/blob/9882997bc454841955b5bd7eb20153e6fd60b4cc/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "MIT License — Copyright (c) 2026 Ar9av. Retain this copyright notice and permission notice in all copies or substantial portions of the adapted material."
+    },
+    {
+      "id": "obsidian-second-brain-eugeniughelbur",
+      "fields": [
+        "memory"
+      ],
+      "canonical_url": "https://github.com/eugeniughelbur/obsidian-second-brain",
+      "kind": "skill_repo",
+      "author": "eugeniughelbur",
+      "origin_family": "eugeniughelbur",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "SKILL.md",
+        "LICENSE",
+        "README.md"
+      ],
+      "revision": "f8245927800bf91eaa55575739ba33edd738083c",
+      "access_date": "2026-12-16",
+      "license": "MIT",
+      "license_evidence": "https://github.com/eugeniughelbur/obsidian-second-brain/blob/f8245927800bf91eaa55575739ba33edd738083c/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "MIT License — Copyright (c) 2026 Eugeniu Ghelbur. Retain this copyright notice and permission notice in all copies or substantial portions of the adapted material."
+    },
+    {
+      "id": "skill-everything-sordi-ai",
+      "fields": [
+        "memory"
+      ],
+      "canonical_url": "https://github.com/sordi-ai/skill-everything",
+      "kind": "skill_repo",
+      "author": "sordi-ai",
+      "origin_family": "sordi-ai",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "SKILL.md",
+        "skills/error-log/SKILL.md",
+        "skills/error-log/_entry-template.md",
+        "skills/self-extension-workflow/SKILL.md",
+        "LICENSE",
+        "README.md"
+      ],
+      "revision": "4e7dae3ff0c77e36538af2b1296904456919e73a",
+      "access_date": "2026-12-16",
+      "license": "MIT",
+      "license_evidence": "https://github.com/sordi-ai/skill-everything/blob/4e7dae3ff0c77e36538af2b1296904456919e73a/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "MIT License — Copyright (c) 2026 skill-everything Contributors. Retain this copyright notice and permission notice in all copies or substantial portions of the adapted material."
+    },
+    {
+      "id": "claude-reflect-bayramannakov",
+      "fields": [
+        "memory"
+      ],
+      "canonical_url": "https://github.com/BayramAnnakov/claude-reflect",
+      "kind": "skill_repo",
+      "author": "BayramAnnakov",
+      "origin_family": "bayramannakov",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "SKILL.md",
+        "commands/reflect.md",
+        "commands/reflect-skills.md",
+        "LICENSE",
+        "README.md"
+      ],
+      "revision": "b6c42326903af3dd2bf3772b979730a44d8548ca",
+      "access_date": "2026-12-16",
+      "license": "MIT",
+      "license_evidence": "https://github.com/BayramAnnakov/claude-reflect/blob/b6c42326903af3dd2bf3772b979730a44d8548ca/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "MIT License — Copyright (c) 2025 Bayram Annakov. Retain this copyright notice and permission notice in all copies or substantial portions of the adapted material."
+    },
+    {
+      "id": "claude-code-memory-bank-hudrazine",
+      "fields": [
+        "memory"
+      ],
+      "canonical_url": "https://github.com/hudrazine/claude-code-memory-bank",
+      "kind": "skill_repo",
+      "author": "hudrazine",
+      "origin_family": "hudrazine",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        ".claude/claude-memory-bank.md",
+        ".claude/commands/init-memory-bank.md",
+        "references/cline-memory-bank.md",
+        "LICENSE",
+        "README.md"
+      ],
+      "revision": "6931a2c7dba742a219cc9d9cc6af67267ee8a9f7",
+      "access_date": "2026-12-16",
+      "license": "Unlicense",
+      "license_evidence": "https://github.com/hudrazine/claude-code-memory-bank/blob/6931a2c7dba742a219cc9d9cc6af67267ee8a9f7/LICENSE",
+      "attribution_required": false,
+      "rights_status": "permitted_adapt",
+      "notes": "No attribution required under the Unlicense public-domain dedication. Retain provenance link voluntarily for auditability: https://github.com/hudrazine/claude-code-memory-bank"
+    },
+    {
+      "id": "ai-memory-vault-jaredrhod",
+      "fields": [
+        "memory"
+      ],
+      "canonical_url": "https://github.com/jaredrhod/ai-memory-vault",
+      "kind": "skill_repo",
+      "author": "jaredrhod",
+      "origin_family": "jaredrhod",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "ai-memory-vault.md",
+        "templates/MEMORY.md",
+        "templates/CLAUDE.md",
+        "LICENSE",
+        "README.md"
+      ],
+      "revision": "659bba9c8b351c937dd393b3042801d1ff1b502c",
+      "access_date": "2026-12-16",
+      "license": "CC-BY-SA-4.0",
+      "license_evidence": "https://github.com/jaredrhod/ai-memory-vault/blob/659bba9c8b351c937dd393b3042801d1ff1b502c/LICENSE",
+      "attribution_required": false,
+      "rights_status": "blocked_restrictive",
+      "notes": "CC BY-SA 4.0 (Attribution-ShareAlike 4.0 International) is share-alike and incompatible with VEA's pending-license portable skill unless separately approved; copying or adapting is blocked (link-only record)."
+    },
+    {
+      "id": "recall-loom-frappucc1no",
+      "fields": [
+        "memory"
+      ],
+      "canonical_url": "https://github.com/Frappucc1no/recall-loom",
+      "kind": "skill_repo",
+      "author": "Frappucc1no",
+      "origin_family": "frappucc1no",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "skills/recallloom/SKILL.md",
+        "skills/recallloom/references/protocol.md",
+        "skills/recallloom/references/file-contracts.md",
+        "skills/recallloom/references/operation-playbooks.md",
+        "skills/recallloom/references/anti-patterns.md",
+        "LICENSE",
+        "README.md"
+      ],
+      "revision": "a103b6d2083ca472fdd369427059081ec5e3df82",
+      "access_date": "2026-12-16",
+      "license": "Apache-2.0",
+      "license_evidence": "https://github.com/Frappucc1no/recall-loom/blob/a103b6d2083ca472fdd369427059081ec5e3df82/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "Apache License 2.0 — retain all copyright, patent, trademark, and attribution notices; include a copy of the Apache-2.0 license; state changes if modified. Reproduce the NOTICE file at commit a103b6d: 'RecallLoom — Copyright 2026 RecallLoom contributors. This product includes documentation and helper scripts for file-native project continuity and context governance for session-based agents.'"
+    },
+    {
+      "id": "claude-memory-template-lukasz-fedor",
+      "fields": [
+        "memory"
+      ],
+      "canonical_url": "https://github.com/lukasz-fedor/claude-memory-template",
+      "kind": "skill_repo",
+      "author": "lukasz-fedor",
+      "origin_family": "lukasz-fedor",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "CLAUDE.md",
+        "memory/README.md",
+        "memory/example-memory.md",
+        "memory/example-topic.md",
+        ".claude/rules/session-protocol.md",
+        ".claude/skills/example-skill/LEARNED.md",
+        "LICENSE",
+        "README.md"
+      ],
+      "revision": "bcc1771c80d1248465568fd5c93eeb22f5b57b82",
+      "access_date": "2026-12-16",
+      "license": "MIT",
+      "license_evidence": "https://github.com/lukasz-fedor/claude-memory-template/blob/bcc1771c80d1248465568fd5c93eeb22f5b57b82/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "MIT License — Copyright (c) 2026 lukasz-fedor. Retain this copyright notice and permission notice in all copies or substantial portions of the adapted material."
+    },
+    {
+      "id": "operator-memory-aerovato",
+      "fields": [
+        "memory"
+      ],
+      "canonical_url": "https://github.com/aerovato/operator-memory",
+      "kind": "skill_repo",
+      "author": "aerovato",
+      "origin_family": "aerovato",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        ".operator-shared/specs/preamble.md",
+        "docs/architecture.md",
+        "packages/claude-code/skills/project-init/SKILL.md",
+        "packages/codex/skills/operator-project-init/SKILL.md",
+        "LICENSE",
+        "README.md"
+      ],
+      "revision": "6724b78a6960ca17692f073237298a2910d15504",
+      "access_date": "2026-12-16",
+      "license": "BSD-3-Clause",
+      "license_evidence": "https://github.com/aerovato/operator-memory/blob/6724b78a6960ca17692f073237298a2910d15504/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "BSD 3-Clause License — Copyright (c) 2026, Kevin Liao @ Aerovato Research. Retain the copyright notice, list of conditions, and disclaimer in source redistributions; reproduce them in documentation/binary distributions; do not use the copyright holder or contributor names to endorse derived products without written permission."
+    },
+    {
+      "id": "pro-workflow-rohitg00",
+      "fields": [
+        "memory"
+      ],
+      "canonical_url": "https://github.com/rohitg00/pro-workflow",
+      "kind": "skill_repo",
+      "author": "rohitg00",
+      "origin_family": "rohitg00",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "rules/self-correction.mdc",
+        "skills/wiki-builder/SKILL.md",
+        "skills/compact-guard/SKILL.md",
+        "commands/learn.md",
+        "package.json",
+        "README.md"
+      ],
+      "revision": "489c5ed6b14264380a767b550bad2664ad864014",
+      "access_date": "2026-12-16",
+      "license": "UNKNOWN",
+      "license_evidence": "https://github.com/rohitg00/pro-workflow/blob/489c5ed6b14264380a767b550bad2664ad864014/package.json",
+      "attribution_required": false,
+      "rights_status": "blocked_unclear_rights",
+      "notes": "No LICENSE file at repo root (archive tree confirms absent); only package.json line 41 declares \"license\": \"MIT\" with no license text; GitHub API license is null (declaration-only). Copying or adapting is blocked."
+    },
+    {
+      "id": "claude-user-memory-vamfi",
+      "fields": [
+        "memory"
+      ],
+      "canonical_url": "https://github.com/VAMFI/claude-user-memory",
+      "kind": "skill_repo",
+      "author": "VAMFI",
+      "origin_family": "vamfi",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "INSTALL.md",
+        "README.md",
+        "archive/2026-09-26-install-md-migration/legacy/LICENSE",
+        "archive/2026-09-26-install-md-migration/legacy/CLAUDE-MEMORY-ENHANCEMENT.md"
+      ],
+      "revision": "256406680630ad642e10532f3e92f51d3c54ffb9",
+      "access_date": "2026-12-16",
+      "license": "MIT",
+      "license_evidence": "https://github.com/VAMFI/claude-user-memory/blob/256406680630ad642e10532f3e92f51d3c54ffb9/archive/2026-09-26-install-md-migration/legacy/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "MIT License — Copyright (c) 2025 Claude Code Specialized Agents (original attribution preserved in archive). Retain this copyright notice and permission notice in copies or substantial portions; full MIT text is also reproduced in INSTALL.md section 'License for standalone distribution'."
+    },
+    {
+      "id": "memgpt-operating-system",
+      "fields": [
+        "memory"
+      ],
+      "canonical_url": "https://arxiv.org/abs/2310.08560",
+      "kind": "method_paper",
+      "author": "Charles Packer, Sarah Wooders, Kevin Lin, Vivian Fang, Shishir G. Patil, Ion Stoica, Joseph E. Gonzalez",
+      "origin_family": "memgpt-letta",
+      "monitored_ref": "arXiv:2310.08560",
+      "monitored_paths": [
+        "https://arxiv.org/abs/2310.08560"
+      ],
+      "revision": "arXiv:2310.08560v2",
+      "access_date": "2026-12-16",
+      "license": "CC BY 4.0",
+      "license_evidence": "https://arxiv.org/abs/2310.08560v2",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "CC BY 4.0 — Credit: Charles Packer, Sarah Wooders, Kevin Lin, Vivian Fang, Shishir G. Patil, Ion Stoica, Joseph E. Gonzalez, 'MemGPT: Towards LLMs as Operating Systems', arXiv:2310.08560v2, https://arxiv.org/abs/2310.08560v2; link to the CC BY 4.0 license and indicate if changes were made."
+    },
+    {
+      "id": "generative-agents-retrieval",
+      "fields": [
+        "memory"
+      ],
+      "canonical_url": "https://arxiv.org/abs/2304.03442",
+      "kind": "method_paper",
+      "author": "Joon Sung Park, Joseph C. O'Brien, Carrie J. Cai, Meredith Ringel Morris, Percy Liang, Michael S. Bernstein",
+      "origin_family": "stanford-generative-agents",
+      "monitored_ref": "arXiv:2304.03442",
+      "monitored_paths": [
+        "https://arxiv.org/abs/2304.03442"
+      ],
+      "revision": "arXiv:2304.03442v2",
+      "access_date": "2026-12-16",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "license_evidence": "https://arxiv.org/abs/2304.03442v2",
+      "attribution_required": true,
+      "rights_status": "permitted_reference_only",
+      "notes": "Cite authors, title, arXiv:2304.03442v2, and link; ideas/principles may be cited with attribution; do NOT copy or adapt paper text, figures, or code."
+    },
+    {
+      "id": "a-mem-agentic-memory",
+      "fields": [
+        "memory"
+      ],
+      "canonical_url": "https://arxiv.org/abs/2502.12110",
+      "kind": "method_paper",
+      "author": "Wujiang Xu, Zujie Liang, Kai Mei, Hang Gao, Juntao Tan, Yongfeng Zhang",
+      "origin_family": "a-mem",
+      "monitored_ref": "arXiv:2502.12110",
+      "monitored_paths": [
+        "https://arxiv.org/abs/2502.12110"
+      ],
+      "revision": "arXiv:2502.12110v11",
+      "access_date": "2026-12-16",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "license_evidence": "https://arxiv.org/html/2502.12110v11",
+      "attribution_required": true,
+      "rights_status": "permitted_reference_only",
+      "notes": "Cite authors, title, arXiv:2502.12110v11, and link; ideas/principles may be cited with attribution; do NOT copy or adapt paper text, figures, or code."
+    },
+    {
+      "id": "mem0-scalable-long-term-memory",
+      "fields": [
+        "memory"
+      ],
+      "canonical_url": "https://arxiv.org/abs/2504.19413",
+      "kind": "method_paper",
+      "author": "Prateek Chhikara, Dev Khant, Saket Aryan, Taranjeet Singh, Deshraj Yadav",
+      "origin_family": "mem0",
+      "monitored_ref": "arXiv:2504.19413",
+      "monitored_paths": [
+        "https://arxiv.org/abs/2504.19413"
+      ],
+      "revision": "arXiv:2504.19413v1",
+      "access_date": "2026-12-16",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "license_evidence": "https://arxiv.org/abs/2504.19413v1",
+      "attribution_required": true,
+      "rights_status": "permitted_reference_only",
+      "notes": "Cite authors, title, arXiv:2504.19413v1, and link; ideas/principles may be cited with attribution; do NOT copy or adapt paper text, figures, or code."
+    },
+    {
+      "id": "zep-temporal-knowledge-graph",
+      "fields": [
+        "memory"
+      ],
+      "canonical_url": "https://arxiv.org/abs/2501.13956",
+      "kind": "method_paper",
+      "author": "Preston Rasmussen, Pavlo Paliychuk, Travis Beauvais, Jack Ryan, Daniel Chalef",
+      "origin_family": "zep-graphiti",
+      "monitored_ref": "arXiv:2501.13956",
+      "monitored_paths": [
+        "https://arxiv.org/abs/2501.13956"
+      ],
+      "revision": "arXiv:2501.13956v1",
+      "access_date": "2026-12-16",
+      "license": "CC BY-NC-SA 4.0",
+      "license_evidence": "https://arxiv.org/html/2501.13956v1",
+      "attribution_required": false,
+      "rights_status": "blocked_restrictive",
+      "notes": "CC BY-NC-SA 4.0 (non-commercial, share-alike) found on arXiv:2501.13956v1; incompatible with VEA's pending-license portable skill. Paper text/figures must not be copied or adapted (link-only record). Same-family Graphiti library is separately Apache-2.0."
+    },
+    {
+      "id": "longmemeval-benchmark",
+      "fields": [
+        "memory"
+      ],
+      "canonical_url": "https://arxiv.org/abs/2410.10813",
+      "kind": "method_paper",
+      "author": "Di Wu, Hongwei Wang, Wenhao Yu, Yuwei Zhang, Kai-Wei Chang, Dong Yu",
+      "origin_family": "longmemeval",
+      "monitored_ref": "arXiv:2410.10813",
+      "monitored_paths": [
+        "https://arxiv.org/abs/2410.10813"
+      ],
+      "revision": "arXiv:2410.10813v2",
+      "access_date": "2026-12-16",
+      "license": "CC BY 4.0",
+      "license_evidence": "https://arxiv.org/abs/2410.10813v2",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "CC BY 4.0 — Credit: Di Wu, Hongwei Wang, Wenhao Yu, Yuwei Zhang, Kai-Wei Chang, Dong Yu, 'LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory', arXiv:2410.10813v2, https://arxiv.org/abs/2410.10813v2; link to the CC BY 4.0 license and indicate if changes were made."
+    },
+    {
+      "id": "memorybank-ebbinghaus-forgetting",
+      "fields": [
+        "memory"
+      ],
+      "canonical_url": "https://arxiv.org/abs/2305.10250",
+      "kind": "method_paper",
+      "author": "Wanjun Zhong, Lianghong Guo, Qiqi Gao, He Ye, Yanlin Wang",
+      "origin_family": "memorybank",
+      "monitored_ref": "arXiv:2305.10250",
+      "monitored_paths": [
+        "https://arxiv.org/abs/2305.10250"
+      ],
+      "revision": "arXiv:2305.10250v3",
+      "access_date": "2026-12-16",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "license_evidence": "https://arxiv.org/abs/2305.10250v3",
+      "attribution_required": true,
+      "rights_status": "permitted_reference_only",
+      "notes": "Cite authors, title, arXiv:2305.10250v3, and link; ideas/principles may be cited with attribution; do NOT copy or adapt paper text, figures, or code."
+    },
+    {
+      "id": "indirect-prompt-injection",
+      "fields": [
+        "memory"
+      ],
+      "canonical_url": "https://arxiv.org/abs/2302.12173",
+      "kind": "method_paper",
+      "author": "Kai Greshake, Sahar Abdelnabi, Shailesh Mishra, Christoph Endres, Thorsten Holz, Mario Fritz",
+      "origin_family": "prompt-injection-academic",
+      "monitored_ref": "arXiv:2302.12173",
+      "monitored_paths": [
+        "https://arxiv.org/abs/2302.12173"
+      ],
+      "revision": "arXiv:2302.12173v2",
+      "access_date": "2026-12-16",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "license_evidence": "https://arxiv.org/abs/2302.12173v2",
+      "attribution_required": true,
+      "rights_status": "permitted_reference_only",
+      "notes": "Cite authors, title, arXiv:2302.12173v2, and link; ideas/principles may be cited with attribution; do NOT copy or adapt paper text, figures, or code."
+    },
+    {
+      "id": "agentpoison-memory-poisoning",
+      "fields": [
+        "memory"
+      ],
+      "canonical_url": "https://arxiv.org/abs/2407.12784",
+      "kind": "method_paper",
+      "author": "Zhaorun Chen, Zhen Xiang, Chaowei Xiao, Dawn Song, Bo Li",
+      "origin_family": "agentpoison",
+      "monitored_ref": "arXiv:2407.12784",
+      "monitored_paths": [
+        "https://arxiv.org/abs/2407.12784"
+      ],
+      "revision": "arXiv:2407.12784v1",
+      "access_date": "2026-12-16",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "license_evidence": "https://arxiv.org/abs/2407.12784v1",
+      "attribution_required": true,
+      "rights_status": "permitted_reference_only",
+      "notes": "Cite authors, title, arXiv:2407.12784v1, and link; ideas/principles may be cited with attribution; do NOT copy or adapt paper text, figures, or code."
+    },
+    {
+      "id": "anthropic-effective-context-engineering",
+      "fields": [
+        "memory"
+      ],
+      "canonical_url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+      "kind": "method_article",
+      "author": "Anthropic",
+      "origin_family": "anthropic",
+      "monitored_ref": "live",
+      "monitored_paths": [
+        "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
+      ],
+      "revision": "2025-09-29",
+      "access_date": "2026-12-16",
+      "license": "All rights reserved (Anthropic PBC copyright)",
+      "license_evidence": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+      "attribution_required": true,
+      "rights_status": "permitted_reference_only",
+      "notes": "Cite Anthropic, 'Effective context engineering for AI agents', URL, accessed 2026-12-16; ideas/principles may be cited with attribution; do NOT copy or adapt article text or images."
+    },
+    {
+      "id": "anthropic-memory-tool-spec",
+      "fields": [
+        "memory"
+      ],
+      "canonical_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool",
+      "kind": "spec",
+      "author": "Anthropic (Claude Platform Docs)",
+      "origin_family": "anthropic",
+      "monitored_ref": "live",
+      "monitored_paths": [
+        "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool"
+      ],
+      "revision": "2026-12-16",
+      "access_date": "2026-12-16",
+      "license": "All rights reserved (Anthropic PBC documentation)",
+      "license_evidence": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool",
+      "attribution_required": true,
+      "rights_status": "permitted_reference_only",
+      "notes": "Cite Anthropic Claude Platform Docs, 'Memory tool', URL, accessed 2026-12-16; ideas/principles may be cited with attribution; do NOT copy or adapt documentation text or prompt snippets."
+    },
+    {
+      "id": "owasp-llm01-prompt-injection",
+      "fields": [
+        "memory"
+      ],
+      "canonical_url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+      "kind": "method_article",
+      "author": "OWASP Gen AI Security Project",
+      "origin_family": "owasp",
+      "monitored_ref": "live",
+      "monitored_paths": [
+        "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+      ],
+      "revision": "LLM01:2025",
+      "access_date": "2026-12-16",
+      "license": "Unspecified (no license stated; default all rights reserved)",
+      "license_evidence": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+      "attribution_required": false,
+      "rights_status": "blocked_unclear_rights",
+      "notes": "Page states no license; only generic footer copyright detected; unspecified license defaults to all rights reserved. Copying or adapting is blocked (link-only record)."
+    },
+    {
+      "id": "langmem-core-concepts-docs",
+      "fields": [
+        "memory"
+      ],
+      "canonical_url": "https://langchain-ai.github.io/langmem/concepts/conceptual_guide/",
+      "kind": "method_article",
+      "author": "LangChain",
+      "origin_family": "langchain-langmem",
+      "monitored_ref": "live",
+      "monitored_paths": [
+        "https://langchain-ai.github.io/langmem/concepts/conceptual_guide/"
+      ],
+      "revision": "2026-12-16",
+      "access_date": "2026-12-16",
+      "license": "MIT",
+      "license_evidence": "https://raw.githubusercontent.com/langchain-ai/langmem/fe6d15e70d8bb0747683be4ac251f7841d8fafad/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "MIT License — Copyright (c) 2025 LangChain. Retain this copyright notice and permission notice; docs source is docs/docs/concepts/conceptual_guide.md inside langchain-ai/langmem at commit fe6d15e70d8bb0747683be4ac251f7841d8fafad."
+    },
+    {
+      "id": "langmem-library",
+      "fields": [
+        "memory"
+      ],
+      "canonical_url": "https://github.com/langchain-ai/langmem",
+      "kind": "method_library",
+      "author": "LangChain",
+      "origin_family": "langchain-langmem",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "src/langmem/knowledge/tools.py",
+        "src/langmem/knowledge/extraction.py",
+        "src/langmem/short_term/summarization.py",
+        "docs/docs/concepts/conceptual_guide.md",
+        "LICENSE"
+      ],
+      "revision": "fe6d15e70d8bb0747683be4ac251f7841d8fafad",
+      "access_date": "2026-12-16",
+      "license": "MIT",
+      "license_evidence": "https://github.com/langchain-ai/langmem/blob/fe6d15e70d8bb0747683be4ac251f7841d8fafad/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "MIT License — Copyright (c) 2025 LangChain. Retain this copyright notice and permission notice in all copies or substantial portions of the adapted material."
+    },
+    {
+      "id": "mem0-library",
+      "fields": [
+        "memory"
+      ],
+      "canonical_url": "https://github.com/mem0ai/mem0",
+      "kind": "method_library",
+      "author": "Mem0",
+      "origin_family": "mem0",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "mem0/memory/main.py",
+        "mem0/configs/prompts.py",
+        "mem0/memory/storage.py",
+        "LICENSE"
+      ],
+      "revision": "50d6f4435b39a94fcc410fc25b45e237849d3bc5",
+      "access_date": "2026-12-16",
+      "license": "Apache-2.0",
+      "license_evidence": "https://github.com/mem0ai/mem0/blob/50d6f4435b39a94fcc410fc25b45e237849d3bc5/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "Apache License 2.0 — retain all copyright, patent, trademark, and attribution notices; include a copy of the Apache-2.0 license; state changes if modified. No root NOTICE file found at pinned SHA (HTTP 404)."
+    },
+    {
+      "id": "graphiti-library",
+      "fields": [
+        "memory"
+      ],
+      "canonical_url": "https://github.com/getzep/graphiti",
+      "kind": "method_library",
+      "author": "Zep Software",
+      "origin_family": "zep-graphiti",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "graphiti_core/edges.py",
+        "graphiti_core/utils/maintenance/edge_operations.py",
+        "graphiti_core/utils/maintenance/temporal_edge_utils.py",
+        "graphiti_core/prompts/dedupe_edges.py",
+        "graphiti_core/search/search_filters.py",
+        "graphiti_core/search/search.py",
+        "LICENSE"
+      ],
+      "revision": "7a8efd5b27a24be9f9e9201568b7d3a09a67a6bf",
+      "access_date": "2026-12-16",
+      "license": "Apache-2.0",
+      "license_evidence": "https://github.com/getzep/graphiti/blob/7a8efd5b27a24be9f9e9201568b7d3a09a67a6bf/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "Apache License 2.0 — retain all copyright, patent, trademark, and attribution notices; include a copy of the Apache-2.0 license; state changes if modified. No root NOTICE file found at pinned SHA (HTTP 404)."
+    },
+    {
+      "id": "letta-memory-library",
+      "fields": [
+        "memory"
+      ],
+      "canonical_url": "https://github.com/letta-ai/letta",
+      "kind": "method_library",
+      "author": "Letta",
+      "origin_family": "memgpt-letta",
+      "monitored_ref": "archive",
+      "monitored_paths": [
+        "letta/schemas/block.py",
+        "letta/schemas/memory.py",
+        "letta/orm/block_history.py",
+        "LICENSE"
+      ],
+      "revision": "56ba9c25552605eec89de8ed3dc6394b625c1993",
+      "access_date": "2026-12-16",
+      "license": "Apache-2.0",
+      "license_evidence": "https://github.com/letta-ai/letta/blob/56ba9c25552605eec89de8ed3dc6394b625c1993/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "Apache License 2.0 — retain all copyright, patent, trademark, and attribution notices; include a copy of the Apache-2.0 license; state changes if modified. No root NOTICE file found at pinned SHA (HTTP 404)."
+    }
+  ]
+}
