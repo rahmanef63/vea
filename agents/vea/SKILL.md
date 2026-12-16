@@ -4,7 +4,7 @@ description: Use when a user or AI agent needs to decide which local skills (zer
 license: MIT (see bundled LICENSE and NOTICE)
 metadata:
   author: "rahmanef"
-  version: "0.1.0-experimental.1"
+  version: "0.1.0-experimental.2"
   channel: "experimental"
   field: "router"
   source: "https://github.com/rahmanef63/vea"
@@ -44,12 +44,12 @@ Replace `<VEA>` below with whichever launcher you located. Always quote paths if
 3. Supply answers honestly by source:
    - Use `--answer <id>=<value>` **only** for explicit human answers (`1.00x` weight).
    - Use `--ai-evidence <id>=<value>` for AI-observed cues (automatically discounted `0.60x`).
-   - Pass `--mode detailed` when a finer question budget (up to 8) is needed; pass `--stop` to finalize immediately.
+   - Pass `--mode detailed` when a finer question budget (up to 14; simple allows 10) is needed; pass `--stop` to finalize immediately.
 
 ## 4. Privacy Veto & Human Clearance Gate
 - Private-memory skills (`requires_private_memory: true`, such as `memory`) require **explicit human clearance**: either `--answer privacy_veto=no` or `--answer confirm_private_intent=yes`.
 - `--ai-evidence privacy_veto=no` **never** counts as human clearance.
-- `--answer privacy_veto=yes` applies a hard veto to private-memory skills regardless of score while keeping non-private skills (`code-review`, `clear-writing`) selectable.
+- `--answer privacy_veto=yes` applies a hard veto to private-memory skills regardless of score while keeping non-private skills (`code-review`, `clear-writing`, `debugging`, `requirements`, `codebase-map`, `concise-output`, `ui-audit`) selectable.
 - If privacy remains unresolved, skipped, unknown, stopped, or budget-exhausted, private skills are safely withheld (`selected_ids` excludes them).
 
 ## 5. Selective SHA-256 Verified Loading
@@ -59,6 +59,7 @@ Only when `status == "ready"` and `selected_ids` is non-empty, load **only** tho
 ```
 - The loader verifies each file's SHA-256 digest against the trusted catalog and serves repeat calls from a bounded local cache.
 - To load an optional reference for a matched skill (for example `memory`), pass `--ref <name>` explicitly.
+- To add optional on-demand model guidance for the adapted skills, pass `--model <profile-key>` (for example the exact model identifier used in evaluation). This string is only a local metadata lookup key: it never selects, switches, or invokes a model. Unknown keys return the concise fallback checklist; core skill content never depends on it.
 
 ## 6. Optional Local-Only Post-Task Feedback
 Only after the task finishes and real outcomes are known, save the route JSON to an **ephemeral** temporary file, pass it to `feedback record` with an opaque `--task-id`, and delete the temporary file immediately (so raw answers are never left on disk; stored records retain only `route_fingerprint`, scores, and outcome labels):

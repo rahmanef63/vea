@@ -59,6 +59,13 @@ On a valid cache hit (`<sha256>.blob` exists and its recomputed SHA-256 matches 
 
 # Custom bounded cache location & limits
 ./bin/vea load --skill memory --cache-dir .vea-state/custom-cache --cache-max-entries 8 --cache-max-bytes 65536
+
+# Optional on-demand model guidance for an adapted skill (SHA-256 verified like any reference)
+# --model is strictly a local profile key; it never selects/switches/invokes a model.
+./bin/vea load --skill debugging --model ollama-cloud/deepseek-v4.1-flash:1214
+
+# Unknown profile keys return only the concise fallback checklist (no brand stereotypes)
+./bin/vea load --skill concise-output --model unknown-future-model
 ```
 
 ---
@@ -81,6 +88,11 @@ python3 vea.py route --json \
   --answer needs_prior_context=yes \
   --answer needs_code_review=yes \
   --answer needs_writing_polish=no \
+  --answer needs_debugging=no \
+  --answer needs_requirements=no \
+  --answer needs_codebase_map=no \
+  --answer needs_concise_output=no \
+  --answer needs_ui_audit=no \
   --answer privacy_veto=no
 # -> status: "ready", selected_ids: ["code-review", "memory"]
 

@@ -1,0 +1,30 @@
+NOTICE — VEA Experimental Skill: ui-audit
+
+Original Work
+=============
+VEA (Verify. Evolve. Adapt.) — `ui-audit`
+Source repository: https://github.com/rahmanef63/vea
+Copyright (c) 2026 Rahmanef (VEA, https://github.com/rahmanef63/vea)
+Original VEA prose is licensed under the MIT License (see bundled LICENSE).
+
+Upstream Attributions & License Terms
+=====================================
+This skill is an original, provider-agnostic adaptation of selected web UI
+audit concepts. No upstream prose, detector script, browser extension, font,
+or third-party asset is included; no endorsement by upstream authors or
+projects is implied.
+
+- pbakaus/impeccable — Apache License 2.0
+  https://github.com/pbakaus/impeccable @ 637e3adaa1adc72a38bbb80c82e1f200f239ceec
+  Audited files: .claude/skills/impeccable/reference/audit.md, NOTICE.md
+  Copyright the Impeccable contributors (pbakaus/impeccable).
+  Upstream NOTICE limits: platform-design-skills (MIT) applies to
+  ios.md/android.md; browser-extension fonts are SIL OFL 1.1; autoconsent rules
+  are MPL-2.0. None of those files, fonts, extensions, or rules are included
+  here. Audit.md-derived concepts are adapted under Apache-2.0; full Apache
+  License 2.0 text: repository LICENSE-APACHE-2.0.
+  Change statement: original VEA guidance adapted the five-dimension 0-4 scoring
+  rubric, rating bands, P0-P3 severity/finding contract, verified-vs-judgment
+  separation, positive findings, and honest abstention; excluded bundled
+  detector execution, external report storage, slash-command recommendations,
+  and native-platform routing.

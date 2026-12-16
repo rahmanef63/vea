@@ -20,11 +20,14 @@ VEA is architected so every new skill field reuses the exact same registry, prov
    - Add `evals/<new_field>/cases/` using 100% synthetic users, projects, and domains (`*.example.test`) plus a SHA-256 `suite-index.json`.
 5. **Author the portable skill under `skills/<new_field>/`:**
    - Keep `SKILL.md` concise (Agent Skills spec compliant, `<= 500` lines, target `< 200`), provider-agnostic, with on-demand `references/*.md` (one level deep), bundled `LICENSE`, and `NOTICE`.
+   - For adapted upstream references, write fresh original prose only, keep exact upstream file/commit/license/NOTICE limits in `docs/upstream-five-audit.md` and `NOTICE`, and never copy upstream code/scripts/assets/branding as endorsement.
+   - Add a concise `references/fallback-guidance.md`; add optional model guidance only for mistakes repeatedly observed for an exact model + case, evidenced on held-out prompts, and never as brand stereotypes. Core `SKILL.md` must remain sufficient without guidance.
    - Never place `vea.lock.json`, rejected/deferred ideas, credentials, or repo-only files inside `skills/<new_field>/`.
 6. **Register lightweight routing metadata in [`registry/router.json`](../registry/router.json):**
    - Compute exact `sha256sum skills/<new_field>/SKILL.md` (and any `references/*.md`).
    - Add `skill_id`, `prior` in `(0, 1)`, `requires_private_memory` (`true` or `false`), and explicit per-question `likelihoods` (`p_given_pos`, `p_given_neg` in `(0, 1)`).
-   - Add new simple/detailed questions if needed, keeping low-burden high-information questions in `tier: "simple"` and finer discriminators in `tier: "detailed"`.
+   - Add new simple/detailed questions if needed, keeping low-burden high-information questions in `tier: "simple"` and finer discriminators in `tier: "detailed"`. Keep question budgets large enough to ask every simple skill question plus safety gates so no skill is missed due to budget truncation.
+   - Optional `model_guidance: {"fallback": "<ref>", "profiles": {"<exact-model-key>": "<ref>"}}` references must point to registered SHA-verified `references` files; `load --model <key>` is a local lookup key only and never selects or invokes a model.
 7. **Validate, test, evaluate, and package:**
    ```bash
    ./bin/vea validate --field <new_field>

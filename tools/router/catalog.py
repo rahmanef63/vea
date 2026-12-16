@@ -198,6 +198,30 @@ def validate_router_catalog(catalog: Any) -> list[str]:
                 if not isinstance(rsha, str) or not _SHA256_RE.match(rsha):
                     errors.append(f"skill {sid!r}.references[{ref_name!r}].sha256 must be valid SHA-256")
 
+        model_guidance = skill.get("model_guidance")
+        if model_guidance is not None:
+            if not isinstance(model_guidance, dict):
+                errors.append(f"skill {sid!r}.model_guidance must be an object")
+            else:
+                fallback = model_guidance.get("fallback")
+                if not isinstance(fallback, str) or not fallback.strip():
+                    errors.append(f"skill {sid!r}.model_guidance.fallback must be a non-empty reference name")
+                elif refs and fallback not in refs:
+                    errors.append(f"skill {sid!r}.model_guidance.fallback references unregistered reference {fallback!r}")
+                profiles = model_guidance.get("profiles", {})
+                if not isinstance(profiles, dict):
+                    errors.append(f"skill {sid!r}.model_guidance.profiles must be an object")
+                else:
+                    for profile_key, ref_name in profiles.items():
+                        if not isinstance(profile_key, str) or not profile_key.strip():
+                            errors.append(f"skill {sid!r}.model_guidance profile key must be a non-empty string")
+                        if not isinstance(ref_name, str) or not ref_name.strip():
+                            errors.append(f"skill {sid!r}.model_guidance[{profile_key!r}] must be a reference name")
+                        elif refs and ref_name not in refs:
+                            errors.append(
+                                f"skill {sid!r}.model_guidance[{profile_key!r}] references unregistered reference {ref_name!r}"
+                            )
+
         likelihoods = skill.get("likelihoods")
         if not isinstance(likelihoods, dict):
             errors.append(f"skill {sid!r}.likelihoods must be an object")

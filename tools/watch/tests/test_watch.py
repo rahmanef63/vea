@@ -714,10 +714,10 @@ class WatchTestCase(unittest.TestCase):
     def test_full_registry_coverage_all_eligible_sources_visited_once(self):
         registry = load_sources(REPO_ROOT)
         sources = registry["sources"]
-        self.assertEqual(len(sources), 34)
+        self.assertEqual(len(sources), 39)
 
         eligible = eligible_monitored_sources(sources)
-        self.assertEqual(len(eligible), 34)
+        self.assertEqual(len(eligible), 39)
         self.assertEqual(
             [source["id"] for source in eligible],
             [source["id"] for source in sources],
@@ -753,7 +753,7 @@ class WatchTestCase(unittest.TestCase):
             (source["canonical_url"].strip().rstrip("/"), source["monitored_ref"])
             for source in sources
         }
-        self.assertEqual(len(unique_keys), 34)
+        self.assertEqual(len(unique_keys), 39)
 
         def handler(method, url, headers, timeout):
             self.assertEqual(method, "GET")
@@ -777,20 +777,20 @@ class WatchTestCase(unittest.TestCase):
             sleep_fn=self.sleep_fn,
             clock=lambda: CLOCK_1,
         )
-        self.assertEqual(len(output["results"]), 34)
+        self.assertEqual(len(output["results"]), 39)
         self.assertEqual(
             [result["source_id"] for result in output["results"]],
             [source["id"] for source in sources],
         )
-        self.assertEqual(len(fetcher.calls), 34)
+        self.assertEqual(len(fetcher.calls), 39)
         call_counts = Counter(call["url"] for call in fetcher.calls)
         self.assertEqual(set(call_counts), set(expected_urls))
         self.assertTrue(all(count == 1 for count in call_counts.values()))
-        self.assertEqual(output["counts"]["checked"], 34)
+        self.assertEqual(output["counts"]["checked"], 39)
         self.assertEqual(output["counts"]["failed"], 0)
 
         cache = json.loads((self.state_dir / "watch-cache.json").read_text(encoding="utf-8"))
-        self.assertEqual(len(cache["entries"]), 34)
+        self.assertEqual(len(cache["entries"]), 39)
 
     def test_mixed_partial_failure_rate_limit_and_304_isolated(self):
         sources = [

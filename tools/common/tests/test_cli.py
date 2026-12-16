@@ -31,7 +31,9 @@ class TestCLIIntegration(unittest.TestCase):
         code, data = _run_cli("validate")
         self.assertEqual(code, 0, data)
         self.assertTrue(data["ok"])
-        self.assertEqual(data["sources_count"], 34)
+        self.assertEqual(data["sources_count"], 39)
+        self.assertEqual(data["memory_sources_count"], 34)
+        self.assertEqual(data["adapted_skill_sources_count"], 5)
         self.assertEqual(data["cases_count"], 12)
         self.assertTrue(data["skill_validation"]["valid"])
 

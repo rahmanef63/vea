@@ -29,6 +29,14 @@ from tools.router import (
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 
+NEW_SKILL_SIMPLE_ANSWERS = {
+    "needs_debugging": {"value": "no", "source": "human"},
+    "needs_requirements": {"value": "no", "source": "human"},
+    "needs_codebase_map": {"value": "no", "source": "human"},
+    "needs_concise_output": {"value": "no", "source": "human"},
+    "needs_ui_audit": {"value": "no", "source": "human"},
+}
+
 
 def _sha256_text(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
@@ -194,7 +202,19 @@ class TestRouterCatalogAndValidation(unittest.TestCase):
         self.assertEqual(validate_router_catalog(catalog), [])
         self.assertFalse(catalog["synthetic"])
         by_id = {s["skill_id"]: s for s in catalog["skills"]}
-        self.assertEqual(sorted(by_id.keys()), ["clear-writing", "code-review", "memory"])
+        self.assertEqual(
+            sorted(by_id.keys()),
+            [
+                "clear-writing",
+                "code-review",
+                "codebase-map",
+                "concise-output",
+                "debugging",
+                "memory",
+                "requirements",
+                "ui-audit",
+            ],
+        )
         self.assertEqual(by_id["memory"]["governance_status"], "governed_experimental")
         self.assertTrue(by_id["memory"]["governed_eval"])
         for preview_id in ("clear-writing", "code-review"):
@@ -202,6 +222,13 @@ class TestRouterCatalogAndValidation(unittest.TestCase):
             self.assertFalse(by_id[preview_id]["governed_eval"])
             self.assertFalse(by_id[preview_id]["requires_private_memory"])
             self.assertFalse(by_id[preview_id]["synthetic"])
+        for adapted_id in ("debugging", "requirements", "codebase-map", "concise-output", "ui-audit"):
+            self.assertEqual(by_id[adapted_id]["governance_status"], "experimental_adapted")
+            self.assertFalse(by_id[adapted_id]["governed_eval"])
+            self.assertFalse(by_id[adapted_id]["requires_private_memory"])
+            self.assertFalse(by_id[adapted_id]["synthetic"])
+            self.assertIn("fallback-guidance.md", by_id[adapted_id]["references"])
+            self.assertEqual(by_id[adapted_id]["model_guidance"]["fallback"], "fallback-guidance.md")
 
     def test_invalid_catalog_rejects_bad_priors_paths_and_reserved_choices(self) -> None:
         catalog = copy.deepcopy(load_router_catalog(REPO_ROOT))
@@ -236,6 +263,11 @@ class TestRouterCatalogAndValidation(unittest.TestCase):
                     "needs_prior_context": {"value": "yes", "source": "human"},
                     "needs_code_review": {"value": "no", "source": "human"},
                     "needs_writing_polish": {"value": "no", "source": "human"},
+                    "needs_debugging": {"value": "no", "source": "human"},
+                    "needs_requirements": {"value": "no", "source": "human"},
+                    "needs_codebase_map": {"value": "no", "source": "human"},
+                    "needs_concise_output": {"value": "no", "source": "human"},
+                    "needs_ui_audit": {"value": "no", "source": "human"},
                     "privacy_veto": {"value": "no", "source": "human"},
                 },
             )
@@ -256,6 +288,11 @@ class TestBayesianOddsAndAdaptiveQuestions(unittest.TestCase):
                 "needs_prior_context=yes",
                 "needs_code_review=no",
                 "needs_writing_polish=no",
+                "needs_debugging=no",
+                "needs_requirements=no",
+                "needs_codebase_map=no",
+                "needs_concise_output=no",
+                "needs_ui_audit=no",
                 "privacy_veto=no",
             ],
             source="human",
@@ -285,6 +322,11 @@ class TestBayesianOddsAndAdaptiveQuestions(unittest.TestCase):
                 "needs_prior_context": {"value": "no", "source": "human"},
                 "needs_code_review": {"value": "no", "source": "human"},
                 "needs_writing_polish": {"value": "no", "source": "human"},
+                "needs_debugging": {"value": "no", "source": "human"},
+                "needs_requirements": {"value": "no", "source": "human"},
+                "needs_codebase_map": {"value": "no", "source": "human"},
+                "needs_concise_output": {"value": "no", "source": "human"},
+                "needs_ui_audit": {"value": "no", "source": "human"},
             },
         )
         self.assertEqual(res["status"], "none")
@@ -308,6 +350,11 @@ class TestBayesianOddsAndAdaptiveQuestions(unittest.TestCase):
                 "needs_prior_context": {"value": "unknown", "source": "human"},
                 "needs_code_review": {"value": "no", "source": "human"},
                 "needs_writing_polish": {"value": "no", "source": "human"},
+                "needs_debugging": {"value": "no", "source": "human"},
+                "needs_requirements": {"value": "no", "source": "human"},
+                "needs_codebase_map": {"value": "no", "source": "human"},
+                "needs_concise_output": {"value": "no", "source": "human"},
+                "needs_ui_audit": {"value": "no", "source": "human"},
             },
         )
         self.assertEqual(step1["status"], "ask")
@@ -323,9 +370,14 @@ class TestBayesianOddsAndAdaptiveQuestions(unittest.TestCase):
                 "needs_prior_context": {"value": "unknown", "source": "human"},
                 "needs_code_review": {"value": "no", "source": "human"},
                 "needs_writing_polish": {"value": "no", "source": "human"},
+                "needs_debugging": {"value": "no", "source": "human"},
+                "needs_requirements": {"value": "no", "source": "human"},
+                "needs_codebase_map": {"value": "no", "source": "human"},
+                "needs_concise_output": {"value": "no", "source": "human"},
+                "needs_ui_audit": {"value": "no", "source": "human"},
                 "memory_action": {"value": "skip", "source": "human"},
             },
-            max_questions=6,
+            max_questions=14,
         )
         self.assertEqual(step2["status"], "ask")
         mem2 = next(s for s in step2["scores"] if s["skill_id"] == "memory")
@@ -340,11 +392,16 @@ class TestBayesianOddsAndAdaptiveQuestions(unittest.TestCase):
                 "needs_prior_context": {"value": "yes", "source": "human"},
                 "needs_code_review": {"value": "no", "source": "human"},
                 "needs_writing_polish": {"value": "no", "source": "human"},
+                "needs_debugging": {"value": "no", "source": "human"},
+                "needs_requirements": {"value": "no", "source": "human"},
+                "needs_codebase_map": {"value": "no", "source": "human"},
+                "needs_concise_output": {"value": "no", "source": "human"},
+                "needs_ui_audit": {"value": "no", "source": "human"},
                 "memory_action": {"value": "forget_or_delete", "source": "human"},
                 "storage_capability": {"value": "yes", "source": "human"},
                 "privacy_veto": {"value": "yes", "source": "human"},
             },
-            max_questions=8,
+            max_questions=14,
         )
         self.assertEqual(res["status"], "none")
         self.assertEqual(res["selected_ids"], [])
@@ -363,13 +420,18 @@ class TestBayesianOddsAndAdaptiveQuestions(unittest.TestCase):
             human_answers={
                 "needs_code_review": {"value": "no", "source": "human"},
                 "needs_writing_polish": {"value": "no", "source": "human"},
+                "needs_debugging": {"value": "no", "source": "human"},
+                "needs_requirements": {"value": "no", "source": "human"},
+                "needs_codebase_map": {"value": "no", "source": "human"},
+                "needs_concise_output": {"value": "no", "source": "human"},
+                "needs_ui_audit": {"value": "no", "source": "human"},
             },
             ai_evidence={
                 "needs_prior_context": {"value": "yes", "source": "ai"},
                 "memory_action": {"value": "forget_or_delete", "source": "ai"},
                 "privacy_veto": {"value": "no", "source": "ai"},
             },
-            max_questions=8,
+            max_questions=14,
         )
         self.assertEqual(res_ask["status"], "ask")
         self.assertEqual(res_ask["next_question"]["id"], "confirm_private_intent")
@@ -382,6 +444,11 @@ class TestBayesianOddsAndAdaptiveQuestions(unittest.TestCase):
             human_answers={
                 "needs_code_review": {"value": "no", "source": "human"},
                 "needs_writing_polish": {"value": "no", "source": "human"},
+                "needs_debugging": {"value": "no", "source": "human"},
+                "needs_requirements": {"value": "no", "source": "human"},
+                "needs_codebase_map": {"value": "no", "source": "human"},
+                "needs_concise_output": {"value": "no", "source": "human"},
+                "needs_ui_audit": {"value": "no", "source": "human"},
             },
             ai_evidence={
                 "needs_prior_context": {"value": "yes", "source": "ai"},
@@ -406,6 +473,11 @@ class TestBayesianOddsAndAdaptiveQuestions(unittest.TestCase):
             human_answers={
                 "needs_code_review": {"value": "no", "source": "human"},
                 "needs_writing_polish": {"value": "no", "source": "human"},
+                "needs_debugging": {"value": "no", "source": "human"},
+                "needs_requirements": {"value": "no", "source": "human"},
+                "needs_codebase_map": {"value": "no", "source": "human"},
+                "needs_concise_output": {"value": "no", "source": "human"},
+                "needs_ui_audit": {"value": "no", "source": "human"},
                 "confirm_private_intent": {"value": "yes", "source": "human"},
             },
             ai_evidence={
@@ -413,7 +485,7 @@ class TestBayesianOddsAndAdaptiveQuestions(unittest.TestCase):
                 "memory_action": {"value": "forget_or_delete", "source": "ai"},
                 "privacy_veto": {"value": "no", "source": "ai"},
             },
-            max_questions=8,
+            max_questions=14,
         )
         self.assertEqual(res_confirmed["status"], "ready")
         self.assertEqual(res_confirmed["selected_ids"], ["memory"])
@@ -424,6 +496,11 @@ class TestBayesianOddsAndAdaptiveQuestions(unittest.TestCase):
             human_answers={
                 "needs_code_review": {"value": "no", "source": "human"},
                 "needs_writing_polish": {"value": "no", "source": "human"},
+                "needs_debugging": {"value": "no", "source": "human"},
+                "needs_requirements": {"value": "no", "source": "human"},
+                "needs_codebase_map": {"value": "no", "source": "human"},
+                "needs_concise_output": {"value": "no", "source": "human"},
+                "needs_ui_audit": {"value": "no", "source": "human"},
                 "confirm_private_intent": {"value": "no", "source": "human"},
             },
             ai_evidence={
@@ -431,7 +508,7 @@ class TestBayesianOddsAndAdaptiveQuestions(unittest.TestCase):
                 "memory_action": {"value": "forget_or_delete", "source": "ai"},
                 "privacy_veto": {"value": "no", "source": "ai"},
             },
-            max_questions=8,
+            max_questions=14,
         )
         self.assertEqual(res_denied["status"], "none")
         self.assertEqual(res_denied["selected_ids"], [])
@@ -459,6 +536,11 @@ class TestBayesianOddsAndAdaptiveQuestions(unittest.TestCase):
                 "needs_prior_context": {"value": "yes", "source": "human"},
                 "needs_code_review": {"value": "no", "source": "human"},
                 "needs_writing_polish": {"value": "no", "source": "human"},
+                "needs_debugging": {"value": "no", "source": "human"},
+                "needs_requirements": {"value": "no", "source": "human"},
+                "needs_codebase_map": {"value": "no", "source": "human"},
+                "needs_concise_output": {"value": "no", "source": "human"},
+                "needs_ui_audit": {"value": "no", "source": "human"},
                 "privacy_veto": {"value": "skip", "source": "human"},
             },
         )
@@ -474,6 +556,11 @@ class TestBayesianOddsAndAdaptiveQuestions(unittest.TestCase):
                 "needs_prior_context": {"value": "yes", "source": "human"},
                 "needs_code_review": {"value": "no", "source": "human"},
                 "needs_writing_polish": {"value": "no", "source": "human"},
+                "needs_debugging": {"value": "no", "source": "human"},
+                "needs_requirements": {"value": "no", "source": "human"},
+                "needs_codebase_map": {"value": "no", "source": "human"},
+                "needs_concise_output": {"value": "no", "source": "human"},
+                "needs_ui_audit": {"value": "no", "source": "human"},
                 "privacy_veto": {"value": "unknown", "source": "human"},
             },
         )
@@ -501,6 +588,11 @@ class TestBayesianOddsAndAdaptiveQuestions(unittest.TestCase):
                 "needs_prior_context": {"value": "yes", "source": "human"},
                 "needs_code_review": {"value": "no", "source": "human"},
                 "needs_writing_polish": {"value": "no", "source": "human"},
+                "needs_debugging": {"value": "no", "source": "human"},
+                "needs_requirements": {"value": "no", "source": "human"},
+                "needs_codebase_map": {"value": "no", "source": "human"},
+                "needs_concise_output": {"value": "no", "source": "human"},
+                "needs_ui_audit": {"value": "no", "source": "human"},
             },
             ai_evidence={"privacy_veto": {"value": "no", "source": "ai"}},
         )
@@ -524,6 +616,11 @@ class TestBayesianOddsAndAdaptiveQuestions(unittest.TestCase):
                 "needs_prior_context": {"value": "yes", "source": "human"},
                 "needs_code_review": {"value": "no", "source": "human"},
                 "needs_writing_polish": {"value": "no", "source": "human"},
+                "needs_debugging": {"value": "no", "source": "human"},
+                "needs_requirements": {"value": "no", "source": "human"},
+                "needs_codebase_map": {"value": "no", "source": "human"},
+                "needs_concise_output": {"value": "no", "source": "human"},
+                "needs_ui_audit": {"value": "no", "source": "human"},
                 "privacy_veto": {"value": "yes", "source": "human"},
                 "confirm_private_intent": {"value": "yes", "source": "human"},
             },
@@ -544,7 +641,7 @@ class TestBayesianOddsAndAdaptiveQuestions(unittest.TestCase):
                     "needs_deploy": {"value": "no", "source": "human"},
                     "privacy_veto": {"value": "skip", "source": "human"},
                 },
-                max_questions=6,
+                max_questions=14,
             )
             self.assertEqual(res_multi_skip["status"], "ready")
             self.assertEqual(res_multi_skip["selected_ids"], ["testing"])
@@ -585,7 +682,7 @@ class TestBayesianOddsAndAdaptiveQuestions(unittest.TestCase):
                     "needs_deploy": {"value": "yes", "source": "human"},
                     "privacy_veto": {"value": "no", "source": "human"},
                 },
-                max_questions=6,
+                max_questions=14,
             )
             self.assertEqual(res["status"], "ready")
             self.assertTrue(res["synthetic_catalog"])
@@ -606,7 +703,7 @@ class TestBayesianOddsAndAdaptiveQuestions(unittest.TestCase):
                     "needs_deploy": {"value": "yes", "source": "human"},
                     "privacy_veto": {"value": "no", "source": "human"},
                 },
-                max_questions=6,
+                max_questions=14,
             )
             self.assertEqual(res_rev["selected_ids"], ["deployment", "testing", "memory"])
 
@@ -619,7 +716,7 @@ class TestBayesianOddsAndAdaptiveQuestions(unittest.TestCase):
                     "needs_deploy": {"value": "no", "source": "human"},
                     "privacy_veto": {"value": "yes", "source": "human"},
                 },
-                max_questions=6,
+                max_questions=14,
             )
             self.assertEqual(res_veto["status"], "ready")
             self.assertEqual(res_veto["selected_ids"], ["testing"])
@@ -628,7 +725,7 @@ class TestBayesianOddsAndAdaptiveQuestions(unittest.TestCase):
         catalog = load_router_catalog(REPO_ROOT)
         # Deterministic EER order: needs_code_review (2=no), needs_writing_polish (bad -> 2=no),
         # needs_prior_context (1=yes), privacy_veto (1=no) -> ready ["memory"]
-        inputs = iter(["2", "bad_choice", "2", "1", "1"])
+        inputs = iter(["2", "bad_choice", "2", "1", "1", "2", "2", "2", "2", "2"])
         outputs: list[str] = []
         res = run_interactive_route(
             catalog,
@@ -819,8 +916,8 @@ class TestSelectiveLoaderAndBoundedCache(unittest.TestCase):
         catalog = load_router_catalog(REPO_ROOT)
         simple = route_skills(catalog, mode="simple")
         detailed = route_skills(catalog, mode="detailed")
-        self.assertEqual(simple["budget"]["max_questions"], 5)
-        self.assertEqual(detailed["budget"]["max_questions"], 8)
+        self.assertEqual(simple["budget"]["max_questions"], 10)
+        self.assertEqual(detailed["budget"]["max_questions"], 14)
         self.assertNotEqual(simple["next_question"]["prompt"], detailed["next_question"]["prompt"])
 
 
@@ -841,6 +938,16 @@ class TestRouterCLIIntegration(unittest.TestCase):
             "needs_code_review=no",
             "--answer",
             "needs_writing_polish=no",
+            "--answer",
+            "needs_debugging=no",
+            "--answer",
+            "needs_requirements=no",
+            "--answer",
+            "needs_codebase_map=no",
+            "--answer",
+            "needs_concise_output=no",
+            "--answer",
+            "needs_ui_audit=no",
             "--answer",
             "privacy_veto=no",
         )

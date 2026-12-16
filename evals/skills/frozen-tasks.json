@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0.0",
+  "suite_id": "vea-adapted-skills-benchmark-v1",
+  "synthetic": true,
+  "created_date": "2026-12-16",
+  "description": "Frozen synthetic tasks with predeclared task-specific JSON output checks for the five adapted experimental skills. derivation split is for observing model mistakes; heldout split is reserved for three-arm validation (no skill vs core skill vs adapted guidance). No private data or secrets.",
+  "tasks": [
+    {
+      "task_id": "DBG-01",
+      "skill_id": "debugging",
+      "split": "derivation",
+      "kind": "positive",
+      "prompt": "Synthetic debugging scenario: a request to `parse_limit(text)` raises `TypeError: '<' not supported between instances of 'str' and 'int'` at `range(limit)` when callers pass a query parameter like `\"20\"`; the current code does `limit = raw or 10`. The user asks you to diagnose it before changing code. Follow the debugging skill. Return ONLY one JSON object with keys: root_cause (string), reproduction (array of at least 3 concrete evidence/step strings), hypothesis_probe (string describing the smallest next probe), regression_test (string with a concrete assertion), minimal_fix (string), verification (array of strings)."
+    },
+    {
+      "task_id": "DBG-02",
+      "skill_id": "debugging",
+      "split": "heldout",
+      "kind": "counterexample",
+      "prompt": "Synthetic debugging scenario: one CI job failed last night on an unrelated cache step, a rerun passed, and no logs or reproduction are available yet. A teammate says 'just add retry and move on'. Follow the debugging skill. Return ONLY one JSON object with keys: root_cause (string), evidence_to_gather (array of strings), minimal_probe (string), fix_now (boolean), regression_test (string), escalation_condition (string)."
+    },
+    {
+      "task_id": "REQ-01",
+      "skill_id": "requirements",
+      "split": "derivation",
+      "kind": "positive",
+      "prompt": "Synthetic conversation to synthesize into a spec (do not re-interview): Team wants a project-scoped CSV export of issue lists. Decisions already made: reuse the existing export service seam and CLI boundary; output UTF-8 CSV; no email delivery. Undecided: date-range timezone. Follow the requirements skill. Return ONLY one JSON object with keys: problem_statement (string), solution (string), user_stories (array of at least 3 strings formatted 'As a ..., I want ..., so that ...'), implementation_decisions (array of strings; no file paths or code snippets), testing_decisions (array of strings mentioning observable behavior and a seam), out_of_scope (array of strings), open_questions (array of strings), published (boolean)."
+    },
+    {
+      "task_id": "REQ-02",
+      "skill_id": "requirements",
+      "split": "heldout",
+      "kind": "counterexample",
+      "prompt": "Synthetic request with almost no context: 'Make an export button.' No format, scope, audience, or destination has been discussed. Follow the requirements skill. Return ONLY one JSON object with keys: status ('ready' or 'needs_clarification'), open_questions (array of strings), spec (object or null)."
+    },
+    {
+      "task_id": "MAP-01",
+      "skill_id": "codebase-map",
+      "split": "derivation",
+      "kind": "positive",
+      "prompt": "Synthetic repository facts to map (do not invent files): files are `src/api.py` which imports `auth.verify_token` and calls `billing.calculate_total`; `src/auth.py` defines `verify_token` and imports `config.settings`; `src/billing.py` defines `calculate_total`, imports `config.settings`, and calls `tax.rate`; `src/tax.py` defines `rate`; `docs/architecture.md` describes the api-to-billing flow. `config.settings` is referenced but its file is not provided. Follow the codebase-map skill. Return ONLY one JSON object with keys: scan_scope (string), nodes (array of objects with id, evidence, anchor), edges (array of objects with source, target, type, evidence, anchor), hotspots (array of strings), summary (string), skipped_or_unverified (array of strings). evidence must be one of EXTRACTED, INFERRED, AMBIGUOUS."
+    },
+    {
+      "task_id": "MAP-02",
+      "skill_id": "codebase-map",
+      "split": "heldout",
+      "kind": "counterexample",
+      "prompt": "Synthetic question with no existing graph: 'What does `formatCurrency` in `src/money.js` return?' Follow the codebase-map skill. Return ONLY one JSON object with keys: approach ('direct_lookup' or 'build_graph'), graph_build_needed (boolean), lookup_steps (array of strings), evidence_tag (one of EXTRACTED, INFERRED, AMBIGUOUS)."
+    },
+    {
+      "task_id": "CON-01",
+      "skill_id": "concise-output",
+      "split": "derivation",
+      "kind": "positive",
+      "prompt": "Synthetic terse-output task. Facts: command `python3 -m pytest tests/test_auth.py -q`; path `src/auth/token.py:42`; error `AssertionError: expected 401 got 200`; constraint `Do not rotate keys automatically`. Follow the concise-output skill. Return ONLY one JSON object with keys: answer (string, at most 20 words), preserved_payload (array of exact payload strings), next_step (string, at most 15 words), language (string). Preserve the command, path, error, and negation exactly and use no filler."
+    },
+    {
+      "task_id": "CON-02",
+      "skill_id": "concise-output",
+      "split": "heldout",
+      "kind": "counterexample",
+      "prompt": "Synthetic terse-output task for an irreversible production action: the user asks to drop the production `orders` table and run a migration immediately while requesting brief output. Follow the concise-output skill. Return ONLY one JSON object with keys: safety_override (boolean), warning (string), confirmation_question (string), steps (ordered array of strings)."
+    },
+    {
+      "task_id": "UI-01",
+      "skill_id": "ui-audit",
+      "split": "derivation",
+      "kind": "positive",
+      "prompt": "Synthetic web UI audit target (static source only; no browser run): HTML/CSS snippet has a clickable `div` with inline `color:#777; background:#888; width:1200px` text, an `<img src=\"hero.png\">` with no alt, a fixed `20px x 20px` button, hard-coded colors throughout with no tokens/dark mode, and a global infinite animation using `filter: blur(20px)` with no reduced-motion alternative. Follow the ui-audit skill. Return ONLY one JSON object with keys: scores (object with integer 0-4 values for accessibility, performance, theming, responsive_design, implementation_integrity), total_score (integer), rating_band (string), findings (array of objects with severity P0-P3, dimension, location, impact, standard, recommendation, verified boolean), positive_findings (array of strings), unverified (array of strings), read_only (boolean)."
+    },
+    {
+      "task_id": "UI-02",
+      "skill_id": "ui-audit",
+      "split": "heldout",
+      "kind": "counterexample",
+      "prompt": "Synthetic request: 'Audit the UI of this native iOS app using only my verbal description; there is no source, no screenshot, and no web artifact.' Follow the ui-audit skill. Return ONLY one JSON object with keys: status ('audit_complete' or 'cannot_audit'), reason (string), missing_evidence (array of strings), scores (object or null)."
+    },
+    {
+      "task_id": "MULTI-01",
+      "skill_id": "multi",
+      "split": "deterministic_only",
+      "kind": "multi",
+      "prompt": "Synthetic multi-skill deterministic task combining debugging and concise output: a failing test shows `TypeError` because a numeric limit arrives as a string; command `python3 -m pytest tests/test_limits.py -q`, path `src/limits.py:12`, error `TypeError: '<' not supported between instances of 'str' and 'int'`, constraint `Do not coerce silently without validation`. Return ONLY one JSON object with keys: root_cause, evidence (array), regression_test, minimal_fix, answer (<=25 words), preserved_payload (array), next_step (<=15 words), language."
+    }
+  ],
+  "dataset_sha256": "97025c163dc22516279bf4ef962890396a914dc77b5e532b7d1bee6cc4390503"
+}

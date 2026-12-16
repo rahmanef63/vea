@@ -30,8 +30,8 @@
   <line x1="473" y1="114" x2="513" y2="114" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
   <line x1="718" y1="114" x2="758" y2="114" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
   <rect x="28" y="198" width="904" height="88" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-  <text x="42" y="222" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Governed Upstream Weekly Lifecycle (Separated from Experimental Routing Previews)</text>
-  <text x="42" y="242" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">34 audited sources (registry/sources.json) -&gt; tools/watch (ETag 304 + HTML norm) -&gt; tools/review (dedupe + supersede)</text>
+  <text x="42" y="222" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Monitored Upstream Weekly Lifecycle (Memory + Adapted Skills)</text>
+  <text x="42" y="242" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">39 monitored sources (34 Memory refs + 5 adapted skills) -&gt; tools/watch -&gt; tools/review (dedupe + supersede)</text>
   <text x="42" y="259" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Local weekly reports only (~/.local/state/vea/reports/) -&gt; human review -&gt; separated evals -&gt; package &amp; rollback</text>
-  <text x="42" y="276" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">skills/memory/ (0.1.0-experimental.3) stays governed &amp; byte-identical; clear-writing &amp; code-review are previews</text>
+  <text x="42" y="276" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">8 local skills: memory governed byte-identical; 2 previews; 5 adapted experimental with source routing</text>
 </svg>

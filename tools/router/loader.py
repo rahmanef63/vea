@@ -252,6 +252,50 @@ def _resolve_trusted_blob_path(blob_store_dir: Path, expected_sha256: str) -> Pa
     return candidate
 
 
+def _resolve_model_guidance_refs(
+    skill_entry: dict[str, Any],
+    model_profile: str | None,
+) -> tuple[list[str], dict[str, Any] | None]:
+    """Resolve optional on-demand guidance reference names for a model profile key.
+
+    The model string is strictly a lookup key for local metadata; it never
+    selects, switches, or invokes any model. Unknown keys receive only the
+    concise fallback checklist when one is registered.
+    """
+    if model_profile is None:
+        return [], None
+    requested = str(model_profile).strip()
+    if not requested:
+        raise RouterValidationError("model profile key must be non-empty when provided")
+    guidance = skill_entry.get("model_guidance")
+    if not isinstance(guidance, dict):
+        return [], {
+            "requested_model": requested,
+            "matched_profile": False,
+            "profile_key": None,
+            "loaded_reference_names": [],
+            "fallback_used": False,
+        }
+    profiles = guidance.get("profiles") if isinstance(guidance.get("profiles"), dict) else {}
+    fallback = guidance.get("fallback")
+    resolved_names: list[str] = []
+    matched_key: str | None = None
+    if isinstance(fallback, str) and fallback.strip():
+        resolved_names.append(fallback.strip())
+    if requested in profiles and isinstance(profiles[requested], str) and profiles[requested].strip():
+        matched_key = requested
+        profile_ref = profiles[requested].strip()
+        if profile_ref not in resolved_names:
+            resolved_names.append(profile_ref)
+    return resolved_names, {
+        "requested_model": requested,
+        "matched_profile": matched_key is not None,
+        "profile_key": matched_key,
+        "loaded_reference_names": resolved_names,
+        "fallback_used": isinstance(fallback, str) and bool(fallback.strip()),
+    }
+
+
 def load_selected_skills(
     catalog: dict[str, Any],
     *,
@@ -262,6 +306,7 @@ def load_selected_skills(
     cache_max_entries: int | None = None,
     cache_max_bytes: int | None = None,
     blob_store_dir: str | Path | None = None,
+    model_profile: str | None = None,
 ) -> dict[str, Any]:
     """Explicitly load ONLY selected local skill(s) from the trusted catalog via verified cache."""
     if not skill_ids:
@@ -311,8 +356,20 @@ def load_selected_skills(
         last_cache_stats = res["cache_stats"]
 
         refs_meta = entry.get("references", {})
+        guidance_ref_names, guidance_info = _resolve_model_guidance_refs(entry, model_profile)
+        for ref_name in guidance_ref_names:
+            if ref_name not in refs_meta:
+                raise RouterValidationError(
+                    f"Skill {sid!r} registered model_guidance reference {ref_name!r} is missing from references"
+                )
+        ref_names_to_load = list(dict.fromkeys([*requested_refs, *guidance_ref_names]))
+        if guidance_info is not None:
+            guidance_info["loaded_reference_names"] = [
+                name for name in ref_names_to_load if name in guidance_ref_names
+            ]
+
         loaded_refs: list[dict[str, Any]] = []
-        for ref_name in requested_refs:
+        for ref_name in ref_names_to_load:
             if ref_name not in refs_meta:
                 raise RouterValidationError(
                     f"Skill {sid!r} has no registered reference {ref_name!r}; "
@@ -338,35 +395,39 @@ def load_selected_skills(
                     "cache_status": ref_res["cache_status"],
                     "cache_recovered": ref_res["cache_recovered"],
                     "recovery_reasons": ref_res["recovery_reasons"],
+                    "guidance_for_model_profile": (
+                        ref_name in guidance_ref_names if guidance_info is not None else False
+                    ),
                     "content": ref_res["content"],
                 }
             )
 
-        loaded_skills.append(
-            {
-                "skill_id": sid,
-                "version": entry.get("version"),
-                "channel": entry.get("channel"),
-                "governance_status": entry.get(
-                    "governance_status",
-                    "synthetic_test" if entry.get("synthetic") else "experimental_routing_preview",
-                ),
-                "governed_eval": bool(entry.get("governed_eval", False)),
-                "synthetic": bool(entry.get("synthetic", False)),
-                "sha256": res["sha256"],
-                "size_bytes": res["size_bytes"],
-                "cache_status": res["cache_status"],
-                "stored_in_cache": res["stored_in_cache"],
-                "cache_recovered": res["cache_recovered"],
-                "recovery_reasons": res["recovery_reasons"],
-                "evicted_shas": res["evicted_shas"],
-                "available_references": sorted(refs_meta.keys()),
-                "loaded_references": loaded_refs,
-                "content": res["content"],
-            }
-        )
+        skill_output = {
+            "skill_id": sid,
+            "version": entry.get("version"),
+            "channel": entry.get("channel"),
+            "governance_status": entry.get(
+                "governance_status",
+                "synthetic_test" if entry.get("synthetic") else "experimental_routing_preview",
+            ),
+            "governed_eval": bool(entry.get("governed_eval", False)),
+            "synthetic": bool(entry.get("synthetic", False)),
+            "sha256": res["sha256"],
+            "size_bytes": res["size_bytes"],
+            "cache_status": res["cache_status"],
+            "stored_in_cache": res["stored_in_cache"],
+            "cache_recovered": res["cache_recovered"],
+            "recovery_reasons": res["recovery_reasons"],
+            "evicted_shas": res["evicted_shas"],
+            "available_references": sorted(refs_meta.keys()),
+            "loaded_references": loaded_refs,
+            "content": res["content"],
+        }
+        if guidance_info is not None:
+            skill_output["model_guidance"] = guidance_info
+        loaded_skills.append(skill_output)
 
-    return {
+    result: dict[str, Any] = {
         "schema_version": CACHE_SCHEMA_VERSION,
         "ok": True,
         "skills": loaded_skills,
@@ -378,3 +439,9 @@ def load_selected_skills(
             "conversation_persisted": False,
         },
     }
+    if model_profile is not None:
+        result["model_profile_requested"] = str(model_profile).strip()
+        result["model_profile_note"] = (
+            "Model string is used only as a local guidance profile key; no model was selected, switched, or invoked."
+        )
+    return result

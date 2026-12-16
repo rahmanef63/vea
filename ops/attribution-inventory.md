@@ -72,4 +72,16 @@ These sources are `permitted_adapt` or `permitted_reference_only` in `registry/s
 
 ## 5. Project License Notice
 
-VEA's own license remains **pending Rahman's explicit approval** before any public distribution (`LICENSE-NOTICE.md`). Nothing in this attribution inventory grants, chooses, or implies a license for VEA.
+Historical note: this inventory was authored during the local pre-publication snapshot; the project license is now active MIT (`LICENSE`) and repository visibility/publication status is tracked in `LICENSE-NOTICE.md` and `ops/publication-checklist.md`. Nothing in this attribution inventory grants, chooses, or implies a license for upstream works.
+
+## 6. Five Adapted Experimental Skills Attribution (2026-12-16)
+
+These five `permitted_adapt` sources are tracked in addition to the 34 Memory refs (kept distinct) and are adapted as original VEA experimental skills with bundled per-skill `LICENSE`/`NOTICE` and root `NOTICE` / `LICENSE-APACHE-2.0`. Full audit: `docs/upstream-five-audit.md`.
+
+| VEA Skill | Source ID | Upstream Repo @ Commit | Audited File(s) | License / NOTICE Limits | Notice Location |
+|---|---|---|---|---|---|
+| `debugging` | `superpowers-systematic-debugging-obra` | https://github.com/obra/superpowers @ `522986dabe61efd8bee711a6ffe30df679cf6195` | `skills/systematic-debugging/SKILL.md` | MIT (Copyright (c) 2025 Jesse Vincent) | `skills/debugging/NOTICE`, root `NOTICE` |
+| `requirements` | `mattpocock-skills-requirements` | https://github.com/mattpocock/skills @ `0cf239c83ccd814b53e8d526dd7bef0e9a49aca3` | `skills/engineering/to-spec/SKILL.md`, `skills/engineering/grill-with-docs/SKILL.md` | MIT (Copyright (c) 2026 Matt Pocock) | `skills/requirements/NOTICE`, root `NOTICE` |
+| `codebase-map` | `graphify-codebase-map` | https://github.com/Graphify-Labs/graphify @ `27692ddcecec0e183315329e8f418a7c1ff62244` | `graphify/skill.md`, `NOTICE`, `LICENSE-MIT` | Apache-2.0 (Copyright 2026 Safi Shamsi and Graphify contributors); legacy portions MIT (LICENSE-MIT); full Apache text `LICENSE-APACHE-2.0` | `skills/codebase-map/NOTICE`, root `NOTICE` |
+| `concise-output` | `caveman-concise-output` | https://github.com/JuliusBrussee/caveman @ `c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97` | `skills/caveman/SKILL.md`, `NOTICE`, `LICENSE-MIT` | Apache-2.0 (Copyright 2026 Julius Brussee); pre-3.0.0 non-engine portions MIT (LICENSE-MIT); third-party engine/CLI/font/browser components excluded entirely; full Apache text `LICENSE-APACHE-2.0` | `skills/concise-output/NOTICE`, root `NOTICE` |
+| `ui-audit` | `impeccable-ui-audit` | https://github.com/pbakaus/impeccable @ `637e3adaa1adc72a38bbb80c82e1f200f239ceec` | `.claude/skills/impeccable/reference/audit.md`, `NOTICE.md` | Apache-2.0 (Copyright the Impeccable contributors); third-party platform-design-skills MIT (ios/android only), extension fonts SIL OFL 1.1, autoconsent MPL-2.0 excluded/not included; full Apache text `LICENSE-APACHE-2.0` | `skills/ui-audit/NOTICE`, root `NOTICE` |

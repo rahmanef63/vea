@@ -39,8 +39,13 @@ class TestRealMultiSkillDiscoveryAndAuditFixes(unittest.TestCase):
             "needs_prior_context": "no",
             "needs_code_review": "yes",
             "needs_writing_polish": "yes",
+            "needs_debugging": "no",
+            "needs_requirements": "no",
+            "needs_codebase_map": "no",
+            "needs_concise_output": "no",
+            "needs_ui_audit": "no",
         }
-        for _ in range(6):
+        for _ in range(12):
             res = route_skills(catalog, human_answers=answers, mode="simple")
             if res["status"] != "ask":
                 break
@@ -105,7 +110,15 @@ class TestRealMultiSkillDiscoveryAndAuditFixes(unittest.TestCase):
         ]
         for label, ans_map, exp_status, exp_sel in cases:
             with self.subTest(case=label):
-                h = {k: {"value": v, "source": "human"} for k, v in ans_map.items()}
+                full_ans = {
+                    "needs_debugging": "no",
+                    "needs_requirements": "no",
+                    "needs_codebase_map": "no",
+                    "needs_concise_output": "no",
+                    "needs_ui_audit": "no",
+                }
+                full_ans.update(ans_map)
+                h = {k: {"value": v, "source": "human"} for k, v in full_ans.items()}
                 res = route_skills(catalog, human_answers=h)
                 self.assertEqual(res["status"], exp_status)
                 self.assertEqual(res["selected_ids"], exp_sel)
@@ -470,6 +483,16 @@ class TestFeedbackAndOptInCalibration(unittest.TestCase):
                 "needs_code_review=yes",
                 "--answer",
                 "needs_writing_polish=no",
+                "--answer",
+                "needs_debugging=no",
+                "--answer",
+                "needs_requirements=no",
+                "--answer",
+                "needs_codebase_map=no",
+                "--answer",
+                "needs_concise_output=no",
+                "--answer",
+                "needs_ui_audit=no",
             )
             self.assertEqual(c_r, 0)
             route_file.write_text(json.dumps(route_data), encoding="utf-8")

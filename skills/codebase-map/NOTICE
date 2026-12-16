@@ -1,0 +1,28 @@
+NOTICE — VEA Experimental Skill: codebase-map
+
+Original Work
+=============
+VEA (Verify. Evolve. Adapt.) — `codebase-map`
+Source repository: https://github.com/rahmanef63/vea
+Copyright (c) 2026 Rahmanef (VEA, https://github.com/rahmanef63/vea)
+Original VEA prose is licensed under the MIT License (see bundled LICENSE).
+
+Upstream Attributions & License Terms
+=====================================
+This skill is an original, provider-agnostic adaptation of selected codebase
+mapping concepts. No upstream prose, code, engine, or runtime is included; no
+endorsement by upstream authors or projects is implied.
+
+- Graphify-Labs/graphify — Apache License 2.0
+  https://github.com/Graphify-Labs/graphify @ 27692ddcecec0e183315329e8f418a7c1ff62244
+  Audited files: graphify/skill.md, NOTICE, LICENSE-MIT
+  Copyright 2026 Safi Shamsi and the Graphify contributors.
+  Upstream NOTICE: Apache License 2.0; portions contributed before relicensing
+  remain under MIT (LICENSE-MIT).
+  Full Apache License 2.0 text: repository LICENSE-APACHE-2.0.
+  Change statement: original VEA guidance adapted concepts (fast-path direct
+  lookup when a graph is unnecessary, EXTRACTED/INFERRED/AMBIGUOUS audit trail,
+  bridge/hotspot summary, source anchors); no Graphify code, installer,
+  subagent dispatch, MCP server, or external service integration included.
+  Rejected: automatic dependency installation, external API keys, full-pipeline
+  builds for simple lookups, graph database export integrations.

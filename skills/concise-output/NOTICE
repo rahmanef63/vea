@@ -1,0 +1,28 @@
+NOTICE — VEA Experimental Skill: concise-output
+
+Original Work
+=============
+VEA (Verify. Evolve. Adapt.) — `concise-output`
+Source repository: https://github.com/rahmanef63/vea
+Copyright (c) 2026 Rahmanef (VEA, https://github.com/rahmanef63/vea)
+Original VEA prose is licensed under the MIT License (see bundled LICENSE).
+
+Upstream Attributions & License Terms
+=====================================
+This skill is an original, provider-agnostic adaptation of selected concise
+technical writing rules. No upstream prose, persona wording, engine, CLI, or
+runtime is included; no endorsement by upstream authors or projects is implied.
+
+- JuliusBrussee/caveman — Apache License 2.0
+  https://github.com/JuliusBrussee/caveman @ c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97
+  Audited files: skills/caveman/SKILL.md, NOTICE, LICENSE-MIT
+  Copyright 2026 Julius Brussee.
+  Upstream NOTICE: Apache License 2.0; pre-3.0.0 non-engine portions remain
+  available under MIT (LICENSE-MIT). Third-party engine/CLI/font/browser
+  components listed in upstream NOTICE are excluded entirely and not bundled.
+  Full Apache License 2.0 text: repository LICENSE-APACHE-2.0.
+  Change statement: original VEA guidance adapted concepts (answer-first,
+  payload verbatim, negation preservation, one idea per sentence, safety/plain
+  prose overrides); excluded persona role-play, hooks/session persistence,
+  slash commands, compression engine, and CLI packages.
+  Rejected: caveman persona voice, decorative framing, hook state tracking.
