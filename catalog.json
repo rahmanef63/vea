@@ -1,0 +1,100 @@
+{
+  "clear-writing": {
+    "path": "skills/clear-writing/SKILL.md",
+    "references": {},
+    "sha256": "d79813c477c1d95a5416a481f430816702177d192af8efb9661cac0b8306e8b2"
+  },
+  "code-review": {
+    "path": "skills/code-review/SKILL.md",
+    "references": {},
+    "sha256": "2f95ebb5f68c81d17d8087b52102af9c6a2b4409299c8a90ae320832f7c7abf9"
+  },
+  "codebase-map": {
+    "fallback": [
+      "fallback-guidance.md"
+    ],
+    "path": "skills/codebase-map/SKILL.md",
+    "references": {
+      "fallback-guidance.md": {
+        "path": "skills/codebase-map/references/fallback-guidance.md",
+        "sha256": "ba1900ed7edb3cc04bdf8bae674bc21b11d2fd2be0f609faf5d7abd24181c60d"
+      }
+    },
+    "sha256": "3069c2def2beb132d7b9c3452f22d0e4b129a0da496922a05e5ac55214aa135b"
+  },
+  "concise-output": {
+    "fallback": [
+      "fallback-guidance.md"
+    ],
+    "path": "skills/concise-output/SKILL.md",
+    "profiles": {
+      "ollama-cloud/deepseek-v4.1-flash:1214": [
+        "model-guidance-ollama-cloud-deepseek-v4.1-flash-1214.md"
+      ]
+    },
+    "references": {
+      "fallback-guidance.md": {
+        "path": "skills/concise-output/references/fallback-guidance.md",
+        "sha256": "77bfbc8bfe3391fb2c04ba77bb9cc6d6dc14788552fde351c2a5dcf33a0796c4"
+      },
+      "model-guidance-ollama-cloud-deepseek-v4.1-flash-1214.md": {
+        "path": "skills/concise-output/references/model-guidance-ollama-cloud-deepseek-v4.1-flash-1214.md",
+        "sha256": "ec092d33b717a9dbe365b68e7d9c1517e11de14c3a61d93be0da8bd37fb4b1b9"
+      }
+    },
+    "sha256": "6b8cb303df1e7938c50dcbf27abc01b5263600e41ea8c65516257b0a05c9dd38"
+  },
+  "debugging": {
+    "fallback": [
+      "fallback-guidance.md"
+    ],
+    "path": "skills/debugging/SKILL.md",
+    "references": {
+      "fallback-guidance.md": {
+        "path": "skills/debugging/references/fallback-guidance.md",
+        "sha256": "4ae2d2f01c2c21a651716e4dff974223d8162a5b842555023e5006577ae74d02"
+      }
+    },
+    "sha256": "2714160c1c56a4ca0b3714c5a6efb1800fbd3490305d5886e6a68c8a4c6c0441"
+  },
+  "memory": {
+    "path": "skills/memory/SKILL.md",
+    "references": {
+      "conflict-and-forgetting.md": {
+        "path": "skills/memory/references/conflict-and-forgetting.md",
+        "sha256": "cb2e9fd294b3a28f5198b288aeeaa315787a34ad2435d782b2fd3540cb94b131"
+      },
+      "privacy-and-isolation.md": {
+        "path": "skills/memory/references/privacy-and-isolation.md",
+        "sha256": "51f2757b7298fd35f94fbf2107c968ca1c19b93fad92d87113185f151e7b923b"
+      }
+    },
+    "sha256": "6064bf258f57a7914af73bc88f08dcc31d2f548bc8b89303e054d93c80d4aafd"
+  },
+  "requirements": {
+    "fallback": [
+      "fallback-guidance.md"
+    ],
+    "path": "skills/requirements/SKILL.md",
+    "references": {
+      "fallback-guidance.md": {
+        "path": "skills/requirements/references/fallback-guidance.md",
+        "sha256": "ce615d164458989c8e00bccb4b1b767d1ef70a860396c208c319eca0d8b46258"
+      }
+    },
+    "sha256": "177dc06c090dd115cfb0f9d8dbf263297c86e80f4708acfa69df526518ef5656"
+  },
+  "ui-audit": {
+    "fallback": [
+      "fallback-guidance.md"
+    ],
+    "path": "skills/ui-audit/SKILL.md",
+    "references": {
+      "fallback-guidance.md": {
+        "path": "skills/ui-audit/references/fallback-guidance.md",
+        "sha256": "5ee54dd7c2e369d40340ab92170e394bc3d74d4f9c155f40769a601fa67babcb"
+      }
+    },
+    "sha256": "035a4689df3cb2559be9298fa7353f43b786a578b7fcc86e9198d8e08b9dbfce"
+  }
+}

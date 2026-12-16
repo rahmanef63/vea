@@ -94,5 +94,5 @@ No endorsement by any upstream author or project is implied.
 
 4. Excluded / Blocked Sources:
    Sources classified as `blocked_unclear_rights` or `blocked_restrictive` in
-   `registry/sources.json` and `research/rights/reuse-matrix.json` are strictly excluded
+   `registry/sources.json` and the VEA Lab rights matrix are strictly excluded
    from copying or adaptation and are retained solely as link-only audit records.
