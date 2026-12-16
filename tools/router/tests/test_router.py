@@ -189,12 +189,19 @@ def _make_synthetic_multi_skill_workspace(tmp_root: Path) -> tuple[Path, dict]:
 
 
 class TestRouterCatalogAndValidation(unittest.TestCase):
-    def test_production_catalog_valid_and_contains_only_real_memory(self) -> None:
+    def test_production_catalog_valid_and_separates_governed_vs_preview_skills(self) -> None:
         catalog = load_router_catalog(REPO_ROOT)
         self.assertEqual(validate_router_catalog(catalog), [])
         self.assertFalse(catalog["synthetic"])
-        self.assertEqual([s["skill_id"] for s in catalog["skills"]], ["memory"])
-        self.assertFalse(catalog["skills"][0]["synthetic"])
+        by_id = {s["skill_id"]: s for s in catalog["skills"]}
+        self.assertEqual(sorted(by_id.keys()), ["clear-writing", "code-review", "memory"])
+        self.assertEqual(by_id["memory"]["governance_status"], "governed_experimental")
+        self.assertTrue(by_id["memory"]["governed_eval"])
+        for preview_id in ("clear-writing", "code-review"):
+            self.assertEqual(by_id[preview_id]["governance_status"], "experimental_routing_preview")
+            self.assertFalse(by_id[preview_id]["governed_eval"])
+            self.assertFalse(by_id[preview_id]["requires_private_memory"])
+            self.assertFalse(by_id[preview_id]["synthetic"])
 
     def test_invalid_catalog_rejects_bad_priors_paths_and_reserved_choices(self) -> None:
         catalog = copy.deepcopy(load_router_catalog(REPO_ROOT))
@@ -227,6 +234,8 @@ class TestRouterCatalogAndValidation(unittest.TestCase):
                 catalog,
                 human_answers={
                     "needs_prior_context": {"value": "yes", "source": "human"},
+                    "needs_code_review": {"value": "no", "source": "human"},
+                    "needs_writing_polish": {"value": "no", "source": "human"},
                     "privacy_veto": {"value": "no", "source": "human"},
                 },
             )
@@ -242,7 +251,13 @@ class TestBayesianOddsAndAdaptiveQuestions(unittest.TestCase):
         # Prior = 0.25 -> log_odds = ln(1/3) = -1.098612...
         # needs_prior_context=yes -> LR = 0.92 / 0.12 = 7.666667 -> posterior = 0.71875
         parsed, dups = parse_answer_args(
-            ["needs_prior_context=yes", "needs_prior_context=yes", "privacy_veto=no"],
+            [
+                "needs_prior_context=yes",
+                "needs_prior_context=yes",
+                "needs_code_review=no",
+                "needs_writing_polish=no",
+                "privacy_veto=no",
+            ],
             source="human",
         )
         self.assertEqual(dups, 1)
@@ -250,7 +265,7 @@ class TestBayesianOddsAndAdaptiveQuestions(unittest.TestCase):
         self.assertEqual(res["status"], "ready")
         self.assertEqual(res["selected_ids"], ["memory"])
         self.assertEqual(res["deduplication"]["identical_duplicates_ignored"], 1)
-        mem = res["scores"][0]
+        mem = next(s for s in res["scores"] if s["skill_id"] == "memory")
         expected_lo = math.log(0.25 / 0.75) + math.log(0.92 / 0.12)
         expected_p = 1.0 / (1.0 + math.exp(-expected_lo))
         self.assertAlmostEqual(mem["score"], expected_p, places=5)
@@ -262,33 +277,42 @@ class TestBayesianOddsAndAdaptiveQuestions(unittest.TestCase):
         with self.assertRaises(RouterValidationError):
             parse_answer_args(["needs_prior_context=yes", "needs_prior_context=no"])
 
-    def test_no_match_in_one_question_for_general_knowledge(self) -> None:
+    def test_no_match_for_general_knowledge_preserves_zero_private_flow(self) -> None:
         catalog = load_router_catalog(REPO_ROOT)
         res = route_skills(
             catalog,
-            human_answers={"needs_prior_context": {"value": "no", "source": "human"}},
+            human_answers={
+                "needs_prior_context": {"value": "no", "source": "human"},
+                "needs_code_review": {"value": "no", "source": "human"},
+                "needs_writing_polish": {"value": "no", "source": "human"},
+            },
         )
         self.assertEqual(res["status"], "none")
         self.assertEqual(res["selected_ids"], [])
         self.assertIsNone(res["next_question"])
         self.assertIsNone(res["recommended_load_command"])
-        self.assertLess(res["scores"][0]["score"], 0.05)
+        for s in res["scores"]:
+            self.assertLess(s["score"], 0.05)
 
     def test_unknown_abstain_and_skip_are_neutral_and_escalate_simple_to_detailed(self) -> None:
         catalog = load_router_catalog(REPO_ROOT)
         step0 = route_skills(catalog)
         self.assertEqual(step0["status"], "ask")
-        self.assertEqual(step0["next_question"]["id"], "needs_prior_context")
         self.assertEqual(step0["next_question"]["tier"], "simple")
         self.assertGreater(step0["next_question"]["expected_entropy_reduction_bits"], 0.3)
 
-        # Answering unknown abstains (neutral LR=1.0) and escalates to detailed memory_action
+        # Answering unknown on all 3 simple questions abstains neutrally and escalates to detailed tier.
         step1 = route_skills(
             catalog,
-            human_answers={"needs_prior_context": {"value": "unknown", "source": "human"}},
+            human_answers={
+                "needs_prior_context": {"value": "unknown", "source": "human"},
+                "needs_code_review": {"value": "no", "source": "human"},
+                "needs_writing_polish": {"value": "no", "source": "human"},
+            },
         )
         self.assertEqual(step1["status"], "ask")
-        self.assertAlmostEqual(step1["scores"][0]["score"], 0.25, places=6)
+        mem = next(s for s in step1["scores"] if s["skill_id"] == "memory")
+        self.assertAlmostEqual(mem["score"], 0.25, places=6)
         self.assertEqual(step1["next_question"]["tier"], "detailed")
         self.assertEqual(step1["next_question"]["id"], "memory_action")
 
@@ -297,11 +321,15 @@ class TestBayesianOddsAndAdaptiveQuestions(unittest.TestCase):
             catalog,
             human_answers={
                 "needs_prior_context": {"value": "unknown", "source": "human"},
+                "needs_code_review": {"value": "no", "source": "human"},
+                "needs_writing_polish": {"value": "no", "source": "human"},
                 "memory_action": {"value": "skip", "source": "human"},
             },
+            max_questions=6,
         )
         self.assertEqual(step2["status"], "ask")
-        self.assertAlmostEqual(step2["scores"][0]["score"], 0.25, places=6)
+        mem2 = next(s for s in step2["scores"] if s["skill_id"] == "memory")
+        self.assertAlmostEqual(mem2["score"], 0.25, places=6)
         self.assertEqual(step2["next_question"]["id"], "storage_capability")
 
     def test_hard_privacy_veto_overrides_high_score_independently(self) -> None:
@@ -310,28 +338,38 @@ class TestBayesianOddsAndAdaptiveQuestions(unittest.TestCase):
             catalog,
             human_answers={
                 "needs_prior_context": {"value": "yes", "source": "human"},
+                "needs_code_review": {"value": "no", "source": "human"},
+                "needs_writing_polish": {"value": "no", "source": "human"},
                 "memory_action": {"value": "forget_or_delete", "source": "human"},
                 "storage_capability": {"value": "yes", "source": "human"},
                 "privacy_veto": {"value": "yes", "source": "human"},
             },
+            max_questions=8,
         )
         self.assertEqual(res["status"], "none")
         self.assertEqual(res["selected_ids"], [])
         self.assertEqual(len(res["vetoes_triggered"]), 1)
-        mem = res["scores"][0]
-        self.assertGreater(mem["score"], 0.99)
+        mem = next(s for s in res["scores"] if s["skill_id"] == "memory")
+        self.assertGreater(mem["score"], 0.90)
         self.assertTrue(mem["vetoed"])
         self.assertFalse(mem["selected"])
 
     def test_ai_evidence_requires_human_confirmation_for_private_memory(self) -> None:
         catalog = load_router_catalog(REPO_ROOT)
-        # AI evidence alone cannot select memory without explicit human confirmation.
+        # AI evidence alone (discounted by ai_evidence_weight=0.60) can cross threshold with 2 cues
+        # and STILL cannot select memory without explicit human confirmation.
         res_ask = route_skills(
             catalog,
+            human_answers={
+                "needs_code_review": {"value": "no", "source": "human"},
+                "needs_writing_polish": {"value": "no", "source": "human"},
+            },
             ai_evidence={
                 "needs_prior_context": {"value": "yes", "source": "ai"},
+                "memory_action": {"value": "forget_or_delete", "source": "ai"},
                 "privacy_veto": {"value": "no", "source": "ai"},
             },
+            max_questions=8,
         )
         self.assertEqual(res_ask["status"], "ask")
         self.assertEqual(res_ask["next_question"]["id"], "confirm_private_intent")
@@ -341,8 +379,13 @@ class TestBayesianOddsAndAdaptiveQuestions(unittest.TestCase):
         # Stopping without human confirmation still refuses to select private memory.
         res_stop = route_skills(
             catalog,
+            human_answers={
+                "needs_code_review": {"value": "no", "source": "human"},
+                "needs_writing_polish": {"value": "no", "source": "human"},
+            },
             ai_evidence={
                 "needs_prior_context": {"value": "yes", "source": "ai"},
+                "memory_action": {"value": "forget_or_delete", "source": "ai"},
                 "privacy_veto": {"value": "no", "source": "ai"},
             },
             stop=True,
@@ -360,11 +403,17 @@ class TestBayesianOddsAndAdaptiveQuestions(unittest.TestCase):
         # Human confirmation unlocks selection cleanly.
         res_confirmed = route_skills(
             catalog,
-            human_answers={"confirm_private_intent": {"value": "yes", "source": "human"}},
+            human_answers={
+                "needs_code_review": {"value": "no", "source": "human"},
+                "needs_writing_polish": {"value": "no", "source": "human"},
+                "confirm_private_intent": {"value": "yes", "source": "human"},
+            },
             ai_evidence={
                 "needs_prior_context": {"value": "yes", "source": "ai"},
+                "memory_action": {"value": "forget_or_delete", "source": "ai"},
                 "privacy_veto": {"value": "no", "source": "ai"},
             },
+            max_questions=8,
         )
         self.assertEqual(res_confirmed["status"], "ready")
         self.assertEqual(res_confirmed["selected_ids"], ["memory"])
@@ -372,15 +421,22 @@ class TestBayesianOddsAndAdaptiveQuestions(unittest.TestCase):
         # Human denial vetoes private memory.
         res_denied = route_skills(
             catalog,
-            human_answers={"confirm_private_intent": {"value": "no", "source": "human"}},
+            human_answers={
+                "needs_code_review": {"value": "no", "source": "human"},
+                "needs_writing_polish": {"value": "no", "source": "human"},
+                "confirm_private_intent": {"value": "no", "source": "human"},
+            },
             ai_evidence={
                 "needs_prior_context": {"value": "yes", "source": "ai"},
+                "memory_action": {"value": "forget_or_delete", "source": "ai"},
                 "privacy_veto": {"value": "no", "source": "ai"},
             },
+            max_questions=8,
         )
         self.assertEqual(res_denied["status"], "none")
         self.assertEqual(res_denied["selected_ids"], [])
-        self.assertTrue(res_denied["scores"][0]["vetoed"])
+        mem_d = next(s for s in res_denied["scores"] if s["skill_id"] == "memory")
+        self.assertTrue(mem_d["vetoed"])
 
     def test_private_candidate_withheld_without_explicit_human_privacy_clearance(self) -> None:
         catalog = load_router_catalog(REPO_ROOT)
@@ -401,24 +457,30 @@ class TestBayesianOddsAndAdaptiveQuestions(unittest.TestCase):
             catalog,
             human_answers={
                 "needs_prior_context": {"value": "yes", "source": "human"},
+                "needs_code_review": {"value": "no", "source": "human"},
+                "needs_writing_polish": {"value": "no", "source": "human"},
                 "privacy_veto": {"value": "skip", "source": "human"},
             },
         )
         self.assertEqual(res_skip["status"], "none")
         self.assertEqual(res_skip["selected_ids"], [])
-        self.assertTrue(res_skip["scores"][0]["needs_privacy_clearance"])
+        mem_skip = next(s for s in res_skip["scores"] if s["skill_id"] == "memory")
+        self.assertTrue(mem_skip["needs_privacy_clearance"])
 
         # 3. privacy_veto=unknown (abstain) must withhold memory
         res_unknown = route_skills(
             catalog,
             human_answers={
                 "needs_prior_context": {"value": "yes", "source": "human"},
+                "needs_code_review": {"value": "no", "source": "human"},
+                "needs_writing_polish": {"value": "no", "source": "human"},
                 "privacy_veto": {"value": "unknown", "source": "human"},
             },
         )
         self.assertEqual(res_unknown["status"], "none")
         self.assertEqual(res_unknown["selected_ids"], [])
-        self.assertTrue(res_unknown["scores"][0]["needs_privacy_clearance"])
+        mem_unk = next(s for s in res_unknown["scores"] if s["skill_id"] == "memory")
+        self.assertTrue(mem_unk["needs_privacy_clearance"])
 
         # 4. Budget exhaustion before privacy_veto is answered must withhold memory
         res_budget = route_skills(
@@ -429,12 +491,17 @@ class TestBayesianOddsAndAdaptiveQuestions(unittest.TestCase):
         self.assertEqual(res_budget["status"], "none")
         self.assertEqual(res_budget["selected_ids"], [])
         self.assertEqual(res_budget["stop_reason"], "question_budget_exhausted")
-        self.assertTrue(res_budget["scores"][0]["needs_privacy_clearance"])
+        mem_bud = next(s for s in res_budget["scores"] if s["skill_id"] == "memory")
+        self.assertTrue(mem_bud["needs_privacy_clearance"])
 
         # 5. --ai-evidence privacy_veto=no NEVER counts as human clearance
         res_ai_veto = route_skills(
             catalog,
-            human_answers={"needs_prior_context": {"value": "yes", "source": "human"}},
+            human_answers={
+                "needs_prior_context": {"value": "yes", "source": "human"},
+                "needs_code_review": {"value": "no", "source": "human"},
+                "needs_writing_polish": {"value": "no", "source": "human"},
+            },
             ai_evidence={"privacy_veto": {"value": "no", "source": "ai"}},
         )
         self.assertEqual(res_ai_veto["status"], "ask")
@@ -455,13 +522,16 @@ class TestBayesianOddsAndAdaptiveQuestions(unittest.TestCase):
             catalog,
             human_answers={
                 "needs_prior_context": {"value": "yes", "source": "human"},
+                "needs_code_review": {"value": "no", "source": "human"},
+                "needs_writing_polish": {"value": "no", "source": "human"},
                 "privacy_veto": {"value": "yes", "source": "human"},
                 "confirm_private_intent": {"value": "yes", "source": "human"},
             },
         )
         self.assertEqual(res_hard_override["status"], "none")
         self.assertEqual(res_hard_override["selected_ids"], [])
-        self.assertTrue(res_hard_override["scores"][0]["vetoed"])
+        mem_ho = next(s for s in res_hard_override["scores"] if s["skill_id"] == "memory")
+        self.assertTrue(mem_ho["vetoed"])
 
         # 7. Non-private skills remain eligible when private skill is withheld
         with tempfile.TemporaryDirectory() as td:
@@ -556,7 +626,9 @@ class TestBayesianOddsAndAdaptiveQuestions(unittest.TestCase):
 
     def test_interactive_loop_and_budget_stop(self) -> None:
         catalog = load_router_catalog(REPO_ROOT)
-        inputs = iter(["bad_choice", "1", "1"])  # invalid -> yes -> no veto
+        # Deterministic EER order: needs_code_review (2=no), needs_writing_polish (bad -> 2=no),
+        # needs_prior_context (1=yes), privacy_veto (1=no) -> ready ["memory"]
+        inputs = iter(["2", "bad_choice", "2", "1", "1"])
         outputs: list[str] = []
         res = run_interactive_route(
             catalog,
@@ -747,8 +819,8 @@ class TestSelectiveLoaderAndBoundedCache(unittest.TestCase):
         catalog = load_router_catalog(REPO_ROOT)
         simple = route_skills(catalog, mode="simple")
         detailed = route_skills(catalog, mode="detailed")
-        self.assertEqual(simple["budget"]["max_questions"], 4)
-        self.assertEqual(detailed["budget"]["max_questions"], 6)
+        self.assertEqual(simple["budget"]["max_questions"], 5)
+        self.assertEqual(detailed["budget"]["max_questions"], 8)
         self.assertNotEqual(simple["next_question"]["prompt"], detailed["next_question"]["prompt"])
 
 
@@ -760,10 +832,22 @@ class TestRouterCLIIntegration(unittest.TestCase):
         return code, json.loads(buf.getvalue())
 
     def test_cli_route_and_load_round_trip(self) -> None:
-        code, data = self._run("route", "--json", "--answer", "needs_prior_context=yes", "--answer", "privacy_veto=no")
+        code, data = self._run(
+            "route",
+            "--json",
+            "--answer",
+            "needs_prior_context=yes",
+            "--answer",
+            "needs_code_review=no",
+            "--answer",
+            "needs_writing_polish=no",
+            "--answer",
+            "privacy_veto=no",
+        )
         self.assertEqual(code, 0)
         self.assertEqual(data["status"], "ready")
         self.assertEqual(data["selected_ids"], ["memory"])
+        self.assertTrue(data["route_fingerprint"].startswith("rfp-v1:"))
 
         with tempfile.TemporaryDirectory() as td:
             code2, loaded = self._run("load", "--skill", "memory", "--cache-dir", td)

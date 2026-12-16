@@ -23,11 +23,18 @@ from tools.router import (
     RouterError,
     RouterSecurityError,
     RouterValidationError,
+    fit_and_validate_calibration,
+    load_calibration_artifact,
+    load_feedback_records,
     load_router_catalog,
     load_selected_skills,
     parse_answer_args,
+    parse_predicted_args,
+    record_feedback,
+    rollback_calibration,
     route_skills,
     run_interactive_route,
+    summarize_feedback,
     validate_router_catalog,
 )
 from tools.watch.fixtures import BUILTIN_SCENARIOS
@@ -317,6 +324,7 @@ def _cmd_route(args: argparse.Namespace, root: Path) -> int:
     catalog = load_router_catalog(root, catalog_path=args.catalog)
     human_answers, human_dups = parse_answer_args(args.answer, source="human")
     ai_evidence, ai_dups = parse_answer_args(args.ai_evidence, source="ai")
+    calibration = load_calibration_artifact(args.calibration) if args.calibration else None
 
     if args.interactive:
         result = run_interactive_route(
@@ -325,6 +333,7 @@ def _cmd_route(args: argparse.Namespace, root: Path) -> int:
             initial_ai_evidence=ai_evidence,
             mode=args.mode,
             max_questions=args.max_questions,
+            calibration=calibration,
         )
         if args.json:
             _print_json(result)
@@ -348,9 +357,72 @@ def _cmd_route(args: argparse.Namespace, root: Path) -> int:
         max_questions=args.max_questions,
         stop=bool(args.stop),
         duplicates_ignored=human_dups + ai_dups,
+        calibration=calibration,
+        select_threshold_override=args.select_threshold,
+        group_damping_override=1.0 if args.scoring_policy == "baseline" else None,
+        ai_evidence_weight_override=1.0 if args.scoring_policy == "baseline" else None,
     )
     _print_json(result)
     return 0
+
+
+def _cmd_feedback(args: argparse.Namespace, root: Path) -> int:
+    state_dir = Path(args.state_dir) if args.state_dir else root / ".vea-state"
+    if args.feedback_action == "record":
+        completed = args.completed == "yes"
+        predicted = parse_predicted_args(args.predicted) if args.predicted else None
+        out = record_feedback(
+            state_dir=state_dir,
+            task_id=args.task_id,
+            completed=completed,
+            label_origin=args.label_origin,
+            route_json_path=args.route_json,
+            route_fingerprint=args.route_fingerprint,
+            calibration_version=args.calibration_version,
+            selected_ids=args.selected,
+            predicted_scores=predicted,
+            helpful=args.helpful,
+            unhelpful=args.unhelpful,
+            missed=args.missed,
+            irrelevant=args.irrelevant,
+            baseline_tokens=args.baseline_tokens,
+            actual_tokens=args.actual_tokens,
+        )
+        _print_json(out)
+        return 0
+    if args.feedback_action == "summary":
+        records = load_feedback_records(state_dir)
+        out = summarize_feedback(records, label_origin=args.label_origin)
+        _print_json(out)
+        return 0
+    _print_json({"ok": False, "error": f"Unknown feedback action: {args.feedback_action}"})
+    return 2
+
+
+def _cmd_calibrate(args: argparse.Namespace, root: Path) -> int:
+    state_dir = Path(args.state_dir) if args.state_dir else root / ".vea-state"
+    if args.calibrate_action == "fit":
+        catalog = load_router_catalog(root, catalog_path=args.catalog)
+        records = load_feedback_records(state_dir)
+        out = fit_and_validate_calibration(
+            records,
+            state_dir=state_dir,
+            select_threshold=float(catalog["defaults"].get("select_threshold", 0.65)),
+            min_human_samples_per_skill=args.min_samples,
+            min_holdout_samples_per_skill=args.min_holdout,
+            min_brier_improvement=args.min_brier_improvement,
+            smoothing_lambda=args.smoothing,
+            version_label=args.version_label,
+            save=bool(args.activate),
+        )
+        _print_json(out)
+        return 0 if out.get("ok") else 1
+    if args.calibrate_action == "rollback":
+        out = rollback_calibration(state_dir)
+        _print_json(out)
+        return 0
+    _print_json({"ok": False, "error": f"Unknown calibrate action: {args.calibrate_action}"})
+    return 2
 
 
 def _cmd_load(args: argparse.Namespace, root: Path) -> int:
@@ -541,6 +613,47 @@ def build_parser() -> argparse.ArgumentParser:
     prt.add_argument("--stop", action="store_true", help="Stop asking immediately and finalize current selection")
     prt.add_argument("--interactive", action="store_true", help="Run interactive terminal prompt loop for humans")
     prt.add_argument("--catalog", default=None, help="Optional routing catalog JSON path (defaults to registry/router.json)")
+    prt.add_argument("--calibration", default=None, help="Optional opt-in verified calibration JSON artifact path")
+    prt.add_argument("--scoring-policy", choices=["damped", "baseline"], default="damped", help="Scoring formula: damped (default) or baseline (previous main formula)")
+    prt.add_argument("--select-threshold", type=float, default=None, help="Optional explicit decision threshold override in (0, 1)")
+
+    pfb = sub.add_parser("feedback", help="Record explicit local-only post-task feedback and compute deterministic summaries")
+    fb_sub = pfb.add_subparsers(dest="feedback_action", required=True)
+    pfb_rec = fb_sub.add_parser("record", help="Record one privacy-safe local post-task feedback entry")
+    pfb_rec.add_argument("--task-id", required=True, help="Opaque unique task identifier (no prompts or secrets)")
+    pfb_rec.add_argument("--completed", choices=["yes", "no"], required=True)
+    pfb_rec.add_argument("--label-origin", choices=["human", "agent"], required=True)
+    pfb_rec.add_argument("--route-json", default=None, help="Validated route JSON file (extracts fingerprint & predicted scores only)")
+    pfb_rec.add_argument("--route-fingerprint", default=None, help="Route fingerprint rfp-v1:<64-hex> if not using --route-json")
+    pfb_rec.add_argument("--calibration-version", default="uncalibrated-v1")
+    pfb_rec.add_argument("--selected", action="append", default=[], help="Selected skill_id (when not using --route-json)")
+    pfb_rec.add_argument("--predicted", action="append", default=[], help="Predicted score as skill_id=score (when not using --route-json)")
+    pfb_rec.add_argument("--helpful", action="append", default=[], help="Selected skill_id that helped (repeatable)")
+    pfb_rec.add_argument("--unhelpful", action="append", default=[], help="Selected skill_id that was unhelpful (repeatable)")
+    pfb_rec.add_argument("--missed", action="append", default=[], help="Unselected skill_id that was missed (repeatable)")
+    pfb_rec.add_argument("--irrelevant", action="append", default=[], help="Unselected skill_id rightly omitted (repeatable)")
+    pfb_rec.add_argument("--baseline-tokens", type=int, default=None, help="Optional baseline token count (>= 0)")
+    pfb_rec.add_argument("--actual-tokens", type=int, default=None, help="Optional actual token count (>= 0)")
+    pfb_rec.add_argument("--state-dir", default=None)
+
+    pfb_sum = fb_sub.add_parser("summary", help="Deterministically aggregate local feedback metrics (read-only)")
+    pfb_sum.add_argument("--label-origin", choices=["all", "human", "agent"], default="all")
+    pfb_sum.add_argument("--state-dir", default=None)
+
+    pcal = sub.add_parser("calibrate", help="Opt-in deterministic calibration from explicit human labels with holdout gate and rollback")
+    cal_sub = pcal.add_subparsers(dest="calibrate_action", required=True)
+    pcal_fit = cal_sub.add_parser("fit", help="Fit and holdout-verify opt-in calibration from human labels only")
+    pcal_fit.add_argument("--catalog", default=None)
+    pcal_fit.add_argument("--state-dir", default=None)
+    pcal_fit.add_argument("--min-samples", type=int, default=12)
+    pcal_fit.add_argument("--min-holdout", type=int, default=4)
+    pcal_fit.add_argument("--min-brier-improvement", type=float, default=0.005)
+    pcal_fit.add_argument("--smoothing", type=float, default=0.015)
+    pcal_fit.add_argument("--version-label", default=None)
+    pcal_fit.add_argument("--activate", action="store_true", help="Persist and activate versioned artifact if holdout check passes")
+
+    pcal_rb = cal_sub.add_parser("rollback", help="Roll back active opt-in calibration to prior version or uncalibrated-v1")
+    pcal_rb.add_argument("--state-dir", default=None)
 
     pld = sub.add_parser("load", help="Explicitly load selected local SKILL.md on demand via SHA-256 verified bounded cache")
     pld.add_argument("--skill", action="append", required=True, help="Registered skill_id to load (repeatable)")
@@ -569,6 +682,8 @@ def main(argv: list[str] | None = None) -> int:
         "install": _cmd_install,
         "rollback": _cmd_rollback,
         "route": _cmd_route,
+        "feedback": _cmd_feedback,
+        "calibrate": _cmd_calibrate,
         "load": _cmd_load,
         "demo": _cmd_demo,
     }

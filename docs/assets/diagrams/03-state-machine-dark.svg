@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 315" width="960" height="315" role="img" aria-label="3. Router State Machine &amp; Explicit Human Privacy Clearance">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="315" rx="12" fill="#111827" stroke="#475569" stroke-width="1.5"/>
+  <text x="28" y="36" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#f1f5f9">3. Router State Machine &amp; Explicit Human Privacy Clearance</text>
+  <rect x="28" y="118" width="155" height="86" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <text x="42" y="142" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#f1f5f9">INIT</text>
+  <text x="42" y="162" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Validate catalog</text>
+  <text x="42" y="179" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Dedupe inputs</text>
+  <rect x="225" y="118" width="175" height="86" rx="10" fill="#172554" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="239" y="142" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#60a5fa">ASK</text>
+  <text x="239" y="162" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Next high-EER Q</text>
+  <text x="239" y="179" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">unknown / skip OK</text>
+  <rect x="448" y="58" width="225" height="92" rx="10" fill="#451a03" stroke="#d97706" stroke-width="1.5"/>
+  <text x="462" y="82" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#fbbf24">PRIVACY / CONFIRM GATE</text>
+  <text x="462" y="102" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Needs human veto=no</text>
+  <text x="462" y="119" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">OR human confirm=yes</text>
+  <text x="462" y="136" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">--ai-evidence never clears</text>
+  <rect x="448" y="184" width="225" height="92" rx="10" fill="#4c0519" stroke="#f43f5e" stroke-width="1.5"/>
+  <text x="462" y="208" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#fb7185">HARD VETOED</text>
+  <text x="462" y="228" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">privacy_veto=yes or deny</text>
+  <text x="462" y="245" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Blocks private skills</text>
+  <text x="462" y="262" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Non-private stays eligible</text>
+  <rect x="728" y="58" width="204" height="92" rx="10" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="742" y="82" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#34d399">READY</text>
+  <text x="742" y="102" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">selected_ids non-empty</text>
+  <text x="742" y="119" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Sorted by (-score, id)</text>
+  <text x="742" y="136" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Explicit load next</text>
+  <rect x="728" y="184" width="204" height="92" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <text x="742" y="208" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#f1f5f9">NONE</text>
+  <text x="742" y="228" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">selected_ids = []</text>
+  <text x="742" y="245" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Withheld on stop/skip</text>
+  <text x="742" y="262" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Zero skills loaded</text>
+  <line x1="183" y1="161" x2="225" y2="161" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="400" y1="136" x2="448" y2="104" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="418" y="106" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#cbd5e1">private</text>
+  <line x1="400" y1="184" x2="448" y2="224" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="418" y="220" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#cbd5e1">veto</text>
+  <line x1="673" y1="104" x2="728" y2="104" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="700" y="94" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#cbd5e1">cleared</text>
+  <line x1="673" y1="134" x2="728" y2="208" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="704" y="158" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#cbd5e1">stop/skip</text>
+  <line x1="673" y1="230" x2="728" y2="230" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="700" y="220" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#cbd5e1">0 left</text>
+</svg>

@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VEA — Verify. Evolve. Adapt. (Standalone Offline Guide)</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --code-bg: #f1f5f9;
+      --radius: 10px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120;
+        --surface: #111827;
+        --card: #1e293b;
+        --ink: #f1f5f9;
+        --muted: #cbd5e1;
+        --border: #334155;
+        --accent: #60a5fa;
+        --accent-soft: #172554;
+        --code-bg: #0f172a;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --card: #1e293b;
+      --ink: #f1f5f9;
+      --muted: #cbd5e1;
+      --border: #334155;
+      --accent: #60a5fa;
+      --accent-soft: #172554;
+      --code-bg: #0f172a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    .shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    header.topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+    }
+    .brand { font-size: 1.05rem; font-weight: 700; }
+    .brand span { color: var(--muted); font-weight: 500; font-size: 0.9rem; margin-left: 8px; }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .theme-btn:focus-visible, .tab-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    nav.tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .tab-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+    }
+    h1, h2, h3 { line-height: 1.25; margin-top: 1.4em; }
+    h1 { margin-top: 0; font-size: 1.75rem; }
+    h2 { border-bottom: 1px solid var(--border); padding-bottom: 6px; font-size: 1.3rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86em;
+      background: var(--code-bg);
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+    pre code { background: transparent; padding: 0; }
+    blockquote {
+      margin: 14px 0;
+      padding: 10px 14px;
+      border-left: 4px solid var(--accent);
+      background: var(--surface);
+      border-radius: 0 8px 8px 0;
+    }
+    .table-wrap { overflow-x: auto; margin: 14px 0; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--surface); font-weight: 700; }
+    details {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin: 12px 0;
+      background: var(--surface);
+    }
+    summary { cursor: pointer; font-weight: 600; }
+    .diagram-frame {
+      margin: 16px 0;
+      overflow-x: auto;
+    }
+    .diagram-frame svg {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+    .svg-dark { display: none; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .svg-light { display: none; }
+      :root:not([data-theme="light"]) .svg-dark { display: block; }
+    }
+    :root[data-theme="dark"] .svg-light { display: none; }
+    :root[data-theme="dark"] .svg-dark { display: block; }
+    @media (max-width: 640px) {
+      .shell { padding: 10px; }
+      .tab-panel { padding: 14px; }
+      nav.tabs { flex-wrap: nowrap; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">VEA — Verify. Evolve. Adapt.<span>Offline Standalone Guide (Zero CDN)</span></div>
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle light or dark theme">Toggle Theme</button>
+    </header>
+    <nav class="tabs" role="tablist" aria-label="VEA documentation sections">
+      <button class="tab-btn" role="tab" id="btn-overview" aria-selected="true" aria-controls="panel-overview" tabindex="0" data-tab="overview">Overview &amp; Quick Start</button>
+      <button class="tab-btn" role="tab" id="btn-walkthrough" aria-selected="false" aria-controls="panel-walkthrough" tabindex="-1" data-tab="walkthrough">CLI Walkthrough</button>
+      <button class="tab-btn" role="tab" id="btn-feedback" aria-selected="false" aria-controls="panel-feedback" tabindex="-1" data-tab="feedback">Feedback &amp; Calibration</button>
+      <button class="tab-btn" role="tab" id="btn-catalog" aria-selected="false" aria-controls="panel-catalog" tabindex="-1" data-tab="catalog">Skill Catalog</button>
+      <button class="tab-btn" role="tab" id="btn-math" aria-selected="false" aria-controls="panel-math" tabindex="-1" data-tab="math">Probability Math</button>
+      <button class="tab-btn" role="tab" id="btn-cache" aria-selected="false" aria-controls="panel-cache" tabindex="-1" data-tab="cache">Caching &amp; Sparse Checkout</button>
+      <button class="tab-btn" role="tab" id="btn-weekly" aria-selected="false" aria-controls="panel-weekly" tabindex="-1" data-tab="weekly">Weekly Lifecycle</button>
+      <button class="tab-btn" role="tab" id="btn-extending" aria-selected="false" aria-controls="panel-extending" tabindex="-1" data-tab="extending">Extending VEA</button>
+      <button class="tab-btn" role="tab" id="btn-mcp" aria-selected="false" aria-controls="panel-mcp" tabindex="-1" data-tab="mcp">Future MCP</button>
+    </nav>
+    <main>
+    <section class="tab-panel" role="tabpanel" id="panel-overview" aria-labelledby="btn-overview">
+<h1 id="vea-verify-evolve-adapt">VEA — Verify. Evolve. Adapt.</h1>
+<p><strong>VEA</strong> helps you and your AI assistant pick <strong>only the skills a task actually needs</strong> — zero, one, or several — before loading any skill file into context. It asks short, high-value questions, shows transparent Bayesian odds and reasons, enforces a hard privacy veto for private-memory skills, loads only the selected local <code>SKILL.md</code> with SHA-256 verification, and records optional local-only post-task feedback without storing prompts or raw answers.</p>
+<p><strong>Example task:</strong> <em>&quot;Review this pull request diff and remember our release checklist preference for this project.&quot;</em></p>
+<pre><code class="lang-bash"># 1) Route using lightweight metadata only (never reads SKILL.md)
+./bin/vea route --json \
+  --answer needs_prior_context=yes \
+  --answer needs_code_review=yes \
+  --answer needs_writing_polish=no \
+  --answer privacy_veto=no &gt; .vea-state/last-route.json
+# -&gt; status: &quot;ready&quot;, selected_ids: [&quot;code-review&quot;, &quot;memory&quot;]
+
+# 2) Explicitly load ONLY the selected local SKILL.md files (SHA-256 verified + bounded cache)
+./bin/vea load --skill code-review --skill memory
+
+# 3) After the task, record local-only feedback via opaque task ID (no prompts or raw answers stored)
+./bin/vea feedback record \
+  --task-id task-2026-12-16-001 \
+  --completed yes --label-origin human \
+  --route-json .vea-state/last-route.json \
+  --helpful code-review --helpful memory --irrelevant clear-writing
+./bin/vea feedback summary</code></pre>
+<ul><li><strong>Available experimental skills:</strong> <code>memory</code> (<code>0.1.0-experimental.3</code>, governed with 12 frozen eval cases, unpublished; prior <code>.1</code> &amp; <code>.2</code> preserved in <code>dist/</code> for rollback) plus two unverified experimental routing previews: <code>clear-writing</code> &amp; <code>code-review</code> (<code>0.1.0-preview.1</code>, zero fake evals).</li><li><strong>Runtime:</strong> Pure Python 3 standard library (<code>python3 &gt;= 3.10</code>, zero <code>pip install</code>, Rp0 extra budget, zero paid APIs).</li><li><strong>Standalone offline HTML guide:</strong> Open <code><code>docs/vea-guide.html</code></code> locally in any browser (interactive keyboard-accessible tabs, inline light/dark SVGs, zero CDN, zero repo files required once downloaded).</li><li><strong>Repository:</strong> <code>https://github.com/rahmanef63/vea</code> (private).</li><li><strong>License &amp; Source Attribution:</strong> Original work is licensed under the standard <strong>MIT License</strong> (<code>LICENSE</code>, <code>NOTICE</code>, <code>LICENSE-NOTICE.md</code>). Commercial use, modification, distribution, sublicensing, and resale are permitted provided that the retained copyright notice — <code>Copyright (c) 2026 Rahmanef (VEA, https://github.com/rahmanef63/vea)</code> — and the standard MIT permission notice are kept in all copies or substantial portions of the Software. Upstream attributions and license terms are kept separately in <code>NOTICE</code> and bundled inside <code>skills/memory/</code> (<code>LICENSE</code> + <code>NOTICE</code>).</li></ul>
+<hr>
+<h2 id="navigation-tabs">Navigation Tabs</h2>
+<div class="table-wrap"><table><thead><tr><th><a href="#tab-quickstart">Quick Start</a></th><th><a href="#tab-workflow">Human &amp; AI Workflow</a></th><th><a href="#tab-examples">Worked Examples</a></th><th><a href="#tab-diagrams">Architecture Diagrams (6)</a></th><th><a href="#tab-feedback">Feedback &amp; Calibration</a></th><th><a href="#tab-catalog">Skill Catalog</a></th><th><a href="#tab-ops">Verification &amp; Ops</a></th><th><a href="#tab-docs">Deep-Dive Docs</a></th></tr></thead><tbody></tbody></table></div>
+<hr>
+<div id="tab-quickstart"></div>
+<h2 id="1-quick-start-how-an-owner-and-an-ai-agent-use-vea">1. Quick Start — How an Owner and an AI Agent Use VEA</h2>
+<p>Run all commands from the repository root (<code>python3 &gt;= 3.10</code>, stdlib only). Routing reads <strong>only lightweight metadata</strong> from <code><code>registry/router.json</code></code> and never opens <code>SKILL.md</code> until you explicitly call <code>./bin/vea load</code>.</p>
+<pre><code class="lang-bash"># Ask the router for the highest-information next question (machine-readable JSON)
+./bin/vea route --json
+
+# Or run the guided interactive terminal loop for humans
+./bin/vea route --interactive
+
+# Load selected local skill(s) on demand (SHA-256 verified + bounded cache)
+./bin/vea load --skill code-review --skill memory</code></pre>
+<h3 id="minimal-zero-skills-first-sparse-checkout-private-repo-rahmanef63vea">Minimal Zero-Skills-First Sparse Checkout (Private Repo <code>rahmanef63/vea</code>)</h3>
+<p>With authorized SSH access, you can start with <strong>zero <code>skills/</code> checked out on disk</strong>, run <code>./bin/vea route --json</code> against lightweight metadata only, and materialize <code>skills/&lt;id&gt;</code> <strong>only if</strong> <code>selected_ids</code> includes it:</p>
+<pre><code class="lang-bash"># 1) Minimal sparse clone with ONLY bin, registry, and tools (zero skills/ on disk)
+git clone --filter=blob:none --no-checkout git@github.com:rahmanef63/vea.git vea-minimal
+cd vea-minimal
+git sparse-checkout init --cone
+git sparse-checkout set bin registry tools
+git checkout main
+
+# 2) Route using metadata ONLY (works with zero skills/ checked out)
+./bin/vea route --json \
+  --answer needs_prior_context=yes \
+  --answer needs_code_review=no \
+  --answer needs_writing_polish=no \
+  --answer privacy_veto=no
+
+# 3) ONLY if selected_ids contains &quot;memory&quot;, fetch skills/memory and load on demand
+git sparse-checkout add skills/memory
+./bin/vea load --skill memory</code></pre>
+<p>On subsequent <code>./bin/vea load --skill memory</code> calls, verified SHA-256 cache hits return directly from <code>.vea-state/skill-cache/</code> without reopening the source <code>SKILL.md</code>. See <a href="#tab-cache" data-tab-link="cache">docs/caching-and-loading.md</a> for full details.</p>
+<hr>
+<div id="tab-workflow"></div>
+<h2 id="2-human-owner-vs-ai-agent-workflow">2. Human Owner vs AI Agent Workflow</h2>
+<details open>
+<summary><strong>Tab A — Human Owner Workflow (Interactive or CLI)</strong></summary>
+<ol><li>Run <code>./bin/vea route --interactive</code> (or <code>--mode detailed</code> for fuller prompts and an 8-question budget).</li><li>Answer short, high-information questions (<code>1</code>/<code>2</code>, <code>u</code> = unknown/abstain, <code>s</code> = skip, <code>q</code> = stop).</li><li>If private memory is forbidden for this session, answer <code>privacy_veto=yes</code> — a <strong>hard veto</strong> blocks <code>memory</code> regardless of score while keeping non-private skills (<code>clear-writing</code>, <code>code-review</code>) selectable.</li><li>When <code>status</code> is <code>ready</code>, run <code>./bin/vea load --skill &lt;id&gt;</code> for each selected skill, complete the task, and optionally log local-only outcome labels via <code>./bin/vea feedback record</code>.</li></ol>
+</details>
+<details>
+<summary><strong>Tab B — AI Agent Workflow (Stateless JSON Loop + Human Confirmation Gate)</strong></summary>
+<ol><li>Call <code>./bin/vea route --json</code> with any known <code>--answer id=value</code> (human-confirmed) or <code>--ai-evidence id=value</code> (AI-observed, automatically discounted by <code>ai_evidence_weight = 0.60</code>).</li><li>Read <code>status</code> (<code>&quot;ask&quot;</code>, <code>&quot;ready&quot;</code>, or <code>&quot;none&quot;</code>):</li></ol>
+<ul><li>If <code>&quot;ask&quot;</code>, present <code>next_question</code> (<code>prompt</code>, <code>choices</code>, <code>supports_unknown</code>, <code>supports_skip</code>) to the human.</li><li>Private-memory skills require <strong>explicit human privacy clearance</strong> (<code>--answer privacy_veto=no</code> or <code>--answer confirm_private_intent=yes</code>) and are withheld on <code>--stop</code>, <code>skip</code>, <code>unknown</code>, exhausted budget, or AI-only <code>--ai-evidence privacy_veto=no</code>.</li><li>If <code>&quot;none&quot;</code>, load <strong>zero</strong> skills and answer normally.</li><li>If <code>&quot;ready&quot;</code>, run <code>./bin/vea load --skill &lt;id&gt;</code> for each ID in <code>selected_ids</code>.</li></ul>
+<ol><li>Never assume VEA grants permissions or executes skills (<code>safety.permissions_granted: false</code>, <code>safety.skills_executed: false</code>, <code>safety.conversation_persisted: false</code>).</li></ol>
+</details>
+<hr>
+<div id="tab-examples"></div>
+<h2 id="3-worked-examples-real-single-multi-skill-no-match-privacy-veto-post-task-feedback">3. Worked Examples (Real Single, Multi-Skill, No-Match, Privacy Veto &amp; Post-Task Feedback)</h2>
+<details open>
+<summary><strong>Real Example 1 — Selecting Both Preview Skills (<code>clear-writing</code> + <code>code-review</code>, Zero Private Memory)</strong></summary>
+<pre><code class="lang-bash">./bin/vea route --json \
+  --answer needs_prior_context=no \
+  --answer needs_code_review=yes \
+  --answer needs_writing_polish=yes</code></pre>
+<p>Result:</p>
+<ul><li><code>status</code>: <code>&quot;ready&quot;</code></li><li><code>selected_ids</code>: <code>[&quot;clear-writing&quot;, &quot;code-review&quot;]</code> (each scores <code>0.7500</code> independently; sum <code>1.50 &gt; 1.0</code>, deterministic alphabetical tie-break; zero privacy question asked)</li><li><code>recommended_load_command</code>: <code>&quot;./bin/vea load --skill clear-writing --skill code-review&quot;</code></li></ul>
+</details>
+<details>
+<summary><strong>Real Example 2 — Selecting <code>memory</code> + <code>code-review</code> & Recording Post-Task Feedback</strong></summary>
+<pre><code class="lang-bash">./bin/vea route --json \
+  --answer needs_prior_context=yes \
+  --answer needs_code_review=yes \
+  --answer needs_writing_polish=no \
+  --answer privacy_veto=no &gt; .vea-state/last-route.json
+
+./bin/vea load --skill code-review --skill memory
+
+./bin/vea feedback record \
+  --task-id task-2026-12-16-002 \
+  --completed yes --label-origin human \
+  --route-json .vea-state/last-route.json \
+  --helpful code-review --helpful memory --irrelevant clear-writing \
+  --baseline-tokens 11000 --actual-tokens 9200
+
+./bin/vea feedback summary --label-origin human</code></pre>
+</details>
+<details>
+<summary><strong>Real Example 3 — No-Match (Pure General Knowledge -> <code>status: "none"</code>)</strong></summary>
+<pre><code class="lang-bash">./bin/vea route --json \
+  --answer needs_prior_context=no \
+  --answer needs_code_review=no \
+  --answer needs_writing_polish=no
+# -&gt; status: &quot;none&quot;, selected_ids: [], zero privacy questions asked, zero skills loaded</code></pre>
+</details>
+<details>
+<summary><strong>Real Example 4 — Hard Privacy Veto Blocks <code>memory</code> While Retaining <code>code-review</code></strong></summary>
+<pre><code class="lang-bash">./bin/vea route --json \
+  --answer needs_prior_context=yes \
+  --answer needs_code_review=yes \
+  --answer needs_writing_polish=no \
+  --answer privacy_veto=yes
+# -&gt; status: &quot;ready&quot;, selected_ids: [&quot;code-review&quot;], memory.vetoed: true</code></pre>
+</details>
+<details>
+<summary><strong>Synthetic Multi-Skill Tie-Break & Cache Test <em>(Labeled Synthetic)</em></strong></summary>
+<p>Offline synthetic multi-skill tests in <code><code>tools/router/tests/test_router.py</code></code> (<code>synthetic: true</code>) also verify 3-skill catalogs (<code>deployment</code>, <code>testing</code>, <code>memory</code>) for order-independent tie-breaking (<code>[&quot;deployment&quot;, &quot;testing&quot;, &quot;memory&quot;]</code>), bounded LRU eviction (<code>max_entries</code> &amp; <code>max_bytes</code>), and corrupt cache recovery.</p>
+</details>
+<hr>
+<div id="tab-diagrams"></div>
+<h2 id="4-architecture-lifecycle-diagrams">4. Architecture &amp; Lifecycle Diagrams</h2>
+<p>Each diagram is rendered as crisp light/dark custom SVG (via GitHub-safe <code>&lt;picture&gt;</code>) with its original Mermaid diagram preserved immediately below as a fallback.</p>
+<h3 id="diagram-1-human-ai-two-phase-routing-and-selective-loading">Diagram 1 — Human &amp; AI Two-Phase Routing and Selective Loading</h3>
+<div class="diagram-frame"><div class="svg-light"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 315" width="960" height="315" role="img" aria-label="1. Two-Phase Human &amp; AI Routing + Selective On-Demand Loading">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="315" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="36" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#0f172a">1. Two-Phase Human &amp; AI Routing + Selective On-Demand Loading</text>
+  <rect x="24" y="64" width="184" height="100" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="38" y="88" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#2563eb">Human / AI Caller</text>
+  <text x="38" y="108" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Runs ./bin/vea route</text>
+  <text x="38" y="125" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Supplies --answer or</text>
+  <text x="38" y="142" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">--ai-evidence flags</text>
+  <rect x="262" y="64" width="198" height="100" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="276" y="88" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Phase 1: Route</text>
+  <text x="276" y="108" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Reads router.json only</text>
+  <text x="276" y="125" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">NEVER reads SKILL.md</text>
+  <text x="276" y="142" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Emits route_fingerprint</text>
+  <rect x="522" y="64" width="186" height="100" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+  <text x="536" y="88" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#047857">Phase 2: Load</text>
+  <text x="536" y="108" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">./bin/vea load --skill</text>
+  <text x="536" y="125" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Trusted catalog IDs</text>
+  <text x="536" y="142" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">No implicit downloads</text>
+  <rect x="764" y="64" width="172" height="100" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="778" y="88" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Bounded Cache</text>
+  <text x="778" y="108" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">SHA-256 blobs</text>
+  <text x="778" y="125" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Atomic LRU evict</text>
+  <text x="778" y="142" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Zero chat stored</text>
+  <line x1="208" y1="114" x2="262" y2="114" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="235" y="104" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#475569">JSON</text>
+  <line x1="460" y1="114" x2="522" y2="114" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="491" y="104" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#475569">selected</text>
+  <line x1="708" y1="114" x2="764" y2="114" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="736" y="104" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#475569">verify</text>
+  <rect x="24" y="196" width="436" height="90" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+  <text x="38" y="220" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#b45309">Safety Guarantees on Every Route Call</text>
+  <text x="38" y="240" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">permissions_granted: false | skills_executed: false</text>
+  <text x="38" y="257" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">skill_bodies_loaded: false | conversation_persisted: false</text>
+  <text x="38" y="274" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Works on sparse checkout with zero skills/ on disk</text>
+  <rect x="522" y="196" width="414" height="90" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="536" y="220" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#2563eb">Post-Task Feedback Loop (Local Only)</text>
+  <text x="536" y="240" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">./bin/vea feedback record --task-id ... --route-json ...</text>
+  <text x="536" y="257" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Links via route_fingerprint only (zero raw answers)</text>
+  <text x="536" y="274" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Zero telemetry; weights never change silently</text>
+</svg>
+</div><div class="svg-dark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 315" width="960" height="315" role="img" aria-label="1. Two-Phase Human &amp; AI Routing + Selective On-Demand Loading">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="315" rx="12" fill="#111827" stroke="#475569" stroke-width="1.5"/>
+  <text x="28" y="36" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#f1f5f9">1. Two-Phase Human &amp; AI Routing + Selective On-Demand Loading</text>
+  <rect x="24" y="64" width="184" height="100" rx="10" fill="#172554" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="38" y="88" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#60a5fa">Human / AI Caller</text>
+  <text x="38" y="108" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Runs ./bin/vea route</text>
+  <text x="38" y="125" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Supplies --answer or</text>
+  <text x="38" y="142" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">--ai-evidence flags</text>
+  <rect x="262" y="64" width="198" height="100" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <text x="276" y="88" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#f1f5f9">Phase 1: Route</text>
+  <text x="276" y="108" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Reads router.json only</text>
+  <text x="276" y="125" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">NEVER reads SKILL.md</text>
+  <text x="276" y="142" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Emits route_fingerprint</text>
+  <rect x="522" y="64" width="186" height="100" rx="10" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="536" y="88" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#34d399">Phase 2: Load</text>
+  <text x="536" y="108" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">./bin/vea load --skill</text>
+  <text x="536" y="125" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Trusted catalog IDs</text>
+  <text x="536" y="142" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">No implicit downloads</text>
+  <rect x="764" y="64" width="172" height="100" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <text x="778" y="88" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#f1f5f9">Bounded Cache</text>
+  <text x="778" y="108" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">SHA-256 blobs</text>
+  <text x="778" y="125" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Atomic LRU evict</text>
+  <text x="778" y="142" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Zero chat stored</text>
+  <line x1="208" y1="114" x2="262" y2="114" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="235" y="104" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#cbd5e1">JSON</text>
+  <line x1="460" y1="114" x2="522" y2="114" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="491" y="104" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#cbd5e1">selected</text>
+  <line x1="708" y1="114" x2="764" y2="114" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="736" y="104" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#cbd5e1">verify</text>
+  <rect x="24" y="196" width="436" height="90" rx="10" fill="#451a03" stroke="#d97706" stroke-width="1.5"/>
+  <text x="38" y="220" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#fbbf24">Safety Guarantees on Every Route Call</text>
+  <text x="38" y="240" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">permissions_granted: false | skills_executed: false</text>
+  <text x="38" y="257" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">skill_bodies_loaded: false | conversation_persisted: false</text>
+  <text x="38" y="274" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Works on sparse checkout with zero skills/ on disk</text>
+  <rect x="522" y="196" width="414" height="90" rx="10" fill="#172554" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="536" y="220" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#60a5fa">Post-Task Feedback Loop (Local Only)</text>
+  <text x="536" y="240" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">./bin/vea feedback record --task-id ... --route-json ...</text>
+  <text x="536" y="257" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Links via route_fingerprint only (zero raw answers)</text>
+  <text x="536" y="274" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Zero telemetry; weights never change silently</text>
+</svg>
+</div></div>
+<details>
+<summary>Mermaid fallback — Diagram 1</summary>
+<pre><code class="lang-mermaid">sequenceDiagram
+    actor Human as Human Owner
+    participant AI as AI Agent / Caller
+    participant Route as &quot;./bin/vea route (Metadata Only)&quot;
+    participant Catalog as &quot;registry/router.json&quot;
+    participant Load as &quot;./bin/vea load (On Demand)&quot;
+    participant Cache as &quot;Bounded SHA-256 Cache&quot;
+
+    AI-&gt;&gt;Route: route --json (0 answers)
+    Route-&gt;&gt;Catalog: Read lightweight metadata &amp; likelihoods
+    Route--&gt;&gt;AI: status=ask, next_question (highest EER simple Q)
+    AI-&gt;&gt;Human: Ask simple high-information question
+    Human--&gt;&gt;AI: answers + explicit privacy clearance
+    AI-&gt;&gt;Route: route --json --answer ...
+    Route--&gt;&gt;AI: status=ready, selected_ids, route_fingerprint, reasons
+    AI-&gt;&gt;Load: load --skill ...
+    Load-&gt;&gt;Cache: Lookup content-addressed SHA-256 blob
+    Cache--&gt;&gt;Load: Verified SKILL.md (hit / miss / recovered)
+    Load--&gt;&gt;AI: Verified SKILL.md text (no execution, no permissions)</code></pre>
+</details>
+<h3 id="diagram-2-adaptive-simple-to-detailed-question-loop-expected-entropy-reduction">Diagram 2 — Adaptive Simple-to-Detailed Question Loop (Expected Entropy Reduction)</h3>
+<div class="diagram-frame"><div class="svg-light"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" width="960" height="330" role="img" aria-label="2. Adaptive Simple-to-Detailed Question Loop (Expected Entropy Reduction)">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="330" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="36" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#0f172a">2. Adaptive Simple-to-Detailed Question Loop (Expected Entropy Reduction)</text>
+  <rect x="28" y="62" width="200" height="92" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="42" y="86" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#2563eb">Validate &amp; Deduplicate</text>
+  <text x="42" y="106" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Parse human &amp; AI flags</text>
+  <text x="42" y="123" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Reject conflicting values</text>
+  <text x="42" y="140" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Canonical math.fsum</text>
+  <rect x="268" y="62" width="205" height="92" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="282" y="86" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Score Independently</text>
+  <text x="282" y="106" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Bayesian odds per skill</text>
+  <text x="282" y="123" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Correlated damping: 0.65</text>
+  <text x="282" y="140" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">AI discount weight: 0.60</text>
+  <rect x="513" y="62" width="205" height="92" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+  <text x="527" y="86" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#b45309">Check Safety Gates</text>
+  <text x="527" y="106" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">AI private -&gt; confirm gate</text>
+  <text x="527" y="123" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Unresolved private -&gt; veto</text>
+  <text x="527" y="140" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Hard veto blocks always</text>
+  <rect x="758" y="62" width="174" height="92" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="772" y="86" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Compute EER(q)</text>
+  <text x="772" y="106" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Simple tier first</text>
+  <text x="772" y="123" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Skip EER - burden &lt;= 0</text>
+  <text x="772" y="140" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Escalate to detailed</text>
+  <line x1="228" y1="108" x2="268" y2="108" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="473" y1="108" x2="513" y2="108" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="718" y1="108" x2="758" y2="108" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <rect x="28" y="198" width="285" height="104" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="42" y="222" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#2563eb">Status: ask</text>
+  <text x="42" y="242" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Returns next_question + choices</text>
+  <text x="42" y="259" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Supports unknown (LR=1.0), skip</text>
+  <text x="42" y="276" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Stops cleanly on --stop or budget</text>
+  <rect x="345" y="198" width="280" height="104" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+  <text x="359" y="222" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#047857">Status: ready</text>
+  <text x="359" y="242" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">One or more skills &gt;= threshold</text>
+  <text x="359" y="259" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Private skills cleared by human</text>
+  <text x="359" y="276" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Emits recommended_load_command</text>
+  <rect x="657" y="198" width="275" height="104" rx="10" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5"/>
+  <text x="671" y="222" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#be123c">Status: none</text>
+  <text x="671" y="242" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Zero skills selected (load nothing)</text>
+  <text x="671" y="259" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">General-knowledge tasks exit fast</text>
+  <text x="671" y="276" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Vetoed/uncleared private withheld</text>
+  <polyline points="845,154 845,176 170,176 170,198" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="500" y="170" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#475569">Gain &gt; 0 &amp; budget left</text>
+  <line x1="485" y1="176" x2="485" y2="198" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="795" y1="176" x2="795" y2="198" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+</svg>
+</div><div class="svg-dark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" width="960" height="330" role="img" aria-label="2. Adaptive Simple-to-Detailed Question Loop (Expected Entropy Reduction)">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="330" rx="12" fill="#111827" stroke="#475569" stroke-width="1.5"/>
+  <text x="28" y="36" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#f1f5f9">2. Adaptive Simple-to-Detailed Question Loop (Expected Entropy Reduction)</text>
+  <rect x="28" y="62" width="200" height="92" rx="10" fill="#172554" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="42" y="86" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#60a5fa">Validate &amp; Deduplicate</text>
+  <text x="42" y="106" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Parse human &amp; AI flags</text>
+  <text x="42" y="123" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Reject conflicting values</text>
+  <text x="42" y="140" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Canonical math.fsum</text>
+  <rect x="268" y="62" width="205" height="92" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <text x="282" y="86" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#f1f5f9">Score Independently</text>
+  <text x="282" y="106" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Bayesian odds per skill</text>
+  <text x="282" y="123" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Correlated damping: 0.65</text>
+  <text x="282" y="140" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">AI discount weight: 0.60</text>
+  <rect x="513" y="62" width="205" height="92" rx="10" fill="#451a03" stroke="#d97706" stroke-width="1.5"/>
+  <text x="527" y="86" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#fbbf24">Check Safety Gates</text>
+  <text x="527" y="106" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">AI private -&gt; confirm gate</text>
+  <text x="527" y="123" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Unresolved private -&gt; veto</text>
+  <text x="527" y="140" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Hard veto blocks always</text>
+  <rect x="758" y="62" width="174" height="92" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <text x="772" y="86" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#f1f5f9">Compute EER(q)</text>
+  <text x="772" y="106" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Simple tier first</text>
+  <text x="772" y="123" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Skip EER - burden &lt;= 0</text>
+  <text x="772" y="140" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Escalate to detailed</text>
+  <line x1="228" y1="108" x2="268" y2="108" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="473" y1="108" x2="513" y2="108" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="718" y1="108" x2="758" y2="108" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arr)"/>
+  <rect x="28" y="198" width="285" height="104" rx="10" fill="#172554" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="42" y="222" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#60a5fa">Status: ask</text>
+  <text x="42" y="242" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Returns next_question + choices</text>
+  <text x="42" y="259" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Supports unknown (LR=1.0), skip</text>
+  <text x="42" y="276" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Stops cleanly on --stop or budget</text>
+  <rect x="345" y="198" width="280" height="104" rx="10" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="359" y="222" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#34d399">Status: ready</text>
+  <text x="359" y="242" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">One or more skills &gt;= threshold</text>
+  <text x="359" y="259" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Private skills cleared by human</text>
+  <text x="359" y="276" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Emits recommended_load_command</text>
+  <rect x="657" y="198" width="275" height="104" rx="10" fill="#4c0519" stroke="#f43f5e" stroke-width="1.5"/>
+  <text x="671" y="222" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#fb7185">Status: none</text>
+  <text x="671" y="242" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Zero skills selected (load nothing)</text>
+  <text x="671" y="259" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">General-knowledge tasks exit fast</text>
+  <text x="671" y="276" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Vetoed/uncleared private withheld</text>
+  <polyline points="845,154 845,176 170,176 170,198" fill="none" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="500" y="170" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#cbd5e1">Gain &gt; 0 &amp; budget left</text>
+  <line x1="485" y1="176" x2="485" y2="198" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="795" y1="176" x2="795" y2="198" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arr)"/>
+</svg>
+</div></div>
+<details>
+<summary>Mermaid fallback — Diagram 2</summary>
+<pre><code class="lang-mermaid">flowchart TD
+    Start[&quot;Start: Load metadata catalog &amp; deduplicate evidence&quot;] --&gt; Validate{&quot;Inputs valid &amp; no conflicting answers?&quot;}
+    Validate -- &quot;No&quot; --&gt; Err[&quot;Return structured RouterValidationError&quot;]
+    Validate -- &quot;Yes&quot; --&gt; Score[&quot;Compute independent Bayesian log-odds (fsum + damping + AI weight)&quot;]
+    Score --&gt; StopCheck{&quot;--stop set OR budget exhausted?&quot;}
+    StopCheck -- &quot;Yes&quot; --&gt; Finalize[&quot;Finalize status: ready or none&quot;]
+    StopCheck -- &quot;No&quot; --&gt; ConfirmGate{&quot;AI-only evidence for private skill?&quot;}
+    ConfirmGate -- &quot;Yes&quot; --&gt; AskConfirm[&quot;Ask confirm_private_intent (human required)&quot;]
+    ConfirmGate -- &quot;No&quot; --&gt; VetoGate{&quot;Private candidate &amp; privacy_veto unanswered?&quot;}
+    VetoGate -- &quot;Yes&quot; --&gt; AskVeto[&quot;Ask privacy_veto (simple safety gate)&quot;]
+    VetoGate -- &quot;No&quot; --&gt; EER[&quot;Compute EER(q) in bits; skip EER - burden &lt;= 0&quot;]
+    EER --&gt; GainCheck{&quot;Any positive net-gain question &gt;= min_eer_bits?&quot;}
+    GainCheck -- &quot;No&quot; --&gt; Finalize
+    GainCheck -- &quot;Yes&quot; --&gt; Pick[&quot;Pick simple tier first, else escalate to detailed&quot;]
+    Pick --&gt; ReturnAsk[&quot;Return status=ask + next_question&quot;]</code></pre>
+</details>
+<h3 id="diagram-3-router-state-machine-human-privacy-clearance">Diagram 3 — Router State Machine &amp; Human Privacy Clearance</h3>
+<div class="diagram-frame"><div class="svg-light"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 315" width="960" height="315" role="img" aria-label="3. Router State Machine &amp; Explicit Human Privacy Clearance">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="315" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="36" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#0f172a">3. Router State Machine &amp; Explicit Human Privacy Clearance</text>
+  <rect x="28" y="118" width="155" height="86" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="42" y="142" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">INIT</text>
+  <text x="42" y="162" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Validate catalog</text>
+  <text x="42" y="179" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Dedupe inputs</text>
+  <rect x="225" y="118" width="175" height="86" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="239" y="142" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#2563eb">ASK</text>
+  <text x="239" y="162" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Next high-EER Q</text>
+  <text x="239" y="179" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">unknown / skip OK</text>
+  <rect x="448" y="58" width="225" height="92" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+  <text x="462" y="82" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#b45309">PRIVACY / CONFIRM GATE</text>
+  <text x="462" y="102" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Needs human veto=no</text>
+  <text x="462" y="119" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">OR human confirm=yes</text>
+  <text x="462" y="136" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">--ai-evidence never clears</text>
+  <rect x="448" y="184" width="225" height="92" rx="10" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5"/>
+  <text x="462" y="208" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#be123c">HARD VETOED</text>
+  <text x="462" y="228" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">privacy_veto=yes or deny</text>
+  <text x="462" y="245" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Blocks private skills</text>
+  <text x="462" y="262" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Non-private stays eligible</text>
+  <rect x="728" y="58" width="204" height="92" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+  <text x="742" y="82" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#047857">READY</text>
+  <text x="742" y="102" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">selected_ids non-empty</text>
+  <text x="742" y="119" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Sorted by (-score, id)</text>
+  <text x="742" y="136" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Explicit load next</text>
+  <rect x="728" y="184" width="204" height="92" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="742" y="208" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">NONE</text>
+  <text x="742" y="228" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">selected_ids = []</text>
+  <text x="742" y="245" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Withheld on stop/skip</text>
+  <text x="742" y="262" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Zero skills loaded</text>
+  <line x1="183" y1="161" x2="225" y2="161" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="400" y1="136" x2="448" y2="104" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="418" y="106" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#475569">private</text>
+  <line x1="400" y1="184" x2="448" y2="224" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="418" y="220" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#475569">veto</text>
+  <line x1="673" y1="104" x2="728" y2="104" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="700" y="94" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#475569">cleared</text>
+  <line x1="673" y1="134" x2="728" y2="208" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="704" y="158" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#475569">stop/skip</text>
+  <line x1="673" y1="230" x2="728" y2="230" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="700" y="220" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#475569">0 left</text>
+</svg>
+</div><div class="svg-dark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 315" width="960" height="315" role="img" aria-label="3. Router State Machine &amp; Explicit Human Privacy Clearance">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="315" rx="12" fill="#111827" stroke="#475569" stroke-width="1.5"/>
+  <text x="28" y="36" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#f1f5f9">3. Router State Machine &amp; Explicit Human Privacy Clearance</text>
+  <rect x="28" y="118" width="155" height="86" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <text x="42" y="142" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#f1f5f9">INIT</text>
+  <text x="42" y="162" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Validate catalog</text>
+  <text x="42" y="179" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Dedupe inputs</text>
+  <rect x="225" y="118" width="175" height="86" rx="10" fill="#172554" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="239" y="142" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#60a5fa">ASK</text>
+  <text x="239" y="162" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Next high-EER Q</text>
+  <text x="239" y="179" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">unknown / skip OK</text>
+  <rect x="448" y="58" width="225" height="92" rx="10" fill="#451a03" stroke="#d97706" stroke-width="1.5"/>
+  <text x="462" y="82" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#fbbf24">PRIVACY / CONFIRM GATE</text>
+  <text x="462" y="102" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Needs human veto=no</text>
+  <text x="462" y="119" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">OR human confirm=yes</text>
+  <text x="462" y="136" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">--ai-evidence never clears</text>
+  <rect x="448" y="184" width="225" height="92" rx="10" fill="#4c0519" stroke="#f43f5e" stroke-width="1.5"/>
+  <text x="462" y="208" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#fb7185">HARD VETOED</text>
+  <text x="462" y="228" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">privacy_veto=yes or deny</text>
+  <text x="462" y="245" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Blocks private skills</text>
+  <text x="462" y="262" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Non-private stays eligible</text>
+  <rect x="728" y="58" width="204" height="92" rx="10" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="742" y="82" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#34d399">READY</text>
+  <text x="742" y="102" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">selected_ids non-empty</text>
+  <text x="742" y="119" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Sorted by (-score, id)</text>
+  <text x="742" y="136" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Explicit load next</text>
+  <rect x="728" y="184" width="204" height="92" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <text x="742" y="208" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#f1f5f9">NONE</text>
+  <text x="742" y="228" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">selected_ids = []</text>
+  <text x="742" y="245" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Withheld on stop/skip</text>
+  <text x="742" y="262" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Zero skills loaded</text>
+  <line x1="183" y1="161" x2="225" y2="161" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="400" y1="136" x2="448" y2="104" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="418" y="106" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#cbd5e1">private</text>
+  <line x1="400" y1="184" x2="448" y2="224" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="418" y="220" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#cbd5e1">veto</text>
+  <line x1="673" y1="104" x2="728" y2="104" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="700" y="94" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#cbd5e1">cleared</text>
+  <line x1="673" y1="134" x2="728" y2="208" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="704" y="158" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#cbd5e1">stop/skip</text>
+  <line x1="673" y1="230" x2="728" y2="230" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="700" y="220" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#cbd5e1">0 left</text>
+</svg>
+</div></div>
+<details>
+<summary>Mermaid fallback — Diagram 3</summary>
+<pre><code class="lang-mermaid">stateDiagram-v2
+    [*] --&gt; Init: &quot;Parse catalog &amp; deduplicate answers&quot;
+    Init --&gt; Ask: &quot;Unresolved uncertainty or safety gate pending&quot;
+    Ask --&gt; Ask: &quot;Answer unknown/skip or partial evidence&quot;
+    Ask --&gt; ConfirmPrivate: &quot;AI-only private candidate &gt;= threshold&quot;
+    ConfirmPrivate --&gt; Ready: &quot;Human confirms yes &amp; no veto&quot;
+    ConfirmPrivate --&gt; Vetoed: &quot;Human denies private intent&quot;
+    Ask --&gt; Vetoed: &quot;privacy_veto=yes (hard override)&quot;
+    Ask --&gt; Ready: &quot;Eligible skills &gt;= threshold &amp; private human-cleared&quot;
+    Ask --&gt; None: &quot;Zero eligible skills or private withheld without clearance&quot;
+    Vetoed --&gt; Ready: &quot;Non-private skills still &gt;= threshold&quot;
+    Vetoed --&gt; None: &quot;Zero unvetoed skills &gt;= threshold&quot;
+    Ready --&gt; [*]: &quot;Emit selected_ids, route_fingerprint &amp; load command&quot;
+    None --&gt; [*]: &quot;Emit selected_ids=[] (load zero skills)&quot;</code></pre>
+</details>
+<h3 id="diagram-4-independent-multi-label-bayesian-odds-correlated-damping-hard-veto">Diagram 4 — Independent Multi-Label Bayesian Odds, Correlated Damping &amp; Hard Veto</h3>
+<div class="diagram-frame"><div class="svg-light"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 310" width="960" height="310" role="img" aria-label="4. Independent Multi-Label Bayesian Odds, Damping &amp; Hard Veto">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="310" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="36" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#0f172a">4. Independent Multi-Label Bayesian Odds, Damping &amp; Hard Veto</text>
+  <rect x="28" y="66" width="185" height="96" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="42" y="90" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Transparent Prior</text>
+  <text x="42" y="110" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Per-skill p0 in (0, 1)</text>
+  <text x="42" y="127" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">logit(p0)=ln(p0/(1-p0))</text>
+  <text x="42" y="144" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Never normalized</text>
+  <rect x="250" y="66" width="220" height="96" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="264" y="90" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#2563eb">Correlated &amp; AI Weights</text>
+  <text x="264" y="110" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Same group: gamma^k (0.65)</text>
+  <text x="264" y="127" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">AI evidence: 0.60x weight</text>
+  <text x="264" y="144" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Human answer: 1.00x weight</text>
+  <rect x="506" y="66" width="205" height="96" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="520" y="90" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Canonical Sigmoid</text>
+  <text x="520" y="110" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">math.fsum(prior, deltas)</text>
+  <text x="520" y="127" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Opt-in human calibration</text>
+  <text x="520" y="144" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">raw_score stays visible</text>
+  <rect x="748" y="66" width="184" height="96" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+  <text x="762" y="90" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#047857">Independent Decision</text>
+  <text x="762" y="110" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">score &gt;= threshold</text>
+  <text x="762" y="127" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">AND human cleared</text>
+  <text x="762" y="144" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">AND not hard-vetoed</text>
+  <line x1="213" y1="114" x2="250" y2="114" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="470" y1="114" x2="506" y2="114" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="711" y1="114" x2="748" y2="114" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <rect x="28" y="194" width="442" height="86" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+  <text x="42" y="218" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#047857">Multi-Label Independence (3 Real Skills)</text>
+  <text x="42" y="238" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">memory (governed): 0.7188 | code-review (preview): 0.7500</text>
+  <text x="42" y="255" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">clear-writing: 0.0357 -&gt; selected: [code-review, memory]</text>
+  <text x="42" y="272" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Sum &gt; 1.0 is normal (independent binary odds)</text>
+  <rect x="506" y="194" width="426" height="86" rx="10" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5"/>
+  <text x="520" y="218" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#be123c">Hard Privacy Veto Independence</text>
+  <text x="520" y="238" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">privacy_veto=yes blocks memory even at score 0.96+</text>
+  <text x="520" y="255" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Non-private code-review &amp; clear-writing stay unaffected</text>
+  <text x="520" y="272" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Baseline formula available via --scoring-policy baseline</text>
+</svg>
+</div><div class="svg-dark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 310" width="960" height="310" role="img" aria-label="4. Independent Multi-Label Bayesian Odds, Damping &amp; Hard Veto">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="310" rx="12" fill="#111827" stroke="#475569" stroke-width="1.5"/>
+  <text x="28" y="36" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#f1f5f9">4. Independent Multi-Label Bayesian Odds, Damping &amp; Hard Veto</text>
+  <rect x="28" y="66" width="185" height="96" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <text x="42" y="90" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#f1f5f9">Transparent Prior</text>
+  <text x="42" y="110" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Per-skill p0 in (0, 1)</text>
+  <text x="42" y="127" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">logit(p0)=ln(p0/(1-p0))</text>
+  <text x="42" y="144" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Never normalized</text>
+  <rect x="250" y="66" width="220" height="96" rx="10" fill="#172554" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="264" y="90" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#60a5fa">Correlated &amp; AI Weights</text>
+  <text x="264" y="110" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Same group: gamma^k (0.65)</text>
+  <text x="264" y="127" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">AI evidence: 0.60x weight</text>
+  <text x="264" y="144" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Human answer: 1.00x weight</text>
+  <rect x="506" y="66" width="205" height="96" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <text x="520" y="90" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#f1f5f9">Canonical Sigmoid</text>
+  <text x="520" y="110" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">math.fsum(prior, deltas)</text>
+  <text x="520" y="127" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Opt-in human calibration</text>
+  <text x="520" y="144" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">raw_score stays visible</text>
+  <rect x="748" y="66" width="184" height="96" rx="10" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="762" y="90" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#34d399">Independent Decision</text>
+  <text x="762" y="110" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">score &gt;= threshold</text>
+  <text x="762" y="127" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">AND human cleared</text>
+  <text x="762" y="144" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">AND not hard-vetoed</text>
+  <line x1="213" y1="114" x2="250" y2="114" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="470" y1="114" x2="506" y2="114" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="711" y1="114" x2="748" y2="114" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arr)"/>
+  <rect x="28" y="194" width="442" height="86" rx="10" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="42" y="218" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#34d399">Multi-Label Independence (3 Real Skills)</text>
+  <text x="42" y="238" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">memory (governed): 0.7188 | code-review (preview): 0.7500</text>
+  <text x="42" y="255" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">clear-writing: 0.0357 -&gt; selected: [code-review, memory]</text>
+  <text x="42" y="272" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Sum &gt; 1.0 is normal (independent binary odds)</text>
+  <rect x="506" y="194" width="426" height="86" rx="10" fill="#4c0519" stroke="#f43f5e" stroke-width="1.5"/>
+  <text x="520" y="218" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#fb7185">Hard Privacy Veto Independence</text>
+  <text x="520" y="238" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">privacy_veto=yes blocks memory even at score 0.96+</text>
+  <text x="520" y="255" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Non-private code-review &amp; clear-writing stay unaffected</text>
+  <text x="520" y="272" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Baseline formula available via --scoring-policy baseline</text>
+</svg>
+</div></div>
+<details>
+<summary>Mermaid fallback — Diagram 4</summary>
+<pre><code class="lang-mermaid">flowchart LR
+    Prior[&quot;Per-skill Prior p0 -&gt; logit(p0)&quot;] --&gt; Add[&quot;Canonical fsum: correlated gamma^k (0.65) x source weight (human 1.0 / AI 0.60)&quot;]
+    Abstain[&quot;unknown / skip -&gt; log(1.0) = 0.0&quot;] --&gt; Add
+    Add --&gt; Sigmoid[&quot;Independent Score sigma(log_odds) (Optional Opt-In Calibration)&quot;]
+    Sigmoid --&gt; Threshold{&quot;score &gt;= select_threshold?&quot;}
+    Veto[&quot;Hard Privacy Veto or Missing Human Clearance&quot;] --&gt; Gate{&quot;Requires private memory?&quot;}
+    Threshold -- &quot;Yes&quot; --&gt; Gate
+    Threshold -- &quot;No&quot; --&gt; NotSel[&quot;selected = false&quot;]
+    Gate -- &quot;Vetoed or Uncleared&quot; --&gt; Blocked[&quot;withheld / vetoed -&gt; selected = false&quot;]
+    Gate -- &quot;Allowed&quot; --&gt; Selected[&quot;selected = true (rank by -score, skill_id)&quot;]</code></pre>
+</details>
+<h3 id="diagram-5-selective-on-demand-loader-bounded-cache-corrupt-recovery">Diagram 5 — Selective On-Demand Loader, Bounded Cache &amp; Corrupt Recovery</h3>
+<div class="diagram-frame"><div class="svg-light"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 315" width="960" height="315" role="img" aria-label="5. Selective Loader, Bounded SHA-256 Cache &amp; Corrupt Recovery">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="315" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="36" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#0f172a">5. Selective Loader, Bounded SHA-256 Cache &amp; Corrupt Recovery</text>
+  <rect x="28" y="66" width="195" height="96" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="42" y="90" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#2563eb">./bin/vea load</text>
+  <text x="42" y="110" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Trusted skill_id only</text>
+  <text x="42" y="127" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Rejects ../ or /abs paths</text>
+  <text x="42" y="144" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Zero network downloads</text>
+  <rect x="262" y="66" width="205" height="96" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="276" y="90" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">FileLock + index.json</text>
+  <text x="276" y="110" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Checks cache index schema</text>
+  <text x="276" y="127" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Corrupt JSON -&gt; auto reset</text>
+  <text x="276" y="144" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Zero conversation data</text>
+  <rect x="506" y="66" width="205" height="96" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+  <text x="520" y="90" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#047857">Blob SHA-256 Check</text>
+  <text x="520" y="110" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">objects/&lt;sha256&gt;.blob</text>
+  <text x="520" y="127" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Hit: returns without</text>
+  <text x="520" y="144" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">reopening source SKILL.md</text>
+  <rect x="748" y="66" width="184" height="96" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="762" y="90" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Bounded LRU Evict</text>
+  <text x="762" y="110" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Enforces max_entries</text>
+  <text x="762" y="127" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Enforces max_bytes</text>
+  <text x="762" y="144" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Atomic writes only</text>
+  <line x1="223" y1="114" x2="262" y2="114" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="467" y1="114" x2="506" y2="114" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="711" y1="114" x2="748" y2="114" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <rect x="28" y="198" width="440" height="88" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+  <text x="42" y="222" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#b45309">Miss or Corrupt Blob Recovery Path</text>
+  <text x="42" y="242" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Reads local trusted skills/&lt;id&gt;/SKILL.md &amp; verifies SHA</text>
+  <text x="42" y="259" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Source hash mismatch -&gt; fails closed (ChecksumError)</text>
+  <text x="42" y="276" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Verified -&gt; atomic rewrite (status=miss or recovered)</text>
+  <rect x="506" y="198" width="426" height="88" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="520" y="222" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#2563eb">Zero-Skills-First Minimal Sparse Checkout</text>
+  <text x="520" y="242" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">1. git sparse-checkout set bin registry tools (0 skills)</text>
+  <text x="520" y="259" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">2. ./bin/vea route --json -&gt; metadata-only selection</text>
+  <text x="520" y="276" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">3. If selected: sparse-checkout add skills/&lt;id&gt; &amp; load</text>
+</svg>
+</div><div class="svg-dark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 315" width="960" height="315" role="img" aria-label="5. Selective Loader, Bounded SHA-256 Cache &amp; Corrupt Recovery">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="315" rx="12" fill="#111827" stroke="#475569" stroke-width="1.5"/>
+  <text x="28" y="36" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#f1f5f9">5. Selective Loader, Bounded SHA-256 Cache &amp; Corrupt Recovery</text>
+  <rect x="28" y="66" width="195" height="96" rx="10" fill="#172554" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="42" y="90" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#60a5fa">./bin/vea load</text>
+  <text x="42" y="110" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Trusted skill_id only</text>
+  <text x="42" y="127" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Rejects ../ or /abs paths</text>
+  <text x="42" y="144" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Zero network downloads</text>
+  <rect x="262" y="66" width="205" height="96" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <text x="276" y="90" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#f1f5f9">FileLock + index.json</text>
+  <text x="276" y="110" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Checks cache index schema</text>
+  <text x="276" y="127" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Corrupt JSON -&gt; auto reset</text>
+  <text x="276" y="144" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Zero conversation data</text>
+  <rect x="506" y="66" width="205" height="96" rx="10" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="520" y="90" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#34d399">Blob SHA-256 Check</text>
+  <text x="520" y="110" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">objects/&lt;sha256&gt;.blob</text>
+  <text x="520" y="127" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Hit: returns without</text>
+  <text x="520" y="144" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">reopening source SKILL.md</text>
+  <rect x="748" y="66" width="184" height="96" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <text x="762" y="90" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#f1f5f9">Bounded LRU Evict</text>
+  <text x="762" y="110" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Enforces max_entries</text>
+  <text x="762" y="127" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Enforces max_bytes</text>
+  <text x="762" y="144" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Atomic writes only</text>
+  <line x1="223" y1="114" x2="262" y2="114" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="467" y1="114" x2="506" y2="114" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="711" y1="114" x2="748" y2="114" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arr)"/>
+  <rect x="28" y="198" width="440" height="88" rx="10" fill="#451a03" stroke="#d97706" stroke-width="1.5"/>
+  <text x="42" y="222" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#fbbf24">Miss or Corrupt Blob Recovery Path</text>
+  <text x="42" y="242" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Reads local trusted skills/&lt;id&gt;/SKILL.md &amp; verifies SHA</text>
+  <text x="42" y="259" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Source hash mismatch -&gt; fails closed (ChecksumError)</text>
+  <text x="42" y="276" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Verified -&gt; atomic rewrite (status=miss or recovered)</text>
+  <rect x="506" y="198" width="426" height="88" rx="10" fill="#172554" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="520" y="222" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#60a5fa">Zero-Skills-First Minimal Sparse Checkout</text>
+  <text x="520" y="242" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">1. git sparse-checkout set bin registry tools (0 skills)</text>
+  <text x="520" y="259" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">2. ./bin/vea route --json -&gt; metadata-only selection</text>
+  <text x="520" y="276" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">3. If selected: sparse-checkout add skills/&lt;id&gt; &amp; load</text>
+</svg>
+</div></div>
+<details>
+<summary>Mermaid fallback — Diagram 5</summary>
+<pre><code class="lang-mermaid">flowchart TD
+    Req[&quot;./bin/vea load --skill &lt;id&gt;&quot;] --&gt; Safe{&quot;Registered skill_id &amp; path inside skills/&lt;id&gt;/?&quot;}
+    Safe -- &quot;No&quot; --&gt; SecErr[&quot;Reject: RouterSecurityError / RouterValidationError&quot;]
+    Safe -- &quot;Yes&quot; --&gt; Lock[&quot;Acquire FileLock on cache.lock&quot;]
+    Lock --&gt; IdxCheck{&quot;index.json valid?&quot;}
+    IdxCheck -- &quot;Corrupt&quot; --&gt; ResetIdx[&quot;Reset index cleanly (cache_recovered=true)&quot;]
+    IdxCheck -- &quot;Valid&quot; --&gt; BlobCheck{&quot;Cached &lt;sha256&gt;.blob matches expected SHA-256?&quot;}
+    ResetIdx --&gt; BlobCheck
+    BlobCheck -- &quot;Valid Hit&quot; --&gt; Touch[&quot;Update LRU access_seq -&gt; hit (source SKILL.md NOT reopened)&quot;]
+    BlobCheck -- &quot;Missing or Hash Mismatch&quot; --&gt; ReadLocal[&quot;Read local SKILL.md &amp; verify expected SHA-256&quot;]
+    ReadLocal --&gt; Match{&quot;SHA-256 matches catalog?&quot;}
+    Match -- &quot;No&quot; --&gt; HashErr[&quot;Reject: RouterChecksumError&quot;]
+    Match -- &quot;Yes&quot; --&gt; WriteBlob[&quot;Atomic write &lt;sha256&gt;.blob &amp; enforce LRU max_entries / max_bytes&quot;]
+    WriteBlob --&gt; AtomicIdx[&quot;Atomic write index.json -&gt; cache_status=miss or recovered&quot;]
+    Touch --&gt; Out[&quot;Return verified SKILL.md (zero conversation persisted)&quot;]
+    AtomicIdx --&gt; Out</code></pre>
+</details>
+<h3 id="diagram-6-post-task-feedback-opt-in-calibration-weekly-evolution-lifecycle">Diagram 6 — Post-Task Feedback, Opt-In Calibration &amp; Weekly Evolution Lifecycle</h3>
+<div class="diagram-frame"><div class="svg-light"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 315" width="960" height="315" role="img" aria-label="6. Post-Task Feedback, Opt-In Calibration &amp; Weekly Evolution">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="315" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="36" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#0f172a">6. Post-Task Feedback, Opt-In Calibration &amp; Weekly Evolution</text>
+  <rect x="28" y="66" width="200" height="96" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="42" y="90" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#2563eb">Post-Task Feedback</text>
+  <text x="42" y="110" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">./bin/vea feedback record</text>
+  <text x="42" y="127" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Opaque task_id + rfp-v1</text>
+  <text x="42" y="144" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">No prompts or raw answers</text>
+  <rect x="268" y="66" width="205" height="96" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="282" y="90" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Deterministic Summary</text>
+  <text x="282" y="110" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">./bin/vea feedback summary</text>
+  <text x="282" y="127" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Brier, prec, recall, F1</text>
+  <text x="282" y="144" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Safe null on 0 counts</text>
+  <rect x="513" y="66" width="205" height="96" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+  <text x="527" y="90" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#b45309">Opt-In Calibration</text>
+  <text x="527" y="110" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">./bin/vea calibrate fit</text>
+  <text x="527" y="127" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Human labels ONLY (&gt;=12)</text>
+  <text x="527" y="144" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Held-out gate + rollback</text>
+  <rect x="758" y="66" width="174" height="96" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+  <text x="772" y="90" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#047857">Explicit Use Only</text>
+  <text x="772" y="110" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">--calibration &lt;path&gt;</text>
+  <text x="772" y="127" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Rejects bad/small fits</text>
+  <text x="772" y="144" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Never mutates silently</text>
+  <line x1="228" y1="114" x2="268" y2="114" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="473" y1="114" x2="513" y2="114" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="718" y1="114" x2="758" y2="114" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <rect x="28" y="198" width="904" height="88" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="42" y="222" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Governed Upstream Weekly Lifecycle (Separated from Experimental Routing Previews)</text>
+  <text x="42" y="242" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">34 audited sources (registry/sources.json) -&gt; tools/watch (ETag 304 + HTML norm) -&gt; tools/review (dedupe + supersede)</text>
+  <text x="42" y="259" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Local weekly reports only (~/.local/state/vea/reports/) -&gt; human review -&gt; separated evals -&gt; package &amp; rollback</text>
+  <text x="42" y="276" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">skills/memory/ (0.1.0-experimental.3) stays governed &amp; byte-identical; clear-writing &amp; code-review are previews</text>
+</svg>
+</div><div class="svg-dark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 315" width="960" height="315" role="img" aria-label="6. Post-Task Feedback, Opt-In Calibration &amp; Weekly Evolution">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="315" rx="12" fill="#111827" stroke="#475569" stroke-width="1.5"/>
+  <text x="28" y="36" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#f1f5f9">6. Post-Task Feedback, Opt-In Calibration &amp; Weekly Evolution</text>
+  <rect x="28" y="66" width="200" height="96" rx="10" fill="#172554" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="42" y="90" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#60a5fa">Post-Task Feedback</text>
+  <text x="42" y="110" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">./bin/vea feedback record</text>
+  <text x="42" y="127" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Opaque task_id + rfp-v1</text>
+  <text x="42" y="144" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">No prompts or raw answers</text>
+  <rect x="268" y="66" width="205" height="96" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <text x="282" y="90" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#f1f5f9">Deterministic Summary</text>
+  <text x="282" y="110" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">./bin/vea feedback summary</text>
+  <text x="282" y="127" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Brier, prec, recall, F1</text>
+  <text x="282" y="144" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Safe null on 0 counts</text>
+  <rect x="513" y="66" width="205" height="96" rx="10" fill="#451a03" stroke="#d97706" stroke-width="1.5"/>
+  <text x="527" y="90" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#fbbf24">Opt-In Calibration</text>
+  <text x="527" y="110" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">./bin/vea calibrate fit</text>
+  <text x="527" y="127" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Human labels ONLY (&gt;=12)</text>
+  <text x="527" y="144" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Held-out gate + rollback</text>
+  <rect x="758" y="66" width="174" height="96" rx="10" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="772" y="90" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#34d399">Explicit Use Only</text>
+  <text x="772" y="110" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">--calibration &lt;path&gt;</text>
+  <text x="772" y="127" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Rejects bad/small fits</text>
+  <text x="772" y="144" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Never mutates silently</text>
+  <line x1="228" y1="114" x2="268" y2="114" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="473" y1="114" x2="513" y2="114" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="718" y1="114" x2="758" y2="114" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arr)"/>
+  <rect x="28" y="198" width="904" height="88" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <text x="42" y="222" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#f1f5f9">Governed Upstream Weekly Lifecycle (Separated from Experimental Routing Previews)</text>
+  <text x="42" y="242" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">34 audited sources (registry/sources.json) -&gt; tools/watch (ETag 304 + HTML norm) -&gt; tools/review (dedupe + supersede)</text>
+  <text x="42" y="259" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Local weekly reports only (~/.local/state/vea/reports/) -&gt; human review -&gt; separated evals -&gt; package &amp; rollback</text>
+  <text x="42" y="276" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">skills/memory/ (0.1.0-experimental.3) stays governed &amp; byte-identical; clear-writing &amp; code-review are previews</text>
+</svg>
+</div></div>
+<details>
+<summary>Mermaid fallback — Diagram 6</summary>
+<pre><code class="lang-mermaid">flowchart LR
+    Feedback[&quot;Local Post-Task Feedback (.vea-state/feedback/records.json)&quot;] --&gt; Summary[&quot;Deterministic Summary (Brier, precision, recall, safe nulls)&quot;]
+    Summary --&gt; Cal[&quot;Opt-In Human Calibration (holdout gate + rollback)&quot;]
+    Sources[&quot;34 Audited Public Sources (registry/sources.json)&quot;] --&gt; Watch[&quot;tools/watch (ETag 304 + HTML norm + classify)&quot;]
+    Watch --&gt; Review[&quot;tools/review (dedupe + supersede stale pending + FileLock)&quot;]
+    Review --&gt; Report[&quot;Local Weekly Reports Only -&gt; Human Review -&gt; Evals -&gt; Package/Rollback&quot;]</code></pre>
+</details>
+<hr>
+<div id="tab-feedback"></div>
+<h2 id="5-post-task-feedback-algorithm-audit-opt-in-calibration">5. Post-Task Feedback, Algorithm Audit &amp; Opt-In Calibration</h2>
+<ul><li><strong>Local-only post-task feedback:</strong> <code>./bin/vea feedback record</code> links tasks via versioned <code>route_fingerprint</code> (<code>rfp-v1:...</code>) and opaque <code>--task-id</code> (atomic dedupe, zero prompts/raw answers/secrets, excluded from Git). <code>./bin/vea feedback summary</code> computes Brier score, precision, recall, F1, FPR, and optional token deltas with safe <code>null</code> values.</li><li><strong>Opt-in deterministic calibration:</strong> <code>./bin/vea calibrate fit --activate</code> uses <strong>explicit <code>human</code> labels only</strong>, enforces minimum sample &amp; held-out validation gates (rejecting bad or insufficient fits), keeps metadata priors transparent, and supports verified <code>./bin/vea calibrate rollback</code>.</li><li><strong>Frozen synthetic out-of-sample benchmark (90 holdout cases + 90 precommitted blind cases; baseline = previous <code>main</code> <code>57d47b8</code> formula on the new 3-skill catalog):</strong></li><li>Holdout (<code>seed=20261216</code>): Brier improved <code>0.1374 -&gt; 0.1220</code> (<code>95% CI [+0.0050, +0.0289]</code>); at unchanged <code>0.65</code>, recall dropped <code>90.7% -&gt; 82.6%</code> (<code>+7</code> misses vs <code>-4</code> FP); with the training-only guarded threshold (<code>0.55</code>, fit strictly on 120 train cases), recall stayed <code>89.5%</code>, precision improved <code>69.0% -&gt; 70.0%</code>, and FP dropped <code>35 -&gt; 33</code>.</li><li>Precommitted blind seed (<code>seed=20261231</code>, zero tuning): Brier improved <code>0.1287 -&gt; 0.1118</code> (<code>95% CI [+0.0053, +0.0293]</code>), train-guarded <code>0.55</code> achieved <code>71.7%</code> precision (<code>+1.1pp</code>), <code>87.7%</code> recall (<code>-1.2pp</code>), FP <code>30 -&gt; 28</code>.</li><li>Full tables, tradeoffs, and limitations: <a href="#tab-feedback" data-tab-link="feedback">docs/feedback-and-calibration.md</a>.</li></ul>
+<hr>
+<div id="tab-catalog"></div>
+<h2 id="6-skill-catalog-governed-vs-experimental-routing-previews">6. Skill Catalog (Governed vs Experimental Routing Previews)</h2>
+<div class="table-wrap"><table><thead><tr><th>Skill ID</th><th>Version</th><th>Status</th><th>Behavioral Eval</th><th>Private Memory</th><th>Load Command</th></tr></thead><tbody><tr><td><code>memory</code></td><td><code>0.1.0-experimental.3</code></td><td><strong>Governed experimental</strong></td><td>12 frozen cases (Cycles 1–3)</td><td><strong>Yes</strong></td><td><code>./bin/vea load --skill memory</code></td></tr><tr><td><code>clear-writing</code></td><td><code>0.1.0-preview.1</code></td><td><strong>Experimental routing preview</strong></td><td>None yet (no fake evals)</td><td>No</td><td><code>./bin/vea load --skill clear-writing</code></td></tr><tr><td><code>code-review</code></td><td><code>0.1.0-preview.1</code></td><td><strong>Experimental routing preview</strong></td><td>None yet (no fake evals)</td><td>No</td><td><code>./bin/vea load --skill code-review</code></td></tr></tbody></table></div>
+<p>Read-only inventory context and full multi-skill examples live in <a href="#tab-catalog" data-tab-link="catalog">docs/skill-catalog.md</a>.</p>
+<hr>
+<div id="tab-ops"></div>
+<h2 id="7-verification-testing-docs-render-packaging-commands">7. Verification, Testing, Docs Render &amp; Packaging Commands</h2>
+<p>All commands run from the repository root with zero hardcoded workstation paths.</p>
+<pre><code class="lang-bash"># 1. Static validation (registry, router catalog, frozen cases, Agent Skills spec)
+./bin/vea validate --field memory
+
+# 2. Full offline automated test suites (tools + router/feedback/calibration + regressions + QA)
+python3 -m unittest discover -s tools -t . -p &quot;test_*.py&quot; -v
+python3 -m unittest discover -s evals/memory/tests -t . -v
+python3 -m unittest discover -s qa/tests -t . -v
+
+# 3. Verify zero drift between canonical Markdown, custom SVGs, and standalone docs/vea-guide.html
+python3 tools/docs/render_docs.py --check
+
+# 4. Self-contained offline end-to-end demo
+./bin/vea demo
+
+# 5. Weekly offline dry run (zero persistent writes)
+./bin/vea weekly --fixtures relevant_update --state-dir .vea-state/dry-check --date 2026-12-16 --dry-run
+
+# 6. Packaging, clean install verification, and verified rollback
+./bin/vea package --field memory --version 0.1.0-experimental.3 --output-dir dist
+./bin/vea install --package dist/memory-0.1.0-experimental.3.tar.gz --channel experimental --verify-clean
+./bin/vea rollback --target .vea-state/installed --field memory</code></pre>
+<hr>
+<div id="tab-docs"></div>
+<h2 id="8-deep-dive-documentation-repository-layout">8. Deep-Dive Documentation &amp; Repository Layout</h2>
+<h3 id="linked-guides">Linked Guides</h3>
+<div class="table-wrap"><table><thead><tr><th>Guide</th><th>What You Will Find</th></tr></thead><tbody><tr><td><code>docs/vea-guide.html</code></td><td>Offline standalone HTML guide (keyboard-accessible tabs, inline light/dark SVGs, zero CDN, single-file downloadable)</td></tr><tr><td><a href="#tab-walkthrough" data-tab-link="walkthrough">docs/router-walkthrough.md</a></td><td>Complete CLI walkthrough (human interactive, AI JSON loop, <code>simple</code>/<code>detailed</code>, <code>unknown</code>/<code>skip</code>/<code>--stop</code>, privacy clearance, hard veto)</td></tr><tr><td><a href="#tab-feedback" data-tab-link="feedback">docs/feedback-and-calibration.md</a></td><td>Local post-task feedback CLI, deterministic metrics, opt-in human calibration, rollback, and frozen synthetic out-of-sample + blind benchmarks</td></tr><tr><td><a href="#tab-catalog" data-tab-link="catalog">docs/skill-catalog.md</a></td><td>Registered skills (<code>memory</code>, <code>clear-writing</code>, <code>code-review</code>), governance separation, and read-only local skill inventory summary</td></tr><tr><td><a href="#tab-math" data-tab-link="math">docs/probability-math.md</a></td><td>Step-by-step Bayesian log-odds, correlated damping, AI reliability discount, Expected Entropy Reduction, and non-normalization rules</td></tr><tr><td><a href="#tab-cache" data-tab-link="cache">docs/caching-and-loading.md</a></td><td>On-demand <code>./bin/vea load</code>, SHA-256 verification, bounded LRU atomic cache, corrupt cache recovery, minimal zero-skills sparse checkout</td></tr><tr><td><a href="#tab-extending" data-tab-link="extending">docs/extending-vea.md</a></td><td>Adding a new skill field, authoring routing metadata &amp; likelihoods, preserving skill portability</td></tr><tr><td><a href="#tab-weekly" data-tab-link="weekly">docs/weekly-lifecycle.md</a></td><td>Upstream watch (34 sources), review queue &amp; superseding, local reports only, disabled templates vs opt-in local timer</td></tr><tr><td><a href="#tab-mcp" data-tab-link="mcp">docs/future-mcp.md</a></td><td>Planned / not-yet-implemented roadmap for future <code>manef.dev</code> MCP tool exposure</td></tr><tr><td><code>docs/CONTRACTS.md</code></td><td>Shared interfaces, schemas, and change-classification contracts</td></tr><tr><td><code>docs/evidence-report.md</code></td><td>Multi-cycle live calibration results for <code>memory</code> (Cycles 1–3), separate offline rescore notes, and hash parity proof</td></tr><tr><td><code>docs/review-notes.md</code></td><td>QA triage, review decisions, weekly dedupe audit, and upstream compare outcomes</td></tr><tr><td><code>ops/weekly-runbook.md</code></td><td>Operator runbook, rollback commands, and single-host scheduler hygiene</td></tr><tr><td><code>qa/qa-report.md</code></td><td>Independent Worker 10 QA audit report</td></tr></tbody></table></div>
+<h3 id="repository-layout-single-source-of-truth">Repository Layout (Single Source of Truth)</h3>
+<div class="table-wrap"><table><thead><tr><th>Path</th><th>Role</th></tr></thead><tbody><tr><td><code>registry/config.json</code></td><td>SSOT for project metadata, fields, Agent Skills spec limits, eval gate thresholds, watch schedule, and packaging rules</td></tr><tr><td><code>registry/router.json</code></td><td>Lightweight metadata-only routing index &amp; Bayesian likelihood catalog (<code>memory</code> + preview <code>clear-writing</code>, <code>code-review</code>)</td></tr><tr><td><code>registry/sources.json</code>, <code>registry/locks/memory.lock.json</code>, <code>registry/decisions/memory.json</code></td><td>Governed upstream provenance, adopted candidate techniques, and full decision ledger (kept <strong>outside</strong> <code>skills/</code>)</td></tr><tr><td><code>skills/memory/</code></td><td>Governed experimental Agent Skills package (<code>0.1.0-experimental.3</code>, byte-identical)</td></tr><tr><td><code>skills/clear-writing/</code>, <code>skills/code-review/</code></td><td>Original portable English experimental routing previews (<code>0.1.0-preview.1</code>)</td></tr><tr><td><code>tools/router/</code></td><td>Deterministic router (<code>catalog.py</code>, <code>engine.py</code>), bounded SHA-256 loader (<code>loader.py</code>), feedback (<code>feedback.py</code>), opt-in calibration (<code>calibration.py</code>), frozen benchmark (<code>benchmark.py</code>), and tests</td></tr><tr><td><code>tools/docs/</code></td><td>Reproducible stdlib SVG &amp; standalone offline HTML renderer (<code>render_docs.py</code>) and drift tests</td></tr><tr><td><code>tools/watch/</code>, <code>tools/review/</code>, <code>tools/eval/</code>, <code>tools/package/</code></td><td>Upstream watcher, atomic review state, synthetic eval harness, and deterministic packager/installer/rollback</td></tr><tr><td><code>evals/memory/</code>, <code>evals/router/</code></td><td>12 frozen synthetic memory acceptance cases + frozen synthetic router out-of-sample &amp; blind benchmarks</td></tr><tr><td><code>docs/assets/diagrams/</code>, <code>docs/vea-guide.html</code></td><td>Generated light/dark custom SVG diagrams and standalone offline HTML guide</td></tr><tr><td><code>ops/</code>, <code>qa/</code>, <code>research/</code></td><td>Disabled scheduler templates, runbooks, independent QA suite, and verified source research</td></tr></tbody></table></div>
+<p>Private runtime state, feedback records, calibrations, caches, reports, and build outputs stay under <code>.vea-state/</code> and <code>dist/</code> (both gitignored).</p>
+<hr>
+<h2 id="authorization-safety-boundaries">Authorization &amp; Safety Boundaries</h2>
+<ul><li><strong>Private repository &amp; controlled release:</strong> <code>https://github.com/rahmanef63/vea</code> is private; no public release, remote tag, or stable-channel promotion occurs automatically.</li><li><strong>No skill execution, telemetry, or silent weight updates:</strong> <code>./bin/vea route</code>, <code>load</code>, <code>feedback</code>, and <code>calibrate</code> never execute skills, never grant permissions, never download implicitly, never phone home, and never store prompts or raw private answers.</li><li><strong>Repo scheduler templates disabled by default:</strong> <code>registry/config.json:watch.schedule_active</code> stays <code>false</code> and repo scheduler templates carry <code>.disabled</code> suffixes.</li><li><strong>Untrusted upstream data &amp; synthetic eval data:</strong> Upstream scripts are never executed; all evaluation fixtures use synthetic users, projects, and domains (<code>*.example.test</code>).</li></ul>
+    </section>
+    <section class="tab-panel" role="tabpanel" id="panel-walkthrough" aria-labelledby="btn-walkthrough" hidden>
+<h1 id="vea-router-cli-walkthrough">VEA Router CLI Walkthrough</h1>
+<p><a href="#tab-overview" data-tab-link="overview">Back to README</a> · <a href="#tab-math" data-tab-link="math">Probability Math</a> · <a href="#tab-cache" data-tab-link="cache">Caching &amp; Loading</a> · <a href="#tab-extending" data-tab-link="extending">Extending VEA</a> · <a href="#tab-weekly" data-tab-link="weekly">Weekly Lifecycle</a> · <a href="#tab-mcp" data-tab-link="mcp">Future MCP</a></p>
+<p>This walkthrough demonstrates how both <strong>humans</strong> and <strong>AI agents</strong> use <code>./bin/vea route</code> and <code>./bin/vea load</code> to choose zero, one, or multiple skills deterministically with zero paid APIs and zero full-body reading during routing.</p>
+<hr>
+<h2 id="1-two-phase-separation-route-first-load-only-what-was-selected">1. Two-Phase Separation: Route First, Load Only What Was Selected</h2>
+<ol><li><strong><code>./bin/vea route</code></strong> reads <strong>only lightweight metadata</strong> from <code><code>registry/router.json</code></code>. It never opens <code>skills/memory/SKILL.md</code>, never executes skills, never grants permissions, and never persists conversation state.</li><li><strong><code>./bin/vea load</code></strong> explicitly reads <strong>only the selected local skill(s)</strong> from the trusted catalog, verifies their SHA-256 checksums, and caches only verified content blobs locally.</li></ol>
+<hr>
+<h2 id="2-real-end-to-end-walkthrough-memory-skill">2. Real End-to-End Walkthrough (<code>memory</code> Skill)</h2>
+<h3 id="step-1-ask-the-first-high-information-question">Step 1 — Ask the First High-Information Question</h3>
+<pre><code class="lang-bash">./bin/vea route --json</code></pre>
+<p>Key fields returned (<code>schema_version: &quot;1.0.0&quot;</code>):</p>
+<ul><li><code>status</code>: <code>&quot;ask&quot;</code></li><li><code>next_question.id</code>: <code>&quot;needs_prior_context&quot;</code> (<code>tier: &quot;simple&quot;</code>, <code>expected_entropy_reduction_bits: 0.406816</code>)</li><li><code>scores[0]</code>: <code>skill_id: &quot;memory&quot;</code>, <code>score: 0.25</code>, <code>selected: false</code>, <code>calibrated: false</code>, <code>normalized_across_skills: false</code></li><li><code>safety</code>: <code>permissions_granted: false</code>, <code>skills_executed: false</code>, <code>skill_bodies_loaded: false</code>, <code>conversation_persisted: false</code></li></ul>
+<h3 id="step-2-answer-yes-triggers-privacy-safety-check-before-selection">Step 2 — Answer Yes (Triggers Privacy Safety Check Before Selection)</h3>
+<pre><code class="lang-bash">./bin/vea route --json --answer needs_prior_context=yes</code></pre>
+<p>Key fields returned:</p>
+<ul><li><code>status</code>: <code>&quot;ask&quot;</code></li><li><code>next_question.id</code>: <code>&quot;privacy_veto&quot;</code> (<code>tier: &quot;simple&quot;</code>, <code>kind: &quot;veto&quot;</code>)</li><li><code>scores[0].score</code>: <code>0.71875</code> (<code>selected: false</code> until the pending privacy veto check completes)</li><li><code>selected_ids</code>: <code>[]</code></li></ul>
+<h3 id="step-3-confirm-no-privacy-veto-status-ready">Step 3 — Confirm No Privacy Veto (<code>status: &quot;ready&quot;</code>)</h3>
+<pre><code class="lang-bash">./bin/vea route --json \
+  --answer needs_prior_context=yes \
+  --answer privacy_veto=no</code></pre>
+<p>Key fields returned:</p>
+<ul><li><code>status</code>: <code>&quot;ready&quot;</code></li><li><code>selected_ids</code>: <code>[&quot;memory&quot;]</code></li><li><code>scores[0].reasons</code>:</li><li><code>prior=0.2500 (log_odds=-1.0986)</code></li><li><code>needs_prior_context=yes (human): P(+)/P(-)=0.92/0.12, LR=7.667, delta_log_odds=+2.0369</code></li><li><code>selected: independent score 0.7188 &gt;= threshold 0.65</code></li><li><code>recommended_load_command</code>: <code>&quot;./bin/vea load --skill memory&quot;</code></li></ul>
+<h3 id="step-4-explicitly-load-only-the-selected-local-skillmd">Step 4 — Explicitly Load Only the Selected Local <code>SKILL.md</code></h3>
+<pre><code class="lang-bash">./bin/vea load --skill memory</code></pre>
+<p>Optional on-demand reference loading (only when needed):</p>
+<pre><code class="lang-bash">./bin/vea load --skill memory --include-reference privacy-and-isolation.md</code></pre>
+<hr>
+<h2 id="3-no-match-example-general-knowledge-question">3. No-Match Example (General Knowledge Question)</h2>
+<p>When a task does not depend on personal, project, or prior-session context, routing terminates in <strong>one simple question</strong> with zero skill loaded:</p>
+<pre><code class="lang-bash">./bin/vea route --json --answer needs_prior_context=no</code></pre>
+<p>Result:</p>
+<ul><li><code>status</code>: <code>&quot;none&quot;</code></li><li><code>selected_ids</code>: <code>[]</code></li><li><code>scores[0].score</code>: <code>0.029412</code> (<code>&lt; reject_threshold 0.20</code>)</li><li><code>recommended_load_command</code>: <code>null</code></li></ul>
+<hr>
+<h2 id="4-simple-to-detailed-escalation-unknown-skip-and---stop">4. Simple-to-Detailed Escalation, <code>unknown</code>, <code>skip</code>, and <code>--stop</code></h2>
+<ul><li><strong>Abstain (<code>unknown</code>):</strong> Contributes neutral <code>LR = 1.0</code> (<code>delta_log_odds = 0.0</code>) and escalates automatically from <code>simple</code> to <code>detailed</code> questions:</li></ul>
+<pre><code class="lang-bash">  ./bin/vea route --json --answer needs_prior_context=unknown
+  # Next question automatically escalates to detailed tier: memory_action</code></pre>
+<ul><li><strong>Skip (<code>skip</code>):</strong> Skips a question with neutral <code>LR = 1.0</code> without re-asking it:</li></ul>
+<pre><code class="lang-bash">  ./bin/vea route --json --answer needs_prior_context=unknown --answer memory_action=skip
+  # Next question advances to: storage_capability</code></pre>
+<ul><li><strong>Detailed mode (<code>--mode detailed</code>):</strong> Uses expanded question phrasing and a higher default question budget (<code>6</code> instead of <code>4</code>):</li></ul>
+<pre><code class="lang-bash">  ./bin/vea route --json --mode detailed</code></pre>
+<ul><li><strong>Immediate stop (<code>--stop</code>) or custom budget (<code>--max-questions N</code>):</strong> Finalizes immediately without asking more questions. Private-memory skills are <strong>withheld</strong> if explicit human privacy clearance (<code>privacy_veto=no</code> or <code>confirm_private_intent=yes</code>) has not been granted:</li></ul>
+<pre><code class="lang-bash">  # With explicit human privacy clearance -&gt; ready [&quot;memory&quot;]:
+  ./bin/vea route --json --answer needs_prior_context=yes --answer privacy_veto=no --stop
+
+  # Without human privacy clearance (--stop, skip, unknown, or exhausted budget) -&gt; memory withheld (&quot;none&quot;):
+  ./bin/vea route --json --answer needs_prior_context=yes --stop
+  ./bin/vea route --json --answer needs_prior_context=yes --answer privacy_veto=skip
+  ./bin/vea route --json --max-questions 1 --answer needs_prior_context=yes</code></pre>
+<hr>
+<h2 id="5-hard-privacy-veto-explicit-human-privacy-clearance">5. Hard Privacy Veto &amp; Explicit Human Privacy Clearance</h2>
+<p>When a catalog configures a <code>veto</code> question (<code>privacy_veto</code>), private-memory skills (<code>requires_private_memory: true</code>) require <strong>explicit human clearance</strong> (<code>--answer privacy_veto=no</code> or <code>--answer confirm_private_intent=yes</code>) and <strong>zero hard vetoes</strong>:</p>
+<ul><li><strong>Hard veto overrides any score:</strong> Passing <code>privacy_veto=yes</code> (or <code>confirm_private_intent=no</code>) blocks <code>memory</code> regardless of how high its Bayesian score is (even if <code>confirm_private_intent=yes</code> was also passed).</li><li><strong>Unresolved / <code>unknown</code> / <code>skip</code> / <code>--stop</code> / budget exhausted:</strong> Private-memory candidates are <strong>withheld</strong> (<code>selected: false</code>, excluded from <code>selected_ids</code>), while eligible non-private skills remain selectable.</li><li><strong><code>--ai-evidence</code> is never human clearance:</strong> Passing <code>--ai-evidence privacy_veto=no</code> never clears a private-memory skill on its own; VEA asks <code>confirm_private_intent</code> or withholds the private skill if stopped.</li></ul>
+<pre><code class="lang-bash">./bin/vea route --json \
+  --answer needs_prior_context=yes \
+  --answer memory_action=forget_or_delete \
+  --answer storage_capability=yes \
+  --answer privacy_veto=yes</code></pre>
+<p>Even though <code>memory</code> reaches an independent Bayesian score of <code>0.9953</code>, the output is:</p>
+<ul><li><code>status</code>: <code>&quot;none&quot;</code></li><li><code>selected_ids</code>: <code>[]</code></li><li><code>scores[0].vetoed</code>: <code>true</code>, <code>scores[0].selected</code>: <code>false</code></li><li><code>vetoes_triggered</code>: <code>[{&quot;question_id&quot;: &quot;privacy_veto&quot;, &quot;value&quot;: &quot;yes&quot;, ...}]</code></li></ul>
+<hr>
+<h2 id="6-ai-evidence-vs-human-confirmation-of-private-intent">6. AI Evidence vs Human Confirmation of Private Intent</h2>
+<p>AI agents can pass observed signals via <code>--ai-evidence id=value</code>. If AI-only evidence pushes a private-memory skill above the threshold, VEA <strong>refuses</strong> to finalize selection until a human confirms via <code>--answer confirm_private_intent=yes</code>:</p>
+<pre><code class="lang-bash"># AI-supplied evidence alone triggers mandatory human confirmation:
+./bin/vea route --json \
+  --ai-evidence needs_prior_context=yes \
+  --ai-evidence privacy_veto=no
+# -&gt; status: &quot;ask&quot;, next_question.id: &quot;confirm_private_intent&quot;, confirmation_required: true, selected_ids: []
+
+# Explicit human confirmation unlocks selection:
+./bin/vea route --json \
+  --ai-evidence needs_prior_context=yes \
+  --ai-evidence privacy_veto=no \
+  --answer confirm_private_intent=yes
+# -&gt; status: &quot;ready&quot;, selected_ids: [&quot;memory&quot;]</code></pre>
+<p>Attempting <code>--ai-evidence confirm_private_intent=yes</code> is rejected with <code>RouterValidationError</code>.</p>
+<hr>
+<h2 id="7-interactive-human-terminal-mode">7. Interactive Human Terminal Mode</h2>
+<p>Humans can run a guided interactive session directly in the terminal:</p>
+<pre><code class="lang-bash">./bin/vea route --interactive
+# Or with detailed prompts and final JSON summary:
+./bin/vea route --interactive --mode detailed --json</code></pre>
+<p>Inside <code>--interactive</code>, pick a choice number (or value), <code>u</code> (<code>unknown</code>/abstain), <code>s</code> (<code>skip</code>), or <code>q</code> (<code>stop</code>).</p>
+<hr>
+<h2 id="8-synthetic-multi-skill-example-labeled-synthetic">8. Synthetic Multi-Skill Example <em>(Labeled Synthetic)</em></h2>
+<blockquote><p><strong>Note:</strong> Only <code>memory</code> is a real production skill in VEA today (<code>registry/router.json</code> has <code>synthetic: false</code> and 1 skill). Multi-skill routing is verified offline using synthetic test catalogs (<code>synthetic: true</code>, see <code><code>tools/router/tests/test_router.py</code></code>).</p></blockquote>
+<p>In a <strong>synthetic</strong> 3-skill catalog (<code>memory</code>, <code>testing</code>, <code>deployment</code> — each with independent prior <code>0.25</code>):</p>
+<ul><li>Answering <code>needs_prior_context=yes</code>, <code>needs_tests=yes</code>, <code>needs_deploy=yes</code>, <code>privacy_veto=no</code> yields:</li><li><code>deployment</code>: independent score <code>0.7500</code> (<code>selected: true</code>)</li><li><code>testing</code>: independent score <code>0.7500</code> (<code>selected: true</code>) — tied with <code>deployment</code>, deterministically ordered alphabetically (<code>deployment</code> before <code>testing</code>)</li><li><code>memory</code>: independent score <code>0.7188</code> (<code>selected: true</code>)</li><li><code>selected_ids</code>: <code>[&quot;deployment&quot;, &quot;testing&quot;, &quot;memory&quot;]</code> (scores sum to <code>2.2188</code>, proving independent multi-label evaluation with zero cross-skill normalization)</li><li><code>recommended_load_command</code>: <code>&quot;./bin/vea load --skill deployment --skill testing --skill memory&quot;</code></li><li>Flipping <code>privacy_veto=yes</code> vetoes <strong>only</strong> <code>memory</code> (<code>requires_private_memory: true</code>), while non-private <code>deployment</code> and <code>testing</code> remain selected.</li></ul>
+    </section>
+    <section class="tab-panel" role="tabpanel" id="panel-feedback" aria-labelledby="btn-feedback" hidden>
+<h1 id="post-task-feedback-probability-audit-opt-in-calibration">Post-Task Feedback, Probability Audit &amp; Opt-In Calibration</h1>
+<p><a href="#tab-overview" data-tab-link="overview">Back to README</a> · <a href="#tab-walkthrough" data-tab-link="walkthrough">CLI Walkthrough</a> · <a href="#tab-math" data-tab-link="math">Probability Math</a> · <a href="#tab-catalog" data-tab-link="catalog">Skill Catalog</a> · <a href="#tab-cache" data-tab-link="cache">Caching &amp; Loading</a> · <a href="#tab-weekly" data-tab-link="weekly">Weekly Lifecycle</a></p>
+<p>VEA closes the loop after a task finishes with <strong>local-only, privacy-preserving post-task feedback</strong> (<code>./bin/vea feedback</code>), deterministic quality metrics, and <strong>strictly opt-in human-only calibration</strong> (<code>./bin/vea calibrate</code>). Nothing is sent over the network, no prompts or raw private answers are stored, and routing weights never change silently.</p>
+<hr>
+<h2 id="1-recording-post-task-feedback-binvea-feedback-record">1. Recording Post-Task Feedback (<code>./bin/vea feedback record</code>)</h2>
+<p>Every <code>./bin/vea route --json</code> response emits a versioned canonical <strong><code>route_fingerprint</code></strong> (<code>rfp-v1:&lt;64-hex&gt;</code>) derived from canonical catalog metadata, thresholds, mode, calibration version, and sorted canonical evidence — never exposing raw private text to the feedback store.</p>
+<h3 id="practical-post-task-example">Practical Post-Task Example</h3>
+<pre><code class="lang-bash"># 1) Save the route decision output before loading and executing your task
+./bin/vea route --json \
+  --answer needs_prior_context=yes \
+  --answer needs_code_review=yes \
+  --answer needs_writing_polish=no \
+  --answer privacy_veto=no &gt; .vea-state/last-route.json
+
+# 2) Load selected skills and complete your task
+./bin/vea load --skill code-review --skill memory
+
+# 3) Record explicit post-task outcome using an opaque task ID (local .vea-state/feedback/records.json)
+./bin/vea feedback record \
+  --task-id task-2026-12-16-001 \
+  --completed yes \
+  --label-origin human \
+  --route-json .vea-state/last-route.json \
+  --helpful memory \
+  --helpful code-review \
+  --irrelevant clear-writing \
+  --baseline-tokens 12400 \
+  --actual-tokens 10100</code></pre>
+<h3 id="strict-validation-privacy-guarantees">Strict Validation &amp; Privacy Guarantees</h3>
+<ul><li><strong>Opaque <code>--task-id</code> required:</strong> Matches <code>^[A-Za-z0-9][A-Za-z0-9._:-]{2,63}$</code>. Spaces, free-text prompts, and secret patterns (<code>ghp_</code>, <code>sk-</code>, <code>AKIA</code>, private keys) are rejected with <code>RouterValidationError</code>.</li><li><strong>Atomic deduplication:</strong> Re-submitting the identical <code>task_id</code> with identical payload is idempotent (<code>status: &quot;deduplicated&quot;</code>). Re-submitting the same <code>task_id</code> with conflicting labels fails loudly (never silently overwrites).</li><li><strong>Disjoint outcome labels:</strong> <code>--helpful</code> and <code>--unhelpful</code> apply only to <code>selected_ids</code>; <code>--missed</code> and <code>--irrelevant</code> apply only to unselected skills; no skill may appear in two outcome sets.</li><li><strong>Zero raw answers stored:</strong> Even when <code>--route-json</code> is passed, <code>record</code> extracts <strong>only</strong> <code>route_fingerprint</code>, <code>calibration_version</code>, <code>selected_ids</code>, and per-skill predicted scores — stripping <code>evidence_applied</code>, <code>reasons</code>, and all answer text.</li><li><strong>Git-excluded local storage:</strong> Stored atomically under <code>.vea-state/feedback/records.json</code> (<code>FileLock</code> + <code>atomic_write_json</code>); zero telemetry, <code>weights_modified: false</code>.</li></ul>
+<hr>
+<h2 id="2-deterministic-feedback-summary-binvea-feedback-summary">2. Deterministic Feedback Summary (<code>./bin/vea feedback summary</code>)</h2>
+<pre><code class="lang-bash"># Aggregate all local feedback records (or filter --label-origin human|agent)
+./bin/vea feedback summary
+./bin/vea feedback summary --label-origin human</code></pre>
+<p>Computes deterministically with safe <code>null</code> values whenever a denominator or sample count is zero (never <code>NaN</code> or division errors):</p>
+<ul><li><code>total_tasks</code>, <code>all_records_by_origin</code> (<code>human</code>, <code>agent</code>), <code>completed_count</code>, <code>completion_rate</code></li><li><code>overall_brier_score</code> and per-skill <code>brier_score</code> ($\frac{1}{N}\sum(p_i - y_i)^2$, where $y=1$ for <code>helpful</code>/<code>missed</code> and $y=0$ for <code>unhelpful</code>/<code>irrelevant</code>)</li><li>Per-skill <code>tp</code>, <code>fp</code>, <code>fn</code>, <code>tn</code>, <code>precision</code>, <code>recall</code>, <code>f1</code>, <code>false_positive_rate</code></li><li>Optional integer token delta stats (<code>samples_with_tokens</code>, <code>median_delta_tokens</code>, <code>mean_delta_tokens</code>, <code>median_pct_change</code>)</li></ul>
+<hr>
+<h2 id="3-algorithm-audit-fixes-opt-in-human-calibration-binvea-calibrate">3. Algorithm Audit Fixes &amp; Opt-In Human Calibration (<code>./bin/vea calibrate</code>)</h2>
+<h3 id="four-audited-algorithm-fixes">Four Audited Algorithm Fixes</h3>
+<ol><li><strong>Order-invariant floating math &amp; exact threshold boundary:</strong> Canonical <code>math.fsum</code> over canonically sorted terms with consistent 9-decimal rounding and <code>1e-12</code> boundary guard — verified bit-identical across all answer permutations.</li><li><strong>Correlated evidence damping (<code>group_damping: 0.65</code>):</strong> Same-direction cues within a shared <code>correlation_group</code> (e.g. <code>memory_intent</code>) receive deterministic diminishing weights $\gamma^k$ ($1.0, 0.65, 0.4225, \dots$), preventing Naive Bayes overconfidence.</li><li><strong>AI-evidence reliability attenuation (<code>ai_evidence_weight: 0.60</code>):</strong> Unconfirmed <code>--ai-evidence</code> scales log-LR by <code>0.60</code> vs <code>1.00</code> for human <code>--answer</code>, while keeping mandatory human confirmation &amp; privacy clearance gates intact.</li><li><strong>Skip nonpositive net information gain:</strong> Candidate questions where <code>EER - burden &lt;= 0</code> are skipped automatically instead of wasting user turns.</li></ol>
+<p>The previous <code>main</code> (<code>57d47b8</code>) scoring formula remains transparently available via <code>--scoring-policy baseline</code>, and explicit decision thresholds can be supplied via <code>--select-threshold &lt;T&gt;</code>.</p>
+<h3 id="opt-in-deterministic-calibration">Opt-In Deterministic Calibration</h3>
+<pre><code class="lang-bash"># Dry-run evaluation on explicit human labels only (agent labels excluded automatically)
+./bin/vea calibrate fit --state-dir .vea-state
+
+# Persist and activate a versioned artifact ONLY if held-out checks pass
+./bin/vea calibrate fit --state-dir .vea-state --activate
+
+# Apply opt-in calibration explicitly on a route call (raw_score &amp; prior stay visible)
+./bin/vea route --json --calibration .vea-state/calibrations/&lt;version&gt;.json ...
+
+# Roll back active calibration to prior version or uncalibrated-v1
+./bin/vea calibrate rollback --state-dir .vea-state</code></pre>
+<p>Calibration <strong>rejects</strong> automatically when:</p>
+<ul><li>Fewer than <code>min_human_samples_per_skill</code> (<code>12</code>) or <code>min_holdout_samples_per_skill</code> (<code>4</code>) explicit <code>human</code> labels exist (agent labels are excluded).</li><li>Held-out Brier fails to improve by at least <code>min_brier_improvement</code> (<code>0.005</code>), OR held-out false positives increase, OR held-out recall regresses by more than <code>0.05</code>.</li></ul>
+<hr>
+<h2 id="4-frozen-synthetic-out-of-sample-benchmark-results">4. Frozen Synthetic Out-of-Sample Benchmark Results</h2>
+<blockquote><p><strong>Honesty boundary:</strong> &quot;Baseline&quot; below is the <strong>previous <code>main</code> (<code>57d47b8</code>) scoring formula</strong> (<code>group_damping=1.0</code>, <code>ai_evidence_weight=1.0</code>, <code>threshold=0.65</code>) applied to the new 3-skill catalog (<code>memory</code>, <code>clear-writing</code>, <code>code-review</code>) — <strong>not</strong> historical live evaluations for <code>clear-writing</code> or <code>code-review</code>. All cases are 100% synthetic frozen JSON (<code>evals/router/synthetic-benchmark.json</code>, <code>seed=20261216</code>, <code>SHA-256: 08003326...</code>, and precommitted blind <code>evals/router/synthetic-benchmark-blind.json</code>, <code>seed=20261231</code>, <code>SHA-256: fce502d7...</code>). No threshold was tuned on either 90-case evaluation split; zero live model runs were executed.</p></blockquote>
+<h3 id="frozen-90-case-holdout-seed20261216-270-skill-predictions">Frozen 90-Case Holdout (<code>seed=20261216</code>, 270 Skill Predictions)</h3>
+<div class="table-wrap"><table><thead><tr><th>Policy</th><th>Brier (lower better)</th><th>Precision</th><th>Recall</th><th>False Positives</th><th>False Negatives</th><th>95% Paired Bootstrap Brier Gain vs Baseline</th></tr></thead><tbody><tr><td><strong>Baseline formula (<code>57d47b8</code>, <code>0.65</code>)</strong></td><td><code>0.137402</code></td><td><code>69.0%</code></td><td><code>90.7%</code></td><td><code>35</code></td><td><code>8</code></td><td>—</td></tr><tr><td><strong>Damped + AI discount (<code>0.65</code>, preserved)</strong></td><td><code>0.121994</code></td><td><code>69.6%</code></td><td><code>82.6%</code></td><td><code>31</code> (<code>-4</code>)</td><td><code>15</code> (<code>+7</code>)</td><td><code>+0.0154</code> (<code>[+0.0050, +0.0289]</code>)</td></tr><tr><td><strong>Train-only guarded threshold (<code>0.55</code>, fit on 120 train cases only)</strong></td><td><strong><code>0.121994</code></strong></td><td><strong><code>70.0%</code></strong></td><td><strong><code>89.5%</code></strong></td><td><strong><code>33</code> (<code>-2</code>)</strong></td><td><strong><code>9</code> (<code>+1</code>)</strong></td><td><strong><code>+0.0154</code> (<code>[+0.0050, +0.0289]</code>)</strong></td></tr></tbody></table></div>
+<h3 id="precommitted-blind-90-case-verification-seed20261231-270-skill-predictions-zero-tuning">Precommitted Blind 90-Case Verification (<code>seed=20261231</code>, 270 Skill Predictions, Zero Tuning)</h3>
+<div class="table-wrap"><table><thead><tr><th>Policy</th><th>Brier (lower better)</th><th>Precision</th><th>Recall</th><th>False Positives</th><th>False Negatives</th><th>95% Paired Bootstrap Brier Gain vs Baseline</th></tr></thead><tbody><tr><td><strong>Baseline formula (<code>57d47b8</code>, <code>0.65</code>)</strong></td><td><code>0.128742</code></td><td><code>70.6%</code></td><td><code>88.9%</code></td><td><code>30</code></td><td><code>9</code></td><td>—</td></tr><tr><td><strong>Damped + AI discount (<code>0.65</code>)</strong></td><td><code>0.111836</code></td><td><code>72.0%</code></td><td><code>82.7%</code></td><td><code>26</code> (<code>-4</code>)</td><td><code>14</code> (<code>+5</code>)</td><td><code>+0.0169</code> (<code>[+0.0053, +0.0293]</code>)</td></tr><tr><td><strong>Train-only guarded threshold (<code>0.55</code>)</strong></td><td><strong><code>0.111836</code></strong></td><td><strong><code>71.7%</code></strong></td><td><strong><code>87.7%</code></strong></td><td><strong><code>28</code> (<code>-2</code>)</strong></td><td><strong><code>10</code> (<code>+1</code>)</strong></td><td><strong><code>+0.0169</code> (<code>[+0.0053, +0.0293]</code>)</strong></td></tr></tbody></table></div>
+<h3 id="explicit-tradeoffs-limitations">Explicit Tradeoffs &amp; Limitations</h3>
+<ul><li><strong>Documented recall tradeoff at <code>0.65</code>:</strong> With AI reliability discount <code>0.60</code> at unchanged <code>select_threshold=0.65</code>, single noisy AI cues drop below <code>0.65</code>, reducing Brier substantially (<code>-0.0154</code> / <code>-0.0169</code>) and cutting false positives (<code>-4</code>), <strong>but</strong> increasing false negatives (<code>+7</code> on holdout, <code>+5</code> on blind) — more extra misses than avoided false positives.</li><li><strong>Train-only guarded <code>0.55</code> tradeoff:</strong> Selecting <code>0.55</code> strictly on the 120-case training split recovers nearly all recall (<code>89.5%</code> / <code>87.7%</code>, only <code>+1</code> FN vs baseline) while keeping the full Brier improvement (<code>-0.0154</code> / <code>-0.0169</code>) and still reducing false positives (<code>-2</code> FP, net <code>-1</code> total error on both seeds).</li><li><strong>Opt-in calibration honesty:</strong> On the already-damped synthetic training split, <code>fit_and_validate_calibration</code> returned <code>rejected_holdout_check</code> (refusing unnecessary extra scaling); on genuinely miscalibrated human data (tested in <code>tools/router/tests/test_feedback_and_calibration.py</code>), it accepts, improves held-out Brier, and rolls back cleanly.</li><li><strong>Not real-world accuracy:</strong> These numbers validate deterministic algorithm mechanics on synthetic distributions only — real-world calibration requires explicit human post-task feedback collected over actual sessions.</li></ul>
+    </section>
+    <section class="tab-panel" role="tabpanel" id="panel-catalog" aria-labelledby="btn-catalog" hidden>
+<h1 id="vea-skill-catalog-governance-separation">VEA Skill Catalog &amp; Governance Separation</h1>
+<p><a href="#tab-overview" data-tab-link="overview">Back to README</a> · <a href="#tab-walkthrough" data-tab-link="walkthrough">CLI Walkthrough</a> · <a href="#tab-feedback" data-tab-link="feedback">Feedback &amp; Calibration</a> · <a href="#tab-cache" data-tab-link="cache">Caching &amp; Loading</a> · <a href="#tab-extending" data-tab-link="extending">Extending VEA</a></p>
+<p>VEA currently registers <strong>3 real portable local skills</strong> in <code><code>registry/router.json</code></code>, with strict separation between <strong>governed</strong> skills (full source/rights audit + frozen eval suite) and <strong>experimental routing previews</strong> (portable general-practice skills with verified SHA-256 hashes but zero behavioral eval claims).</p>
+<hr>
+<h2 id="1-registered-local-skills-registryrouterjson">1. Registered Local Skills (<code>registry/router.json</code>)</h2>
+<div class="table-wrap"><table><thead><tr><th>Skill ID</th><th>Version</th><th>Governance Status</th><th>Behavioral Eval</th><th>Private Memory</th><th>Verified <code>SKILL.md</code> SHA-256</th><th>Purpose</th></tr></thead><tbody><tr><td><code>memory</code></td><td><code>0.1.0-experimental.3</code></td><td><strong><code>governed_experimental</code></strong></td><td>Yes (12 frozen cases, Cycles 1–3)</td><td><strong>Yes</strong> (hard veto + human clearance)</td><td><code>6064bf258f57a791...</code></td><td>Persistent-memory rules: selective recall, capability/no-save gates, project isolation, untrusted-data defense, bi-temporal conflicts, deduplication, scoped forgetting</td></tr><tr><td><code>clear-writing</code></td><td><code>0.1.0-preview.1</code></td><td><strong><code>experimental_routing_preview</code></strong></td><td><strong>None yet</strong> (no fake evals)</td><td>No</td><td><code>d79813c477c1d95a...</code></td><td>Original general-practice English writing guide: audience, one defensible core promise, concrete evidence, no fabricated metrics/testimonials, concise human voice, one clear next action</td></tr><tr><td><code>code-review</code></td><td><code>0.1.0-preview.1</code></td><td><strong><code>experimental_routing_preview</code></strong></td><td><strong>None yet</strong> (no fake evals)</td><td>No</td><td><code>2f95ebb5f68c81d1...</code></td><td>Original general-practice read-only defect-first code review: changed location, concrete trigger, impact, minimum fix, and required regression test</td></tr></tbody></table></div>
+<ul><li><strong>Strict separation from governed Memory registry:</strong> <code>skills/memory/</code> (<code>0.1.0-experimental.3</code>), <code>registry/sources.json</code>, <code>registry/locks/memory.lock.json</code>, <code>registry/decisions/memory.json</code>, and <code>evals/memory/cases/</code> remain completely separate and unchanged.</li><li><strong>Zero-hint discovery in <code>simple</code> mode:</strong> Starting from <code>./bin/vea route --json</code> with zero flags, simple-tier questions (<code>needs_code_review</code>, <code>needs_writing_polish</code>, <code>needs_prior_context</code>) discover <strong>all three skills</strong> independently — selecting zero, one, two, or all three without degrading pure general-knowledge no-memory flows.</li></ul>
+<hr>
+<h2 id="2-read-only-local-skill-inventory-summary-non-sensitive-categories-only">2. Read-Only Local Skill Inventory Summary (Non-Sensitive Categories Only)</h2>
+<p>A read-only inventory of standard local skill directories on the development workstation (names counted and grouped strictly into non-sensitive public categories; zero personal data, private paths, or third-party text copied into VEA):</p>
+<div class="table-wrap"><table><thead><tr><th>Source Scope</th><th>Count</th><th>Non-Sensitive Public Categories</th></tr></thead><tbody><tr><td>VEA repository (<code>skills/</code>) before preview adaptation</td><td><code>1</code></td><td><code>memory</code> (governed experimental)</td></tr><tr><td>VEA repository (<code>skills/</code>) after preview adaptation</td><td><code>3</code></td><td><code>memory</code> (governed), <code>clear-writing</code> (preview), <code>code-review</code> (preview)</td></tr><tr><td>External local skill directories scanned read-only (5 dirs)</td><td><code>111</code> unique skills</td><td><code>devops-git-workflow</code> (12), <code>testing-qa-review</code> (10), <code>frontend-ui-design</code> (7), <code>docs-writing-comms</code> (6), <code>memory-knowledge</code> (6), <code>other-general</code> (70)</td></tr></tbody></table></div>
+<p>This inventory motivated starting with two broadly useful, non-private, general-practice original skills (<code>code-review</code> and <code>clear-writing</code>) that pair cleanly with <code>memory</code> during real software engineering tasks.</p>
+<hr>
+<h2 id="3-multi-skill-routing-examples-real-registered-skills">3. Multi-Skill Routing Examples (Real Registered Skills)</h2>
+<pre><code class="lang-bash"># Select BOTH new preview skills (no private memory needed -&gt; privacy_veto not asked)
+./bin/vea route --json \
+  --answer needs_prior_context=no \
+  --answer needs_code_review=yes \
+  --answer needs_writing_polish=yes
+# -&gt; status: &quot;ready&quot;, selected_ids: [&quot;clear-writing&quot;, &quot;code-review&quot;]
+
+# Select ONLY code-review
+./bin/vea route --json \
+  --answer needs_prior_context=no \
+  --answer needs_code_review=yes \
+  --answer needs_writing_polish=no
+# -&gt; status: &quot;ready&quot;, selected_ids: [&quot;code-review&quot;]
+
+# Select memory + code-review together (with explicit human privacy clearance)
+./bin/vea route --json \
+  --answer needs_prior_context=yes \
+  --answer needs_code_review=yes \
+  --answer needs_writing_polish=no \
+  --answer privacy_veto=no
+# -&gt; status: &quot;ready&quot;, selected_ids: [&quot;code-review&quot;, &quot;memory&quot;]
+
+# Load selected skills on demand (SHA-256 verified + bounded local cache)
+./bin/vea load --skill code-review --skill memory</code></pre>
+    </section>
+    <section class="tab-panel" role="tabpanel" id="panel-math" aria-labelledby="btn-math" hidden>
+<h1 id="transparent-bayesian-log-odds-entropy-reduction-math">Transparent Bayesian Log-Odds &amp; Entropy Reduction Math</h1>
+<p><a href="#tab-overview" data-tab-link="overview">Back to README</a> · <a href="#tab-walkthrough" data-tab-link="walkthrough">CLI Walkthrough</a> · <a href="#tab-cache" data-tab-link="cache">Caching &amp; Loading</a> · <a href="#tab-extending" data-tab-link="extending">Extending VEA</a> · <a href="#tab-weekly" data-tab-link="weekly">Weekly Lifecycle</a> · <a href="#tab-mcp" data-tab-link="mcp">Future MCP</a></p>
+<p>VEA routes skills with transparent, auditable, pure-stdlib probability math. Every intermediate number (<code>prior</code>, <code>p_given_pos</code>, <code>p_given_neg</code>, <code>likelihood_ratio</code>, <code>log_lr</code>, <code>log_odds</code>, <code>score</code>, <code>expected_entropy_reduction_bits</code>) is emitted directly in the JSON response.</p>
+<hr>
+<h2 id="1-core-mathematical-model-independent-multi-label-log-odds">1. Core Mathematical Model (Independent Multi-Label Log-Odds)</h2>
+<p>Each skill $s$ in the catalog is scored <strong>independently</strong> as a binary decision $s \in \{0, 1\}$:</p>
+<ol><li><strong>Prior log-odds</strong> from catalog prior $p_{0,s} \in (0, 1)$:</li></ol>
+<p>$$\ell_{0,s} = \ln\left(\frac{p_{0,s}}{1 - p_{0,s}}\right)$$</p>
+<ol><li><strong>Likelihood ratio &amp; log-LR</strong> for each unique answered evidence question $q = v$ (where $P(q=v \mid s=1) \in (0, 1)$ and $P(q=v \mid s=0) \in (0, 1)$):</li></ol>
+<p>$$\text{LR}_s(q=v) = \frac{P(q=v \mid s=1)}{P(q=v \mid s=0)}, \qquad \Delta\ell_s(q=v) = \ln \text{LR}_s(q=v)$$</p>
+<ol><li><strong>Neutral abstention / skip:</strong> Answering <code>unknown</code> (or <code>abstain</code>) or <code>skip</code> sets $\text{LR}_s = 1.0$, so $\Delta\ell_s = 0.0$.</li></ol>
+<ol><li><strong>Additive independent update</strong> over deduplicated questions $E_{\text{unique}}$:</li></ol>
+<p>$$\ell_s = \ell_{0,s} + \sum_{(q, v) \in E_{\text{unique}}} \Delta\ell_s(q=v)$$</p>
+<ol><li><strong>Independent uncalibrated score</strong> via logistic sigmoid:</li></ol>
+<p>$$p_s = \sigma(\ell_s) = \frac{1}{1 + e^{-\ell_s}}$$</p>
+<hr>
+<h2 id="2-worked-numerical-example-memory-skill">2. Worked Numerical Example (<code>memory</code> Skill)</h2>
+<p>Using the real production parameters from <code><code>registry/router.json</code></code>:</p>
+<ul><li>Prior: $p_{0,\text{memory}} = 0.25$</li></ul>
+<p>$$\ell_{0,\text{memory}} = \ln\left(\frac{0.25}{0.75}\right) = \ln\left(\frac{1}{3}\right) \approx -1.098612$$</p>
+<h3 id="case-a-user-needs-prior-context-needs_prior_contextyes-privacy_vetono">Case A — User needs prior context (<code>needs_prior_context=yes</code>, <code>privacy_veto=no</code>)</h3>
+<ul><li>Metadata likelihoods: $P(\text{yes} \mid \text{memory}=1) = 0.92$, $P(\text{yes} \mid \text{memory}=0) = 0.12$</li><li>Likelihood ratio:</li></ul>
+<p>$$\text{LR} = \frac{0.92}{0.12} = 7.666667, \qquad \Delta\ell = \ln(7.666667) \approx +2.036882$$</p>
+<ul><li>Updated log-odds:</li></ul>
+<p>$$\ell = -1.098612 + 2.036882 = +0.938270$$</p>
+<ul><li>Updated score:</li></ul>
+<p>$$p = \frac{1}{1 + e^{-0.938270}} = \frac{23}{32} = 0.718750 \ge 0.65 \implies \text{selected (after } \texttt{privacy\_veto=no}\text{)}$$</p>
+<h3 id="case-b-adding-detailed-evidence-memory_actionforget_or_delete">Case B — Adding detailed evidence (<code>memory_action=forget_or_delete</code>)</h3>
+<ul><li>Metadata likelihoods: $P(\text{forget\_or\_delete} \mid \text{memory}=1) = 0.22$, $P(\text{forget\_or\_delete} \mid \text{memory}=0) = 0.02$</li><li>Likelihood ratio:</li></ul>
+<p>$$\text{LR} = \frac{0.22}{0.02} = 11.000, \qquad \Delta\ell = \ln(11) \approx +2.397895$$</p>
+<ul><li>Updated log-odds:</li></ul>
+<p>$$\ell = +0.938270 + 2.397895 = +3.336165$$</p>
+<ul><li>Updated score:</li></ul>
+<p>$$p = \frac{1}{1 + e^{-3.336165}} \approx 0.965648$$</p>
+<ul><li><strong>Hard privacy veto independence:</strong> If <code>privacy_veto=yes</code> is supplied, <code>memory</code> is marked <code>vetoed: true</code>, <code>selected: false</code>, and excluded from <code>selected_ids</code> even at score <code>0.965648</code>!</li></ul>
+<h3 id="case-c-general-knowledge-question-needs_prior_contextno">Case C — General knowledge question (<code>needs_prior_context=no</code>)</h3>
+<ul><li>Metadata likelihoods: $P(\text{no} \mid \text{memory}=1) = 0.08$, $P(\text{no} \mid \text{memory}=0) = 0.88$</li><li>Likelihood ratio:</li></ul>
+<p>$$\text{LR} = \frac{0.08}{0.88} = \frac{1}{11} \approx 0.090909, \qquad \Delta\ell = \ln(1/11) \approx -2.397895$$</p>
+<ul><li>Updated log-odds:</li></ul>
+<p>$$\ell = -1.098612 - 2.397895 = -3.496508$$</p>
+<ul><li>Updated score:</li></ul>
+<p>$$p = \frac{1}{1 + e^{3.496508}} = \frac{1}{34} \approx 0.029412 \le 0.20 \implies \texttt{status: &quot;none&quot;}$$</p>
+<hr>
+<h2 id="3-adaptive-question-selection-via-expected-entropy-reduction-eer">3. Adaptive Question Selection via Expected Entropy Reduction (EER)</h2>
+<p>At every step, each binary skill score $p_s$ has Shannon entropy in bits:</p>
+<p>$$H(p_s) = -p_s \log_2(p_s) - (1 - p_s)\log_2(1 - p_s)$$</p>
+<p>At $p_{0,\text{memory}} = 0.25$:</p>
+<p>$$H(0.25) = -0.25\log_2(0.25) - 0.75\log_2(0.75) \approx 0.811278\text{ bits}$$</p>
+<p>For candidate question <code>needs_prior_context</code>:</p>
+<ul><li>Marginal $P(\text{yes}) = 0.25(0.92) + 0.75(0.12) = 0.32$, posterior $P(s=1 \mid \text{yes}) = \frac{0.23}{0.32} = 0.71875$, $H(0.71875) \approx 0.857148\text{ bits}$.</li><li>Marginal $P(\text{no}) = 0.25(0.08) + 0.75(0.88) = 0.68$, posterior $P(s=1 \mid \text{no}) = \frac{0.02}{0.68} \approx 0.029412$, $H(0.029412) \approx 0.191433\text{ bits}$.</li><li>Expected posterior entropy:</li></ul>
+<p>$$\mathbb{E}[H_{\text{after}}] = 0.32(0.857148) + 0.68(0.191433) \approx 0.404462\text{ bits}$$</p>
+<ul><li><strong>Expected Entropy Reduction (Information Gain):</strong></li></ul>
+<p>$$\text{EER}(\texttt{needs\_prior\_context}) = 0.811278 - 0.404462 = 0.406816\text{ bits}$$</p>
+<p>VEA ranks eligible unasked evidence questions deterministically by:</p>
+<ol><li>Tier priority (<code>simple</code> before <code>detailed</code>, enabling natural simple-to-detailed escalation),</li><li>Highest net utility $\text{EER}(q) - \text{burden}(q)$,</li><li>Highest raw $\text{EER}(q)$,</li><li>Lexicographical <code>question_id</code> tie-break.</li></ol>
+<p>Questions with $\text{EER}(q) &lt; \texttt{min\_eer\_bits}$ (<code>0.02</code> bits) are skipped automatically.</p>
+<hr>
+<h2 id="4-correlated-evidence-damping-ai-attenuation-nonpositive-gain-skip">4. Correlated Evidence Damping, AI Attenuation &amp; Nonpositive Gain Skip</h2>
+<p>To prevent Naive Bayes overconfidence and noisy AI guesses:</p>
+<ol><li><strong>Correlated-group damping (<code>group_damping = 0.65</code>):</strong> Within each <code>(skill_id, correlation_group, sign)</code> bucket, active terms are sorted deterministically by descending $|\text{raw\_log\_lr} \times \text{source\_weight}|$ (tie-broken by <code>question_id</code>), and the $k$-th same-direction cue receives weight $\gamma^k$ ($k=0 \Rightarrow 1.0$, $k=1 \Rightarrow 0.65$, $k=2 \Rightarrow 0.4225$). A single cue per group keeps full weight <code>1.0</code>.</li><li><strong>AI evidence reliability discount (<code>ai_evidence_weight = 0.60</code>):</strong> Unconfirmed <code>--ai-evidence</code> terms multiply <code>raw_log_lr</code> by <code>0.60</code> (confirmed human <code>--answer</code> uses <code>1.00</code>), while preserving mandatory human confirmation and privacy clearance gates.</li><li><strong>Canonical <code>math.fsum</code> summation:</strong> Ensures bit-identical log-odds, scores, and <code>route_fingerprint</code> across every permutation of CLI answer order.</li><li><strong>Nonpositive net information gain skip:</strong> Any candidate question where $\text{EER}(q) - \text{burden}(q) \le 0$ is skipped automatically instead of wasting turns.</li></ol>
+<p>The previous <code>main</code> (<code>57d47b8</code>) undamped formula (<code>group_damping=1.0</code>, <code>ai_evidence_weight=1.0</code>) remains explicitly accessible via <code>--scoring-policy baseline</code>, and full out-of-sample synthetic benchmark comparisons (including a training-only threshold guard and precommitted blind seed) are documented in <a href="#tab-feedback" data-tab-link="feedback">Feedback &amp; Calibration</a>.</p>
+<hr>
+<h2 id="5-critical-integrity-honesty-rules">5. Critical Integrity &amp; Honesty Rules</h2>
+<ul><li><strong>No duplicated evidence:</strong> Passing <code>--answer needs_prior_context=yes</code> twice ignores the duplicate (<code>identical_duplicates_ignored: 1</code>) instead of double-adding $\Delta\ell$. Passing conflicting answers (<code>yes</code> and <code>no</code>) fails immediately with <code>RouterValidationError</code>. A human <code>--answer</code> overrides <code>--ai-evidence</code> for the same question without double-counting.</li><li><strong>No fake calibration claims:</strong> Scores come from explicit heuristic/metadata likelihood tables, not a calibrated empirical corpus. Every score object explicitly emits <code>&quot;calibrated&quot;: false</code> and <code>&quot;score_note&quot;: &quot;uncalibrated_independent_bayesian_odds&quot;</code>.</li><li><strong>No cross-skill normalization:</strong> Skills are independent multi-label targets (a single task may need 0, 1, 2, or 3 skills). Scores are never softmaxed or forced to sum to 1 (<code>&quot;normalized_across_skills&quot;: false</code>).</li><li><strong>Deterministic stable ties:</strong> Equal scores always sort by ascending <code>skill_id</code> (<code>(-round(score, 12), skill_id)</code>), independent of input catalog order.</li><li><strong>Independent hard vetoes:</strong> Safety/privacy vetoes (<code>privacy_veto=yes</code> or <code>confirm_private_intent=no</code>) are boolean hard gates completely independent of Bayesian log-odds.</li></ul>
+    </section>
+    <section class="tab-panel" role="tabpanel" id="panel-cache" aria-labelledby="btn-cache" hidden>
+<h1 id="selective-on-demand-loading-content-addressed-cache-minimal-checkout">Selective On-Demand Loading, Content-Addressed Cache &amp; Minimal Checkout</h1>
+<p><a href="#tab-overview" data-tab-link="overview">Back to README</a> · <a href="#tab-walkthrough" data-tab-link="walkthrough">CLI Walkthrough</a> · <a href="#tab-math" data-tab-link="math">Probability Math</a> · <a href="#tab-extending" data-tab-link="extending">Extending VEA</a> · <a href="#tab-weekly" data-tab-link="weekly">Weekly Lifecycle</a> · <a href="#tab-mcp" data-tab-link="mcp">Future MCP</a></p>
+<p>VEA strictly separates <strong>routing</strong> (metadata only) from <strong>loading</strong> (verified on-demand skill content).</p>
+<hr>
+<h2 id="1-security-privacy-guarantees-of-binvea-load">1. Security &amp; Privacy Guarantees of <code>./bin/vea load</code></h2>
+<ul><li><strong>Trusted catalog resolution only:</strong> <code>--skill &lt;id&gt;</code> must match a registered <code>skill_id</code> in <code><code>registry/router.json</code></code> (or an explicitly supplied validated <code>--catalog</code>). Arbitrary paths (<code>/etc/passwd</code>, <code>../skills/memory/SKILL.md</code>, <code>skills/memory/SKILL.md</code>) are rejected with <code>RouterSecurityError</code>.</li><li><strong>No implicit downloads:</strong> <code>./bin/vea load</code> makes zero network calls; it reads strictly from local verified files inside the repository checkout.</li><li><strong>SHA-256 verification before return or cache write:</strong> Every <code>SKILL.md</code> (and any explicitly requested <code>--include-reference &lt;file&gt;</code>) is hashed and compared against its expected 64-character SHA-256 digest in the catalog. Any tampering raises <code>RouterChecksumError</code>.</li><li><strong>No permission escalation or execution:</strong> <code>./bin/vea load</code> returns static skill text as data (<code>safety.permissions_granted: false</code>, <code>safety.skills_executed: false</code>).</li><li><strong>Zero conversation persistence:</strong> The cache stores <strong>only</strong> verified skill blobs and technical cache metadata (<code>sha256</code>, <code>skill_id</code>, <code>artifact_kind</code>, <code>size_bytes</code>, <code>last_accessed_seq</code>). User questions, answers, queries, and routing sessions are never written to disk.</li></ul>
+<hr>
+<h2 id="2-content-addressed-bounded-atomic-cache-layout">2. Content-Addressed Bounded Atomic Cache Layout</h2>
+<p>Default cache directory: <code>.vea-state/skill-cache/</code> (gitignored; overrideable with <code>--cache-dir &lt;dir&gt;</code>):</p>
+<pre><code class="lang-text">.vea-state/skill-cache/
+├── cache.lock                    # OS flock guard for concurrent local calls
+├── index.json                    # Atomic LRU index (schema_version, access_seq, entries)
+└── objects/
+    └── &lt;sha256&gt;.blob             # Atomic UTF-8 skill/reference blob verified by content address</code></pre>
+<h3 id="bounded-lru-eviction">Bounded LRU Eviction</h3>
+<ul><li>Configured via <code>registry/router.json</code> defaults (<code>cache_max_entries: 16</code>, <code>cache_max_bytes: 262144</code>) or CLI flags (<code>--cache-max-entries</code>, <code>--cache-max-bytes</code>).</li><li>Whenever inserting a verified blob exceeds either bound, the least-recently-accessed entry (smallest <code>last_accessed_seq</code>, tie-broken by <code>sha256</code>) is evicted from <code>index.json</code> and its <code>.blob</code> file is unlinked cleanly.</li><li>If a single verified file is larger than <code>max_bytes</code>, its SHA-256 is still verified and its content is returned with <code>stored_in_cache: false</code> (never crashes, never bypasses verification).</li></ul>
+<h3 id="automatic-corrupt-cache-recovery">Automatic Corrupt Cache Recovery</h3>
+<ol><li><strong>Corrupt <code>index.json</code></strong> (truncated/invalid JSON or bad schema): VEA resets the index cleanly, records <code>&quot;corrupt_index_reset&quot;</code> in <code>recovery_reasons</code>, reloads and verifies the requested skill from the trusted local file, atomically writes a fresh <code>index.json</code>, and reports <code>cache_recovered: true</code>.</li><li><strong>Corrupt or missing <code>.blob</code></strong> (recomputed SHA-256 != content address): VEA deletes the corrupt blob, records <code>&quot;corrupt_blob_hash_mismatch:&lt;prefix&gt;&quot;</code>, reloads and verifies from the trusted local <code>skills/&lt;id&gt;/SKILL.md</code>, atomically rewrites the blob and index, and reports <code>cache_status: &quot;recovered&quot;</code>, <code>cache_recovered: true</code>.</li></ol>
+<h3 id="cache-hit-source-isolation">Cache-Hit Source Isolation</h3>
+<p>On a valid cache hit (<code>&lt;sha256&gt;.blob</code> exists and its recomputed SHA-256 matches the catalog digest), <code>./bin/vea load</code> returns the verified cached content directly <strong>without reopening or re-reading the source <code>SKILL.md</code> file</strong>. The local source file is opened only on a cache miss or during automatic corrupt-cache recovery.</p>
+<hr>
+<h2 id="3-cli-examples">3. CLI Examples</h2>
+<pre><code class="lang-bash"># First load (miss -&gt; verifies SHA-256 -&gt; stores content-addressed blob atomically)
+./bin/vea load --skill memory
+
+# Second load (verified content-addressed cache hit; never reopens source SKILL.md)
+./bin/vea load --skill memory
+
+# Load with an explicit on-demand reference file
+./bin/vea load --skill memory --include-reference conflict-and-forgetting.md
+
+# Custom bounded cache location &amp; limits
+./bin/vea load --skill memory --cache-dir .vea-state/custom-cache --cache-max-entries 8 --cache-max-bytes 65536</code></pre>
+<hr>
+<h2 id="4-minimal-two-step-sparse-checkout-for-the-private-repository">4. Minimal Two-Step Sparse Checkout for the Private Repository</h2>
+<p>Because <code>https://github.com/rahmanef63/vea</code> is a <strong>private</strong> repository and <code>./bin/vea route</code> only needs lightweight metadata (while <code>tools/cli.py</code> imports the <code>tools/</code> package), start by checking out <strong>only <code>bin</code>, <code>registry</code>, and <code>tools</code> — with zero <code>skills/</code> on disk</strong>. Materialize <code>skills/memory</code> <strong>only if</strong> <code>selected_ids</code> contains <code>&quot;memory&quot;</code>:</p>
+<pre><code class="lang-bash"># Step 0: Minimal sparse clone with ZERO skills/ checked out (requires authorized SSH access)
+git clone --filter=blob:none --no-checkout git@github.com:rahmanef63/vea.git vea-minimal
+cd vea-minimal
+git sparse-checkout init --cone
+git sparse-checkout set bin registry tools
+git checkout main
+
+# Step 1: Route deterministically using metadata ONLY (skills/ does not exist on disk yet!)
+./bin/vea route --json --answer needs_prior_context=yes --answer privacy_veto=no
+
+# Step 2: ONLY if selected_ids contains &quot;memory&quot;, materialize skills/memory and load on demand:
+git sparse-checkout add skills/memory
+./bin/vea load --skill memory
+
+# Subsequent loads are verified content-addressed cache hits (source SKILL.md is not reopened):
+./bin/vea load --skill memory</code></pre>
+<blockquote><p><strong>Note:</strong> Full <code>./bin/vea validate</code> and full test suites require a full clone (including <code>evals/</code>, <code>qa/</code>, and <code>ops/</code>). This minimal two-step sparse checkout is designed specifically for lightweight routing with zero skills fetched upfront and selective on-demand skill loading.</p></blockquote>
+    </section>
+    <section class="tab-panel" role="tabpanel" id="panel-weekly" aria-labelledby="btn-weekly" hidden>
+<h1 id="weekly-upstream-evolution-local-monitoring-lifecycle">Weekly Upstream Evolution &amp; Local Monitoring Lifecycle</h1>
+<p><a href="#tab-overview" data-tab-link="overview">Back to README</a> · <a href="#tab-walkthrough" data-tab-link="walkthrough">CLI Walkthrough</a> · <a href="#tab-math" data-tab-link="math">Probability Math</a> · <a href="#tab-cache" data-tab-link="cache">Caching &amp; Loading</a> · <a href="#tab-extending" data-tab-link="extending">Extending VEA</a> · <a href="#tab-mcp" data-tab-link="mcp">Future MCP</a></p>
+<p>VEA treats upstream evolution as an auditable, human-gated loop: a new upstream commit triggers <strong>review</strong>, never blind adoption, and a weekly run ending with zero skill changes is a normal, valid outcome.</p>
+<hr>
+<h2 id="1-lifecycle-stages">1. Lifecycle Stages</h2>
+<ol><li><strong>Watch (<code>tools/watch/</code>):</strong></li></ol>
+<ul><li>Monitors all 34 eligible public sources in <code><code>registry/sources.json</code></code>, deduplicating fetches per unique <code>(canonical_url, monitored_ref)</code>.</li><li>Uses conditional HTTP headers (<code>ETag</code> / <code>If-Modified-Since</code> -&gt; <code>304 not_modified</code>), normalized HTML semantic hashing (preventing false positives from dynamic script nonces or rotating edge <code>Last-Modified</code> headers), bounded retries, and strict change classification (<code>unchanged</code>, <code>cosmetic_only</code>, <code>relevant_update</code>, <code>license_or_attribution_change</code>, <code>history_rewritten</code>, <code>diff_truncated</code>, <code>unknown_fetch_failed</code>).</li><li>Failed or HTTP 403/429 rate-limited checks are <strong>never</strong> disguised as <code>unchanged</code> and <strong>never</strong> advance <code>last_seen</code>.</li></ul>
+<ol><li><strong>Review State (<code>tools/review/</code>):</strong></li></ol>
+<ul><li>Tracks three strictly separated pointers: <code>last_seen</code>, <code>last_reviewed</code>, and per-skill <code>last_adopted</code> (only advanced on explicit release).</li><li>Deduplicates pending items by <code>source::revision::skill::technique</code>, supersedes stale undecided revisions for the same <code>(source, skill, technique)</code> to prevent queue growth, surfaces overdue <code>DEFER</code> items, recovers from corrupt state/stale locks, and enforces single-run locking (<code>FileLock</code>).</li></ul>
+<ol><li><strong>Local Reports Only:</strong></li></ol>
+<ul><li>Writes Markdown + JSON reports and review prompts strictly outside Git (e.g., <code>.vea-state/reports/</code> or <code>~/.local/state/vea/reports/</code>).</li><li>Never pushes, opens PRs, publishes packages, or mutates <code>skills/memory/</code> automatically.</li></ul>
+<ol><li><strong>Verification, Packaging &amp; Rollback (<code>tools/eval/</code>, <code>tools/package/</code>):</strong></li></ol>
+<ul><li>Candidate improvements must pass static validation, deterministic fixtures, trace replay, regression tests, QA, and two complete comparable live calibration cycles under unrelaxed gates before any <code>stable</code> channel promotion.</li><li>Prior <code>dist/</code> tarballs and checksums are preserved untouched so local installs can roll back byte-for-byte via <code>./bin/vea rollback</code>.</li></ul>
+<hr>
+<h2 id="2-offline-dry-runs-vs-opt-in-local-monitoring">2. Offline Dry Runs vs Opt-In Local Monitoring</h2>
+<p>Repository scheduler templates (<code><code>ops/systemd/vea-weekly.timer.disabled</code></code>, <code><code>ops/systemd/vea-weekly.service.disabled</code></code>, <code><code>ops/cron/vea-weekly.cron.disabled</code></code>) ship <strong>disabled by default</strong> (<code>registry/config.json:watch.schedule_active: false</code>) so fresh clones never auto-activate timers.</p>
+<pre><code class="lang-bash"># Offline read-only dry run (zero writes to state, cache, or reports):
+./bin/vea weekly --fixtures relevant_update --state-dir .vea-state/dry-check --date 2026-12-16 --dry-run
+
+# Offline persistent local test run (two consecutive identical runs -&gt; zero duplicates):
+./bin/vea weekly --fixtures relevant_update --state-dir .vea-state/local-demo --date 2026-12-16
+./bin/vea weekly --fixtures relevant_update --state-dir .vea-state/local-demo --date 2026-12-16</code></pre>
+<p>For full manual operator procedures, approval gates, and single-host opt-in timer commands (Monday <code>07:00 Asia/Jakarta</code>, local reports only), see <code><code>ops/weekly-runbook.md</code></code> and <code><code>ops/publication-checklist.md</code></code>.</p>
+    </section>
+    <section class="tab-panel" role="tabpanel" id="panel-extending" aria-labelledby="btn-extending" hidden>
+<h1 id="extending-vea-with-a-new-skill-field">Extending VEA with a New Skill Field</h1>
+<p><a href="#tab-overview" data-tab-link="overview">Back to README</a> · <a href="#tab-walkthrough" data-tab-link="walkthrough">CLI Walkthrough</a> · <a href="#tab-math" data-tab-link="math">Probability Math</a> · <a href="#tab-cache" data-tab-link="cache">Caching &amp; Loading</a> · <a href="#tab-weekly" data-tab-link="weekly">Weekly Lifecycle</a> · <a href="#tab-mcp" data-tab-link="mcp">Future MCP</a></p>
+<p>VEA is architected so every new skill field reuses the exact same registry, provenance/rights matrix, frozen evaluation suite, deterministic router, selective loader, and packaging pipeline without modifying core tooling.</p>
+<hr>
+<h2 id="1-end-to-end-checklist-for-adding-new_field">1. End-to-End Checklist for Adding <code>&lt;new_field&gt;</code></h2>
+<ol><li><strong>Register the field in <code><code>registry/config.json</code></code>:</strong></li></ol>
+<ul><li>Add <code>fields.&lt;new_field&gt;</code> with <code>skill_name</code>, <code>skill_dir</code>, <code>lock_path</code>, <code>decisions_path</code>, <code>cases_dir</code>, <code>current_version</code> (start on <code>channel: &quot;experimental&quot;</code>, <code>published: false</code>).</li></ul>
+<ol><li><strong>Audit upstream sources in <code><code>registry/sources.json</code></code>:</strong></li></ol>
+<ul><li>Pin exact 40-char GitHub commit SHAs or dated/versioned public locators.</li><li>Verify license evidence strictly (<code>permitted_adapt</code>, <code>permitted_reference_only</code>, <code>blocked_unclear_rights</code>, <code>blocked_restrictive</code>). Never adopt blocked sources.</li></ul>
+<ol><li><strong>Create the decision &amp; lock ledgers (kept outside <code>skills/</code>):</strong></li></ol>
+<ul><li><code>registry/locks/&lt;new_field&gt;.lock.json</code> (adopted candidate techniques, exact evidence URLs, attribution notices, <code>last_adopted: null</code>, <code>published: false</code>).</li><li><code>registry/decisions/&lt;new_field&gt;.json</code> (<code>ADOPT</code>, <code>REJECT</code>, <code>DEFER</code> with <code>next_review_date</code>, <code>IGNORE</code>).</li></ul>
+<ol><li><strong>Freeze synthetic acceptance cases:</strong></li></ol>
+<ul><li>Add <code>evals/&lt;new_field&gt;/cases/</code> using 100% synthetic users, projects, and domains (<code>*.example.test</code>) plus a SHA-256 <code>suite-index.json</code>.</li></ul>
+<ol><li><strong>Author the portable skill under <code>skills/&lt;new_field&gt;/</code>:</strong></li></ol>
+<ul><li>Keep <code>SKILL.md</code> concise (Agent Skills spec compliant, <code>&lt;= 500</code> lines, target <code>&lt; 200</code>), provider-agnostic, with on-demand <code>references/*.md</code> (one level deep), bundled <code>LICENSE</code>, and <code>NOTICE</code>.</li><li>Never place <code>vea.lock.json</code>, rejected/deferred ideas, credentials, or repo-only files inside <code>skills/&lt;new_field&gt;/</code>.</li></ul>
+<ol><li><strong>Register lightweight routing metadata in <code><code>registry/router.json</code></code>:</strong></li></ol>
+<ul><li>Compute exact <code>sha256sum skills/&lt;new_field&gt;/SKILL.md</code> (and any <code>references/*.md</code>).</li><li>Add <code>skill_id</code>, <code>prior</code> in <code>(0, 1)</code>, <code>requires_private_memory</code> (<code>true</code> or <code>false</code>), and explicit per-question <code>likelihoods</code> (<code>p_given_pos</code>, <code>p_given_neg</code> in <code>(0, 1)</code>).</li><li>Add new simple/detailed questions if needed, keeping low-burden high-information questions in <code>tier: &quot;simple&quot;</code> and finer discriminators in <code>tier: &quot;detailed&quot;</code>.</li></ul>
+<ol><li><strong>Validate, test, evaluate, and package:</strong></li></ol>
+<pre><code class="lang-bash">   ./bin/vea validate --field &lt;new_field&gt;
+   python3 -m unittest discover -s tools -t . -p &quot;test_*.py&quot; -v
+   ./bin/vea route --json
+   ./bin/vea load --skill &lt;new_field&gt;
+   ./bin/vea package --field &lt;new_field&gt; --version 0.1.0-experimental.1 --output-dir dist
+   ./bin/vea install --package dist/&lt;new_field&gt;-0.1.0-experimental.1.tar.gz --channel experimental --verify-clean</code></pre>
+<hr>
+<h2 id="2-routing-metadata-authoring-rules">2. Routing Metadata Authoring Rules</h2>
+<ul><li><strong>Never put full skill prose inside <code>registry/router.json</code>:</strong> Keep <code>summary</code> to 1–2 sentences so routing remains O(metadata) without loading <code>SKILL.md</code>.</li><li><strong>Keep probabilities strictly inside <code>(0, 1)</code>:</strong> Never use <code>0.0</code> or <code>1.0</code> in <code>prior</code>, <code>p_given_pos</code>, or <code>p_given_neg</code> (use hard vetoes in <code>kind: &quot;veto&quot;</code> questions for absolute blocks instead of infinite log-odds).</li><li><strong>Separate safety gates from odds:</strong> Any skill accessing private user/project data must set <code>&quot;requires_private_memory&quot;: true</code> so both <code>privacy_veto</code> and AI-evidence human confirmation apply automatically.</li><li><strong>Keep multi-skill tests synthetic until real skills ship:</strong> Mark any test-only catalog with <code>&quot;synthetic&quot;: true</code> and keep it inside test fixtures rather than <code>registry/router.json</code>.</li></ul>
+    </section>
+    <section class="tab-panel" role="tabpanel" id="panel-mcp" aria-labelledby="btn-mcp" hidden>
+<h1 id="future-mcp-integration-roadmap-manefdev-planned-not-implemented">Future MCP Integration Roadmap (<code>manef.dev</code>) — Planned / Not Implemented</h1>
+<p><a href="#tab-overview" data-tab-link="overview">Back to README</a> · <a href="#tab-walkthrough" data-tab-link="walkthrough">CLI Walkthrough</a> · <a href="#tab-math" data-tab-link="math">Probability Math</a> · <a href="#tab-cache" data-tab-link="cache">Caching &amp; Loading</a> · <a href="#tab-extending" data-tab-link="extending">Extending VEA</a> · <a href="#tab-weekly" data-tab-link="weekly">Weekly Lifecycle</a></p>
+<blockquote><p><strong>Status: PLANNED / NOT IMPLEMENTED.</strong> VEA ships <strong>zero</strong> MCP server code, zero network daemons, and zero third-party packages today. All current routing and selective loading work offline through pure Python 3 stdlib CLI commands (<code>./bin/vea route</code> and <code>./bin/vea load</code>).</p></blockquote>
+<hr>
+<h2 id="1-why-cli-first-now-optional-mcp-later">1. Why CLI-First Now, Optional MCP Later</h2>
+<ul><li>Keeping VEA as a pure-stdlib deterministic CLI guarantees zero runtime dependencies, instant auditability, offline reproducibility, and portability across every terminal, IDE, CI job, and agent harness.</li><li>Because <code>./bin/vea route --json</code> and <code>./bin/vea load --skill &lt;id&gt;</code> already speak strict versioned JSON (<code>schema_version: &quot;1.0.0&quot;</code>) with explicit safety fields (<code>permissions_granted: false</code>, <code>skills_executed: false</code>, <code>conversation_persisted: false</code>), a future read-only MCP adapter (planned under <code>manef.dev</code>) can wrap them cleanly without changing VEA&#x27;s core math, catalog, or security invariants.</li></ul>
+<hr>
+<h2 id="2-planned-tool-mapping-future-manefdev-gateway">2. Planned Tool Mapping (Future <code>manef.dev</code> Gateway)</h2>
+<div class="table-wrap"><table><thead><tr><th>Planned MCP Tool <em>(Not Implemented)</em></th><th>Underlying VEA CLI Contract <em>(Implemented Today)</em></th><th>Safety Invariants Preserved</th></tr></thead><tbody><tr><td><code>vea_route_skills</code></td><td><code>./bin/vea route --json [--mode ...] [--answer ...] [--ai-evidence ...] [--stop]</code></td><td>Metadata-only index; never reads <code>SKILL.md</code> bodies; explicit <code>privacy_veto</code> &amp; human confirmation for private skills</td></tr><tr><td><code>vea_load_skill</code></td><td><code>./bin/vea load --skill &lt;id&gt; [--include-reference &lt;name&gt;]</code></td><td>Trusted catalog IDs only; SHA-256 verified; bounded local cache; zero arbitrary paths; zero implicit downloads; no execution</td></tr></tbody></table></div>
+<hr>
+<h2 id="3-non-goals-now-and-future">3. Non-Goals (Now and Future)</h2>
+<ul><li>VEA will <strong>never</strong> use an MCP wrapper to auto-grant host permissions, auto-execute skill code, bypass human confirmation of private intent, or persist user conversations into the skill cache.</li><li>VEA will remain fully functional via local CLI even if no MCP server is ever enabled.</li></ul>
+    </section>
+    </main>
+  </div>
+  <script>
+    (function() {
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+      function activate(tabId, focusTab) {
+        let matched = false;
+        tabs.forEach((btn) => {
+          const active = btn.dataset.tab === tabId;
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          btn.tabIndex = active ? 0 : -1;
+          if (active) {
+            matched = true;
+            if (focusTab) btn.focus();
+          }
+        });
+        panels.forEach((p) => {
+          p.hidden = p.id !== 'panel-' + tabId;
+        });
+        if (matched && location.hash !== '#tab-' + tabId) {
+          history.replaceState(null, '', '#tab-' + tabId);
+        }
+      }
+
+      tabs.forEach((btn, idx) => {
+        btn.addEventListener('click', () => activate(btn.dataset.tab, false));
+        btn.addEventListener('keydown', (e) => {
+          let next = null;
+          if (e.key === 'ArrowRight') next = (idx + 1) % tabs.length;
+          else if (e.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
+          else if (e.key === 'Home') next = 0;
+          else if (e.key === 'End') next = tabs.length - 1;
+          if (next !== null) {
+            e.preventDefault();
+            activate(tabs[next].dataset.tab, true);
+          }
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        const a = e.target.closest('a[data-tab-link]');
+        if (a) {
+          e.preventDefault();
+          activate(a.dataset.tabLink, false);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+
+      const toggle = document.getElementById('theme-toggle');
+      toggle.addEventListener('click', () => {
+        const root = document.documentElement;
+        const cur = root.getAttribute('data-theme');
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const next = cur ? (cur === 'dark' ? 'light' : 'dark') : (prefersDark ? 'light' : 'dark');
+        root.setAttribute('data-theme', next);
+      });
+
+      if (location.hash.startsWith('#tab-')) {
+        const initial = location.hash.slice(5);
+        if (tabs.some((b) => b.dataset.tab === initial)) activate(initial, false);
+      }
+    })();
+  </script>
+</body>
+</html>

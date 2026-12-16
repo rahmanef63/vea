@@ -1,14 +1,16 @@
 {
   "schema_version": "1.0.0",
-  "catalog_id": "vea-default-production",
+  "catalog_id": "vea-default-catalog-v2",
   "synthetic": false,
-  "score_disclaimer": "Independent per-skill Bayesian log-odds scores derived from explicit metadata likelihoods. Scores are uncalibrated and are never normalized across skills.",
+  "score_disclaimer": "Independent per-skill Bayesian log-odds scores derived from explicit metadata likelihoods with deterministic correlated-group damping and AI-evidence reliability discounting. Default scores are uncalibrated unless an opt-in verified calibration artifact is supplied; scores are never normalized across skills.",
   "defaults": {
     "select_threshold": 0.65,
     "reject_threshold": 0.20,
     "min_eer_bits": 0.02,
-    "simple_max_questions": 4,
-    "detailed_max_questions": 6,
+    "simple_max_questions": 5,
+    "detailed_max_questions": 8,
+    "group_damping": 0.65,
+    "ai_evidence_weight": 0.60,
     "cache_max_entries": 16,
     "cache_max_bytes": 262144
   },
@@ -17,6 +19,7 @@
       "id": "needs_prior_context",
       "tier": "simple",
       "kind": "evidence",
+      "correlation_group": "memory_intent",
       "burden": 0.02,
       "prompt_simple": "Does this task depend on personal, project, or prior-session facts or preferences?",
       "prompt_detailed": "Does completing this request require recalling, updating, deduplicating, resolving conflicts in, or forgetting user-specific, project-specific, or prior-session context rather than answering pure general knowledge?",
@@ -28,6 +31,44 @@
         {
           "value": "no",
           "label": "No — pure general knowledge or self-contained prompt"
+        }
+      ]
+    },
+    {
+      "id": "needs_code_review",
+      "tier": "simple",
+      "kind": "evidence",
+      "correlation_group": "code_review_intent",
+      "burden": 0.02,
+      "prompt_simple": "Does this task involve reviewing code, diffs, security boundaries, or pull requests?",
+      "prompt_detailed": "Does completing this request require auditing source code, git diffs, edge cases, trust boundaries, error handling, or test coverage for defects before merge?",
+      "choices": [
+        {
+          "value": "yes",
+          "label": "Yes — code, diff, or PR review is part of the task"
+        },
+        {
+          "value": "no",
+          "label": "No — no code or diff review is needed"
+        }
+      ]
+    },
+    {
+      "id": "needs_writing_polish",
+      "tier": "simple",
+      "kind": "evidence",
+      "correlation_group": "writing_intent",
+      "burden": 0.02,
+      "prompt_simple": "Does this task involve drafting, restructuring, or editing prose or documentation for clarity?",
+      "prompt_detailed": "Does completing this request require writing, tightening, or reorganizing technical docs, guides, specs, or summaries for reader clarity without altering verified facts?",
+      "choices": [
+        {
+          "value": "yes",
+          "label": "Yes — drafting or editing clear prose/docs is part of the task"
+        },
+        {
+          "value": "no",
+          "label": "No — no prose drafting or clarity editing is needed"
         }
       ]
     },
@@ -54,9 +95,34 @@
       ]
     },
     {
+      "id": "confirm_private_intent",
+      "tier": "simple",
+      "kind": "confirmation",
+      "burden": 0.01,
+      "prompt_simple": "AI-supplied evidence suggests private memory context may be needed. Do you confirm accessing private memory?",
+      "prompt_detailed": "Unconfirmed AI-supplied evidence indicates a skill requiring private memory. Explicitly confirm whether the human intends to permit private memory skill selection for this task.",
+      "choices": [
+        {
+          "value": "yes",
+          "label": "Yes — confirm human intent to allow private memory skill selection"
+        },
+        {
+          "value": "no",
+          "label": "No — do not select private memory skills"
+        }
+      ],
+      "confirm_values": [
+        "yes"
+      ],
+      "deny_values": [
+        "no"
+      ]
+    },
+    {
       "id": "memory_action",
       "tier": "detailed",
       "kind": "evidence",
+      "correlation_group": "memory_intent",
       "burden": 0.04,
       "prompt_simple": "What kind of memory operation is needed?",
       "prompt_detailed": "Which specific memory behavior is needed: recalling/updating facts, resolving bi-temporal conflicts or stale imports, scoped forgetting/deletion, or none?",
@@ -83,6 +149,7 @@
       "id": "storage_capability",
       "tier": "detailed",
       "kind": "evidence",
+      "correlation_group": "memory_intent",
       "burden": 0.04,
       "prompt_simple": "Does this task involve checking storage capability or no-save policy limits?",
       "prompt_detailed": "Must the assistant enforce host persistent-storage unavailability honesty or a session no_save policy gate?",
@@ -98,27 +165,49 @@
       ]
     },
     {
-      "id": "confirm_private_intent",
-      "tier": "simple",
-      "kind": "confirmation",
-      "burden": 0.01,
-      "prompt_simple": "AI-supplied evidence suggests private memory context may be needed. Do you confirm accessing private memory?",
-      "prompt_detailed": "Unconfirmed AI-supplied evidence indicates a skill requiring private memory. Explicitly confirm whether the human intends to permit private memory skill selection for this task.",
+      "id": "review_focus",
+      "tier": "detailed",
+      "kind": "evidence",
+      "correlation_group": "code_review_intent",
+      "burden": 0.04,
+      "prompt_simple": "What kind of code inspection is needed?",
+      "prompt_detailed": "Which specific code-review dimension matters most: correctness/edge-case tests, security/trust-boundary auditing, or none?",
       "choices": [
         {
-          "value": "yes",
-          "label": "Yes — confirm human intent to allow private memory skill selection"
+          "value": "correctness_or_tests",
+          "label": "Correctness, boundary edge cases, error handling, or test coverage"
         },
         {
-          "value": "no",
-          "label": "No — do not select private memory skills"
+          "value": "security_or_isolation",
+          "label": "Security boundaries, input validation, path traversal, or secret hygiene"
+        },
+        {
+          "value": "none",
+          "label": "No code inspection is needed"
         }
-      ],
-      "confirm_values": [
-        "yes"
-      ],
-      "deny_values": [
-        "no"
+      ]
+    },
+    {
+      "id": "writing_focus",
+      "tier": "detailed",
+      "kind": "evidence",
+      "correlation_group": "writing_intent",
+      "burden": 0.04,
+      "prompt_simple": "What kind of writing or editing improvement is needed?",
+      "prompt_detailed": "Which prose improvement is needed: restructuring with TL;DR and scannable headings, tightening technical clarity without altering facts, or none?",
+      "choices": [
+        {
+          "value": "structure_or_tldr",
+          "label": "Front-loaded TL;DR, clear headings, scannable lists or tables"
+        },
+        {
+          "value": "clarity_edit",
+          "label": "Tightening filler, active voice, and factual precision"
+        },
+        {
+          "value": "none",
+          "label": "No prose drafting or editing is needed"
+        }
       ]
     }
   ],
@@ -127,6 +216,8 @@
       "skill_id": "memory",
       "version": "0.1.0-experimental.3",
       "channel": "experimental",
+      "governance_status": "governed_experimental",
+      "governed_eval": true,
       "synthetic": false,
       "skill_md_path": "skills/memory/SKILL.md",
       "skill_md_sha256": "6064bf258f57a7914af73bc88f08dcc31d2f548bc8b89303e054d93c80d4aafd",
@@ -140,7 +231,7 @@
           "sha256": "51f2757b7298fd35f94fbf2107c968ca1c19b93fad92d87113185f151e7b923b"
         }
       },
-      "summary": "Portable persistent-memory rules: selective recall, capability and no-save gates, user/project isolation, untrusted-data boundary, bi-temporal conflicts, deduplication, and scoped forgetting.",
+      "summary": "Governed experimental persistent-memory rules: selective recall, capability/no-save gates, project isolation, untrusted-data boundary, bi-temporal conflicts, deduplication, and scoped forgetting.",
       "requires_private_memory": true,
       "prior": 0.25,
       "likelihoods": {
@@ -180,6 +271,86 @@
           "no": {
             "p_given_pos": 0.25,
             "p_given_neg": 0.90
+          }
+        }
+      }
+    },
+    {
+      "skill_id": "clear-writing",
+      "version": "0.1.0-preview.1",
+      "channel": "experimental",
+      "governance_status": "experimental_routing_preview",
+      "governed_eval": false,
+      "synthetic": false,
+      "skill_md_path": "skills/clear-writing/SKILL.md",
+      "skill_md_sha256": "d79813c477c1d95a5416a481f430816702177d192af8efb9661cac0b8306e8b2",
+      "references": {},
+      "summary": "Experimental routing preview (unverified by behavioral eval): audience-focused prose with one defensible core promise, concrete evidence, no fabricated metrics, and one clear next action.",
+      "requires_private_memory": false,
+      "prior": 0.25,
+      "likelihoods": {
+        "needs_writing_polish": {
+          "yes": {
+            "p_given_pos": 0.90,
+            "p_given_neg": 0.10
+          },
+          "no": {
+            "p_given_pos": 0.10,
+            "p_given_neg": 0.90
+          }
+        },
+        "writing_focus": {
+          "structure_or_tldr": {
+            "p_given_pos": 0.48,
+            "p_given_neg": 0.06
+          },
+          "clarity_edit": {
+            "p_given_pos": 0.44,
+            "p_given_neg": 0.06
+          },
+          "none": {
+            "p_given_pos": 0.08,
+            "p_given_neg": 0.88
+          }
+        }
+      }
+    },
+    {
+      "skill_id": "code-review",
+      "version": "0.1.0-preview.1",
+      "channel": "experimental",
+      "governance_status": "experimental_routing_preview",
+      "governed_eval": false,
+      "synthetic": false,
+      "skill_md_path": "skills/code-review/SKILL.md",
+      "skill_md_sha256": "2f95ebb5f68c81d17d8087b52102af9c6a2b4409299c8a90ae320832f7c7abf9",
+      "references": {},
+      "summary": "Experimental routing preview (unverified by behavioral eval): read-only defect-first review reporting changed location, concrete trigger, impact, minimum fix, and regression test.",
+      "requires_private_memory": false,
+      "prior": 0.25,
+      "likelihoods": {
+        "needs_code_review": {
+          "yes": {
+            "p_given_pos": 0.90,
+            "p_given_neg": 0.10
+          },
+          "no": {
+            "p_given_pos": 0.10,
+            "p_given_neg": 0.90
+          }
+        },
+        "review_focus": {
+          "correctness_or_tests": {
+            "p_given_pos": 0.50,
+            "p_given_neg": 0.07
+          },
+          "security_or_isolation": {
+            "p_given_pos": 0.42,
+            "p_given_neg": 0.05
+          },
+          "none": {
+            "p_given_pos": 0.08,
+            "p_given_neg": 0.88
           }
         }
       }

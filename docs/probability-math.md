@@ -94,7 +94,20 @@ Questions with $\text{EER}(q) < \texttt{min\_eer\_bits}$ (`0.02` bits) are skipp
 
 ---
 
-## 4. Critical Integrity & Honesty Rules
+## 4. Correlated Evidence Damping, AI Attenuation & Nonpositive Gain Skip
+
+To prevent Naive Bayes overconfidence and noisy AI guesses:
+
+1. **Correlated-group damping (`group_damping = 0.65`):** Within each `(skill_id, correlation_group, sign)` bucket, active terms are sorted deterministically by descending $|\text{raw\_log\_lr} \times \text{source\_weight}|$ (tie-broken by `question_id`), and the $k$-th same-direction cue receives weight $\gamma^k$ ($k=0 \Rightarrow 1.0$, $k=1 \Rightarrow 0.65$, $k=2 \Rightarrow 0.4225$). A single cue per group keeps full weight `1.0`.
+2. **AI evidence reliability discount (`ai_evidence_weight = 0.60`):** Unconfirmed `--ai-evidence` terms multiply `raw_log_lr` by `0.60` (confirmed human `--answer` uses `1.00`), while preserving mandatory human confirmation and privacy clearance gates.
+3. **Canonical `math.fsum` summation:** Ensures bit-identical log-odds, scores, and `route_fingerprint` across every permutation of CLI answer order.
+4. **Nonpositive net information gain skip:** Any candidate question where $\text{EER}(q) - \text{burden}(q) \le 0$ is skipped automatically instead of wasting turns.
+
+The previous `main` (`57d47b8`) undamped formula (`group_damping=1.0`, `ai_evidence_weight=1.0`) remains explicitly accessible via `--scoring-policy baseline`, and full out-of-sample synthetic benchmark comparisons (including a training-only threshold guard and precommitted blind seed) are documented in [Feedback & Calibration](feedback-and-calibration.md#4-frozen-synthetic-out-of-sample-benchmark-results).
+
+---
+
+## 5. Critical Integrity & Honesty Rules
 
 - **No duplicated evidence:** Passing `--answer needs_prior_context=yes` twice ignores the duplicate (`identical_duplicates_ignored: 1`) instead of double-adding $\Delta\ell$. Passing conflicting answers (`yes` and `no`) fails immediately with `RouterValidationError`. A human `--answer` overrides `--ai-evidence` for the same question without double-counting.
 - **No fake calibration claims:** Scores come from explicit heuristic/metadata likelihood tables, not a calibrated empirical corpus. Every score object explicitly emits `"calibrated": false` and `"score_note": "uncalibrated_independent_bayesian_odds"`.
