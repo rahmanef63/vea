@@ -66,6 +66,7 @@ from tools.router import (  # noqa: E402
     DEFAULT_ROUTER_CATALOG_REL,
     RouterError,
     fit_and_validate_calibration,
+    format_load_command_prefix,
     load_calibration_artifact,
     load_feedback_records,
     load_router_catalog,
@@ -104,6 +105,8 @@ def _cmd_route(args: argparse.Namespace) -> int:
         effective_threshold = args.select_threshold
         if is_baseline and effective_threshold is None:
             effective_threshold = float(catalog.get("defaults", {}).get("baseline_select_threshold", 0.65))
+        extra_args = ["--repo", args.repo] if args.repo else None
+        load_prefix = format_load_command_prefix(Path(__file__).resolve(), extra_args=extra_args)
         if args.interactive:
             res = run_interactive_route(
                 catalog,
@@ -112,6 +115,10 @@ def _cmd_route(args: argparse.Namespace) -> int:
                 mode=args.mode,
                 max_questions=args.max_questions,
                 calibration=calibration,
+                select_threshold_override=effective_threshold,
+                group_damping_override=1.0 if is_baseline else None,
+                ai_evidence_weight_override=1.0 if is_baseline else None,
+                load_command_prefix=load_prefix,
             )
             if args.json:
                 _print_json(res)
@@ -121,6 +128,8 @@ def _cmd_route(args: argparse.Namespace) -> int:
                 for entry in res["scores"]:
                     flag = "SELECTED" if entry["selected"] else ("VETOED" if entry["vetoed"] else "not selected")
                     print(f"  - {entry[\'skill_id\']}: score={entry[\'score\']:.4f} ({flag})")
+                if res.get("recommended_load_command"):
+                    print(f"Next step: {res[\'recommended_load_command\']}")
             return 0
         res = route_skills(
             catalog,
@@ -134,6 +143,7 @@ def _cmd_route(args: argparse.Namespace) -> int:
             select_threshold_override=effective_threshold,
             group_damping_override=1.0 if is_baseline else None,
             ai_evidence_weight_override=1.0 if is_baseline else None,
+            load_command_prefix=load_prefix,
         )
         _print_json(res)
         return 0

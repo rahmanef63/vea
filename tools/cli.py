@@ -18,6 +18,7 @@ from tools.package.installer import InstallError, PathTraversalError, install_pa
 from tools.package.validator import SkillValidationError, validate_skill_dir
 from tools.review.state import ReviewEngine, record_decision
 from tools.router import (
+    DEFAULT_LOAD_COMMAND_PREFIX,
     DEFAULT_ROUTER_CATALOG_REL,
     RouterChecksumError,
     RouterError,
@@ -325,6 +326,11 @@ def _cmd_route(args: argparse.Namespace, root: Path) -> int:
     human_answers, human_dups = parse_answer_args(args.answer, source="human")
     ai_evidence, ai_dups = parse_answer_args(args.ai_evidence, source="ai")
     calibration = load_calibration_artifact(args.calibration) if args.calibration else None
+    load_prefix = getattr(args, "_load_command_prefix", DEFAULT_LOAD_COMMAND_PREFIX)
+
+    effective_threshold = args.select_threshold
+    if effective_threshold is None and args.scoring_policy == "baseline":
+        effective_threshold = float(catalog["defaults"].get("baseline_select_threshold", 0.65))
 
     if args.interactive:
         result = run_interactive_route(
@@ -334,6 +340,10 @@ def _cmd_route(args: argparse.Namespace, root: Path) -> int:
             mode=args.mode,
             max_questions=args.max_questions,
             calibration=calibration,
+            select_threshold_override=effective_threshold,
+            group_damping_override=1.0 if args.scoring_policy == "baseline" else None,
+            ai_evidence_weight_override=1.0 if args.scoring_policy == "baseline" else None,
+            load_command_prefix=load_prefix,
         )
         if args.json:
             _print_json(result)
@@ -349,10 +359,6 @@ def _cmd_route(args: argparse.Namespace, root: Path) -> int:
                 print(f"Next step: {result['recommended_load_command']}")
         return 0
 
-    effective_threshold = args.select_threshold
-    if effective_threshold is None and args.scoring_policy == "baseline":
-        effective_threshold = float(catalog["defaults"].get("baseline_select_threshold", 0.65))
-
     result = route_skills(
         catalog,
         human_answers=human_answers,
@@ -365,6 +371,7 @@ def _cmd_route(args: argparse.Namespace, root: Path) -> int:
         select_threshold_override=effective_threshold,
         group_damping_override=1.0 if args.scoring_policy == "baseline" else None,
         ai_evidence_weight_override=1.0 if args.scoring_policy == "baseline" else None,
+        load_command_prefix=load_prefix,
     )
     _print_json(result)
     return 0
@@ -672,9 +679,10 @@ def build_parser() -> argparse.ArgumentParser:
     return p
 
 
-def main(argv: list[str] | None = None) -> int:
+def main(argv: list[str] | None = None, *, load_command_prefix: str = DEFAULT_LOAD_COMMAND_PREFIX) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+    args._load_command_prefix = load_command_prefix
     root = repo_root()
     handlers = {
         "validate": _cmd_validate,

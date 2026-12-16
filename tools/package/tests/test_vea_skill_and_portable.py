@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 import re
+import shlex
 import stat
 import subprocess
 import sys
@@ -21,6 +22,7 @@ from tools.common import io_utils
 from tools.common.config import load_config
 from tools.package.validator import validate_skill_dir
 from tools.package.vea_skill import build_vea_skill_bytes, check_vea_skill
+from tools.router import format_load_command_prefix
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 
@@ -235,6 +237,164 @@ class TestVeaSkillAndPortableInstall(unittest.TestCase):
             self.assertTrue(d5["ok"])
             self.assertEqual(d5["total_tasks"], 1)
 
+    def test_recommended_load_command_is_actually_runnable_per_entrypoint_and_cwd_with_spaces(self) -> None:
+        env = _clean_env()
+        with tempfile.TemporaryDirectory() as td:
+            # 1) Extracted standalone vea.skill inside a path containing spaces
+            extract_root = Path(td) / "bundle dir with spaces"
+            extract_root.mkdir(parents=True, exist_ok=True)
+            with zipfile.ZipFile(REPO_ROOT / "vea.skill", "r") as zf:
+                zf.extractall(extract_root)
+            bundle_dir = extract_root / "vea"
+            cli_script = bundle_dir / "scripts" / "vea_cli.py"
+
+            # 1a) Executed from inside extracted vea/ root
+            p_in = subprocess.run(
+                [
+                    sys.executable,
+                    "scripts/vea_cli.py",
+                    "route",
+                    "--json",
+                    "--answer",
+                    "needs_writing_polish=yes",
+                    "--answer",
+                    "needs_code_review=no",
+                    "--answer",
+                    "needs_prior_context=no",
+                ],
+                cwd=bundle_dir,
+                env=env,
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            d_in = json.loads(p_in.stdout)
+            self.assertEqual(d_in["status"], "ready")
+            self.assertEqual(d_in["selected_ids"], ["clear-writing"])
+            self.assertEqual(
+                d_in["recommended_load_command"],
+                "python3 scripts/vea_cli.py load --skill clear-writing",
+            )
+            # Actually execute the recommended command from bundle_dir!
+            cmd_in = shlex.split(d_in["recommended_load_command"])
+            cmd_in[0] = sys.executable
+            p_run_in = subprocess.run(cmd_in, cwd=bundle_dir, env=env, capture_output=True, text=True, check=True)
+            self.assertIn("# Clear Writing", p_run_in.stdout)
+
+            # 1b) Executed from neutral external CWD (path with spaces must be safely quoted)
+            other_cwd = Path(td) / "caller cwd with spaces"
+            other_cwd.mkdir(parents=True, exist_ok=True)
+            p_out = subprocess.run(
+                [
+                    sys.executable,
+                    str(cli_script),
+                    "route",
+                    "--json",
+                    "--answer",
+                    "needs_writing_polish=yes",
+                    "--answer",
+                    "needs_code_review=no",
+                    "--answer",
+                    "needs_prior_context=no",
+                ],
+                cwd=other_cwd,
+                env=env,
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            d_out = json.loads(p_out.stdout)
+            rec_out = d_out["recommended_load_command"]
+            self.assertNotIn("./bin/vea", rec_out)
+            cmd_out = shlex.split(rec_out)
+            self.assertEqual(cmd_out[0], "python3")
+            cmd_out[0] = sys.executable
+            p_run_out = subprocess.run(cmd_out, cwd=other_cwd, env=env, capture_output=True, text=True, check=True)
+            self.assertIn("# Clear Writing", p_run_out.stdout)
+
+            # 2) Repo vea.py launcher on Linux/POSIX (JSON + interactive)
+            p_repo = subprocess.run(
+                [
+                    sys.executable,
+                    "vea.py",
+                    "route",
+                    "--json",
+                    "--answer",
+                    "needs_writing_polish=yes",
+                    "--answer",
+                    "needs_code_review=no",
+                    "--answer",
+                    "needs_prior_context=no",
+                ],
+                cwd=REPO_ROOT,
+                env=env,
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            d_repo = json.loads(p_repo.stdout)
+            self.assertEqual(d_repo["recommended_load_command"], "python3 vea.py load --skill clear-writing")
+
+            p_inter = subprocess.run(
+                [
+                    sys.executable,
+                    "vea.py",
+                    "route",
+                    "--interactive",
+                    "--answer",
+                    "needs_writing_polish=yes",
+                    "--answer",
+                    "needs_code_review=no",
+                    "--answer",
+                    "needs_prior_context=no",
+                ],
+                cwd=REPO_ROOT,
+                env=env,
+                input="",
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            self.assertIn("Next step: python3 vea.py load --skill clear-writing", p_inter.stdout)
+
+            # 3) Classic ./bin/vea preserves './bin/vea load ...'
+            p_bin = subprocess.run(
+                [
+                    str(REPO_ROOT / "bin" / "vea"),
+                    "route",
+                    "--json",
+                    "--answer",
+                    "needs_writing_polish=yes",
+                    "--answer",
+                    "needs_code_review=no",
+                    "--answer",
+                    "needs_prior_context=no",
+                ],
+                cwd=REPO_ROOT,
+                env=env,
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            self.assertEqual(
+                json.loads(p_bin.stdout)["recommended_load_command"],
+                "./bin/vea load --skill clear-writing",
+            )
+
+            # 4) Windows launcher prefix formatting (repo root, bundle root, spaces)
+            self.assertEqual(
+                format_load_command_prefix(REPO_ROOT / "vea.py", cwd=REPO_ROOT, platform_name="nt"),
+                "py -3 vea.py load",
+            )
+            self.assertEqual(
+                format_load_command_prefix(cli_script, cwd=bundle_dir, platform_name="nt"),
+                r"py -3 scripts\vea_cli.py load",
+            )
+            win_spaced = format_load_command_prefix(cli_script, cwd=other_cwd, platform_name="nt")
+            self.assertTrue(win_spaced.startswith('py -3 "'))
+            self.assertIn("bundle dir with spaces", win_spaced)
+            self.assertTrue(win_spaced.endswith('" load'))
+
     def test_portable_vea_py_launcher_in_fresh_path_with_spaces_and_no_env_hacks(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             checkout_dir = Path(td) / "vea checkout with spaces"
@@ -253,8 +413,17 @@ class TestVeaSkillAndPortableInstall(unittest.TestCase):
             )
             subprocess.run(["git", "-C", str(checkout_dir), "checkout", "--quiet"], check=True)
 
-            # Ensure working-tree vea.py is tested directly even before commit
-            (checkout_dir / "vea.py").write_text((REPO_ROOT / "vea.py").read_text(encoding="utf-8"), encoding="utf-8")
+            # Sync working-tree launcher & router files so uncommitted changes are verified too
+            for rel_sync in (
+                "vea.py",
+                "tools/cli.py",
+                "tools/router/__init__.py",
+                "tools/router/engine.py",
+            ):
+                (checkout_dir / rel_sync).write_text(
+                    (REPO_ROOT / rel_sync).read_text(encoding="utf-8"),
+                    encoding="utf-8",
+                )
             self.assertFalse((checkout_dir / "skills").exists())
 
             env = _clean_env()

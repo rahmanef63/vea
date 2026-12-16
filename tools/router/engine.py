@@ -13,14 +13,43 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import os
+import shlex
+import subprocess
+from pathlib import Path
 from typing import Any, Callable
 
 from .catalog import RouterValidationError
 
 ROUTER_SCHEMA_VERSION = "1.0.0"
 UNCALIBRATED_VERSION = "uncalibrated-v1"
+DEFAULT_LOAD_COMMAND_PREFIX = "./bin/vea load"
 _SPECIAL_VALUES = ("unknown", "abstain", "skip")
 _THRESHOLD_EPS = 1e-12
+
+
+def format_load_command_prefix(
+    script_path: str | Path,
+    *,
+    cwd: str | Path | None = None,
+    platform_name: str | None = None,
+    extra_args: list[str] | None = None,
+) -> str:
+    """Build a runnable cross-platform '<python> <script> [extra...] load' prefix for the current CWD."""
+    is_windows = (platform_name if platform_name is not None else os.name) == "nt"
+    resolved_script = Path(script_path).resolve()
+    resolved_cwd = (Path(cwd) if cwd is not None else Path.cwd()).resolve()
+    try:
+        display_path = resolved_script.relative_to(resolved_cwd)
+    except ValueError:
+        display_path = resolved_script
+
+    path_str = str(display_path).replace("/", "\\") if is_windows else display_path.as_posix()
+    py_tokens = ["py", "-3"] if is_windows else ["python3"]
+    tokens = [*py_tokens, path_str, *(extra_args or []), "load"]
+    if is_windows:
+        return subprocess.list2cmdline(tokens)
+    return " ".join(shlex.quote(tok) for tok in tokens)
 
 
 def _sigmoid(log_odds: float) -> float:
@@ -463,6 +492,7 @@ def route_skills(
     select_threshold_override: float | None = None,
     group_damping_override: float | None = None,
     ai_evidence_weight_override: float | None = None,
+    load_command_prefix: str = DEFAULT_LOAD_COMMAND_PREFIX,
 ) -> dict[str, Any]:
     """Deterministically route zero, one, or multiple skills using metadata-only Bayesian odds."""
     if mode not in ("simple", "detailed"):
@@ -701,7 +731,8 @@ def route_skills(
     recommended_load_command: str | None = None
     if status == "ready" and selected_ids:
         flags = " ".join(f"--skill {sid}" for sid in selected_ids)
-        recommended_load_command = f"./bin/vea load {flags}"
+        prefix = (load_command_prefix or DEFAULT_LOAD_COMMAND_PREFIX).strip()
+        recommended_load_command = f"{prefix} {flags}"
 
     evidence_applied = [
         {"question_id": qid, "value": merged[qid]["value"], "source": merged[qid]["source"]}
@@ -771,6 +802,10 @@ def run_interactive_route(
     mode: str = "simple",
     max_questions: int | None = None,
     calibration: dict[str, Any] | None = None,
+    select_threshold_override: float | None = None,
+    group_damping_override: float | None = None,
+    ai_evidence_weight_override: float | None = None,
+    load_command_prefix: str = DEFAULT_LOAD_COMMAND_PREFIX,
     input_fn: Callable[[str], str] = input,
     output_fn: Callable[[str], None] = print,
 ) -> dict[str, Any]:
@@ -788,6 +823,10 @@ def run_interactive_route(
             max_questions=max_questions,
             stop=stop,
             calibration=calibration,
+            select_threshold_override=select_threshold_override,
+            group_damping_override=group_damping_override,
+            ai_evidence_weight_override=ai_evidence_weight_override,
+            load_command_prefix=load_command_prefix,
         )
         if result["status"] != "ask" or result["next_question"] is None:
             return result
