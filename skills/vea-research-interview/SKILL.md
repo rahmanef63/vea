@@ -21,3 +21,9 @@ Replace “Would an easier export help?” with “Walk me through the last time
 ## Acceptance check
 
 No forced agreement, assumed pain or invented participants. Mark unanswered questions. Return the interview guide with the evidence behind each decision.
+
+## Seek a disconfirming event
+
+Turn the proposed feature into a behavior that might occur without it. Ask for the most recent example, what happened immediately before and after, and how the person knew the task was done. Invite a contrasting experience.
+
+**Check the result.** If the participant agrees with every suggestion, switch to asking for an actual recent workaround. Record permission for quotation separately from permission to take notes. Keep a declined question unanswered.

@@ -15,3 +15,9 @@ license: MIT
 4. Preview at full speed and scrub boundary frames. Flag unreadable holds, jumps and occlusion before code generation.
 
 **Hand off** the motion timeline, any unresolved constraints and the checks actually completed. Keep source files intact.
+
+## Separate movement from reading time
+
+Record entry, settle, hold and exit in frames. Assign one visual task to each interval. A label becomes readable only after it stops moving and clears competing layers. Show how simultaneous motions direct attention.
+
+**Check the result.** Compare three samples on both sides of the cut. Matching position alone can conceal a velocity jump. For a reduced-motion alternative preserve the information order with discrete states.

@@ -15,3 +15,9 @@ license: MIT
 4. Export a review copy with a separate decision list and unresolved shot IDs.
 
 **Hand off** the rough cut, any unresolved constraints and the checks actually completed. Keep source files intact.
+
+## Compose an editable cut
+
+Represent each segment with source ID, source interval, destination start, playback rate and sound policy. Resolve overlaps deliberately and distinguish intentional silence from missing audio. Keep transitions as separate decisions until approved.
+
+**Check the result.** A speed change affects both footage and attached captions. Recompute the destination duration from the source span and speed. Preview the join with headphones and compare against the original meaning.

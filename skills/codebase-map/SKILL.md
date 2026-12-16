@@ -48,3 +48,9 @@ Build a small, verifiable map of how a codebase or corpus is structured so later
 - Do not fabricate graph edges, community labels, or file counts.
 - Do not hide inference behind confident prose.
 - Do not run installers, subagents, or external services as part of mapping.
+
+## Audit one path through the graph
+
+Pick a concrete user action and follow its entry point, dispatch, data change and return path. For each edge retain file and symbol, revision, and evidence class (declared, inferred or observed). Collapse cycles as a group and point to the exit.
+
+**Check the result.** For a dynamically chosen handler, inspect registration and one trace. A manifest proves availability only. Leave an unresolved link where the dispatch key is unknown.

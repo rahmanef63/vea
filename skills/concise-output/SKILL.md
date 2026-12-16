@@ -48,3 +48,9 @@ Reduce output tokens without losing technical meaning: answer first, remove cere
 - Do not drop `not`/`never`/limits or alter quoted payloads.
 - Do not sacrifice clarity to hit a token target.
 - Do not carry terseness into persisted files or safety-critical confirmations.
+
+## Set a loss budget
+
+Start with the requested decision or action. Reserve space for the decisive line, value with units, exceptions and recovery action. Replace repeated evidence with a count and a stable local reference only when the reader can retrieve it.
+
+**Check the result.** Round trip the shortened instruction. Would a reader choose the same action before and after the cutoff? Restore any missing qualifier before cutting more words.

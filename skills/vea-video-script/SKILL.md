@@ -15,3 +15,9 @@ license: MIT
 4. Sum the ranges and flag gaps, overlaps or missing proof. Hand off the exact final wording for caption alignment.
 
 **Hand off** the timed script, any unresolved constraints and the checks actually completed. Keep source files intact.
+
+## Track the information budget
+
+Write a timecoded row per beat with one new fact, its visible proof and the intended audience inference. Treat narration, captions and effects as separate optional layers. In silent work remove any beat that depends on an unexplained spoken cue.
+
+**Check the result.** Play the script as still frames with no sound. If the payoff is unclear, replace one explanatory line with a visible state change. Confirm the final hold is long enough for the actual CTA.

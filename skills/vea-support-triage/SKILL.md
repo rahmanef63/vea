@@ -21,3 +21,9 @@ A user sees “Preparing export” after ten minutes. Ask for the job reference 
 ## Acceptance check
 
 Escalate suspected broad impact for verification. Keep internal hypotheses out of the customer reply. Return the ticket brief with the evidence behind each decision.
+
+## Distinguish tickets from incidents
+
+Group reports by incident key, affected operation and time window. Count distinct users, jobs and reports separately. Attach reproduction steps, first occurrence, workaround and business impact to the escalation. Use only approved severity criteria.
+
+**Check the result.** If two reports share one job ID, link the cases and keep the unique affected-job count at one. Do not merge separate customer histories. Ask for a redacted reference if matching is uncertain.

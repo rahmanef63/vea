@@ -15,3 +15,9 @@ license: MIT
 4. Return ranked clip ranges with a standalone title, why each works and any context that must remain.
 
 **Hand off** the clip timeline, any unresolved constraints and the checks actually completed. Keep source files intact.
+
+## Keep the source traceable
+
+For every clip retain source in and out, handles, crop decisions, the original claim and its qualification. Rebase transcript cues against the final edit. Keep the timeline editable until the context check passes.
+
+**Check the result.** Review the sentence before and after the proposed cut. If a later exception changes the claim, include it or discard this candidate. When removing a gap, subtract that duration from all subsequent cue times.

@@ -15,3 +15,9 @@ license: MIT
 4. Read the beats backwards from the payoff. Replace any missing cause with evidence from the brief. Keep fictional examples clearly labeled.
 
 **Hand off** the beat sheet, any unresolved constraints and the checks actually completed. Keep source files intact.
+
+## Build a causal edit
+
+Give each beat a before state, a choice or event and a changed understanding. Map the payoff back to the setup that earns it. Distinguish a factual observation from the character's interpretation. Preserve source uncertainty in a factual story.
+
+**Check the result.** Remove the middle beat temporarily. If the audience can still follow the cause and effect with no loss, combine it with a neighbor. If the ending now feels arbitrary, restore the missing decision rather than extra description.

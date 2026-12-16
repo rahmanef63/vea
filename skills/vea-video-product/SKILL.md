@@ -15,3 +15,9 @@ license: MIT
 4. Provide shot durations, capture requirements and the evidence behind each claim.
 
 **Hand off** the demo outline, any unresolved constraints and the checks actually completed. Keep source files intact.
+
+## Pair each promise with proof
+
+Build a shot ledger with user problem, starting state, visible interaction, changed state and permitted claim. Use the same dataset and controls for comparisons. Connect the final action to the product state actually demonstrated.
+
+**Check the result.** If a clip skips processing time, disclose the omission beside the demonstration. Without a measured baseline describe the observed outcome rather than claiming a speedup.

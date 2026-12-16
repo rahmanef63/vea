@@ -15,3 +15,9 @@ license: MIT
 4. Check the final frame count against the target. Flag shots needing substitute assets and cuts that hide a required detail.
 
 **Hand off** the shot list, any unresolved constraints and the checks actually completed. Keep source files intact.
+
+## Budget frames cumulatively
+
+Round cumulative shot boundaries once. Derive each shot duration by subtracting neighboring boundaries. Keep transitions inside the frame budget and list any handles outside the delivered range. Attach an editable asset ID to every required layer.
+
+**Check the result.** At 24 fps, three equal shots in a one-second sequence occupy frames 0–7, 8–15 and 16–23. For fractional lengths preserve the final total even if individual spans differ by one frame.

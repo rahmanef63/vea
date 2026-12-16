@@ -21,3 +21,9 @@ For Indonesian, “Save {count} items” can become “Simpan {count} item”. P
 ## Acceptance check
 
 List missing keys and unresolved context. Reject a translation that changes who can see the result. Return the localized string table with the evidence behind each decision.
+
+## Protect the string contract
+
+Compare keys and placeholder counts by branch, including format specifiers. Keep variable escaping consistent with the host. Test plural and fallback behavior with representative locale values. Report unresolved keys separately from intentionally shared brand terms.
+
+**Check the result.** Pseudo-expand the longest button label and test wrapping and focus. Substitute sample values containing punctuation. A translated label that silently truncates the amount or changes publication scope must block handoff.

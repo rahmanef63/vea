@@ -15,3 +15,9 @@ license: MIT
 4. Give each asset a stable ID, provenance, dimensions and fallback. Flag missing rights before rendering.
 
 **Hand off** the style sheet, any unresolved constraints and the checks actually completed. Keep source files intact.
+
+## Direct attention across frames
+
+Assign each frame one focal element, a supporting cue and a quiet region. Carry type roles and asset IDs across shots. Choose one visual convention that encodes meaning, such as the same marker for the same data source.
+
+**Check the result.** Compare two adjacent frames at thumbnail size and in grayscale. If decoration wins, reduce it before enlarging labels. Test the narrow crop with platform chrome visible.

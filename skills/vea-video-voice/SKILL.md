@@ -15,3 +15,9 @@ license: MIT
 4. Provide cue times and identify any unrecorded lines. Keep a clean dialogue track for captioning.
 
 **Hand off** the voice cues, any unresolved constraints and the checks actually completed. Keep source files intact.
+
+## Conform dialogue to picture
+
+Store line ID, approved text, pronunciation note, available interval and measured take duration. Leave room for breath and meaningful silence. Any text change invalidates its matching caption until reviewed.
+
+**Check the result.** When a take overruns, identify the phrase that can be cut without changing meaning. Request editorial approval, then measure a new read. If no recording exists, label all timing estimates provisional.

@@ -21,3 +21,9 @@ Three comments came from one interview. Report one participant, not three votes.
 ## Acceptance check
 
 Every quote must trace to a supplied note. Never extrapolate a convenience sample to a population. Return the evidence map with the evidence behind each decision.
+
+## Build a participant-by-theme matrix
+
+Give each observation a source ID and theme. Record agreement, contradiction and absence of evidence separately. Count distinct contributors per theme and disclose recruitment bias. Keep isolated but severe failures visible.
+
+**Check the result.** For each recommendation identify the smallest next test and what result would reverse it. A theme supported by one vocal participant stays a lead even if it fills most of the transcript.

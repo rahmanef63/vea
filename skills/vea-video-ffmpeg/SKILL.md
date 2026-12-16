@@ -15,3 +15,9 @@ license: MIT
 4. Probe the result and decode a sample from the start, middle and end. Verify sync, subtitle presence, size and duration before reporting success.
 
 **Hand off** the encoded asset, any unresolved constraints and the checks actually completed. Keep source files intact.
+
+## Verify stream selection
+
+List each desired output stream beside the input index, codec, language, duration and handling. For a silent delivery make the absence of an audio stream an explicit check. Decide whether a container change permits stream copy before encoding.
+
+**Check the result.** Resolve source and destination aliases before export. If the output is too large, measure actual bytes and audio bitrate before adjusting the video allocation. Inspect the new file and decode near its end before declaring delivery.

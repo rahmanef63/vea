@@ -21,3 +21,9 @@ An inspector below a long list updates offscreen on tap. Reproduce at 375 pixels
 ## Acceptance check
 
 Report untested states explicitly. A screenshot alone cannot prove keyboard support. Return the viewport test log with the evidence behind each decision.
+
+## Reproduce the exact breakpoint
+
+Record the first broken width, closest working width, font scale, theme and focused control. Test long strings and error messages. Compare the bounding box and visible intersection of the last interactive item with the usable viewport.
+
+**Check the result.** A fixed footer can hide the primary action without triggering overflow. Scroll by keyboard, open the software keyboard when available and confirm the focused control and recovery action remain reachable.

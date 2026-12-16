@@ -21,3 +21,9 @@ At 14.00 WIB the export is queued. Support checks the job at 14.30 WIB. If still
 ## Acceptance check
 
 Keep closed items separate. Never turn a proposed owner or promised fix into a confirmed event. Return the shift handoff with the evidence behind each decision.
+
+## Make the next action resumable
+
+Give each open item an evidence link, accountable role, next permitted action, deadline with zone if confirmed, and escalation trigger. Distinguish who performs the action from who approves it. Mark unknowns visibly.
+
+**Check the result.** Have the next shift reconstruct the state using only the handoff. If the owner would need to repeat a side effect to learn whether it ran, add a read-only status check first.

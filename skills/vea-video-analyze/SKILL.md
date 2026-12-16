@@ -15,3 +15,9 @@ license: MIT
 4. Return a timecoded analysis and ideas for original treatments. Keep uncertain observations labeled.
 
 **Hand off** the shot analysis, any unresolved constraints and the checks actually completed. Keep source files intact.
+
+## Index the evidence
+
+Tie observations to source time and frame rate. Mark stable holds, cuts and transitions separately. For each change describe what can be measured in frame coordinates, then list possible mechanisms and what would distinguish them.
+
+**Check the result.** If an object grows while the background stays fixed, report relative scale first. Compare several neighboring frames before inferring a lens change. Flag uncertainty if source frames are missing.
