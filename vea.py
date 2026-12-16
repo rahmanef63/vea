@@ -142,9 +142,13 @@ def main(argv=None):
     return 3 if args.cmd=="load" and "memory" in args.skill and result["memory"]!="allowed" else 0
 
 
-if __name__ == "__main__":
+def cli():
     try:
         sys.exit(main())
     except (ValueError, KeyError, OSError) as exc:
         print("VEA:", exc, file=sys.stderr)
         sys.exit(2)
+
+
+if __name__ == "__main__":
+    cli()

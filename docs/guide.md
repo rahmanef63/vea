@@ -62,3 +62,7 @@ For a smaller checkout, use Git sparse checkout with only the selected native fo
 git clone --depth 1 --filter=blob:none --sparse https://github.com/rahmanef63/vea.git vea
 git -C vea sparse-checkout set skills/memory
 ```
+
+## Optional Python installation
+
+To preserve the terminal entry point, install from an audited checkout in a virtual environment with `python3 -m pip install .`, then run `vea list`. Building the wheel uses setuptools. Running from a clone or extracted archive needs only Python. No package registry release is required.
