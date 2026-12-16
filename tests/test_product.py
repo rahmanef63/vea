@@ -110,8 +110,8 @@ class Product(unittest.TestCase):
     def test_catalog(self):
         self.assertEqual(set(vea.graph()),set(vea.catalog()))
         sources=json.loads((vea.ROOT/"registry/sources.json").read_text(encoding="utf8"))["sources"]
-        self.assertEqual(len(set(r["canonical_url"] for r in sources)),39)
-        self.assertEqual(len([r for r in sources if "memory" in r["fields"]]),34)
+        self.assertEqual(len(set(r["canonical_url"] for r in sources)),71)
+        self.assertEqual(len([r for r in sources if "memory" in r["fields"]]),35)
         for name,item in vea.catalog().items():
             for ref in item["references"].values():
                 self.assertTrue(vea.read_verified(ref))

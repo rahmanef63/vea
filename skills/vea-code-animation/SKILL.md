@@ -15,3 +15,9 @@ license: MIT
 4. Export the sequence with frame rate, dimensions and frame count. State missing renderer dependencies clearly.
 
 **Hand off** the rendered sequence, any unresolved constraints and the checks actually completed. Keep source files intact.
+
+## Make seeking reproducible
+
+Define a frame evaluator that can reconstruct every property without prior draws. Resolve nested transforms from parent to child. Freeze asset readiness and random seeds. Compare a direct seek with a sequential render at the same time.
+
+**Check the result.** Sample the frame before a cut, the cut itself and the next frame. If positions match but the object jerks, inspect anchor and velocity continuity. Store the first divergent frame with the renderer version.

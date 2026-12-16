@@ -21,3 +21,9 @@ For a sponsor campaign, first establish whether the buyer wants reach or signed 
 ## Acceptance check
 
 Use the buyer’s own units and preserve unanswered questions. Return the discovery notes with the evidence behind each decision.
+
+## Trace the buying decision
+
+Map each stakeholder to their role, the evidence they require and the last confirmed commitment. Record the cost of doing nothing using the prospect's own units. Identify who can decline the proposal as well as who can approve it.
+
+**Check the result.** If a champion reports a budget, label it reported until the accountable person confirms the amount and period. Close with one question that changes scope, timing or the acceptance check.

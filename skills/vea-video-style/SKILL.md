@@ -15,3 +15,9 @@ license: MIT
 4. Hand off style rules and explicit exceptions. Avoid promising an exact match to a reference.
 
 **Hand off** the style brief, any unresolved constraints and the checks actually completed. Keep source files intact.
+
+## Test a style against content
+
+Describe contrast, geometry, type scale, movement and materials as adjustable properties. Link each one to a viewing condition or story beat. Keep reusable parameters separate from protected reference assets.
+
+**Check the result.** Test one crowded frame and one quiet frame. If a treatment works only after removing required information, adapt the treatment. Supply an alternate layout using original shapes and the same hierarchy.

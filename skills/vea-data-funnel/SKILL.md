@@ -21,3 +21,9 @@ Of 120 entries, 72 start checkout and 36 finish. Completion is 50% of starters a
 ## Acceptance check
 
 Counts in a closed funnel must never increase between steps. Report changed tracking separately from user behavior. Return the funnel comparison with the evidence behind each decision.
+
+## Reconcile cohort loss
+
+Construct one ordered path per eligible identity. Select the earliest valid event for each next step after its predecessor. State how repeated sessions, simultaneous events, late arrivals and incomplete windows are treated.
+
+**Check the result.** For each step show eligible, advanced, exited and pending. Reconcile the four counts before rounding any rate. Split acquisition sources before blaming a page when the traffic mix changed.

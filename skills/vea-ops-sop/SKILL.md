@@ -21,3 +21,9 @@ A duplicate request arrives. Match its case ID, link it to the existing case and
 ## Acceptance check
 
 Someone unfamiliar with the task must be able to identify the next owner without asking the author. Return the operating procedure with the evidence behind each decision.
+
+## Design for interrupted work
+
+Name the inputs, unique work key, responsible operator, approver and completion record. At each external change specify the check that proves completion, what can be retried, and the condition that requires a human decision.
+
+**Check the result.** Simulate interruption immediately after an action but before logging success. Resume by inspecting the destination using the work key. If the result is ambiguous, stop rather than repeating the action.

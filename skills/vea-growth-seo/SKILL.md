@@ -15,3 +15,9 @@ license: MIT
 4. Return a path-by-path fix and verification table. Flag staging indexing or production noindex for owner review before altering deployment settings.
 
 **Hand off** the search brief, any unresolved constraints and the checks actually completed. Keep source files intact.
+
+## Separate discovery from ranking
+
+For each intended page record its discovery link, response status, index directive, canonical, rendered title and the query it answers. Separate crawl blockers from relevance gaps. Prioritize a blocker that affects an entire template before polishing an individual snippet.
+
+**Check the result.** Compare raw HTML with the rendered DOM before reporting missing structured data. Confirm the canonical URL is reachable and carries equivalent content. Record checks that require unavailable search-console access.

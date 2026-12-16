@@ -47,7 +47,7 @@ For each recipe enumerate optional subsets and rendering alternatives. Expand re
 
 The integer utility is the sum of optional priorities and active enhancement points minus stage count, a six-point external generation penalty and the sum of each skill's estimated cost rounded up in 200-token units. Resolve ties by lower cost, fewer skills and lexicographically sorted IDs. Ready steps are sorted into groups of at most four. See [weights](../vea_engine.py) and [relations](../graph.json). Search is exhaustive over these candidates only. The weights are policy choices. Quality remains unknown until measured. Scores do not predict task success.
 
-Estimate each instruction file as bytes divided by three, rounded up. The cap is the lesser of the requested budget and 20% of the provided context size (default 128000). Costs include applicable automatic references. They exclude agent messages, output and manually added references. Model keys select local guidance only. Unknown profiles use available fallback instructions. Expect the same plan for identical structured inputs, catalog and runtime. Generative outputs can vary.
+Estimate each guide at 218 per 1,000 UTF-8 bytes and each reference at one per three bytes, rounded up per file. This fits a frozen o200k sample. Check the host tokenizer when limits are strict. The cap is the lesser of the requested budget and 20% of the provided context size (default 128000). Costs include applicable automatic references. They exclude agent messages, output and manually added references. Model keys select local guidance only. Unknown profiles use available fallback instructions. Expect the same plan for identical structured inputs, catalog and runtime. Generative outputs can vary.
 
 ## Checkpoints
 
@@ -80,3 +80,5 @@ For local stdio point your client at an absolute path.
 ~~~
 
 For Streamable HTTP use https://vea.manef.dev/api/mcp in a compatible client. Both transports expose vea_examples, vea_list, vea_info, vea_plan and vea_load. Try vea_plan with `{"recipe":"video","renderer":"code"}`. Use only public IDs and parameters. Hosting providers may log traffic. The service accepts no Memory consent, local paths for loading, command execution or state changes. Private workflows stay in the local CLI. HTTP serves JSON responses without a long-lived event stream.
+
+See [compact mode](compact.md) for two-tool MCP, staged reads and a host adapter for programmatic tool calling.

@@ -15,3 +15,9 @@ license: MIT
 4. Compare the locked items before and after. Deliver the edited text with a short note about any unresolved fact or tone mismatch.
 
 **Hand off** the voice edit, any unresolved constraints and the checks actually completed. Keep source files intact.
+
+## Restore voice without inventing experience
+
+Identify two specific habits in supplied voice samples, such as how a speaker asks for help or explains uncertainty. Edit a short passage using those habits. When no sample exists keep the register neutral and retain unusual but meaningful wording.
+
+**Check the result.** Read the revision beside the original. Compare speaker, certainty, negation, names and scope of each claim. Remove any new anecdote, motive or emotional reaction the source never expressed.

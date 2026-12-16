@@ -21,3 +21,9 @@ For two product demos include one approved script per demo, two delivered video 
 ## Acceptance check
 
 Trace every commitment to an approved term. Keep forecasts separate from deliverables. Return the proposal draft with the evidence behind each decision.
+
+## Make scope auditable
+
+Use an acceptance table with quantity, deliverable, customer dependency, review allowance and sign-off evidence. Separate quoted work, optional work and unresolved requests. Tie each claim to discovery notes or an approved term.
+
+**Check the result.** For a per-asset review allowance, show what happens when one asset uses its round and another has unused capacity. Flag any transfer as a decision unless explicitly agreed. Recalculate line totals.

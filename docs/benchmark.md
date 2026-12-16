@@ -1,6 +1,18 @@
 # How to read VEA results
 
-[VEA 3 planner checks](https://github.com/official-manef/vea-lab/tree/main/evals/v3_1) cover deterministic contracts. The earlier model study below covers eight workflows only.
+## VEA 3.2
+
+One three-choice question per guide, 48 total. See [answers, failures and rerun](https://github.com/official-manef/vea-lab/tree/main/evals/v3_2).
+
+| Model | No guide | 3.1 | 3.2 |
+|---|---:|---:|---:|
+| DeepSeek Flash 1017 | 44 | 48 | 40 |
+| DeepSeek Flash 1214 | 47 | 48 | 48 |
+| Gemini 4 Neon High | 48 | 48 | 48 |
+
+One 1017 response contained spaces and lost the whole six-item batch. Two other answers were wrong. A separate 1017 run scored 42 with 3.1, 44 with 3.2 and 48 with an added order and format reminder. The local CLI now includes that reminder once per load for `--model ollama-cloud/deepseek-v4.1-flash:1017`. Keep a single copy at the end when combining stages. Use the same key on plan and load. This small follow-up was designed after seeing a failure. It needs independent replication.
+
+These scores test a choice, not whether an agent can deliver a working artifact. The [planner calibration](https://github.com/official-manef/vea-lab/blob/main/evals/v3_2/calibration.json) measures guide length. Utility weights remain policy choices. The historical study below covers eight workflows only.
 
 [Home](../README.md) · [Experiments and evidence](https://github.com/official-manef/vea-lab)
 

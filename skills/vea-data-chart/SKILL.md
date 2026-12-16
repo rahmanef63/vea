@@ -21,3 +21,9 @@ Plot 120 entries, 72 checkouts and 36 orders on one zero-based axis. Annotate 30
 ## Acceptance check
 
 Compare each rendered mark with the source. Check the longest label and monochrome rendering. Return the annotated chart with the evidence behind each decision.
+
+## Check the encoding
+
+Write one sentence naming the comparison. Map every channel to a field, scale, unit and missing-value policy. Retain raw values in an accessible table. Validate a low value, a high value and an absent observation against the rendered chart.
+
+**Check the result.** For a monthly series that skips April, draw a gap and mark coverage. A zero-height mark would assert a measurement. For side-by-side bars, check that both use the same baseline.

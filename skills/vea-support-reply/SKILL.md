@@ -21,3 +21,9 @@ Start with the issue summary, known facts, approved policy and channel. If the s
 ## Acceptance check
 
 Check all promises against the case record. Remove internal names and unsupported compensation. Return the customer reply with the evidence behind each decision.
+
+## Write two distinct records
+
+The customer draft should acknowledge the impact, give one verified fact and name the next action. Keep internal hypotheses, escalation contacts and severity labels in a separate note. Check the reply against the latest timestamped status before handoff.
+
+**Check the result.** A healthy service dashboard does not resolve an individual ticket. Use the specific job state if available. When the case is unsolved, avoid language implying closure and do not promise an unapproved update time.

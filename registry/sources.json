@@ -2,13 +2,13 @@
   "schema_version": "1.0.0",
   "updated_at": "2026-12-16T00:00:00Z",
   "counts": {
-    "total": 39,
-    "skill_repos": 22,
-    "methods": 17,
-    "permitted_adapt": 25,
-    "permitted_reference_only": 8,
-    "blocked_unclear_rights": 4,
-    "blocked_restrictive": 2
+    "total": 71,
+    "skill_repos": 49,
+    "permitted_adapt": 51,
+    "blocked_unclear_rights": 7,
+    "blocked_restrictive": 2,
+    "permitted_reference_only": 11,
+    "methods": 22
   },
   "sources": [
     {
@@ -343,7 +343,14 @@
       "license_evidence": "https://github.com/Frappucc1no/recall-loom/blob/a103b6d2083ca472fdd369427059081ec5e3df82/LICENSE",
       "attribution_required": true,
       "rights_status": "permitted_adapt",
-      "notes": "Apache License 2.0 — retain all copyright, patent, trademark, and attribution notices; include a copy of the Apache-2.0 license; state changes if modified. Reproduce the NOTICE file at commit a103b6d: 'RecallLoom — Copyright 2026 RecallLoom contributors. This product includes documentation and helper scripts for file-native project continuity and context governance for session-based agents.'"
+      "notes": "Apache License 2.0 — retain all copyright, patent, trademark, and attribution notices; include a copy of the Apache-2.0 license; state changes if modified. Reproduce the NOTICE file at commit a103b6d: 'RecallLoom — Copyright 2026 RecallLoom contributors. This product includes documentation and helper scripts for file-native project continuity and context governance for session-based agents.'",
+      "review_name": "Recall Loom",
+      "review_revision": "a103b6d2083ca472fdd369427059081ec5e3df82",
+      "review_commit_date": "2026-08-06T12:07:08Z",
+      "audited_files": {
+        "README.md": "2dae6e8bf91fa33609db97c55c8c2d98dca4982d94967a9c54f8d4e2abfff7aa",
+        "LICENSE": "6727ef7a9b1844ba225c76436938c66a049ae5ddb4cb2936455f471be657493b"
+      }
     },
     {
       "id": "claude-memory-template-lukasz-fedor",
@@ -761,7 +768,8 @@
         "mem0/memory/main.py",
         "mem0/configs/prompts.py",
         "mem0/memory/storage.py",
-        "LICENSE"
+        "LICENSE",
+        "README.md"
       ],
       "revision": "50d6f4435b39a94fcc410fc25b45e237849d3bc5",
       "access_date": "2026-12-16",
@@ -769,7 +777,14 @@
       "license_evidence": "https://github.com/mem0ai/mem0/blob/50d6f4435b39a94fcc410fc25b45e237849d3bc5/LICENSE",
       "attribution_required": true,
       "rights_status": "permitted_adapt",
-      "notes": "Apache License 2.0 — retain all copyright, patent, trademark, and attribution notices; include a copy of the Apache-2.0 license; state changes if modified. No root NOTICE file found at pinned SHA (HTTP 404)."
+      "notes": "Apache License 2.0 — retain all copyright, patent, trademark, and attribution notices; include a copy of the Apache-2.0 license; state changes if modified. No root NOTICE file found at pinned SHA (HTTP 404).",
+      "review_name": "Mem0",
+      "review_revision": "01e71093f862b7a76d83384433f7be3a955da06e",
+      "review_commit_date": "2026-12-16T11:29:40Z",
+      "audited_files": {
+        "LICENSE": "0bbcbe931c353293a2fafce08326181dfeea0e568c566afd4ce8337a70f5e219",
+        "README.md": "bc1ee4f8e9c017e5ea1ff26465cb98e410e32ff283bb1cd4e14016c0c236ec8a"
+      }
     },
     {
       "id": "graphiti-library",
@@ -825,7 +840,8 @@
     {
       "id": "superpowers-systematic-debugging-obra",
       "fields": [
-        "debugging"
+        "debugging",
+        "code-review"
       ],
       "canonical_url": "https://github.com/obra/superpowers",
       "kind": "skill_repo",
@@ -834,7 +850,10 @@
       "monitored_ref": "main",
       "monitored_paths": [
         "skills/systematic-debugging/SKILL.md",
-        "LICENSE"
+        "LICENSE",
+        "skills/verification-before-completion/SKILL.md",
+        "skills/requesting-code-review/SKILL.md",
+        "README.md"
       ],
       "revision": "522986dabe61efd8bee711a6ffe30df679cf6195",
       "access_date": "2026-12-16",
@@ -842,7 +861,17 @@
       "license_evidence": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/LICENSE",
       "attribution_required": true,
       "rights_status": "permitted_adapt",
-      "notes": "MIT License, Copyright (c) 2025 Jesse Vincent. Audited focused file skills/systematic-debugging/SKILL.md; original VEA debugging guidance adapted concepts only without verbatim copying or upstream branding; no scripts/sub-skills included. Tracked by the single existing weekly watcher; changes route to skill debugging for local human review only."
+      "notes": "MIT License, Copyright (c) 2025 Jesse Vincent. Audited focused file skills/systematic-debugging/SKILL.md; original VEA debugging guidance adapted concepts only without verbatim copying or upstream branding; no scripts/sub-skills included. Tracked by the single existing weekly watcher; changes route to skill debugging for local human review only.",
+      "review_name": "Superpowers",
+      "review_revision": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "review_commit_date": "2026-12-12T00:00:15Z",
+      "audited_files": {
+        "skills/verification-before-completion/SKILL.md": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+        "skills/requesting-code-review/SKILL.md": "945314838339f49893344b64a86a3efc6cefba961a369595d46d7c16ca82d331",
+        "skills/systematic-debugging/SKILL.md": "4dde5f76c1be1fa303299b7396dfe628ea91ed46e77287886894192647ef7ea8",
+        "README.md": "94f302213aebc9689d58231057eaa80fdedfc4f2e348981378967a77d97d455a",
+        "LICENSE": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400"
+      }
     },
     {
       "id": "mattpocock-skills-requirements",
@@ -857,7 +886,8 @@
       "monitored_paths": [
         "skills/engineering/to-spec/SKILL.md",
         "skills/engineering/grill-with-docs/SKILL.md",
-        "LICENSE"
+        "LICENSE",
+        "README.md"
       ],
       "revision": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
       "access_date": "2026-12-16",
@@ -865,7 +895,15 @@
       "license_evidence": "https://github.com/mattpocock/skills/blob/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3/LICENSE",
       "attribution_required": true,
       "rights_status": "permitted_adapt",
-      "notes": "MIT License, Copyright (c) 2026 Matt Pocock. Audited skills/engineering/to-spec/SKILL.md and skills/engineering/grill-with-docs/SKILL.md; original VEA requirements guidance excludes issue-tracker publishing, labels, setup plugins, and nested skill calls. Tracked by the single existing weekly watcher; changes route to skill requirements for local human review only."
+      "notes": "MIT License, Copyright (c) 2026 Matt Pocock. Audited skills/engineering/to-spec/SKILL.md and skills/engineering/grill-with-docs/SKILL.md; original VEA requirements guidance excludes issue-tracker publishing, labels, setup plugins, and nested skill calls. Tracked by the single existing weekly watcher; changes route to skill requirements for local human review only.",
+      "review_name": "Matt Pocock Skills",
+      "review_revision": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
+      "review_commit_date": "2026-12-16T08:07:20Z",
+      "audited_files": {
+        "skills/engineering/to-spec/SKILL.md": "43ad9cf318e5e7d3d1fa360253a37021796dc87a0c2e595ad262661a10f85088",
+        "LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+        "README.md": "de0a26b5b6420a38a0cd028f63bc3e0ab253d1178d299e9b0b1c74b3e23fa5a3"
+      }
     },
     {
       "id": "graphify-codebase-map",
@@ -881,7 +919,8 @@
         "graphify/skill.md",
         "NOTICE",
         "LICENSE",
-        "LICENSE-MIT"
+        "LICENSE-MIT",
+        "README.md"
       ],
       "revision": "27692ddcecec0e183315329e8f418a7c1ff62244",
       "access_date": "2026-12-16",
@@ -889,7 +928,15 @@
       "license_evidence": "https://github.com/Graphify-Labs/graphify/blob/27692ddcecec0e183315329e8f418a7c1ff62244/LICENSE",
       "attribution_required": true,
       "rights_status": "permitted_adapt",
-      "notes": "Apache License 2.0, Copyright 2026 Safi Shamsi and Graphify contributors; upstream NOTICE notes pre-relicensing portions remain under MIT (LICENSE-MIT retained). Audited graphify/skill.md only; original VEA codebase-map guidance includes no upstream engine, installer, subagents, MCP server, or external services. Tracked by the single existing weekly watcher; changes route to skill codebase-map for local human review only."
+      "notes": "Apache License 2.0, Copyright 2026 Safi Shamsi and Graphify contributors; upstream NOTICE notes pre-relicensing portions remain under MIT (LICENSE-MIT retained). Audited graphify/skill.md only; original VEA codebase-map guidance includes no upstream engine, installer, subagents, MCP server, or external services. Tracked by the single existing weekly watcher; changes route to skill codebase-map for local human review only.",
+      "review_name": "Graphify",
+      "review_revision": "27692ddcecec0e183315329e8f418a7c1ff62244",
+      "review_commit_date": "2026-12-13T21:58:47Z",
+      "audited_files": {
+        "graphify/skill.md": "1f6ebb5c412624a19b7447bed0c9d2ee4f29a104be307cb90819c8ffcc2bf902",
+        "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "README.md": "52f012aa326cdcf68393e6fdbd99900f18214bd24245cc6138513dff1de49212"
+      }
     },
     {
       "id": "caveman-concise-output",
@@ -905,7 +952,8 @@
         "skills/caveman/SKILL.md",
         "NOTICE",
         "LICENSE",
-        "LICENSE-MIT"
+        "LICENSE-MIT",
+        "README.md"
       ],
       "revision": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
       "access_date": "2026-12-16",
@@ -913,12 +961,23 @@
       "license_evidence": "https://github.com/JuliusBrussee/caveman/blob/c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97/LICENSE",
       "attribution_required": true,
       "rights_status": "permitted_adapt",
-      "notes": "Apache License 2.0, Copyright 2026 Julius Brussee; upstream NOTICE notes pre-3.0.0 non-engine parts remain under MIT (LICENSE-MIT retained) and lists third-party engine/CLI/font/browser components that are excluded entirely. Audited skills/caveman/SKILL.md only; original VEA concise-output guidance excludes persona role-play, hooks, CLI, engine, and assets. Tracked by the single existing weekly watcher; changes route to skill concise-output for local human review only."
+      "notes": "Apache License 2.0, Copyright 2026 Julius Brussee; upstream NOTICE notes pre-3.0.0 non-engine parts remain under MIT (LICENSE-MIT retained) and lists third-party engine/CLI/font/browser components that are excluded entirely. Audited skills/caveman/SKILL.md only; original VEA concise-output guidance excludes persona role-play, hooks, CLI, engine, and assets. Tracked by the single existing weekly watcher; changes route to skill concise-output for local human review only.",
+      "review_name": "Caveman",
+      "review_revision": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+      "review_commit_date": "2026-12-08T11:03:31Z",
+      "audited_files": {
+        "skills/caveman/SKILL.md": "415d43518f2b1a9498c15a445d4657117b129ee5e81b19454ce348439cc6672b",
+        "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "README.md": "5afb84fa3a5c05a2756bfa85126ee7c861abc44f996418ec3a5352d193a8e399"
+      }
     },
     {
       "id": "impeccable-ui-audit",
       "fields": [
-        "ui-audit"
+        "ui-audit",
+        "vea-design-tokens",
+        "vea-design-ui",
+        "vea-quality-responsive"
       ],
       "canonical_url": "https://github.com/pbakaus/impeccable",
       "kind": "skill_repo",
@@ -928,7 +987,8 @@
       "monitored_paths": [
         ".claude/skills/impeccable/reference/audit.md",
         "NOTICE.md",
-        "LICENSE"
+        "LICENSE",
+        "README.md"
       ],
       "revision": "637e3adaa1adc72a38bbb80c82e1f200f239ceec",
       "access_date": "2026-12-16",
@@ -936,7 +996,1076 @@
       "license_evidence": "https://github.com/pbakaus/impeccable/blob/637e3adaa1adc72a38bbb80c82e1f200f239ceec/LICENSE",
       "attribution_required": true,
       "rights_status": "permitted_adapt",
-      "notes": "Apache License 2.0, Copyright the Impeccable contributors. Upstream NOTICE.md third-party limits: platform-design-skills MIT applies to ios/android references, extension fonts SIL OFL 1.1, autoconsent rules MPL-2.0; none are included. Audited .claude/skills/impeccable/reference/audit.md only; original VEA ui-audit guidance excludes detector scripts, report storage, slash commands, and native routing. Tracked by the single existing weekly watcher; changes route to skill ui-audit for local human review only."
+      "notes": "Apache License 2.0, Copyright the Impeccable contributors. Upstream NOTICE.md third-party limits: platform-design-skills MIT applies to ios/android references, extension fonts SIL OFL 1.1, autoconsent rules MPL-2.0; none are included. Audited .claude/skills/impeccable/reference/audit.md only; original VEA ui-audit guidance excludes detector scripts, report storage, slash commands, and native routing. Tracked by the single existing weekly watcher; changes route to skill ui-audit for local human review only.",
+      "review_name": "Impeccable",
+      "review_revision": "637e3adaa1adc72a38bbb80c82e1f200f239ceec",
+      "review_commit_date": "2026-12-16T00:45:23Z",
+      "audited_files": {
+        ".claude/skills/impeccable/reference/audit.md": "5b7ee12421db4350a39398ec20812a9dd3fa3ad1a11b094560346fde37475492",
+        "README.md": "fc0922bd5e09120ae8fbaada95258847f7bc4d9b00515688c976dbff0bb60861",
+        "LICENSE": "02bb8c3b4e70190e3986c0404ad2fd8d639b4f534252d82379cc1b502b6d1812"
+      }
+    },
+    {
+      "id": "affaan-m-ecc",
+      "fields": [
+        "code-review",
+        "debugging",
+        "vea-code-frontend",
+        "vea-code-performance",
+        "vea-video-audit"
+      ],
+      "canonical_url": "https://github.com/affaan-m/ECC",
+      "kind": "skill_repo",
+      "author": "affaan-m",
+      "origin_family": "affaan-m",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        ".agents/skills/verification-loop/SKILL.md",
+        "README.md",
+        "LICENSE"
+      ],
+      "revision": "bf100d562a6643406a67a0ec3c63a6b68058112f",
+      "access_date": "2026-12-16",
+      "license": "MIT",
+      "license_evidence": "https://github.com/affaan-m/ECC/blob/bf100d562a6643406a67a0ec3c63a6b68058112f/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "Original VEA procedures only.",
+      "review_name": "ECC",
+      "review_revision": "bf100d562a6643406a67a0ec3c63a6b68058112f",
+      "review_commit_date": "2026-12-15T20:34:03Z",
+      "audited_files": {
+        ".agents/skills/verification-loop/SKILL.md": "f6e87522c6ca40473c005a87225344760be632ff363eb9343b675db11a584583",
+        "README.md": "a586d83c75d9aec8ed9e4e7a56afe97236d2ae6126e58b80c69f80a16306a445",
+        "LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2"
+      }
+    },
+    {
+      "id": "multica-ai-andrej-karpathy-skills",
+      "fields": [
+        "resource-catalog"
+      ],
+      "canonical_url": "https://github.com/multica-ai/andrej-karpathy-skills",
+      "kind": "skill_repo",
+      "author": "multica-ai",
+      "origin_family": "multica-ai",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "skills/karpathy-guidelines/SKILL.md",
+        "README.md"
+      ],
+      "revision": "2c606141936f1eeef17fa3043a72095b4765b9c2",
+      "access_date": "2026-12-16",
+      "license": "Unverified",
+      "license_evidence": "https://github.com/multica-ai/andrej-karpathy-skills/tree/2c606141936f1eeef17fa3043a72095b4765b9c2",
+      "attribution_required": true,
+      "rights_status": "blocked_unclear_rights",
+      "notes": "Inventory only. No material incorporated.",
+      "review_name": "Karpathy Skills",
+      "review_revision": "2c606141936f1eeef17fa3043a72095b4765b9c2",
+      "review_commit_date": "2026-04-20T10:05:04Z",
+      "audited_files": {
+        "skills/karpathy-guidelines/SKILL.md": "6e22cc54cb02a5e98ae42d06d9d7292db0c1b43894831b32879beb0166b2aea7",
+        "README.md": "daf314efb31894b86d68b67786c820bd8470bb2126e578ba9cd0e3e2667883f8"
+      }
+    },
+    {
+      "id": "dietrichgebert-ponytail",
+      "fields": [
+        "resource-catalog"
+      ],
+      "canonical_url": "https://github.com/DietrichGebert/ponytail",
+      "kind": "skill_repo",
+      "author": "DietrichGebert",
+      "origin_family": "DietrichGebert",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        ".openclaw/skills/ponytail-audit/SKILL.md",
+        "LICENSE",
+        "README.md"
+      ],
+      "revision": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+      "access_date": "2026-12-16",
+      "license": "MIT",
+      "license_evidence": "https://github.com/DietrichGebert/ponytail/blob/c01848810e995f356b91dfcf5d1d24fa8c5dda67/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "Inventory only. No material incorporated.",
+      "review_name": "Ponytail",
+      "review_revision": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+      "review_commit_date": "2026-12-14T17:44:57Z",
+      "audited_files": {
+        ".openclaw/skills/ponytail-audit/SKILL.md": "3dc1c18ec325632db297f2c34d03e6f4b3fe5f50a8eaee727f02d223b1ee3d4b",
+        "LICENSE": "fb1bc6909ac3ef82d5c22106e32ef682b0cff66788fa915fb9b53b15c9d2f3ab",
+        "README.md": "42e23d6ac35e8811f9a633f9fb95afd407c293943b63554d86b3bad9419f5a47"
+      }
+    },
+    {
+      "id": "vercel-labs-agent-skills",
+      "fields": [
+        "resource-catalog"
+      ],
+      "canonical_url": "https://github.com/vercel-labs/agent-skills",
+      "kind": "skill_repo",
+      "author": "vercel-labs",
+      "origin_family": "vercel-labs",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "skills/web-design-guidelines/SKILL.md",
+        "skills/react-best-practices/SKILL.md",
+        "README.md"
+      ],
+      "revision": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "access_date": "2026-12-16",
+      "license": "Unverified",
+      "license_evidence": "https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "attribution_required": true,
+      "rights_status": "blocked_unclear_rights",
+      "notes": "Inventory only. No material incorporated.",
+      "review_name": "Agent Skills",
+      "review_revision": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "review_commit_date": "2026-12-11T12:33:57Z",
+      "audited_files": {
+        "skills/web-design-guidelines/SKILL.md": "360b1240acfffa95e76373db9f837a1f28aba8f6d4c361e3d588be0eaefaa070",
+        "skills/react-best-practices/SKILL.md": "0d00155e1626c715a89a7d006f46b388df2bbe955cf46f67ca05dce49babeec5",
+        "README.md": "9429e781e3fb2f005e619b96fe18cdc59f8db38b619a4c98f0c46c86357e56a0"
+      }
+    },
+    {
+      "id": "panniantong-agent-reach",
+      "fields": [
+        "vea-research-facts"
+      ],
+      "canonical_url": "https://github.com/Panniantong/Agent-Reach",
+      "kind": "skill_repo",
+      "author": "Panniantong",
+      "origin_family": "Panniantong",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "LICENSE",
+        "README.md"
+      ],
+      "revision": "3bf3f00078d32d023b3ee150906e7cd006312e8a",
+      "access_date": "2026-12-16",
+      "license": "MIT",
+      "license_evidence": "https://github.com/Panniantong/Agent-Reach/blob/3bf3f00078d32d023b3ee150906e7cd006312e8a/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "Original VEA procedures only.",
+      "review_name": "Agent Reach",
+      "review_revision": "3bf3f00078d32d023b3ee150906e7cd006312e8a",
+      "review_commit_date": "2026-12-12T07:17:13Z",
+      "audited_files": {
+        "LICENSE": "e94c131ac1c2f78cfd8f7e69da354c0ff58e4e54071697703d56856c036de402",
+        "README.md": "a110755fc0e8279fcd299ebdc85973df215d9da1bfb34e9c6afea881225ba2cb"
+      }
+    },
+    {
+      "id": "knowifylab-understand-anything",
+      "fields": [
+        "codebase-map"
+      ],
+      "canonical_url": "https://github.com/KnowifyLab/Understand-Anything",
+      "kind": "skill_repo",
+      "author": "KnowifyLab",
+      "origin_family": "KnowifyLab",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "LICENSE",
+        "README.md"
+      ],
+      "revision": "c5268627d325b496b381e3ee2488a3e6a0416008",
+      "access_date": "2026-12-16",
+      "license": "MIT",
+      "license_evidence": "https://github.com/KnowifyLab/Understand-Anything/blob/c5268627d325b496b381e3ee2488a3e6a0416008/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "Original VEA procedures only.",
+      "review_name": "Understand Anything",
+      "review_revision": "c5268627d325b496b381e3ee2488a3e6a0416008",
+      "review_commit_date": "2026-12-16T14:22:11Z",
+      "audited_files": {
+        "LICENSE": "24c4b35344840f1abaf3a3a4a44f5e29ee0e73b6bf25e42ef108e0afebd402bc",
+        "README.md": "58084de306bae394ffd2976fb0b8e67e0d8cbef3255b1b6c91c2c41adaecdc0c"
+      }
+    },
+    {
+      "id": "mvanhorn-last30days-skill",
+      "fields": [
+        "vea-research-facts",
+        "vea-research-synthesis"
+      ],
+      "canonical_url": "https://github.com/mvanhorn/last30days-skill",
+      "kind": "skill_repo",
+      "author": "mvanhorn",
+      "origin_family": "mvanhorn",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "skills/last30days/SKILL.md",
+        "LICENSE",
+        "README.md"
+      ],
+      "revision": "736e2ea715d52645f14542f448980166d49d5a05",
+      "access_date": "2026-12-16",
+      "license": "MIT",
+      "license_evidence": "https://github.com/mvanhorn/last30days-skill/blob/736e2ea715d52645f14542f448980166d49d5a05/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "Original VEA procedures only.",
+      "review_name": "Last 30 Days",
+      "review_revision": "736e2ea715d52645f14542f448980166d49d5a05",
+      "review_commit_date": "2026-12-15T10:56:09Z",
+      "audited_files": {
+        "skills/last30days/SKILL.md": "bae7f43a43990fbf126e9d5c0c4c52fcf88aa1d88046d12ec4dd020290f1e203",
+        "LICENSE": "31803213a789825dc419de43542381e1d570b4408cf2bcf2e8a9947a6d3fd2ab",
+        "README.md": "370c5905ed758610e705d0b5d6b03db16ac8172a5a2d9e95ca825bbf6f04b2de"
+      }
+    },
+    {
+      "id": "career-ops-hq-career-ops",
+      "fields": [
+        "vea-research-interview",
+        "vea-sales-discovery"
+      ],
+      "canonical_url": "https://github.com/career-ops-hq/career-ops",
+      "kind": "skill_repo",
+      "author": "career-ops-hq",
+      "origin_family": "career-ops-hq",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "LICENSE",
+        "README.md"
+      ],
+      "revision": "a05c1ecf52cd52b9f51afb821ac5ce63c239a151",
+      "access_date": "2026-12-16",
+      "license": "MIT",
+      "license_evidence": "https://github.com/career-ops-hq/career-ops/blob/a05c1ecf52cd52b9f51afb821ac5ce63c239a151/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "Original VEA procedures only.",
+      "review_name": "Career Ops",
+      "review_revision": "a05c1ecf52cd52b9f51afb821ac5ce63c239a151",
+      "review_commit_date": "2026-12-16T14:03:23Z",
+      "audited_files": {
+        "LICENSE": "51989d2589b2aa87ca6cbb253391bcb476a21cbafdc71eea4410548538510870",
+        "README.md": "a43a9e6127d67974be442b97043a8fab2deb95aaabf736fa3799379439efcfe9"
+      }
+    },
+    {
+      "id": "isturn-rea",
+      "fields": [
+        "resource-catalog"
+      ],
+      "canonical_url": "https://github.com/isTurn/REA",
+      "kind": "skill_repo",
+      "author": "isTurn",
+      "origin_family": "isTurn",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "README.md",
+        "LICENSE"
+      ],
+      "revision": "68f817cdee7bc46071c6cb4693a0a9de4aa374a1",
+      "access_date": "2026-12-16",
+      "license": "MIT",
+      "license_evidence": "https://github.com/isTurn/REA/blob/68f817cdee7bc46071c6cb4693a0a9de4aa374a1/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_reference_only",
+      "notes": "Catalog only. No operational content imported.",
+      "review_name": "REA",
+      "review_revision": "68f817cdee7bc46071c6cb4693a0a9de4aa374a1",
+      "review_commit_date": "2026-11-27T14:22:18Z",
+      "audited_files": {
+        "README.md": "9c179937fc873c989674e7d1c1c90e111a8f634b143a25111f5c2ae16e8ea922",
+        "LICENSE": "798f9e4d18e49b30bf2f12696c8ced73dc4e1413da375a333d01281543a1ea8b"
+      }
+    },
+    {
+      "id": "garrytan-gstack",
+      "fields": [
+        "code-review",
+        "ui-audit",
+        "vea-code-performance",
+        "vea-quality-responsive"
+      ],
+      "canonical_url": "https://github.com/garrytan/gstack",
+      "kind": "skill_repo",
+      "author": "garrytan",
+      "origin_family": "garrytan",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "review/SKILL.md",
+        "qa/SKILL.md",
+        "LICENSE",
+        "README.md"
+      ],
+      "revision": "0018547dc8ae41c72dc3097e510484362f064f0d",
+      "access_date": "2026-12-16",
+      "license": "MIT",
+      "license_evidence": "https://github.com/garrytan/gstack/blob/0018547dc8ae41c72dc3097e510484362f064f0d/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "Original VEA procedures only.",
+      "review_name": "gstack",
+      "review_revision": "0018547dc8ae41c72dc3097e510484362f064f0d",
+      "review_commit_date": "2026-12-16T14:23:40Z",
+      "audited_files": {
+        "review/SKILL.md": "7119ad49c465eb36912ede510993838fd5ebc207cce36d675e4597f984c59ef0",
+        "qa/SKILL.md": "d9ea0a2c0ecc33ca4a06acf0693afccce71f7f7ff853fc406f1962b930dceb05",
+        "LICENSE": "e56fbb5b3d95756f3fa1cfefa24732ec79f18ece1ad08a4e79e00df57e8b198c",
+        "README.md": "d776e3b10ff385f4dcefcc3217acf2526505f0c1e77cdec5440a8ebb72fd60ff"
+      }
+    },
+    {
+      "id": "thedotmack-claude-mem",
+      "fields": [
+        "memory"
+      ],
+      "canonical_url": "https://github.com/thedotmack/claude-mem",
+      "kind": "skill_repo",
+      "author": "thedotmack",
+      "origin_family": "thedotmack",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "plugin/skills/mem-search/SKILL.md",
+        "README.md",
+        "LICENSE"
+      ],
+      "revision": "780b7497788f33795acdf4b7cb9d6c985760dbc0",
+      "access_date": "2026-12-16",
+      "license": "Apache-2.0",
+      "license_evidence": "https://github.com/thedotmack/claude-mem/blob/780b7497788f33795acdf4b7cb9d6c985760dbc0/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "Original VEA procedures only.",
+      "review_name": "Claude-Mem",
+      "review_revision": "780b7497788f33795acdf4b7cb9d6c985760dbc0",
+      "review_commit_date": "2026-12-16T00:40:48Z",
+      "audited_files": {
+        "plugin/skills/mem-search/SKILL.md": "34755e914e21ce859a55b93f109ce1809f8961a522996656de762709ed9d3fc9",
+        "README.md": "957649d25cf07b35cc6ef06dd85d467ead9e48fc6ae63ea7798faf323692c18a",
+        "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      }
+    },
+    {
+      "id": "headroomlabs-ai-headroom",
+      "fields": [
+        "concise-output"
+      ],
+      "canonical_url": "https://github.com/headroomlabs-ai/headroom",
+      "kind": "skill_repo",
+      "author": "headroomlabs-ai",
+      "origin_family": "headroomlabs-ai",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "LICENSE",
+        "README.md"
+      ],
+      "revision": "74a13aea52bf2075ad0f15583491803c099b89c7",
+      "access_date": "2026-12-16",
+      "license": "Apache-2.0",
+      "license_evidence": "https://github.com/headroomlabs-ai/headroom/blob/74a13aea52bf2075ad0f15583491803c099b89c7/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "Original VEA procedures only.",
+      "review_name": "Headroom",
+      "review_revision": "74a13aea52bf2075ad0f15583491803c099b89c7",
+      "review_commit_date": "2026-12-16T13:44:06Z",
+      "audited_files": {
+        "LICENSE": "f14dd440c8e3152b4d4d324615de8251ddb011dc81f484daad0b6902093539cc",
+        "README.md": "ac0df70429f8f4171c0fe4763b8768c1dbd51d07187294a35a0422b68990e9d3"
+      }
+    },
+    {
+      "id": "open-gsd-gsd-core",
+      "fields": [
+        "requirements",
+        "vea-ops-sop"
+      ],
+      "canonical_url": "https://github.com/open-gsd/gsd-core",
+      "kind": "skill_repo",
+      "author": "open-gsd",
+      "origin_family": "open-gsd",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "LICENSE",
+        "README.md"
+      ],
+      "revision": "a2f94d1233c3550f2b016f772d6b0cd1bf0152df",
+      "access_date": "2026-12-16",
+      "license": "MIT",
+      "license_evidence": "https://github.com/open-gsd/gsd-core/blob/a2f94d1233c3550f2b016f772d6b0cd1bf0152df/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "Original VEA procedures only.",
+      "review_name": "GSD",
+      "review_revision": "a2f94d1233c3550f2b016f772d6b0cd1bf0152df",
+      "review_commit_date": "2026-12-16T13:41:57Z",
+      "audited_files": {
+        "LICENSE": "3a160aec61eeb28e75e8017346ee190db07986a09c4bd72555cc706f1d99e27e",
+        "README.md": "66fe062ee3705af835b09ffa8da112fd14bc8a6025f0d4fb22b4291d353268a9"
+      }
+    },
+    {
+      "id": "bmad-code-org-bmad-method",
+      "fields": [
+        "requirements"
+      ],
+      "canonical_url": "https://github.com/bmad-code-org/BMAD-METHOD",
+      "kind": "skill_repo",
+      "author": "bmad-code-org",
+      "origin_family": "bmad-code-org",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "LICENSE",
+        "README.md"
+      ],
+      "revision": "466d3822ba28eeff215d08a52500b2aa4df06cf3",
+      "access_date": "2026-12-16",
+      "license": "MIT",
+      "license_evidence": "https://github.com/bmad-code-org/BMAD-METHOD/blob/466d3822ba28eeff215d08a52500b2aa4df06cf3/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "Original VEA procedures only.",
+      "review_name": "BMAD Method",
+      "review_revision": "466d3822ba28eeff215d08a52500b2aa4df06cf3",
+      "review_commit_date": "2026-12-13T02:48:06Z",
+      "audited_files": {
+        "LICENSE": "0aa79baf6328b4a1e694ce10a12ffc36d7666554da128dff0e8fcda0fc536a66",
+        "README.md": "ffc5ccb680533f1beb84fe086cfedb8319f2ed621d6e36c71c32e06ddf42fad4"
+      }
+    },
+    {
+      "id": "nextlevelbuilder-ui-ux-pro-max-skill",
+      "fields": [
+        "vea-design-tokens",
+        "vea-design-ui",
+        "vea-video-generate"
+      ],
+      "canonical_url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "kind": "skill_repo",
+      "author": "nextlevelbuilder",
+      "origin_family": "nextlevelbuilder",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        ".claude/skills/ui-ux-pro-max/SKILL.md",
+        "LICENSE",
+        "README.md"
+      ],
+      "revision": "4c3e245ba35b05be63768977a7e185acb95d77d4",
+      "access_date": "2026-12-16",
+      "license": "MIT",
+      "license_evidence": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/4c3e245ba35b05be63768977a7e185acb95d77d4/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "Original VEA procedures only.",
+      "review_name": "UI UX Pro Max",
+      "review_revision": "4c3e245ba35b05be63768977a7e185acb95d77d4",
+      "review_commit_date": "2026-12-16T10:04:44Z",
+      "audited_files": {
+        ".claude/skills/ui-ux-pro-max/SKILL.md": "e395a1377174ffd6e2aa00a63e7e16df6afe6fcb32c2210bbac2b60117e4e0fd",
+        "LICENSE": "738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014",
+        "README.md": "3c089324f7219ccf8413b2d4d51a298fef7c0760a241b8990dbf83be0238e0d6"
+      }
+    },
+    {
+      "id": "leonxlnx-taste-skill",
+      "fields": [
+        "vea-design-ui",
+        "vea-design-visual",
+        "vea-video-style"
+      ],
+      "canonical_url": "https://github.com/Leonxlnx/taste-skill",
+      "kind": "skill_repo",
+      "author": "Leonxlnx",
+      "origin_family": "Leonxlnx",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "README.md",
+        "LICENSE"
+      ],
+      "revision": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+      "access_date": "2026-12-16",
+      "license": "MIT",
+      "license_evidence": "https://github.com/Leonxlnx/taste-skill/blob/952435f63acece7d2fcb4b4d3c1786c1c43603e0/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "Original VEA procedures only.",
+      "review_name": "Taste",
+      "review_revision": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+      "review_commit_date": "2026-11-26T23:58:09Z",
+      "audited_files": {
+        "README.md": "efa058312130b7a2d8de83a69ed52819aeb4901f9d95d61d116de8640147dafc",
+        "LICENSE": "4575a543ab88dad12ccea7d97e563d0bce5b448b06072e65d3264497dad326df"
+      }
+    },
+    {
+      "id": "tt-a1i-archify",
+      "fields": [
+        "codebase-map",
+        "vea-research-facts"
+      ],
+      "canonical_url": "https://github.com/tt-a1i/archify",
+      "kind": "skill_repo",
+      "author": "tt-a1i",
+      "origin_family": "tt-a1i",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "README.md",
+        "LICENSE"
+      ],
+      "revision": "694919b8b402137380e97b4f65f0f9ae244cf622",
+      "access_date": "2026-12-16",
+      "license": "Apache-2.0",
+      "license_evidence": "https://github.com/tt-a1i/archify/blob/694919b8b402137380e97b4f65f0f9ae244cf622/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "Original VEA procedures only.",
+      "review_name": "Archify",
+      "review_revision": "694919b8b402137380e97b4f65f0f9ae244cf622",
+      "review_commit_date": "2026-12-15T17:48:19Z",
+      "audited_files": {
+        "README.md": "4f992cb01c793f2e460daaa1b69127da9be8af2ca985c25dcc635d1149a568b3",
+        "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      }
+    },
+    {
+      "id": "hugohe3-ppt-master",
+      "fields": [
+        "vea-design-visual",
+        "vea-video-storyboard"
+      ],
+      "canonical_url": "https://github.com/hugohe3/ppt-master",
+      "kind": "skill_repo",
+      "author": "hugohe3",
+      "origin_family": "hugohe3",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "LICENSE",
+        "README.md"
+      ],
+      "revision": "5d146fca59fa812de134feaf4e3d8c60a4b9c0f1",
+      "access_date": "2026-12-16",
+      "license": "MIT",
+      "license_evidence": "https://github.com/hugohe3/ppt-master/blob/5d146fca59fa812de134feaf4e3d8c60a4b9c0f1/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "Original VEA procedures only.",
+      "review_name": "PPT Master",
+      "review_revision": "5d146fca59fa812de134feaf4e3d8c60a4b9c0f1",
+      "review_commit_date": "2026-12-16T12:30:14Z",
+      "audited_files": {
+        "LICENSE": "80cefc234c1ec12a8cece4344f16300c634fa03df7891686fcf979e3828f0921",
+        "README.md": "60538a162c03d8d9713a636041de381ce9e798a48982f8f0362c5a40b0557f82"
+      }
+    },
+    {
+      "id": "cathrynlavery-diagram-design",
+      "fields": [
+        "vea-data-chart",
+        "vea-design-visual",
+        "vea-video-analyze",
+        "vea-video-motion",
+        "vea-write-storytelling"
+      ],
+      "canonical_url": "https://github.com/cathrynlavery/diagram-design",
+      "kind": "skill_repo",
+      "author": "cathrynlavery",
+      "origin_family": "cathrynlavery",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "README.md",
+        "LICENSE"
+      ],
+      "revision": "f2013f5efdaedc65706aaf4fecedce7687c1223e",
+      "access_date": "2026-12-16",
+      "license": "MIT",
+      "license_evidence": "https://github.com/cathrynlavery/diagram-design/blob/f2013f5efdaedc65706aaf4fecedce7687c1223e/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "Original VEA procedures only.",
+      "review_name": "Diagram Design",
+      "review_revision": "f2013f5efdaedc65706aaf4fecedce7687c1223e",
+      "review_commit_date": "2026-12-16T00:51:16Z",
+      "audited_files": {
+        "README.md": "162014f522aea7eeecc4eb98e11efb84358b36c1469dcb98c1285135900e5e10",
+        "LICENSE": "bb7e12e91fecef43024111123ff784cec6c485585561d8b552557c0173b3ed29"
+      }
+    },
+    {
+      "id": "anthropics-skills",
+      "fields": [
+        "ui-audit",
+        "vea-code-frontend",
+        "vea-design-ui",
+        "vea-localize-interface",
+        "vea-quality-responsive"
+      ],
+      "canonical_url": "https://github.com/anthropics/skills",
+      "kind": "skill_repo",
+      "author": "anthropics",
+      "origin_family": "anthropics",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "skills/webapp-testing/LICENSE.txt",
+        "skills/frontend-design/LICENSE.txt",
+        "skills/frontend-design/SKILL.md",
+        "skills/webapp-testing/SKILL.md",
+        "README.md"
+      ],
+      "revision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "access_date": "2026-12-16",
+      "license": "Apache-2.0 (two directories only)",
+      "license_evidence": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/webapp-testing/LICENSE.txt",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "Only skills/frontend-design and skills/webapp-testing, each with LICENSE.txt.",
+      "review_name": "Anthropic Skills",
+      "review_revision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "review_commit_date": "2026-12-04T17:28:56Z",
+      "audited_files": {
+        "skills/webapp-testing/LICENSE.txt": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+        "skills/frontend-design/LICENSE.txt": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+        "skills/frontend-design/SKILL.md": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3",
+        "skills/webapp-testing/SKILL.md": "51b7349e77ec63b7744a6f63647e7566a0b4d2e301121cc10e8c2113af6556a2",
+        "README.md": "1fca448ca17ccf901bd068c661209b15300bc5be3f039ba1a616c3a13a374ccb"
+      }
+    },
+    {
+      "id": "openmontageinc-openmontage",
+      "fields": [
+        "resource-catalog"
+      ],
+      "canonical_url": "https://github.com/OpenMontageInc/OpenMontage",
+      "kind": "skill_repo",
+      "author": "OpenMontageInc",
+      "origin_family": "OpenMontageInc",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "README.md",
+        "LICENSE"
+      ],
+      "revision": "5e978c76d30dd8f209f27ef332be02099ec2807e",
+      "access_date": "2026-12-16",
+      "license": "AGPL-3.0",
+      "license_evidence": "https://github.com/OpenMontageInc/OpenMontage/blob/5e978c76d30dd8f209f27ef332be02099ec2807e/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_reference_only",
+      "notes": "AGPL project. Track metadata only.",
+      "review_name": "OpenMontage",
+      "review_revision": "5e978c76d30dd8f209f27ef332be02099ec2807e",
+      "review_commit_date": "2026-12-15T17:20:16Z",
+      "audited_files": {
+        "README.md": "d43c81529e823e8ec8e355754a92052333cb950698d558b7bc3f6f78d63bc6ee",
+        "LICENSE": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+      }
+    },
+    {
+      "id": "heygen-com-hyperframes",
+      "fields": [
+        "vea-audio-sfx",
+        "vea-code-animation",
+        "vea-video-analyze",
+        "vea-video-audit",
+        "vea-video-caption",
+        "vea-video-clip",
+        "vea-video-edit",
+        "vea-video-ffmpeg",
+        "vea-video-generate",
+        "vea-video-motion",
+        "vea-video-product",
+        "vea-video-script",
+        "vea-video-storyboard",
+        "vea-video-style",
+        "vea-video-voice"
+      ],
+      "canonical_url": "https://github.com/heygen-com/hyperframes",
+      "kind": "skill_repo",
+      "author": "heygen-com",
+      "origin_family": "heygen-com",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "skills/hyperframes/references/captions.md",
+        "skills/hyperframes/SKILL.md",
+        "LICENSE",
+        "README.md"
+      ],
+      "revision": "a81aca21b25e88d5cd2ba88ab9eb04d11d36822c",
+      "access_date": "2026-12-16",
+      "license": "Apache-2.0",
+      "license_evidence": "https://github.com/heygen-com/hyperframes/blob/a81aca21b25e88d5cd2ba88ab9eb04d11d36822c/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "Original VEA procedures only.",
+      "review_name": "HyperFrames",
+      "review_revision": "a81aca21b25e88d5cd2ba88ab9eb04d11d36822c",
+      "review_commit_date": "2026-12-16T13:37:49Z",
+      "audited_files": {
+        "skills/hyperframes/references/captions.md": "112a08edd277c4f691685bc6f9d9616a15b560a9b57b166b8ce731a780189fd6",
+        "skills/hyperframes/SKILL.md": "2c2b108baedf083d2cb5ce3c391d672fb857097756ac4dcde9e8d3530c772baf",
+        "LICENSE": "4259155fb06f127687ee7b0a8a3682d45132db0f2da26cbc0b7a2d1e796436b8",
+        "README.md": "c09cb08baad3af7cdfa4a3757beb9d66f6163a6ee16e73b9602f1afb84438dba"
+      }
+    },
+    {
+      "id": "blader-humanizer",
+      "fields": [
+        "clear-writing",
+        "vea-support-reply",
+        "vea-video-clip",
+        "vea-video-script",
+        "vea-video-voice",
+        "vea-write-copy",
+        "vea-write-humanize",
+        "vea-write-storytelling"
+      ],
+      "canonical_url": "https://github.com/blader/humanizer",
+      "kind": "skill_repo",
+      "author": "blader",
+      "origin_family": "blader",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "SKILL.md",
+        "LICENSE",
+        "README.md"
+      ],
+      "revision": "a7d8ee075f06e624024beac0d4485b179a5e16ab",
+      "access_date": "2026-12-16",
+      "license": "MIT",
+      "license_evidence": "https://github.com/blader/humanizer/blob/a7d8ee075f06e624024beac0d4485b179a5e16ab/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "Original VEA procedures only.",
+      "review_name": "Humanizer",
+      "review_revision": "a7d8ee075f06e624024beac0d4485b179a5e16ab",
+      "review_commit_date": "2026-12-13T07:48:25Z",
+      "audited_files": {
+        "SKILL.md": "27056f29f711f28d4f397cb2d8df448f96fac1fa52d1cf90da4feee17690ff62",
+        "LICENSE": "4ac4810254ab36d45419141aeb8e69bf50652cfafe5b2dab947d06d44e5cbf96",
+        "README.md": "81edf075a127b0154e6252a9d729a9ec2b61a32598cad312c4773adcb7cd45a3"
+      }
+    },
+    {
+      "id": "felipotr-i-have-adhd-skill",
+      "fields": [
+        "clear-writing",
+        "concise-output",
+        "vea-education-lesson",
+        "vea-ops-handoff",
+        "vea-write-humanize"
+      ],
+      "canonical_url": "https://github.com/felipotr/i-have-adhd-skill",
+      "kind": "skill_repo",
+      "author": "felipotr",
+      "origin_family": "felipotr",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "skills/i-have-adhd/SKILL.md",
+        "LICENSE",
+        "README.md"
+      ],
+      "revision": "07684c4ab625dd7d1ea6e99e065f60bc0ac6a1ba",
+      "access_date": "2026-12-16",
+      "license": "MIT",
+      "license_evidence": "https://github.com/felipotr/i-have-adhd-skill/blob/07684c4ab625dd7d1ea6e99e065f60bc0ac6a1ba/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "Original VEA procedures only.",
+      "review_name": "I Have ADHD",
+      "review_revision": "07684c4ab625dd7d1ea6e99e065f60bc0ac6a1ba",
+      "review_commit_date": "2026-07-28T17:40:20Z",
+      "audited_files": {
+        "skills/i-have-adhd/SKILL.md": "cae8c063977214b372c6897b7c93ac8faa573214a8635896f767e3bac092adf8",
+        "LICENSE": "8acbb618089b738404f76ac60fca1aaa995d9a87995eddf95f0b777acd7f7d2c",
+        "README.md": "5adf58dde98885e702438f7c8f80d97eab6afe08504325170319f27b8d1c20cf"
+      }
+    },
+    {
+      "id": "coreyhaines31-marketingskills",
+      "fields": [
+        "vea-data-funnel",
+        "vea-growth-seo",
+        "vea-sales-proposal",
+        "vea-video-product",
+        "vea-write-copy",
+        "vea-write-storytelling"
+      ],
+      "canonical_url": "https://github.com/coreyhaines31/marketingskills",
+      "kind": "skill_repo",
+      "author": "coreyhaines31",
+      "origin_family": "coreyhaines31",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "skills/marketing-psychology/SKILL.md",
+        "skills/sales-enablement/SKILL.md",
+        "skills/seo-audit/SKILL.md",
+        "skills/copywriting/SKILL.md",
+        "LICENSE",
+        "README.md"
+      ],
+      "revision": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "access_date": "2026-12-16",
+      "license": "MIT",
+      "license_evidence": "https://github.com/coreyhaines31/marketingskills/blob/913b9028f33948979784d5fe012f604d42eb9b7c/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "Original VEA procedures only.",
+      "review_name": "Marketing Skills",
+      "review_revision": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "review_commit_date": "2026-12-14T19:10:33Z",
+      "audited_files": {
+        "skills/marketing-psychology/SKILL.md": "755efd52954ecbbddc6fd0fe07cfa4999b63544bf716f2b5587a50c6f26228c0",
+        "skills/sales-enablement/SKILL.md": "7838eddbccf1daa1514a0507c0523399b6d1f95f8634c708fc53d84a4e9e9b2f",
+        "skills/seo-audit/SKILL.md": "050b9f238dc28061f76dc6645cd43b628f3adbc9de53983d6cc1d55a9692fcde",
+        "skills/copywriting/SKILL.md": "209ca5af0bd4ee9564167ceb2d7e30f7a04da9da5a95c6f533a664469475a3c1",
+        "LICENSE": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591",
+        "README.md": "9832f870d794f45f7cf0d6c37563e9a9ca19f36d678324debf0ee254ec265e60"
+      }
+    },
+    {
+      "id": "anthropics-knowledge-work-plugins",
+      "fields": [
+        "vea-data-chart",
+        "vea-data-funnel",
+        "vea-data-quality",
+        "vea-ops-handoff",
+        "vea-ops-sop",
+        "vea-research-interview",
+        "vea-research-synthesis",
+        "vea-sales-discovery",
+        "vea-sales-proposal",
+        "vea-support-reply",
+        "vea-support-triage"
+      ],
+      "canonical_url": "https://github.com/anthropics/knowledge-work-plugins",
+      "kind": "skill_repo",
+      "author": "anthropics",
+      "origin_family": "anthropics",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "operations/README.md",
+        "sales/README.md",
+        "product-management/README.md",
+        "data/README.md",
+        "customer-support/README.md",
+        "data/skills/data-visualization/SKILL.md",
+        "sales/skills/call-prep/SKILL.md",
+        "customer-support/skills/ticket-triage/SKILL.md",
+        "README.md",
+        "LICENSE"
+      ],
+      "revision": "f25a35d97b8f776bae5361a19172c4d23b7694d6",
+      "access_date": "2026-12-16",
+      "license": "Apache-2.0",
+      "license_evidence": "https://github.com/anthropics/knowledge-work-plugins/blob/f25a35d97b8f776bae5361a19172c4d23b7694d6/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "Original VEA procedures only.",
+      "review_name": "Knowledge Work",
+      "review_revision": "f25a35d97b8f776bae5361a19172c4d23b7694d6",
+      "review_commit_date": "2026-12-14T19:39:15Z",
+      "audited_files": {
+        "operations/README.md": "1f3ac674cfa7d89057dad669c7fc2a23fd633d094e9a6e949f627cedebf622d9",
+        "sales/README.md": "f4d40d38a3f88140e4620a42cc078e859f30e05eb00e2a63a9cbe0840f1130db",
+        "product-management/README.md": "44c21947033cdff521f01adc77f1cf38ea71abe0027cf1d625090ac949a13b9f",
+        "data/README.md": "4c7eb5edd9298a3cec8bb6a3cd703f28c81d3bf405ff790d6a70588d7131db70",
+        "customer-support/README.md": "90d0ad3d1a3820847625eef0bb0c4ec2cb7261397555757bd3b94045e17116a9",
+        "data/skills/data-visualization/SKILL.md": "5811e8b3547cda6bc8af118aaf0d7589e8861cdc9facce6372dc78aea99ab87d",
+        "sales/skills/call-prep/SKILL.md": "4f772694f3f8fc1ef0d8bb8bb868f6c44661160f57c99dd8c9ebf97f7fe2a947",
+        "customer-support/skills/ticket-triage/SKILL.md": "d0e5e95443e358ad2a74811b196071d10807ca95aa20351ab5760feeecee1294",
+        "README.md": "06f58c9873291cd30d5b81e2b6ead331b681c8218a080cfe7cb15e6fc0ff3fc4",
+        "LICENSE": "a6946284993aeec75c7d75906064b66210c46051e562077efb30eb6dcfe72e26"
+      }
+    },
+    {
+      "id": "fivetran-great-expectations",
+      "fields": [
+        "vea-data-quality"
+      ],
+      "canonical_url": "https://github.com/fivetran/great_expectations",
+      "kind": "method_library",
+      "author": "fivetran",
+      "origin_family": "fivetran",
+      "monitored_ref": "develop",
+      "monitored_paths": [
+        "README.md",
+        "LICENSE"
+      ],
+      "revision": "8af0e83b93a538f6a7e6438efdaa892ad2fb4f00",
+      "access_date": "2026-12-16",
+      "license": "Apache-2.0",
+      "license_evidence": "https://github.com/fivetran/great_expectations/blob/8af0e83b93a538f6a7e6438efdaa892ad2fb4f00/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "Original VEA procedures only.",
+      "review_name": "Great Expectations",
+      "review_revision": "8af0e83b93a538f6a7e6438efdaa892ad2fb4f00",
+      "review_commit_date": "2026-12-15T17:08:52Z",
+      "audited_files": {
+        "README.md": "768598900a253668f84df1c6689e14527e647a9155f280184adea5dddabbdf98",
+        "LICENSE": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+      }
+    },
+    {
+      "id": "carpentries-instructor-training",
+      "fields": [
+        "vea-education-assessment",
+        "vea-education-lesson"
+      ],
+      "canonical_url": "https://github.com/carpentries/instructor-training",
+      "kind": "method_library",
+      "author": "carpentries",
+      "origin_family": "carpentries",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "config.yaml",
+        "instructors/instructor-notes.md",
+        "learners/reference.md",
+        "LICENSE.md",
+        "README.md"
+      ],
+      "revision": "de88d17a318fe936be9ddadd5d070b496c110f30",
+      "access_date": "2026-12-16",
+      "license": "CC-BY-4.0 (lesson material)",
+      "license_evidence": "https://github.com/carpentries/instructor-training/blob/de88d17a318fe936be9ddadd5d070b496c110f30/LICENSE.md",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "The Carpentries, Instructor Training. VEA wrote new exercises. https://creativecommons.org/licenses/by/4.0/",
+      "review_name": "Carpentries",
+      "review_revision": "de88d17a318fe936be9ddadd5d070b496c110f30",
+      "review_commit_date": "2026-12-14T16:53:14Z",
+      "audited_files": {
+        "config.yaml": "5e6edea5e6227775bfad8441c1c9883ffdb1104ee03eb3755ec45db83c98dc39",
+        "instructors/instructor-notes.md": "9cab6930ad9dfb71443b0d1c639669967e4781c11f6681898f666c235efa1145",
+        "learners/reference.md": "97238b43ae0f03e7c02222477787433f17caf2e0c5a53e0487f31e8c26b5f238",
+        "LICENSE.md": "0c8fa42d7d7166e5b1127d93f847543dac03cabba94d5ab9f49b546e304098ff",
+        "README.md": "9d855e464092e8e66d289983c06c568d80471365ca90b18a6b58cf9e40558c1c"
+      }
+    },
+    {
+      "id": "ffmpeg-ffmpeg",
+      "fields": [
+        "resource-catalog"
+      ],
+      "canonical_url": "https://github.com/FFmpeg/FFmpeg",
+      "kind": "method_library",
+      "author": "FFmpeg",
+      "origin_family": "FFmpeg",
+      "monitored_ref": "master",
+      "monitored_paths": [
+        "doc/ffmpeg.texi",
+        "LICENSE.md",
+        "README.md"
+      ],
+      "revision": "bb656ea1c5eda6ad094645d9532b8623ac74c3a1",
+      "access_date": "2026-12-16",
+      "license": "LGPL-2.1-or-later (mixed)",
+      "license_evidence": "https://github.com/FFmpeg/FFmpeg/blob/bb656ea1c5eda6ad094645d9532b8623ac74c3a1/LICENSE.md",
+      "attribution_required": true,
+      "rights_status": "permitted_reference_only",
+      "notes": "Mixed licensing. Technical reference only.",
+      "review_name": "FFmpeg",
+      "review_revision": "bb656ea1c5eda6ad094645d9532b8623ac74c3a1",
+      "review_commit_date": "2026-12-16T13:59:32Z",
+      "audited_files": {
+        "doc/ffmpeg.texi": "ac101cec38d8d561dc3af56aa482e3de7c3e8d86ca8f282b5b2e5554e06e86d1",
+        "LICENSE.md": "e6dc72d5665a1ebd6dcc841de59278dad4ca77ecc47b03f1064a55c3e9ea8bb8",
+        "README.md": "86474c8f0806772f831a9c7a4982fd2398507372c577d229b76f60bbb3e7dead"
+      }
+    },
+    {
+      "id": "remotion-dev-skills",
+      "fields": [
+        "resource-catalog"
+      ],
+      "canonical_url": "https://github.com/remotion-dev/skills",
+      "kind": "skill_repo",
+      "author": "remotion-dev",
+      "origin_family": "remotion-dev",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "skills/remotion-best-practices/SKILL.md",
+        "README.md"
+      ],
+      "revision": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
+      "access_date": "2026-12-16",
+      "license": "Unverified",
+      "license_evidence": "https://github.com/remotion-dev/skills/tree/5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
+      "attribution_required": true,
+      "rights_status": "blocked_unclear_rights",
+      "notes": "Inventory only. No material incorporated.",
+      "review_name": "Remotion",
+      "review_revision": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
+      "review_commit_date": "2026-12-14T14:18:01Z",
+      "audited_files": {
+        "skills/remotion-best-practices/SKILL.md": "78467079025caa1d3255a66f1a85270f531108f75477df472672650db872c43d",
+        "README.md": "79ce0800bd953c9be734ad9e332471d6e8240fe539a840da07306f8d3d30f901"
+      }
+    },
+    {
+      "id": "i18next-i18next",
+      "fields": [
+        "vea-localize-interface"
+      ],
+      "canonical_url": "https://github.com/i18next/i18next",
+      "kind": "method_library",
+      "author": "i18next",
+      "origin_family": "i18next",
+      "monitored_ref": "master",
+      "monitored_paths": [
+        "test/runtime/interpolation.test.js",
+        "src/Interpolator.js",
+        "README.md",
+        "LICENSE"
+      ],
+      "revision": "cd5777939e45b9d29e31db5d4489eb5c1090e8d6",
+      "access_date": "2026-12-16",
+      "license": "MIT",
+      "license_evidence": "https://github.com/i18next/i18next/blob/cd5777939e45b9d29e31db5d4489eb5c1090e8d6/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "Original VEA procedures only.",
+      "review_name": "i18next",
+      "review_revision": "cd5777939e45b9d29e31db5d4489eb5c1090e8d6",
+      "review_commit_date": "2026-12-15T15:28:18Z",
+      "audited_files": {
+        "test/runtime/interpolation.test.js": "7c2432b3ed485842f66576826206646dda851ca9d4936bef79d55c37620e82fe",
+        "src/Interpolator.js": "8012b79fa1f0157c89dd4c1f3d8902c8ba3dc2c1a1f5650bfa690c30ab1809b8",
+        "README.md": "6c1006f7ba8dd21834cd0e1ba56ab7861ebe82ec00cad7e1ffd1a3bf66bb7381",
+        "LICENSE": "1cd0a2b02a6cc40ef8ee16310d13eeffdd7b5de4a562fd3ee7c921d8eb54f60a"
+      }
+    },
+    {
+      "id": "vega-vega-lite",
+      "fields": [
+        "vea-data-chart"
+      ],
+      "canonical_url": "https://github.com/vega/vega-lite",
+      "kind": "method_library",
+      "author": "vega",
+      "origin_family": "vega",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "src/compile/scale/domain.ts",
+        "README.md",
+        "LICENSE"
+      ],
+      "revision": "3b5f5d4c3f084420d8abbbfc7a8dd5bdbf7b1adc",
+      "access_date": "2026-12-16",
+      "license": "BSD-3-Clause",
+      "license_evidence": "https://github.com/vega/vega-lite/blob/3b5f5d4c3f084420d8abbbfc7a8dd5bdbf7b1adc/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "Original VEA procedures only.",
+      "review_name": "Dataviz",
+      "review_revision": "3b5f5d4c3f084420d8abbbfc7a8dd5bdbf7b1adc",
+      "review_commit_date": "2026-12-08T04:03:15Z",
+      "audited_files": {
+        "src/compile/scale/domain.ts": "dd4546fe0392dc0702b1e6a2a149b092493b3eaf917f5984f6866607f5a1f6eb",
+        "README.md": "fc43a69cb2874d9ecf8e94e0e560cd86620d916170ecdba5d308f3efc12845eb",
+        "LICENSE": "f618900fd0d64046963b29f40590cdd1e341a2f41449f99110d82fd81fea808c"
+      }
     }
   ]
 }

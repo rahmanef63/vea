@@ -41,3 +41,9 @@ For every real defect, report all five elements concisely:
 - Order findings by severity (`critical`, `high`, `medium`, `low`) and separate merge blockers from optional follow-ups.
 - Flag missing tests for newly added branches, security gates, or rollback paths.
 - If no defects are found, state explicitly what paths were checked and any remaining unverified assumptions.
+
+## Prove the regression
+
+Pin the base and head. Trace the smallest changed invariant from the caller through the branch to its visible effect. Try a counterexample on both revisions. Report the old result, new result, input and changed line. Separate pre-existing failures.
+
+**Check the result.** For a pagination change test one exact page and one row beyond it. If both revisions fail identically, label the issue pre-existing or explain how the change worsens it.

@@ -37,3 +37,9 @@ Write concise, natural, evidence-backed prose aimed at a specific reader and dec
 - End with one concrete, unambiguous next step the reader can verify or execute right away.
 - Ensure every command or example is self-contained and free of unexplained placeholders.
 - State prerequisites, failure modes, or rollback notes briefly whenever the next step changes state.
+
+## Decision-first edit
+
+Read only the subject line and the first sentence. A recipient should know what changed, who must act and by when. Move background below the decision. Keep a small ledger of original claims and the sentence that preserves each one.
+
+**Check the result.** If a deadline depends on an approval, move the condition next to the date. Countercheck by asking what a reader might promise after skimming just the headline.

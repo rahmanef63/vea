@@ -21,3 +21,9 @@ In 20 minutes, use 2 minutes to test denominators, 5 to model conversion, 6 for 
 ## Acceptance check
 
 Sum the minutes. Learners must demonstrate the objective with an unseen example. Return the lesson plan with the evidence behind each decision.
+
+## Build a recovery branch
+
+Plan backward from a performance the learner can show unaided. Check the prerequisite with a low-stakes question, demonstrate one worked decision, then remove a hint at each practice step.
+
+**Check the result.** If the diagnostic fails, replace the optional example with a short prerequisite exercise. Recheck the same concept on fresh inputs and protect the final independent attempt. State what the instructor should observe.

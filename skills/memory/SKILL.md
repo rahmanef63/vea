@@ -80,3 +80,9 @@ See [conflict-and-forgetting.md](references/conflict-and-forgetting.md) for read
 
 - [references/privacy-and-isolation.md](references/privacy-and-isolation.md) — capability checks, no-save sessions, isolation, untrusted-data boundary, task-scoped preferences.
 - [references/conflict-and-forgetting.md](references/conflict-and-forgetting.md) — bi-temporal precedence matrix, stale imports, tied conflicts, scoped forgetting read-back.
+
+## Check a retrieval decision
+
+After the existing permission and scope checks, request a minimal index of matching IDs and effective dates. Expand only the record needed to decide. Keep retrieval references separate from personal values. Never persist an index or the query as a side effect.
+
+**Check the result.** Two equally authoritative records disagree. Say what is unresolved and request a scoped correction only if necessary. A tool error is not evidence of an empty store. Stop if authorization expires mid-read.

@@ -21,3 +21,9 @@ Two links and a submit button share a blue today. Keep link ink and action fill 
 ## Acceptance check
 
 Trace each component to a role. Remove duplicated raw values only after verifying both themes. Return the token map with the evidence behind each decision.
+
+## Test role changes
+
+Trace a real component from raw value through semantic role to state. Use a small matrix covering default, hover, keyboard focus, selected and disabled in each theme. Record exceptions with the affected component and reason.
+
+**Check the result.** Swap one semantic role in a local preview. If a focus change also changes unrelated dividers, split the aliases. Verify computed foreground and background pairs in context.

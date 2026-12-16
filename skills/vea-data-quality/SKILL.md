@@ -21,3 +21,9 @@ A file has 101 payments but only 100 transaction IDs. Two rows share an ID and d
 ## Acceptance check
 
 Account for every original row once. Never merge on a display name alone. Return the quality report with the evidence behind each decision.
+
+## Make a validation contract
+
+For each critical column record grain, allowed values, unit, null policy and the action on violation. Distinguish hard failures from review flags. Keep rejected examples redacted and link them to original row numbers.
+
+**Check the result.** Before joining, count unique keys on each side. A many-to-many join can multiply a valid total. Reconcile pre-join and post-join counts and amounts, including unmatched records.

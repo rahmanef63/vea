@@ -1,20 +1,20 @@
 {
   "clear-writing": {
-    "cost": 718,
+    "cost": 566,
     "description": "Use when drafting, editing, or restructuring technical documents, guides, specifications, announcements, or concise copy so readers grasp one defensible core promise, concrete evidence, and one clear next action without hype or fabricated claims. Skip when the task is pure code execution, numerical calculation, or requires no prose drafting or revision.",
     "path": "skills/clear-writing/SKILL.md",
     "references": {},
-    "sha256": "d79813c477c1d95a5416a481f430816702177d192af8efb9661cac0b8306e8b2"
+    "sha256": "debb24ddbb40380f3c622eed5b8fa96926466af0af561feed6560759046cd7f2"
   },
   "code-review": {
-    "cost": 836,
+    "cost": 649,
     "description": "Use when performing read-only, defect-first reviews of source code, git diffs, pull requests, security boundaries, error handling, or test coverage to report changed location, concrete trigger, impact, minimum fix, and required regression test. Skip when no code, diff, or implementation artifact is being inspected.",
     "path": "skills/code-review/SKILL.md",
     "references": {},
-    "sha256": "2f95ebb5f68c81d17d8087b52102af9c6a2b4409299c8a90ae320832f7c7abf9"
+    "sha256": "393b8a7740830437ae53f5821ee345a5097fb2fe49142b0a027ab7db86d1ec19"
   },
   "codebase-map": {
-    "cost": 1035,
+    "cost": 780,
     "description": "Use when a task needs a navigable structural map of a codebase, architecture, cross-file relationships, call/import paths, or project-document links before answering or planning. Produces original evidence-tagged nodes, edges, hotspots, and source anchors without installing tools or building a graph for simple lookups. Skip when a single targeted file search answers the question.",
     "fallback": [
       "fallback-guidance.md"
@@ -27,10 +27,10 @@
         "sha256": "ba1900ed7edb3cc04bdf8bae674bc21b11d2fd2be0f609faf5d7abd24181c60d"
       }
     },
-    "sha256": "3069c2def2beb132d7b9c3452f22d0e4b129a0da496922a05e5ac55214aa135b"
+    "sha256": "8f50d7c702e9318e53bb77b5b5502b75ff8f007bc1b5e5d338daf72459664202"
   },
   "concise-output": {
-    "cost": 928,
+    "cost": 704,
     "description": "Use when the user asks for brief, terse, token-saving, answer-first output while preserving every technical fact, command, path, number, error, and negation verbatim. Compresses ceremony and filler, never payload or safety warnings, and skips persona role-play. Skip when full prose is required for safety confirmation, teaching, or user comprehension.",
     "fallback": [
       "fallback-guidance.md"
@@ -53,10 +53,10 @@
         "sha256": "ec092d33b717a9dbe365b68e7d9c1517e11de14c3a61d93be0da8bd37fb4b1b9"
       }
     },
-    "sha256": "6b8cb303df1e7938c50dcbf27abc01b5263600e41ea8c65516257b0a05c9dd38"
+    "sha256": "9e730dc5c902a46f9fc32833965b1bb0fbe7af32f5e82a0d70ff07dcfea8d228"
   },
   "debugging": {
-    "cost": 1068,
+    "cost": 811,
     "description": "Use when diagnosing a bug, failing test, crash, unexpected behavior, build failure, integration mismatch, or performance regression before proposing a fix. Enforces reproduce-first root-cause investigation, single-hypothesis experiments, a failing regression test, and minimal root-cause fixes. Skip when no concrete failure is being diagnosed or the task is pure feature implementation with no observed defect.",
     "fallback": [
       "fallback-guidance.md"
@@ -69,10 +69,10 @@
         "sha256": "4ae2d2f01c2c21a651716e4dff974223d8162a5b842555023e5006577ae74d02"
       }
     },
-    "sha256": "2714160c1c56a4ca0b3714c5a6efb1800fbd3490305d5886e6a68c8a4c6c0441"
+    "sha256": "7583b78fe28b5830a73a804d6f2b748c34ec5213970e105c592619d105bf105c"
   },
   "memory": {
-    "cost": 2230,
+    "cost": 1572,
     "description": "Use when a task needs user, project, or prior-session context from persistent memory \u2014 recalling preferences, facts, contacts, schedules, or prior decisions, recording user corrections, deduplicating writes, or scoped forgetting. Enforces capability and no-save gates, strict user/project isolation, untrusted-data handling, bi-temporal authority precedence, and budgeted targeted recall. Skip entirely for purely general knowledge questions or whenever no user, project, or prior-session context is relevant, so zero private memory is read.",
     "path": "skills/memory/SKILL.md",
     "references": {
@@ -87,10 +87,10 @@
         "sha256": "51f2757b7298fd35f94fbf2107c968ca1c19b93fad92d87113185f151e7b923b"
       }
     },
-    "sha256": "6064bf258f57a7914af73bc88f08dcc31d2f548bc8b89303e054d93c80d4aafd"
+    "sha256": "a0cd82264dbf1204f93e14d10e746983c6a2c70fd5fa486b97762ddb13c34062"
   },
   "requirements": {
-    "cost": 1083,
+    "cost": 807,
     "description": "Use when turning an existing conversation, idea, or codebase understanding into a written specification with problem statement, user stories, implementation decisions, test seams, and out-of-scope boundaries. Synthesizes what is already known without inventing facts or publishing side effects. Skip when the task is direct code editing, bug diagnosis, or a request for no written requirements artifact.",
     "fallback": [
       "fallback-guidance.md"
@@ -103,10 +103,10 @@
         "sha256": "ce615d164458989c8e00bccb4b1b767d1ef70a860396c208c319eca0d8b46258"
       }
     },
-    "sha256": "177dc06c090dd115cfb0f9d8dbf263297c86e80f4708acfa69df526518ef5656"
+    "sha256": "668368a9079360c4acc357b75a666de22c488f8160615a9a2e9113436f8dbe8e"
   },
   "ui-audit": {
-    "cost": 1088,
+    "cost": 821,
     "description": "Use when auditing a web interface's implementation quality across accessibility, performance, theming, responsive design, and implementation integrity, producing a scored read-only report with severity-ranked evidence and no code fixes. Skip for native-only apps without web artifacts, pure visual taste critique, or when no implementation or verifiable artifact is available.",
     "fallback": [
       "fallback-guidance.md"
@@ -119,286 +119,286 @@
         "sha256": "5ee54dd7c2e369d40340ab92170e394bc3d74d4f9c155f40769a601fa67babcb"
       }
     },
-    "sha256": "035a4689df3cb2559be9298fa7353f43b786a578b7fcc86e9198d8e08b9dbfce"
+    "sha256": "c73fa1d1eff2386acd79ad716b7b23db2ae18a8a2b9e7407504619c13759876f"
   },
   "vea-audio-sfx": {
-    "cost": 240,
+    "cost": 268,
     "description": "Time sound effects to visible actions and preserve intelligibility.",
     "path": "skills/vea-audio-sfx/SKILL.md",
     "references": {},
-    "sha256": "d5949db0a0a212a2c6d4ceb2acb19b095f0b828d57c08c160ca06ccfcbaff3f9"
+    "sha256": "80fb0796e20e5478f278198f1855dbea904d92529513677e776b3b9421d0210d"
   },
   "vea-code-animation": {
-    "cost": 293,
+    "cost": 300,
     "description": "Implement frame-addressable animation from motion and asset specifications.",
     "path": "skills/vea-code-animation/SKILL.md",
     "references": {},
-    "sha256": "811ca8aa412ab2919e016cb1debbd689051e4775a361eb275793bc070ac75867"
+    "sha256": "61507ff698b9ce158aa6402e62493ea64e298c73540705390f0045a7f60eb074"
   },
   "vea-code-frontend": {
-    "cost": 392,
+    "cost": 359,
     "description": "Implement a responsive website from approved content and component states.",
     "path": "skills/vea-code-frontend/SKILL.md",
     "references": {},
-    "sha256": "81aa4eb9f7462cb7d37ed5cb8a5a468d75dab07bf5e87d8b4d6a278303e5cbbb"
+    "sha256": "88715eeb8154988c6951a0f00545f4c5bbd4aeb5c483b9f4e5f8fa939dd1c739"
   },
   "vea-code-performance": {
-    "cost": 258,
+    "cost": 285,
     "description": "Find measurable page loading or interaction bottlenecks.",
     "path": "skills/vea-code-performance/SKILL.md",
     "references": {},
-    "sha256": "23bc4a7b53e8a2e10e78a9c6df8a81f48c8b2dbef1764d792da59201728c7b09"
+    "sha256": "53ac9de642046c5a5bd09d58b2355bf2ebf372bd78e51e308605f7bdfe3b684c"
   },
   "vea-data-chart": {
-    "cost": 377,
+    "cost": 349,
     "description": "Choose a chart that explains one decision and provide an accessible data table.",
     "path": "skills/vea-data-chart/SKILL.md",
     "references": {},
-    "sha256": "8879e4effac477e097975ccef76f4b4613729f7d5e3eafe93a2cab707741375d"
+    "sha256": "75789324e024e704be335a513e725582e62f83265b19f67a7f870cae5f4a3eaa"
   },
   "vea-data-funnel": {
-    "cost": 382,
+    "cost": 351,
     "description": "Find where users leave a multi-step journey with consistent cohorts and time windows.",
     "path": "skills/vea-data-funnel/SKILL.md",
     "references": {},
-    "sha256": "d3476c5885ba889b38ccce562841a3bf0806b296c9d10a3da21e35228f8da6cf"
+    "sha256": "e6e613607a4f69b26b0b2d7051d7d07c34d4fa79e7c5584a2c00dac85ec5a3c6"
   },
   "vea-data-quality": {
-    "cost": 367,
+    "cost": 339,
     "description": "Check a dataset for missing rows, duplicate events and inconsistent units before analysis.",
     "path": "skills/vea-data-quality/SKILL.md",
     "references": {},
-    "sha256": "82c4cd4efdd337adb01c4d8503cb58948f89e5467fb68a2579e6f335628f48fa"
+    "sha256": "69ec809d5464218a62f817cf8970e8091ae607e0edfe7d23df752419be130063"
   },
   "vea-design-tokens": {
-    "cost": 392,
+    "cost": 353,
     "description": "Consolidate visual roles, type scales and component states into reusable design tokens.",
     "path": "skills/vea-design-tokens/SKILL.md",
     "references": {},
-    "sha256": "7ee4cec5b35c3c70519a600a3d803f1eb608eb0a6cab4b66467d98c28231a7f5"
+    "sha256": "6b277cd6bc786d1938bd9a00f30e93d1ae59a40cbc9c04822e86ce737bb0fdc1"
   },
   "vea-design-ui": {
-    "cost": 489,
+    "cost": 434,
     "description": "Design a responsive interface from content, priorities and interaction states.",
     "path": "skills/vea-design-ui/SKILL.md",
     "references": {},
-    "sha256": "ae5ef467dd1c6e1ceda3d510ea4a832d1cc067e13b6e54138ab4ca8dd2ad925a"
+    "sha256": "ce9f259e61e955d33e539fb5982d5d0f6343d487ae9c2d3b9c9e286c74614368"
   },
   "vea-design-visual": {
-    "cost": 245,
+    "cost": 259,
     "description": "Define a consistent visual system for a sequence of shots.",
     "path": "skills/vea-design-visual/SKILL.md",
     "references": {},
-    "sha256": "ac9c5af323d20c537cfd91b5c8927cbb4f1c6bd492b8960bb03925434dca7a3e"
+    "sha256": "c82c800f367813ac27872e4971730747532bdd06af681ae0692a88026b5b24c7"
   },
   "vea-education-assessment": {
-    "cost": 376,
+    "cost": 345,
     "description": "Write a grading rubric, plausible distractors and a separate answer key for an assessment.",
     "path": "skills/vea-education-assessment/SKILL.md",
     "references": {},
-    "sha256": "eb9f66dc1fa067533e62ac0bfd7a7bd19048796f7a53014fd96d915f3d532d20"
+    "sha256": "70717e2700d7800a43764f383d9503862da2d2427780efa0a9a8a37248a9e691"
   },
   "vea-education-lesson": {
-    "cost": 352,
+    "cost": 330,
     "description": "Turn a learning objective into a timed lesson with practice and a transfer task.",
     "path": "skills/vea-education-lesson/SKILL.md",
     "references": {},
-    "sha256": "d4a98cfcc7d674f4154dd077949235f5096e2ac17b0a07fdb8c4890a9d8fccc8"
+    "sha256": "30846792a8459513532302aeee8185aa194315e8c02c5a208e6bd14e61b43dc3"
   },
   "vea-growth-seo": {
-    "cost": 296,
+    "cost": 313,
     "description": "Match a page to search intent and verify its crawl and sharing metadata.",
     "path": "skills/vea-growth-seo/SKILL.md",
     "references": {},
-    "sha256": "83ce26a31d6a57898e57204aa423bc175fcae6a75900670cf8d19a86f445ce10"
+    "sha256": "d090c9d77abca925a1c5dfcee1ac83aeaef9b4f4fd70e40283c5efd321b04c6f"
   },
   "vea-localize-interface": {
-    "cost": 409,
+    "cost": 386,
     "description": "Localize interface copy while preserving placeholders, quantities and interaction meaning.",
     "path": "skills/vea-localize-interface/SKILL.md",
     "references": {},
-    "sha256": "cf26128f36a6e8f4f25e4c674d96912f1f849653a8ac9f959d436ceec5f368b5"
+    "sha256": "2ec410525eeabd5208ebad60c3d95a60d3288337da31f9e051c192987051de52"
   },
   "vea-ops-handoff": {
-    "cost": 372,
+    "cost": 342,
     "description": "Prepare a shift handoff that separates verified progress, pending decisions and next owners.",
     "path": "skills/vea-ops-handoff/SKILL.md",
     "references": {},
-    "sha256": "204772bdfce4f12924dcbba540f20dca5854cfd900ec3e35b001e898f4f1046c"
+    "sha256": "799799805f010b3302b9d77d8a0bd0cf852d156dda525a1d4abde2a097d4cd23"
   },
   "vea-ops-sop": {
-    "cost": 384,
+    "cost": 357,
     "description": "Convert a repeatable process into an operator guide with decision and stop conditions.",
     "path": "skills/vea-ops-sop/SKILL.md",
     "references": {},
-    "sha256": "473be02355618279dff076e0cb9dd5383a722ed10bcbe9302333ec78b01e6d72"
+    "sha256": "3fe2c7ff071144f2dcf4f1e41d97ef9777ca6ad3e47361371b5315328c074c25"
   },
   "vea-quality-responsive": {
-    "cost": 421,
+    "cost": 384,
     "description": "Test a real interface across viewport, zoom, keyboard, touch and long-content states.",
     "path": "skills/vea-quality-responsive/SKILL.md",
     "references": {},
-    "sha256": "a5c2a724663254e49e85294fa53334420abc5a5d337da8264c2c9e793e5d990b"
+    "sha256": "049c22b4834e7e0210259da29f07ad12e128e66fed99b87e1a5caba3c48dec9c"
   },
   "vea-research-facts": {
-    "cost": 301,
+    "cost": 309,
     "description": "Check the factual claims behind a product page, story or script.",
     "path": "skills/vea-research-facts/SKILL.md",
     "references": {},
-    "sha256": "0d3e62b12735be06a06b55fe22e30b5a53214bb27700d1f7be198e6c593ef9c7"
+    "sha256": "58da7c8a37fb9963515a9b48fa7e305dccde1aad7d06657e84c6acd27fcf71f0"
   },
   "vea-research-interview": {
-    "cost": 379,
+    "cost": 355,
     "description": "Design an opt-in interview that investigates recent behavior and tests assumptions.",
     "path": "skills/vea-research-interview/SKILL.md",
     "references": {},
-    "sha256": "4342e07c016682c562baf6a46fcafab7012d34a6189008719512824516451fd2"
+    "sha256": "52eb248be5b0fe468569ed7d35d3a211c70d037e9c9be6ea03783066102304e6"
   },
   "vea-research-synthesis": {
-    "cost": 365,
+    "cost": 343,
     "description": "Synthesize interview notes into supported findings with counterexamples.",
     "path": "skills/vea-research-synthesis/SKILL.md",
     "references": {},
-    "sha256": "da00042dc39023f776b4c88db7671e9aee785b6e63ec40ac8f0ab48a6c4e9dad"
+    "sha256": "f1afc48165cc95d6b0b8062af4572d3c5588d0e805b34121714306cd3153af96"
   },
   "vea-sales-discovery": {
-    "cost": 366,
+    "cost": 342,
     "description": "Prepare a B2B discovery conversation and capture purchasing constraints without guessing them.",
     "path": "skills/vea-sales-discovery/SKILL.md",
     "references": {},
-    "sha256": "53e9c9b88f2e36f215e0f4a774c486c2ef65fd6e2b74fb13a71c39fea44a6c83"
+    "sha256": "4f46ed7e5d61dd80cf6a798527756c11511c4b8fcc4ba427e9bdb791f4c932f3"
   },
   "vea-sales-proposal": {
-    "cost": 365,
+    "cost": 343,
     "description": "Draft a scoped offer with deliverables, acceptance criteria, dependencies and exclusions.",
     "path": "skills/vea-sales-proposal/SKILL.md",
     "references": {},
-    "sha256": "70ebda6aa98b33d2278bd0c9e239b8023e85fc780d1be69de010531d0a5f2525"
+    "sha256": "e32748313f9eff0280d4270ffb0addce422e4ec48e34da55fa082f8d8b01f452"
   },
   "vea-support-reply": {
-    "cost": 362,
+    "cost": 351,
     "description": "Draft a customer answer with a verified status, one useful action and a follow-up condition.",
     "path": "skills/vea-support-reply/SKILL.md",
     "references": {},
-    "sha256": "881742fe679bab5844fc47daadf46e4f5ebf3d1b9aa5e0cf9aeb361fe3650c64"
+    "sha256": "4d9ffcc603df47d56d7c51054ba521cd6fbb3b18d6733fadae6112f1b8c65be3"
   },
   "vea-support-triage": {
-    "cost": 383,
+    "cost": 361,
     "description": "Classify a support ticket by user impact and route it to the right owner.",
     "path": "skills/vea-support-triage/SKILL.md",
     "references": {},
-    "sha256": "72d9865f231bfe0c9fcb723867eb09432618be1d947cba3fad553e63dc867862"
+    "sha256": "08f297e7eae52925ccad2ef00a56258ffcc72cb5232c67a558ca361c09b5b484"
   },
   "vea-video-analyze": {
-    "cost": 244,
+    "cost": 263,
     "description": "Analyze a supplied video for shot structure and pacing.",
     "path": "skills/vea-video-analyze/SKILL.md",
     "references": {},
-    "sha256": "11082ff0e2e6999eb65812f1dc83b89a996730bd9e23aa4e5526a6713902b98d"
+    "sha256": "b7ee307aa4c1cd41f2112bc2ae5e7ca9ff518a9c551d8c1740799969f9912371"
   },
   "vea-video-audit": {
-    "cost": 267,
+    "cost": 286,
     "description": "Review an exported video against the delivery brief.",
     "path": "skills/vea-video-audit/SKILL.md",
     "references": {},
-    "sha256": "dc42e56b7c6e951f4cf68530f2e1c0dd878d5542adc2d269319e853bf261a8b5"
+    "sha256": "d7512d0d30b1d7d31562f811fc885a488ef007011e5470ccb305c1eb0514cc75"
   },
   "vea-video-caption": {
-    "cost": 258,
+    "cost": 283,
     "description": "Create timed captions from the final audio and verify legibility.",
     "path": "skills/vea-video-caption/SKILL.md",
     "references": {},
-    "sha256": "a15e006810d55a3a054708f2c9eb81ed2cd7f5e7ab71d6b4e213357826956f7a"
+    "sha256": "e62731126ac0f4597d7b6288847e10dac208f242dc63c6cf36c1351f685f46b1"
   },
   "vea-video-clip": {
-    "cost": 252,
+    "cost": 269,
     "description": "Extract self-contained short clips from a longer recording.",
     "path": "skills/vea-video-clip/SKILL.md",
     "references": {},
-    "sha256": "05230638274cf9d2de25d186a7f03b17366eb33aee8f80f3bdf856b087e54d9f"
+    "sha256": "70ffc81a13756716d6ef385aef3823c687f023d7eba96ed2f6b1afba1352d6a1"
   },
   "vea-video-edit": {
-    "cost": 250,
+    "cost": 273,
     "description": "Assemble a cut from approved footage, narration and sound cues.",
     "path": "skills/vea-video-edit/SKILL.md",
     "references": {},
-    "sha256": "2e9a25b156464b9b26527bd51b11d71c85a98d430ed8d2134e5fbf9dd8801052"
+    "sha256": "696149017421d4ef8c8e9c1dd2f9a1886abfb1a77ad77c24187f1606afda3b77"
   },
   "vea-video-ffmpeg": {
-    "cost": 300,
+    "cost": 311,
     "description": "Plan and verify a non-destructive FFmpeg export.",
     "path": "skills/vea-video-ffmpeg/SKILL.md",
     "references": {},
-    "sha256": "a7e3236c8e43bf9ad474e768b1bc16c669b2303092273b2db9c61fc88120ecf5"
+    "sha256": "7bfe7370a2813ff1bb6c20189f3b0b5cefd9f165af006a5123d3748f8fb1532f"
   },
   "vea-video-generate": {
-    "cost": 270,
+    "cost": 285,
     "description": "Prepare original prompt-to-video shots for an authorized generator.",
     "path": "skills/vea-video-generate/SKILL.md",
     "references": {},
-    "sha256": "0a9f4c5c19e640c16d659fec5f54ecc3fa43a0b368162cf4cf2d641d104d93c8"
+    "sha256": "bae8c142c8ee4254cdb569a6a2928afbd001a229d20432b67dbf8e05f3a80fc5"
   },
   "vea-video-motion": {
-    "cost": 257,
+    "cost": 271,
     "description": "Choreograph motion graphics around a sequence of visual beats.",
     "path": "skills/vea-video-motion/SKILL.md",
     "references": {},
-    "sha256": "6d79c391403210fa21621ac66ece5e3c116704481f1967054bfce2b62d162bf3"
+    "sha256": "77a9a2a60f90c99c5ea97d77a50a34fa9fbe84269eb8f0732ea78fcfad9caf50"
   },
   "vea-video-product": {
-    "cost": 245,
+    "cost": 260,
     "description": "Design a product demonstration with visible proof of the central promise.",
     "path": "skills/vea-video-product/SKILL.md",
     "references": {},
-    "sha256": "b8b08235fa6d97e20c9cb5479ae6339e74c514c78b76a06e282c26753829d048"
+    "sha256": "8989e26fa58c96a703ff59fef6b1c14659f5da144cc32c85a5bc23fb19712dde"
   },
   "vea-video-script": {
-    "cost": 274,
+    "cost": 287,
     "description": "Fit a story to a duration with separate spoken, visual and sound cues.",
     "path": "skills/vea-video-script/SKILL.md",
     "references": {},
-    "sha256": "cb314ceafbcdd1e231346615caf6b1ac618c23128b8bd23e6d066e9367a9a3f9"
+    "sha256": "17a326de4048866ce454f3e2f4cee9e39cb037f71d90fa8fb8f71f661f378d39"
   },
   "vea-video-storyboard": {
-    "cost": 258,
+    "cost": 276,
     "description": "Translate timed beats into shots with continuity and frame boundaries.",
     "path": "skills/vea-video-storyboard/SKILL.md",
     "references": {},
-    "sha256": "36d67d7cdb40a03cfa9d34dc7d97649d8794604ccbb3af7303b2f03aa13da769"
+    "sha256": "b17ffef842f6ac248c808094da0ac53d68e9c8c5ee3d9d0df766b12b46615a42"
   },
   "vea-video-style": {
-    "cost": 239,
+    "cost": 258,
     "description": "Turn visual references into an original film treatment.",
     "path": "skills/vea-video-style/SKILL.md",
     "references": {},
-    "sha256": "687629bdbeb916410fc278b959e49f78f9ecd7a380b1de1b55fe5f8fd0f04300"
+    "sha256": "4c652ff81e36657a6a240f93d7d0f7f97185bfe494cd73829bf92f408c738707"
   },
   "vea-video-voice": {
-    "cost": 239,
+    "cost": 258,
     "description": "Direct a spoken read with precise timing and pronunciation.",
     "path": "skills/vea-video-voice/SKILL.md",
     "references": {},
-    "sha256": "0be50a409fd6a857e48f858dc24558c8164e6d43ced7a493b1bdf04bbafbe51e"
+    "sha256": "33521cf7855e70e1d014c2d37a714309107a6cd6786cc103d6ddd9238d49adf8"
   },
   "vea-write-copy": {
-    "cost": 283,
+    "cost": 280,
     "description": "Draft landing page copy tied to a specific action and supported product claims.",
     "path": "skills/vea-write-copy/SKILL.md",
     "references": {},
-    "sha256": "3afa9ce094d173857c5ae9dea0952d6608bf6dad393c6c629994ce9153dd3cc5"
+    "sha256": "4c83bef5d9326c87e4c4fac371e84e3a1786fc229a71665e5583e81bcfd7d8fa"
   },
   "vea-write-humanize": {
-    "cost": 310,
+    "cost": 314,
     "description": "Edit a draft for a natural voice while preserving facts, intent and attribution.",
     "path": "skills/vea-write-humanize/SKILL.md",
     "references": {},
-    "sha256": "fb0b18b3edcdea27d754092b4fc2443225539db3684166e12209ba2156089dcc"
+    "sha256": "7e686397bfb93a736e856f3ce6cb0700575ed0d7e50727d54f50532ba811bb57"
   },
   "vea-write-storytelling": {
-    "cost": 289,
+    "cost": 303,
     "description": "Turn a brief into a sequence of observable changes for a page or a video.",
     "path": "skills/vea-write-storytelling/SKILL.md",
     "references": {},
-    "sha256": "495d8d239d05935ee85dd927b06fe57b831a7fa14065dfb6204df63af8938a6e"
+    "sha256": "94f7a8043569a2748e364199e15b4118489bcf91b8dbc2bf5400436eb6e14270"
   }
 }

@@ -19,7 +19,9 @@ def build(root):
         data = path.read_bytes()
         digest = hashlib.sha256(data).hexdigest()
         assets["vea/assets/blobs/" + digest] = data
-        return {"sha256": digest, "cost": (len(data)+2)//3, "path": path.relative_to(root).as_posix()}
+        # Frozen body fit in VEA Lab 3.2. Reference files retain the prior estimate.
+        cost = (218*len(data)+999)//1000 if path.name=="SKILL.md" else (len(data)+2)//3
+        return {"sha256": digest, "cost": cost, "path": path.relative_to(root).as_posix()}
 
     for name in sorted(json.loads((root/'graph.json').read_text())):
         folder = root / "skills" / name

@@ -1,6 +1,81 @@
-# Workflows and sources
+# Sources and weekly review
 
-VEA 3.1 now includes 40 original workflows, all with vea- IDs in [the catalog](../graph.json). These have no imported third-party code or assets. The earlier source review below covers the initial eight.
+[48 workflow decisions](audit.md) · [File digests and rights](../registry/sources.json) · [Weekly checker](https://github.com/official-manef/vea-lab/tree/main/tools/watch)
+
+These are the projects matched to the requested names, grouped by job. Dates are the latest observed commit in UTC at review, not release dates. Links pin the reviewed tree. Listing a project does not install it. “Practice” means we wrote our own procedure after reviewing the idea. “Track” means no adaptation in this release.
+
+Ambiguous names use the linked owners. Agent Skills refers to Vercel, REA to isTurn and GSD to the [successor of get-shit-done](https://github.com/gsd-build/get-shit-done). Anthropic review is limited to webapp-testing and frontend-design. We did not import plugin code, templates or media.
+
+## Code
+
+| Project | Commit date | Scope | Decision |
+|---|---|---|---|
+| [Superpowers](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195) | 2026-12-12 | MIT | Practice |
+| [Matt Pocock Skills](https://github.com/mattpocock/skills/tree/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3) | 2026-12-16 | MIT | Practice |
+| [ECC](https://github.com/affaan-m/ECC/tree/bf100d562a6643406a67a0ec3c63a6b68058112f) | 2026-12-15 | MIT | Practice |
+| [Karpathy Skills](https://github.com/multica-ai/andrej-karpathy-skills/tree/2c606141936f1eeef17fa3043a72095b4765b9c2) | 2026-04-20 | Unverified | Track |
+| [Ponytail](https://github.com/DietrichGebert/ponytail/tree/c01848810e995f356b91dfcf5d1d24fa8c5dda67) | 2026-12-14 | MIT | Track |
+| [Agent Skills](https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97) | 2026-12-11 | Unverified | Track |
+
+## Research
+
+| Project | Commit date | Scope | Decision |
+|---|---|---|---|
+| [Graphify](https://github.com/Graphify-Labs/graphify/tree/27692ddcecec0e183315329e8f418a7c1ff62244) | 2026-12-13 | Apache-2.0 | Practice |
+| [Agent Reach](https://github.com/Panniantong/Agent-Reach/tree/3bf3f00078d32d023b3ee150906e7cd006312e8a) | 2026-12-12 | MIT | Practice |
+| [Understand Anything](https://github.com/KnowifyLab/Understand-Anything/tree/c5268627d325b496b381e3ee2488a3e6a0416008) | 2026-12-16 | MIT | Practice |
+| [Last 30 Days](https://github.com/mvanhorn/last30days-skill/tree/736e2ea715d52645f14542f448980166d49d5a05) | 2026-12-15 | MIT | Practice |
+| [Career Ops](https://github.com/career-ops-hq/career-ops/tree/a05c1ecf52cd52b9f51afb821ac5ce63c239a151) | 2026-12-16 | MIT | Practice |
+| [REA](https://github.com/isTurn/REA/tree/68f817cdee7bc46071c6cb4693a0a9de4aa374a1) | 2026-11-27 | MIT | Track |
+
+## Token use and process
+
+| Project | Commit date | Scope | Decision |
+|---|---|---|---|
+| [gstack](https://github.com/garrytan/gstack/tree/0018547dc8ae41c72dc3097e510484362f064f0d) | 2026-12-16 | MIT | Practice |
+| [Caveman](https://github.com/JuliusBrussee/caveman/tree/c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97) | 2026-12-08 | Apache-2.0 | Practice |
+| [Claude-Mem](https://github.com/thedotmack/claude-mem/tree/780b7497788f33795acdf4b7cb9d6c985760dbc0) | 2026-12-16 | Apache-2.0 | Practice |
+| [Headroom](https://github.com/headroomlabs-ai/headroom/tree/74a13aea52bf2075ad0f15583491803c099b89c7) | 2026-12-16 | Apache-2.0 | Practice |
+| [GSD](https://github.com/open-gsd/gsd-core/tree/a2f94d1233c3550f2b016f772d6b0cd1bf0152df) | 2026-12-16 | MIT | Practice |
+| [BMAD Method](https://github.com/bmad-code-org/BMAD-METHOD/tree/466d3822ba28eeff215d08a52500b2aa4df06cf3) | 2026-12-13 | MIT | Practice |
+
+## Design
+
+| Project | Commit date | Scope | Decision |
+|---|---|---|---|
+| [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/4c3e245ba35b05be63768977a7e185acb95d77d4) | 2026-12-16 | MIT | Practice |
+| [Taste](https://github.com/Leonxlnx/taste-skill/tree/952435f63acece7d2fcb4b4d3c1786c1c43603e0) | 2026-11-26 | MIT | Practice |
+| [Archify](https://github.com/tt-a1i/archify/tree/694919b8b402137380e97b4f65f0f9ae244cf622) | 2026-12-15 | Apache-2.0 | Practice |
+| [Impeccable](https://github.com/pbakaus/impeccable/tree/637e3adaa1adc72a38bbb80c82e1f200f239ceec) | 2026-12-16 | Apache-2.0 | Practice |
+| [PPT Master](https://github.com/hugohe3/ppt-master/tree/5d146fca59fa812de134feaf4e3d8c60a4b9c0f1) | 2026-12-16 | MIT | Practice |
+| [Diagram Design](https://github.com/cathrynlavery/diagram-design/tree/f2013f5efdaedc65706aaf4fecedce7687c1223e) | 2026-12-16 | MIT | Practice |
+
+## Writing and video
+
+| Project | Commit date | Scope | Decision |
+|---|---|---|---|
+| [Anthropic Skills](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0) | 2026-12-04 | Apache-2.0 (two directories only) | Practice |
+| [OpenMontage](https://github.com/OpenMontageInc/OpenMontage/tree/5e978c76d30dd8f209f27ef332be02099ec2807e) | 2026-12-15 | AGPL-3.0 | Track |
+| [HyperFrames](https://github.com/heygen-com/hyperframes/tree/a81aca21b25e88d5cd2ba88ab9eb04d11d36822c) | 2026-12-16 | Apache-2.0 | Practice |
+| [Humanizer](https://github.com/blader/humanizer/tree/a7d8ee075f06e624024beac0d4485b179a5e16ab) | 2026-12-13 | MIT | Practice |
+| [I Have ADHD](https://github.com/felipotr/i-have-adhd-skill/tree/07684c4ab625dd7d1ea6e99e065f60bc0ac6a1ba) | 2026-07-28 | MIT | Practice |
+| [Marketing Skills](https://github.com/coreyhaines31/marketingskills/tree/913b9028f33948979784d5fe012f604d42eb9b7c) | 2026-12-14 | MIT | Practice |
+
+## Additional domain references
+
+| Project | Commit date | Scope | Decision |
+|---|---|---|---|
+| [Knowledge Work](https://github.com/anthropics/knowledge-work-plugins/tree/f25a35d97b8f776bae5361a19172c4d23b7694d6) | 2026-12-14 | Apache-2.0 | Practice |
+| [Great Expectations](https://github.com/fivetran/great_expectations/tree/8af0e83b93a538f6a7e6438efdaa892ad2fb4f00) | 2026-12-15 | Apache-2.0 | Practice |
+| [Carpentries](https://github.com/carpentries/instructor-training/tree/de88d17a318fe936be9ddadd5d070b496c110f30) | 2026-12-14 | CC-BY-4.0 (lesson material) | Practice |
+| [FFmpeg](https://github.com/FFmpeg/FFmpeg/tree/bb656ea1c5eda6ad094645d9532b8623ac74c3a1) | 2026-12-16 | LGPL-2.1-or-later (mixed) | Track |
+| [Remotion](https://github.com/remotion-dev/skills/tree/5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a) | 2026-12-14 | Unverified | Track |
+| [i18next](https://github.com/i18next/i18next/tree/cd5777939e45b9d29e31db5d4489eb5c1090e8d6) | 2026-12-15 | MIT | Practice |
+| [Recall Loom](https://github.com/Frappucc1no/recall-loom/tree/a103b6d2083ca472fdd369427059081ec5e3df82) | 2026-08-06 | Apache-2.0 | Practice |
+| [Mem0](https://github.com/mem0ai/mem0/tree/01e71093f862b7a76d83384433f7be3a955da06e) | 2026-12-16 | Apache-2.0 | Practice |
+| [Dataviz](https://github.com/vega/vega-lite/tree/3b5f5d4c3f084420d8abbbfc7a8dd5bdbf7b1adc) | 2026-12-08 | BSD-3-Clause | Practice |
+
+## Earlier review of the first eight skills
 
 [Home](../README.md) · [Guide](guide.md) · [VEA Lab](https://github.com/official-manef/vea-lab)
 
@@ -15,7 +90,7 @@ VEA 3.1 now includes 40 original workflows, all with vea- IDs in [the catalog](.
 | [concise-output](../skills/concise-output/SKILL.md) | Shorten an answer while preserving constraints |
 | [ui-audit](../skills/ui-audit/SKILL.md) | Review interfaces and separate observations from guesses |
 
-## 39 monitored references
+## Historical snapshot of the original 39 references
 
 Snapshot from 16 December 2026. The 34 Memory references include research and link-only items. Monitoring does not mean inclusion. The other five source projects each inform one workflow. Code review and clear writing are original previews. See [full rights, dates and revisions](../registry/sources.json) and [credits](../NOTICE). Weekly checks are local reports, with human review before adoption.
 

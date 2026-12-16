@@ -19,3 +19,9 @@ license: MIT
 ## Regression example
 
 Change the selected example twice while the first response is delayed. The older response must never replace the newer selection. Abort stale requests or compare a monotonically increasing request ID. Test an offline reload, an invalid deep link and a failed clipboard write. Keep a selectable command when copying is unavailable.
+
+## Exercise a stale response
+
+List the component state, event, permitted transition and user-visible result. For overlapping requests associate each result with its initiating selection. Abort obsolete work or ignore it when the selection changes.
+
+**Check the result.** Delay a first response until a second one is visible. Confirm the second selection remains, focus stays meaningful and a failed retry preserves entered data. Test the same action without a mouse.

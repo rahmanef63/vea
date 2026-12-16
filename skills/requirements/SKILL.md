@@ -55,3 +55,9 @@ Convert known context into an actionable specification that names the problem, i
 - Do not publish or modify an issue tracker as an implicit step.
 - Do not embed fragile file paths or demo code as decisions.
 - Do not turn guessed assumptions into facts.
+
+## Trace a decision to acceptance
+
+Assign each requirement an actor, trigger, observable outcome and excluded scope. Attach a source and a test that could fail. Split decisions a user must make from implementation choices that can be reversed locally.
+
+**Check the result.** For a request to make search faster, keep the target unresolved until the workload, percentile and baseline are known. A passing local demo cannot establish a production target.

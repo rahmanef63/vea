@@ -52,3 +52,9 @@ Produce a measurable, read-only technical audit of a web interface with comparab
 - Do not report unverified assumptions as defects or skip positive findings.
 - Do not collapse distinct issues into vague advice; keep findings specific and prioritized.
 - Do not claim a browser/touch/device check that was not actually performed.
+
+## Test beyond the happy path
+
+Record viewport, theme, input method, route and build alongside each finding. Start at the first meaningful action. Follow it through empty, loading, error and recovery states. Compare computed styles and keyboard behavior with the screenshot before assigning severity.
+
+**Check the result.** A clipped drawer can leave document width unchanged. Tab through its last control and inspect the focused element bounds. Report unobserved states separately from failed checks.
