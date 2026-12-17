@@ -4,6 +4,10 @@ VEA picks the skills an AI agent needs for a task and puts them in order.
 
 **[Download vea.skill](https://github.com/rahmanef63/vea/raw/refs/heads/main/vea.skill)** · [Try the planner](https://vea.manef.dev/#planner) · [Connect MCP](https://vea.manef.dev/#setup)
 
+## Deliver a raw file
+
+Run `python3 vea.py adapt "conversion funnel" --format json` to preview the guides. Check a finished file with `python3 vea.py validate output.json`. [Track the delivery check](docs/guide.md#raw-delivery).
+
 ## Try it
 
 With Git and Python 3.10+ on macOS, Linux or WSL, run this once.
