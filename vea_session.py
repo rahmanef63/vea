@@ -75,6 +75,15 @@ def verify(s,k,artifact,failed,score):
     else:
         if not artifact or score is not None:
             raise ValueError('Pass an output file after checking the result')
+        contract=s['plan'].get('delivery',{})
+        if contract.get('step')==k:
+            if __package__:
+                from .vea_validate import validate
+            else:
+                from vea_validate import validate
+            receipt=validate(artifact,contract['format'])
+            s['done'][k]=dict(key=key(s,k),output=receipt['sha256'],validation=receipt)
+            return
         h=hashlib.sha256()
         with open(artifact,'rb') as f:
             for chunk in iter(lambda:f.read(1024*1024),b''):

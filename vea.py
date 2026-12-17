@@ -192,6 +192,15 @@ def configure(sub):
     q=sub.add_parser('validate',help='Check a local raw HTML, JSON or SRT file without executing it')
     q.add_argument('file')
     q.add_argument('--format',choices=['html','json','srt'])
+    q=sub.add_parser('adapt',allow_abbrev=False,help='Choose minimal guides for one raw output')
+    q.add_argument('task',nargs='?',default='')
+    q.add_argument('--format',choices=['html','json','srt'],required=True)
+    q.add_argument('--skill',action='append',default=[])
+    q.add_argument('--exclude',action='append',default=[])
+    q.add_argument('--budget',type=int)
+    q.add_argument('--context',type=int,default=128000)
+    q.add_argument('--model',default='')
+    q.add_argument('--state')
     sub.add_parser('ptc',help='Emit programmatic tool definitions for a compatible host')
     sub.add_parser('dispatch',help='Run one public tool call from a JSON object on stdin')
     q=sub.add_parser('check',help='Show the output and acceptance check of one public guide')
@@ -314,12 +323,21 @@ def short_plan(g,p,model=''):
 
 
 def workflow(g,a):
+    if a.cmd=='adapt':
+        if __package__:
+            from .vea_adapt import prepare
+        else:
+            from vea_adapt import prepare
+        result=prepare(g,a)
+        if a.state:
+            session.save(a.state,session.init(result['plan']),True)
+        return result
     if a.cmd=='validate':
         if __package__:
-            from .vea_validate import validate
+            from .vea_validate import inspect
         else:
-            from vea_validate import validate
-        return validate(a.file,a.format)
+            from vea_validate import inspect
+        return inspect(a.file,a.format)
     if a.cmd=='info':
         return g[engine.resolve(g,a.name)]
     if a.cmd=='check':
@@ -368,10 +386,21 @@ def workflow(g,a):
             if 'memory' in status['next'] and not a.allow_memory:
                 raise ValueError('Memory needs explicit local permission')
             status['skills']=materialize(status['next'],a.model,[])
+            contract=s['plan'].get('delivery',{})
+            if contract.get('step') in status['next']:
+                if __package__:
+                    from .vea_adapt import instruction
+                else:
+                    from vea_adapt import instruction
+                refs=status['skills'][-1]['loaded_references']
+                refs.append(dict(name='raw-delivery',content=instruction(contract['format'],a.model)))
         return status
     extra={}
     if a.cmd=='verify':
-        session.verify(s,engine.resolve(g,a.step),a.artifact,a.fail,a.score)
+        step=engine.resolve(g,a.step)
+        session.verify(s,step,a.artifact,a.fail,a.score)
+        if not a.fail and 'validation' in s['done'][step]:
+            extra['validation']=s['done'][step]['validation']
     if a.cmd=='repair':
         target=engine.resolve(g,a.target) if a.target else None
         extra['invalidated']=session.repair(s,target,g)
@@ -453,7 +482,7 @@ def main(argv=None):
         if args.cmd=='start' and not args.json and 'dependencies' in result:
             print(short_plan(g,result,args.model))
         else:
-            print(json.dumps(result,sort_keys=True,ensure_ascii=False))
+            print(json.dumps(result,sort_keys=args.cmd not in ('adapt','next'),ensure_ascii=False))
         return 0
     if args.cmd == "list":
         keys=engine.lookup(g,pack=args.pack)
@@ -500,7 +529,11 @@ def cli():
     try:
         sys.exit(main())
     except (ValueError, KeyError, OSError, RecursionError) as exc:
-        print("VEA:", exc, file=sys.stderr)
+        if sys.argv[1:2] in (['validate'],['verify']):
+            reason='File unavailable' if isinstance(exc,OSError) else 'Invalid encoding' if isinstance(exc,UnicodeError) else str(exc)
+            print(json.dumps(dict(passed=False,error=reason)), file=sys.stderr)
+        else:
+            print("VEA:", exc, file=sys.stderr)
         sys.exit(2)
 
 

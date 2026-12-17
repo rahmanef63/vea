@@ -83,3 +83,21 @@ git -C vea sparse-checkout set skills/memory
 ## Optional Python installation
 
 To preserve the terminal entry point, install from an audited checkout in a virtual environment with `python3 -m pip install .`, then run `vea list`. Building the wheel uses setuptools. Running from a clone or extracted archive needs only Python. No package registry release is required.
+
+## Raw delivery
+
+Use this local workflow for one raw HTML, JSON or SRT artifact. In the portable bundle replace `vea` with `python3 scripts/vea_cli.py`.
+
+~~~sh
+vea adapt "conversion funnel" --format json --state job.json
+vea next --state job.json --load
+# Produce output.json and independently check the funnel math first.
+vea verify data-funnel --state job.json --artifact output.json
+vea finish --state job.json
+~~~
+
+Preview without state first. Tasks with no clear specialist use just the final instruction. Run `vea validate FILE` or pipe UTF-8 to `vea validate - --format json`. Validation reads at most 8 MiB plus one byte. Exit 2 means failure. Review errors locally, correct the candidate and retry. A failed final check leaves the checkpoint untouched. Only the final step of an adaptive plan enforces the declared format even if the file has a different extension. Existing plans keep their original checks.
+
+Give a short positive brief. Use `--skill ID` to pin required work, `--exclude ID` for exclusions and `--budget N` for estimated guide and final reminder tokens. Explicit IDs replace inference. Dependencies and the final reminder must fit. Memory requires a separate authorized local plan. Repeat the same exact `--model` on adapt and next. Recognized keys are `ollama-cloud/deepseek-v4.1-flash:1017`, `ollama-cloud/deepseek-v4.1-flash:1214` and `gemini-4-neon-high`. Other keys use generic output checks. No provider is contacted.
+
+The strict HTML subset requires one html root, explicit closing tags on non-void elements and one nonempty title. JSON rejects duplicate keys and nonfinite numbers. SRT requires sequential nonoverlapping cues. Check requirements, calculations and displayed behavior separately. The CLI reads data without executing it. Keep reports and verification receipts separate from raw output.
