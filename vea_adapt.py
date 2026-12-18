@@ -34,7 +34,9 @@ def instruction(fmt, model):
 
 
 def prepare(g, a):
-    text = " ".join(a.task.casefold().split())
+    if len(a.task) > 4096:
+        raise ValueError("Provide a short task or explicit skill")
+    text = engine.ranker.clean(a.task)
     if len(text) > 4096 or not (text or a.skill):
         raise ValueError("Provide a short task or explicit skill")
     if a.context < 1 or a.budget is not None and a.budget < 0:
@@ -52,7 +54,7 @@ def prepare(g, a):
     key = engine.resolve(g, specialist)
     selection = re.sub(r"\b(?:no|without|tanpa) (?:markdown|fences|scripts?|commentary|komentar|penjelasan|explanations?)\b", "", text)
     if re.search(engine.ranker.NEG, selection):
-        raise ValueError("Move exclusions to --exclude and specify the required skills")
+        raise ValueError("Unsupported negation. Use --exclude and specify required skills")
     if requested:
         reason = "Explicit skills and their prerequisites"
     elif re.search(r"\b(?:" + pattern + r")\b", text):

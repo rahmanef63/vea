@@ -11,7 +11,7 @@ CUES = {
     'concise-output':'persingkat|ringkas|summarize|shorten',
     'debugging':'debug|root cause|akar masalah|bug|crash',
     'requirements':'prd|acceptance criteria|kriteria penerimaan|spesifikasi',
-    'ui-audit':'audit ui|audit ux|cek aksesibilitas|wcag|ui audit',
+    'ui-audit':'audit ui|audit ux|audit aksesibilitas|cek aksesibilitas|wcag|ui audit',
     'audio-sfx':'efek suara|sound effects|sfx',
     'code-animation':'animasi kode|animation code|canvas|svg animation|animasi svg',
     'code-frontend':'frontend|html|css|implementasi web',
@@ -54,11 +54,48 @@ CUES = {
     'write-storytelling':'storytelling|alur cerita|story arc'
 }
 STOP=set('a the for of to and in with my this on please make create me your an buat bikin tolong buatkan saya aku untuk di dari dan yang dengan agar ini jadi pakai lebih'.split())
-NEG=r"\b(?:no|not|without|skip|never|don.t|jangan|tanpa|tidak|kecuali|hindari|bukan)\b"
+NEG=r"\b(?:no|not|without|skip|never|avoid|avoiding|omit|exclude|disable|stop|don'?t|doesn'?t|didn'?t|can'?t|cannot|won'?t|wouldn'?t|shouldn'?t|couldn'?t|mustn'?t|isn'?t|aren'?t|jangan|tanpa|tidak|tak|kecuali|bukan|hindari)\b"
+SILENT=re.compile(r'\b(?:silent|tanpa suara|tanpa audio|no audio|without audio)\b')
+CLAUSE=re.compile(r'[,;.!?+&\n]|\b(?:and|dan|lalu|then|dengan|with|but|tapi|namun)\b')
 
 
 def normalize(text):
     return ' '.join(re.findall(r'[^\W_]+',unicodedata.normalize('NFKC',text).casefold()))
+
+
+def clean(text):
+    return ' '.join(unicodedata.normalize('NFKC',text).replace('\u2019',"'").replace('\u2018',"'").casefold().split())
+
+
+def clause_spans(text):
+    spans=[]
+    start=0
+    for sep in CLAUSE.finditer(text):
+        clause=text[start:sep.start()]
+        match=re.search(NEG,clause)
+        spans.append((start,sep.start(),start+match.start() if match else None))
+        start=sep.end()
+    clause=text[start:]
+    match=re.search(NEG,clause)
+    spans.append((start,len(text),start+match.start() if match else None))
+    return spans
+
+
+def strip_silent(text):
+    clean, count = SILENT.subn(' ', text)
+    return ' '.join(clean.split()), count > 0
+
+
+def positive(text):
+    parts=[]
+    for clause in CLAUSE.split(clean(text)):
+        match=re.search(NEG,clause)
+        if match:
+            clause=clause[:match.start()]
+        clause=clause.strip()
+        if clause:
+            parts.append(clause)
+    return ' '.join(parts)
 
 
 def tokens(s):
@@ -94,14 +131,20 @@ def rank(graph,query,pack=''):
 
 
 def intents(graph,text):
-    """One unambiguous, explicit cue per clause. Fail closed on negatives."""
-    if len(text)>4096 or re.search(NEG,text.casefold()):
+    """One unambiguous, explicit cue per positive clause. Fail closed on negatives."""
+    if len(text)>4096:
         return []
-    chosen=[]
-    clauses=re.split(r'[,;+&]|\b(?:and|dan|lalu|then|dengan|with)\b',text,flags=re.I)
+    text=clean(text)
+    clauses=CLAUSE.split(text)
     if len(clauses)>16:
         return []
+    chosen=[]
     for clause in clauses:
+        match=re.search(NEG,clause)
+        if match:
+            clause=clause[:match.start()]
+        if not clause.strip():
+            continue
         rows=rank(graph,clause)
         candidates=[r for r in rows if r['cue']]
         if not candidates:

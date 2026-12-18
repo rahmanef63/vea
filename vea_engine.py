@@ -56,10 +56,14 @@ def digest(data):
 
 def index(graph):
     mapping = {}
-    for k,v in graph.items():
-        for word in {k,v['id'],*v['aliases']}:
+    for k in sorted(graph):
+        v = graph[k]
+        short = k[4:] if k.startswith('vea-') else k
+        for word in dict.fromkeys((k, short, v['id'], *v.get('aliases', []))):
             if word in mapping:
-                raise ValueError('Alias collision')
+                if mapping[word] != k:
+                    raise ValueError('Alias collision')
+                continue
             mapping[word] = k
     return mapping
 
@@ -84,8 +88,10 @@ def lookup(graph, query='', pack=''):
 def suggest(task):
     if len(task)>4096:
         raise ValueError('Task too long')
-    hits = [k for k,p in PATTERNS.items() if re.search(r'\b(?:'+p+r')\b',task.lower())]
-    if len(hits)!=1 or re.search(r"\b(no|without|not|don.t|jangan|tanpa|bukan)\b",task.lower()):
+    text = ranker.clean(task)
+    working, silent = ranker.strip_silent(text)
+    hits = [k for k,p in PATTERNS.items() if re.search(r'\b(?:'+p+r')\b',working)]
+    if len(hits)!=1 or re.search(ranker.NEG,working) or (silent and hits[0]!='video'):
         raise ValueError('Ambiguous task. Use --recipe or --skill explicitly.')
     return hits[0]
 

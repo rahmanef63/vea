@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from bisect import bisect_right
 import hashlib
 import json
 from pathlib import Path
@@ -26,8 +27,47 @@ RULES = {
     "clear-writing": r"rewrite|reword|rephrase|proofread|polish|edit (?:this|the|my|copy)|improve (?:the )?(?:writing|clarity)|tulis ulang|rapi(?:kan|hin)|perjelas|sunting|perbaiki (?:tulisan|kalimat|teks)",
     "concise-output": r"concis\w*|brief(?:ly)?|shorten|summari[sz]e|summary|tl[; ]?dr|ringkas\w*|singkat\w*|padatkan|persingkat|(?:under|within|max|maksimal) \d+ (?:words|kata)",
 }
-DENY = r"(?:no|without|never use|avoid|do not (?:use|read|access)|don't (?:use|read|access)|tanpa|jangan (?:pakai|baca|akses|gunakan|ingat)|do not recall|never recall) (?:(?:my|private|personal|persistent|the|any|stored|saved|prior) ){0,5}(?:memory|memori|prior context|riwayat)"
-NEGATIVE = r"(?:do not|don't|skip|without|no|jangan|tanpa|tidak perlu)(?: a| any| the| perlu| lakukan)? $"
+MEMORY_NOUN = re.compile(r"\b(?:memor(?:y|ies)|memori|prior context|riwayat)\b")
+MEMORY_ACTION = re.compile(r"\b(?:recall|remember|ingat\w*)\b")
+MEMORY_TOKEN = re.compile(r"(?:memor(?:y|ies)|memori|riwayat|recall|remember|ingat\w*)")
+MEMORY_CLAUSE = re.compile(r'[.!?;\n]|\b(?:but|tapi|namun|with|dengan)\b|,')
+MEMORY_TOKENS = re.compile(r"[a-z0-9']+|[^\w\s]|[\n]")
+MEMORY_COORD = set((
+    'a an the my our your his her their its this that these those it them all any some '
+    'private personal persistent local stored saved prior context data file files information '
+    'info content details record records '
+    'to in into from on off for of with and or dan atau serta plus ke di dari untuk agar yang '
+    'saya aku nya please tolong mohon do does did pernah '
+    'use using used read reading access accessing save saving store storing write writing '
+    'recall remember load loading query search keep log logging fetch retrieve modify update '
+    'delete remove clear touch include consult check '
+    'baca membaca pakai memakai gunakan menggunakan akses mengakses simpan menyimpan tulis '
+    'menulis catat mencatat rekam merekam ingat ingatkan cari mencari ambil mengambil lihat '
+    'melihat cek periksa ubah hapus sentuh masukkan'
+).split())
+MEMORY_NEG_TOKEN = re.compile(engine.ranker.NEG)
+
+
+def memory_denied(text):
+    text = engine.ranker.clean(text)
+    for clause in MEMORY_CLAUSE.split(text):
+        if (MEMORY_NOUN.search(clause) or MEMORY_ACTION.search(clause)) and re.search(
+                engine.ranker.NEG, clause):
+            return True
+    active = False
+    for token in MEMORY_TOKENS.findall(text):
+        if token in '.!?;\n':
+            active = False
+        elif token in {'but', 'tapi', 'namun'}:
+            active = False
+        elif MEMORY_NEG_TOKEN.fullmatch(token):
+            active = True
+        elif MEMORY_TOKEN.fullmatch(token):
+            if active:
+                return True
+        elif active and token != ',' and token not in MEMORY_COORD:
+            active = False
+    return False
 
 
 def catalog():
@@ -35,30 +75,37 @@ def catalog():
 
 
 def select(task, ids, allow, deny, debug=False):
-    text = " ".join(task.lower().replace("’", "\x27").split())
-    if len(text) > 32000:
+    if len(task) > 32000:
         raise ValueError("Use a short task description (up to 32000 characters).")
+    text = engine.ranker.clean(task)
+    g = graph()
     selected = list(dict.fromkeys(ids))
     if not selected:
-        for name, pattern in RULES.items():
-            for match in re.finditer(r"\b(?:" + pattern + r")\b", text):
-                if not re.search(NEGATIVE, text[max(0, match.start()-32):match.start()]):
-                    selected.append(name)
-                    break
-        if not re.search(engine.ranker.NEG,text):
-            for candidate in engine.ranker.intents(graph(),text):
+        exact = engine.index(g).get(text)
+        if exact:
+            selected.append(exact)
+        else:
+            spans = engine.ranker.clause_spans(text)
+            starts = [row[0] for row in spans]
+            for name, pattern in RULES.items():
+                for match in re.finditer(r"\b(?:" + pattern + r")\b", text):
+                    _, _, negated_at = spans[bisect_right(starts, match.start()) - 1]
+                    if negated_at is None or negated_at >= match.start():
+                        selected.append(name)
+                        break
+            for candidate in engine.ranker.intents(g, text):
                 if candidate not in selected and (not selected or candidate.startswith('vea-')):
                     selected.append(candidate)
-        if not selected and not re.search(engine.ranker.NEG,text):
-            try:
-                recipe=engine.suggest(text)
-            except ValueError:
-                pass
-            else:
-                public=engine.plan(graph(),recipe,profile='core')
-                selected=[k for group in public['stages'] for k in group]
+            if not selected:
+                try:
+                    recipe=engine.suggest(engine.ranker.positive(text))
+                except ValueError:
+                    pass
+                else:
+                    public=engine.plan(g,recipe,profile='core')
+                    selected=[k for group in public['stages'] for k in group]
     private = "memory" in selected
-    blocked = deny or bool(re.search(r"\b(?:" + DENY + r")\b", text))
+    blocked = bool(deny) or memory_denied(text)
     state = "denied" if blocked else "unused"
     if private:
         if blocked or not allow:
@@ -262,47 +309,74 @@ def progress_flags(sub):
 
 
 def resolve_start(g,a):
-    text=a.task.strip().casefold()
+    if len(a.task)>4096:
+        raise ValueError('Use a short task description (up to 4096 characters).')
+    text=engine.ranker.clean(a.task)
+    if len(text)>4096:
+        raise ValueError('Use a short task description (up to 4096 characters).')
     if text in engine.RECIPES and (not a.recipe or a.recipe==text):
         a.recipe=text
-        a.task=''
-    elif text in engine.index(g):
+        if getattr(a,'cmd','start')=='start':
+            a.task=''
+    elif text and text in engine.index(g):
         a.skill.append(text)
     elif text:
-        text=re.sub(r"\b(?:silent|tanpa suara|without audio|no audio)\b","",text)
-        if text!=a.task.strip().casefold():
-            a.silent=True
-        if len(text)>4096 or re.search(engine.ranker.NEG,text):
-            raise ValueError('Use explicit --skill and --exclude for negative or lengthy briefs.')
-        matches=[k for k,v in engine.PATTERNS.items() if re.search(r'\b(?:'+v+r')\b',text)]
+        working,had_silent=engine.ranker.strip_silent(text)
+        if re.search(engine.ranker.NEG,working):
+            raise ValueError('Unsupported negation. Use --exclude/--skill or structured flags.')
+        matches=[k for k,v in engine.PATTERNS.items() if re.search(r'\b(?:'+v+r')\b',working)]
         # Distinguish "copy for a website" from "a website with copy".
         if 'website' in matches and 'copy' in matches:
-            matches.remove('website' if re.search(r'\b(?:copywriting|page copy) (?:untuk|for)\b',text) else 'copy')
+            matches.remove('website' if re.search(r'\b(?:copywriting|page copy) (?:untuk|for)\b',working) else 'copy')
         if 'redesign' in matches and 'website' in matches:
             matches.remove('website')
-        hits=engine.ranker.intents(g,text)
+        hits=engine.ranker.intents(g,working)
         # Specific edit requests take precedence over generic media nouns.
-        new_video=re.search(r'\b(?:buat|buatkan|bikin|create|make|build) (?:a )?video\b',text)
+        new_video=re.search(r'\b(?:buat|buatkan|bikin|create|make|build) (?:a )?video\b',working)
         if matches==['video'] and not new_video and any(k.startswith('vea-video-') and k!='vea-video-product' for k in hits):
             matches=[]
         if 'shorts' in matches and 'video' in matches:
             matches.remove('video')
         if not a.recipe and len(matches)>1:
             raise ValueError('Several recipes match. Use --recipe plus --skill for additional work.')
+        if a.recipe and a.recipe!='custom' and matches and a.recipe not in matches:
+            raise ValueError('Task conflicts with the selected recipe. Use --skill or --exclude.')
         a.recipe=a.recipe or (matches[0] if matches else 'custom')
-        if a.recipe=='video' and re.search(r'\b(?:pakai|dengan|using|in|with) (?:kode|code)\b',text):
+        code_request=bool(re.search(r'\b(?:pakai|dengan|using|in|with) (?:kode|code)\b',working))
+        gen_request=bool(re.search(r'\b(?:text to video|video generation|generate video)\b',working))
+        if code_request and gen_request:
+            raise ValueError('Renderer conflicts with requested video style. Use --renderer with --skill.')
+        if code_request:
             if a.renderer=='generate':
                 raise ValueError('Renderer conflicts with requested code animation')
             a.renderer='code'
+        elif gen_request:
+            if a.renderer=='code':
+                raise ValueError('Renderer conflicts with requested generated video')
+            a.renderer='generate'
+        if had_silent:
+            video_context=a.recipe=='video' or any(
+                engine.resolve(g,x).startswith('vea-video-') for x in [*a.skill,*hits])
+            if not video_context:
+                raise ValueError('Silent video options need a video recipe or video skill. Use --exclude/--skill or structured flags.')
+            a.silent=True
+        if getattr(a,'silent',False) and any(
+                engine.resolve(g,x) in {'vea-video-voice','vea-audio-sfx'} for x in [*a.skill,*hits]):
+            raise ValueError('Silent video conflicts with voice or sound effects. Use --exclude/--skill or structured flags.')
         a.skill.extend(hits)
     a.recipe=a.recipe or 'custom'
-    if a.silent:
+    if getattr(a,'silent',False):
+        if a.recipe not in ('video','custom') and not any(
+                engine.resolve(g,x).startswith('vea-video-') for x in a.skill):
+            raise ValueError('Silent video options need a video recipe or video skill. Use --exclude/--skill or structured flags.')
         a.exclude.extend(['video-voice','audio-sfx'])
     if a.recipe=='custom' and not a.skill:
         raise ValueError('No clear workflow. Try vea search or specify --skill.')
-    if a.stage<0 or (a.window is not None and (a.window<1 or not a.stage)):
+    stage=getattr(a,'stage',0)
+    window=getattr(a,'window',None)
+    if stage<0 or (window is not None and (window<1 or not stage)):
         raise ValueError('Choose --stage 1 or higher with a positive --window.')
-    if a.model and a.stage:
+    if a.model and stage:
         raise ValueError('Use --state and next --load for model-specific guides.')
 
 
@@ -355,8 +429,7 @@ def workflow(g,a):
     if a.cmd in ('install','update'):
         return install(g,a)
     if a.cmd in ('plan','start'):
-        if a.cmd=='start':
-            resolve_start(g,a)
+        resolve_start(g,a)
         recipe=a.recipe or (engine.suggest(a.task) if a.task else 'custom')
         if a.task and any(engine.resolve(g,x)=='memory' for x in a.skill):
             raise ValueError('Use a structured local request for Memory without free text')

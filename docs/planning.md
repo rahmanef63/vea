@@ -39,7 +39,7 @@ flowchart TD
   Q -->|Layout issue| U
 ~~~
 
-The diagram shows two possible paths. The CLI emits exact dependencies. Use separate jobs for separate deliverables. A node appears at most once per plan. Use separate output files within a parallel stage. Set `--renderer code` for local animation or `generate` for a generator brief. A brief grants no permission to spend money. A supplied task string only suggests a preset through a small EN/ID matcher. It can miss duration, negations or compound requests. Carry the original constraints into the agent. Prefer explicit IDs and exclusions.
+The diagram shows two possible paths. The CLI emits exact dependencies. Use separate jobs for separate deliverables. A node appears at most once per plan. Use separate output files within a parallel stage. Set `--renderer code` for local animation or `generate` for a generator brief. A brief grants no permission to spend money. A supplied task string only suggests a preset through a small EN/ID matcher. It can miss duration or compound requests. Accepted silent-video phrases are `silent`, `tanpa suara`, `tanpa audio`, `no audio` and `without audio`; they exclude `video-voice` and `audio-sfx` while keeping `video-caption` when requested. Other negations and contradictions fail closed with exit 2 and point to `--exclude`, `--skill`, `--recipe` or structured flags; no state is written on that error. `route` abstains on a denied cue and keeps clear positive clauses. Carry the original constraints into the agent. Prefer explicit IDs and exclusions.
 
 ## How a plan wins
 
@@ -63,7 +63,7 @@ vea finish --state review.json
 vea plan --recipe review --input-id revision-42 --reuse review.json --state second.json
 ~~~
 
-Choose a fresh private path per job. Use one writer at a time. Resume displays the next steps. State retains hashes, IDs, scores and planning metadata. The host must verify the files still match the recorded digests before relying on reused checks. Set input-id to a fingerprint covering source files, rubric, constraints, model settings and tool versions. Change it whenever inputs change. Use only trusted checkpoints. Reuse requires a finished job with matching keys. Memory is excluded from reuse.
+Choose a fresh private path per job. Use one writer at a time. Resume displays the next steps. State retains hashes, IDs, scores and planning metadata. Every read validates the checkpoint shape and invariants: known steps only, prerequisite closure, recomputed step keys, nonempty SHA-256 output shapes, bounded failure, attempt, repair and score fields, a consistent finished flag, and for raw delivery a passing structure receipt whose scope, format and SHA-256 match the recorded output. Optional fields absent from a valid 3.3 checkpoint, such as `scores`, are accepted. Malformed or tampered state exits 2 with a controlled error and is not rewritten; no traceback or checkpoint content is echoed. Hashes detect mismatches against the bundled graph and metadata; they are not signatures and do not prove authenticity, correctness or business truth. The host must verify the files still match the recorded digests before relying on reused checks. Set input-id to a fingerprint covering source files, rubric, constraints, model settings and tool versions. Change it whenever inputs change. Use only trusted checkpoints. Reuse requires a finished job with matching keys. Memory is excluded from reuse.
 
 ~~~sh
 vea verify video-audit --fail --score 65 --state video.json
