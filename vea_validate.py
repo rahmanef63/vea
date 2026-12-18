@@ -6,8 +6,15 @@ import hashlib
 import math
 import sys
 import re
+import unicodedata
 
 FORMATS=('html','json','srt')
+
+
+def visible(text):
+    """Return True when text contains at least one visible character."""
+    return any(not ch.isspace() and not unicodedata.category(ch).startswith(('Z', 'C', 'M'))
+               for ch in text)
 
 
 class Document(HTMLParser):
@@ -105,14 +112,14 @@ def check_bytes(raw,fmt):
         if (not re.match(r'(?i)^(?:<!doctype\s+html\s*>\s*)?<html(?:\s|>)',body)
                 or not body.lower().endswith('</html>') or doc.tags.count('html')!=1
                 or doc.stack or not doc.closed or doc.tags.count('title')!=1
-                or not ''.join(doc.title).strip()):
+                or not visible(''.join(doc.title))):
             raise ValueError('Expected a standalone HTML document with a title and closing html tag')
     else:
         last=0
         cues=re.split(r'\n[ \t]*\n+',body)
         for i,cue in enumerate(cues,1):
             lines=cue.splitlines()
-            if len(lines)<3 or lines[0]!=str(i) or not ''.join(lines[2:]).strip() or any('-->' in x for x in lines[2:]):
+            if len(lines)<3 or lines[0]!=str(i) or not visible(''.join(lines[2:])) or any('-->' in x for x in lines[2:]):
                 raise ValueError(f'Invalid SRT cue {i}')
             times=lines[1].split(' --> ')
             if len(times)!=2:
