@@ -24,16 +24,19 @@ SPECIALISTS = {
 }
 
 
-def instruction(fmt, model):
+def instruction(fmt, model, standalone=False):
+    command = "vea validate FILE --format " + fmt
+    check = ("If VEA is available, run " + command + " locally. Check meaning separately."
+             if standalone else "Before delivery run " + command + " locally and check meaning separately.")
     return " ".join(filter(None, (
         PROFILES.get(model), RULES[fmt],
-        "Before delivery run vea validate FILE --format " + fmt + " locally and check meaning separately.",
+        check,
         "Final response takes priority over reporting instructions. Return only raw " +
         fmt.upper() + " without Markdown fences, a preface, tests or an epilogue."
     )))
 
 
-def prepare(g, a):
+def prepare(g, a, provider_note=""):
     if len(a.task) > 4096:
         raise ValueError("Provide a short task or explicit skill")
     text = engine.ranker.clean(a.task)
@@ -65,18 +68,25 @@ def prepare(g, a):
     if requested & excluded:
         raise ValueError("A required skill is excluded")
     result = dict(format=a.format, reason=reason, selected=sorted(requested),
-                  estimated_tokens=reserve, cap=cap, final_instruction=guard)
+                  estimated_tokens=reserve, cap=cap)
+    if provider_note:
+        result["provider_guidance"] = provider_note
     if not requested:
         if a.state:
             raise ValueError("No skill steps to track. Use adapt without --state and validate FILE")
+        result["estimated_tokens"] += (len(provider_note.encode()) + 2) // 3
+        if result["estimated_tokens"] > cap:
+            raise ValueError("Insufficient budget for the provider guidance and output check")
+        result["final_instruction"] = guard
         return result
     p = engine.plan(g, skills=sorted(requested), exclude=sorted(excluded), context=a.context,
-                    budget=cap-reserve, model=a.model, inputs=[text,a.format,guard], profile="core")
+                    budget=cap-reserve, model=a.model, inputs=[text,a.format,guard], profile="core",
+                    provider_note=provider_note)
     final = p["stages"][-1]
     if len(final)!=1:
         raise ValueError("Ambiguous final stage. Plan one raw deliverable at a time")
     p["delivery"] = dict(format=a.format, step=final[0], guide_tokens=reserve)
     p["plan_id"] = engine.digest({k:v for k,v in p.items() if k!="plan_id"})
     result.update(plan=p, estimated_tokens=reserve+p["estimated_tokens"])
-    result["final_instruction"] = result.pop("final_instruction")
+    result["final_instruction"] = guard
     return result

@@ -4,7 +4,9 @@ description: Design a responsive interface from content, priorities and interact
 license: MIT
 ---
 
-# Design Ui
+# Design UI
+
+**Inputs.** Primary task, real content, reference roles and target widths.
 
 1. Map the primary action and the shortest path to it. Start at the smallest supported width with realistic long labels and empty content.
 
@@ -14,7 +16,9 @@ license: MIT
 
 4. Test the layout against long translated copy and text zoom. Deliver component states, breakpoints and unresolved asset needs to implementation.
 
-**Hand off** the layout spec, any unresolved constraints and the checks actually completed. Keep source files intact.
+For a mobile leaderboard, place the condition under the model name to keep the score visible. Check a tied result and a long label at the smallest width.
+
+**Deliver** the layout spec. Keep originals. List checks run and gaps.
 
 ## Worked review
 

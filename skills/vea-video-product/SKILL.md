@@ -6,6 +6,8 @@ license: MIT
 
 # Video Product
 
+**Inputs.** Product state, approved claim, visible proof and final action.
+
 1. Choose the user problem, one action and the visible result. Confirm the product build and redact sensitive demo data.
 
 2. Plan before, action and after shots with identical starting conditions. Preserve loading time or clearly disclose edits.
@@ -14,7 +16,9 @@ license: MIT
 
 4. Provide shot durations, capture requirements and the evidence behind each claim.
 
-**Hand off** the demo outline, any unresolved constraints and the checks actually completed. Keep source files intact.
+For an exact label, use the approved layer and verify the lettering frame by frame.
+
+**Deliver** the demo outline. Keep originals. List checks run and gaps.
 
 ## Pair each promise with proof
 

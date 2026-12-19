@@ -6,6 +6,8 @@ license: MIT
 
 # Video Style
 
+**Inputs.** Rights-cleared references, role of each, mood and visual invariants.
+
 1. Describe broad properties of the references such as contrast, framing, lighting direction and movement tempo. Identify which serve the brief.
 
 2. Develop a distinct combination of palette, lens feel, shape language and pacing with original examples.
@@ -14,7 +16,9 @@ license: MIT
 
 4. Hand off style rules and explicit exceptions. Avoid promising an exact match to a reference.
 
-**Hand off** the style brief, any unresolved constraints and the checks actually completed. Keep source files intact.
+Describe light direction, contrast and framing independently. Vary one attribute in a trial while preserving the product outline and required text.
+
+**Deliver** the style brief. Keep originals. List checks run and gaps.
 
 ## Test a style against content
 

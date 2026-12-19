@@ -12,6 +12,8 @@ metadata:
 
 # Clear Writing
 
+**Inputs.** Reader, decision, draft and source for each promise.
+
 Write concise, natural, evidence-backed prose aimed at a specific reader and decision. Keep every claim defensible and never invent metrics, testimonials, benchmarks, or citations.
 
 ## 1. Audience and One Defensible Core Promise
@@ -41,5 +43,7 @@ Write concise, natural, evidence-backed prose aimed at a specific reader and dec
 ## Decision-first edit
 
 Read only the subject line and the first sentence. A recipient should know what changed, who must act and by when. Move background below the decision. Keep a small ledger of original claims and the sentence that preserves each one.
+
+When a note says “eligible after review”, keep that condition beside the action. Show a source gap to the editor without inserting it into customer copy.
 
 **Check the result.** If a deadline depends on an approval, move the condition next to the date. Countercheck by asking what a reader might promise after skimming just the headline.

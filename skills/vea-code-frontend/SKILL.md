@@ -6,6 +6,8 @@ license: MIT
 
 # Code Frontend
 
+**Inputs.** Route, approved content, form contract and required states.
+
 1. Inspect the host routing, components and tokens. Reuse existing primitives and bind copy and metadata to one source.
 
 2. Build the semantic reading order first. Add layout constraints, preserve image dimensions and progressively enhance interactive controls.
@@ -14,7 +16,9 @@ license: MIT
 
 4. Run the project checks. Exercise narrow and wide screens and a failed submission. Report the changed paths and actual verification evidence.
 
-**Hand off** the implemented page, any unresolved constraints and the checks actually completed. Keep source files intact.
+For a raw HTML file start with the document itself. Keep tests outside it. Compare the submitted field names and action with the brief, even if the page looks correct.
+
+**Deliver** the implemented page. Keep originals. List checks run and gaps.
 
 ## Regression example
 

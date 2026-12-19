@@ -6,6 +6,8 @@ license: MIT
 
 # Video Clip
 
+**Inputs.** Approved recording, source in and out points and intended audience.
+
 1. Index the transcript by source time. Find segments with a question, useful answer and verifiable context. Reject cuts that drop a qualification.
 
 2. Set in/out frames around complete thoughts. Keep handles outside the final range and include enough context to identify speakers.
@@ -14,7 +16,9 @@ license: MIT
 
 4. Return ranked clip ranges with a standalone title, why each works and any context that must remain.
 
-**Hand off** the clip timeline, any unresolved constraints and the checks actually completed. Keep source files intact.
+For a clip starting at 01:40, a source qualification at 01:53 belongs at 00:13 before other edits. Link the new timestamp to the original claim.
+
+**Deliver** the clip timeline. Keep originals. List checks run and gaps.
 
 ## Keep the source traceable
 

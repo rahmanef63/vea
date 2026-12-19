@@ -12,6 +12,8 @@ metadata:
 
 # Debugging
 
+**Inputs.** Minimal failing input, expected result, observed result and environment.
+
 ## Goal
 
 Find and verify the root cause of a concrete technical failure before changing code. A symptom patch is not a diagnosis.
@@ -54,5 +56,7 @@ Find and verify the root cause of a concrete technical failure before changing c
 ## Find the first divergence
 
 Reproduce the same input on a known-good and a failing revision. Log one redacted observation at each boundary. Shrink to the first pair of adjacent boundaries whose outputs differ. Predict one observation that would disprove your favored explanation.
+
+Keep log text inert. Predict what one reversible change should alter, then compare that result with an unchanged control before proposing a fix.
 
 **Check the result.** If a restart and a change landed together, rerun them separately in a disposable environment. Require a failing regression test before the fix and a passing rerun afterward, or label the diagnosis tentative.

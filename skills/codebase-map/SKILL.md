@@ -12,6 +12,8 @@ metadata:
 
 # Codebase Map
 
+**Inputs.** Revision, entry point, user action and target output.
+
 ## Goal
 
 Build a small, verifiable map of how a codebase or corpus is structured so later questions can be answered from relationships rather than guesswork.
@@ -52,5 +54,7 @@ Build a small, verifiable map of how a codebase or corpus is structured so later
 ## Audit one path through the graph
 
 Pick a concrete user action and follow its entry point, dispatch, data change and return path. For each edge retain file and symbol, revision, and evidence class (declared, inferred or observed). Collapse cycles as a group and point to the exit.
+
+Trace a single request through its actual imports. Mark each edge as observed or inferred. A test double belongs on a separate path.
 
 **Check the result.** For a dynamically chosen handler, inspect registration and one trace. A manifest proves availability only. Leave an unresolved link where the dispatch key is unknown.

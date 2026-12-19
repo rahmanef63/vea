@@ -6,7 +6,9 @@ license: MIT
 
 # Sales Proposal
 
-Start with confirmed discovery notes and approved commercial terms. If the source is incomplete, state which result remains uncertain. Work on a copy and omit personal identifiers.
+**Inputs.** Confirmed needs, approved terms, currency, quantities, price source and exclusions.
+
+Use a de-identified copy. Mark unsupported claims.
 
 1. Map the customer goal to a deliverable and a measurable acceptance check. Identify client inputs, review rounds and explicit exclusions.
 
@@ -18,9 +20,11 @@ Start with confirmed discovery notes and approved commercial terms. If the sourc
 
 For two product demos include one approved script per demo, two delivered video files and one review round. Mark distribution and paid media as excluded unless agreed.
 
+Keep a rate copied from an example out of the offer. If a required unit price is absent, leave the total pending and name the missing input.
+
 ## Acceptance check
 
-Trace every commitment to an approved term. Keep forecasts separate from deliverables. Return the proposal draft with the evidence behind each decision.
+Trace every commitment to an approved term. Keep forecasts separate from deliverables. Return the proposal draft with evidence.
 
 ## Make scope auditable
 

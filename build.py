@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo
 import vea
+import vea_prompt
 from vea_cases import CASES
 
 MODEL = "ollama-cloud/deepseek-v4.1-flash:1214"
@@ -27,7 +28,9 @@ def build(root):
         folder = root / "skills" / name
         refs = {p.name: entry(p) for p in sorted((folder/"references").glob("*.md"))}
         row = entry(folder / "SKILL.md")
-        lines = (folder / "SKILL.md").read_text(encoding="utf8").splitlines()
+        content = (folder / "SKILL.md").read_text(encoding="utf8")
+        vea_prompt.split_guide(content)
+        lines = content.splitlines()
         row["description"] = next(line[13:] for line in lines if line.startswith("description: "))
         row["references"] = refs
         if "fallback-guidance.md" in refs:
@@ -49,10 +52,12 @@ def build(root):
             ref["path"] = "blobs/" + ref["sha256"]
     assets["vea/assets/catalog.json"] = json.dumps(portable, sort_keys=True).encode()
     assets["vea/assets/graph.json"] = (root/"graph.json").read_bytes()
-    for mod in ("vea_adapt.py","vea_validate.py","vea_rank.py","vea_cases.py","vea_engine.py","vea_mcp.py","vea_session.py"):
+    for mod in ("vea_prompt.py","vea_adapt.py","vea_validate.py","vea_rank.py","vea_cases.py","vea_engine.py","vea_mcp.py","vea_session.py"):
         assets["vea/scripts/"+mod]=(root/mod).read_bytes()
     assets["vea/scripts/vea_cli.py"] = (root/"vea.py").read_bytes()
     assets["vea/SKILL.md"] = (root/"agents/vea/SKILL.md").read_bytes()
+    for file in ("registry/prompt-sources.json", "docs/prompts.md"):
+        assets["vea/"+file] = (root/file).read_bytes()
     for file in ("LICENSE", "NOTICE", "LICENSE-APACHE-2.0"):
         assets["vea/"+file] = (root/file).read_bytes()
     buffer = io.BytesIO()

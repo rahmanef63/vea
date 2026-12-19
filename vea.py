@@ -14,8 +14,10 @@ if ROOT.name == "scripts" and (ROOT.parent / "assets/catalog.json").is_file():
     ROOT = ROOT.parent / "assets"
 if __package__:
     from . import vea_engine as engine, vea_session as session, vea_mcp as mcp
+    from . import vea_prompt as prompts
 else:
     import vea_engine as engine, vea_session as session, vea_mcp as mcp
+    import vea_prompt as prompts
 VERSION = engine.VERSION
 RULES = {
     "memory": r"remember|recall|forget|prior (?:session|decision)|my (?:usual|preferences?)|last (?:session|conversation)|memor(?:y|i)|ingat(?:kan)?|lupakan|preferensi(?:ku)?|sesi sebelumnya|keputusan (?:sebelumnya|kemarin)",
@@ -131,7 +133,7 @@ def read_verified(entry):
     return raw.decode("utf8")
 
 
-def materialize(names, model, refs):
+def materialize(names, model, refs, provider=''):
     index = catalog()
     rows = []
     if refs and len(names) != 1:
@@ -149,6 +151,8 @@ def materialize(names, model, refs):
             loaded.append({"name": key, "content": read_verified(item["references"][key])})
         rows.append({"skill_id": name, "content": read_verified(item), "loaded_references": loaded})
     # One host reminder per load. Do not attach it to withheld or empty results.
+    if rows and provider:
+        rows[-1]['loaded_references'].append(dict(name='provider-guidance',content=prompts.GUIDANCE[provider]))
     if rows and model in engine.BATCH_GUIDANCE:
         rows[-1]['loaded_references'].append(dict(name='batch-check',content=engine.BATCH_GUIDANCE[model]))
     return rows
@@ -232,6 +236,12 @@ def fingerprint(folder):
 
 
 def configure(sub):
+    q=sub.add_parser('prompt',allow_abbrev=False,help='Print a reusable prompt for one public skill')
+    q.add_argument('name')
+    prompts.provider_options(q)
+    q.add_argument('--model',default='',help='Exact local profile key')
+    q.add_argument('--format',choices=['html','json','srt'])
+    q.add_argument('--json',action='store_true',help='Separate stable instructions and editable input')
     q=sub.add_parser('examples',help='Show worked examples in English and Indonesian')
     q.add_argument('recipe',nargs='?',choices=[k for k in engine.RECIPES if k!='custom'])
     q.add_argument('--json',action='store_true')
@@ -247,6 +257,7 @@ def configure(sub):
     q.add_argument('--budget',type=int)
     q.add_argument('--context',type=int,default=128000)
     q.add_argument('--model',default='')
+    prompts.provider_options(q)
     q.add_argument('--state')
     sub.add_parser('ptc',help='Emit programmatic tool definitions for a compatible host')
     sub.add_parser('dispatch',help='Run one public tool call from a JSON object on stdin')
@@ -275,6 +286,7 @@ def configure(sub):
 
 
 def plan_flags(q):
+    prompts.provider_options(q)
     q.add_argument('--profile',choices=['core','balanced','full'],default='balanced')
     q.add_argument('task',nargs='?',default='')
     q.add_argument('--recipe',choices=engine.RECIPES)
@@ -298,6 +310,7 @@ def progress_flags(sub):
         if name=='next':
             q.add_argument('--load',action='store_true')
             q.add_argument('--model',default='')
+            prompts.provider_options(q)
             q.add_argument('--allow-memory',action='store_true')
         if name=='verify':
             q.add_argument('step')
@@ -376,11 +389,11 @@ def resolve_start(g,a):
     window=getattr(a,'window',None)
     if stage<0 or (window is not None and (window<1 or not stage)):
         raise ValueError('Choose --stage 1 or higher with a positive --window.')
-    if a.model and stage:
-        raise ValueError('Use --state and next --load for model-specific guides.')
+    if (a.model or a.provider) and stage:
+        raise ValueError('Use --state and next --load for model or provider guidance.')
 
 
-def short_plan(g,p,model=''):
+def short_plan(g,p,model='',provider=''):
     lines=[f"{p['recipe']} · {len(p['dependencies'])} skills · ~{p['estimated_tokens']} tokens"]
     for i,group in enumerate(p['stages'],1):
         lines.append(f"{i:2}. "+' + '.join(k.removeprefix('vea-') for k in group))
@@ -392,17 +405,26 @@ def short_plan(g,p,model=''):
             cmd+=['load','--model',model]
         else:
             cmd.append('load')
+        if provider:
+            cmd+=['--provider',provider]
         lines.append("Load first: "+shlex.join(cmd+[x for k in p['stages'][0] for x in ('--skill',k)]))
     return '\n'.join(lines)
 
 
 def workflow(g,a):
+    note=prompts.GUIDANCE.get(getattr(a,'provider',''),'')
+    if a.cmd=='prompt':
+        key=engine.resolve(g,a.name)
+        if key=='memory':
+            raise ValueError('Memory is local only. Use an explicitly authorized local Memory load.')
+        row=materialize([key],a.model,[],a.provider)[0]
+        return prompts.template(row,g[key]['output'],a.provider,a.format,a.model)
     if a.cmd=='adapt':
         if __package__:
             from .vea_adapt import prepare
         else:
             from vea_adapt import prepare
-        result=prepare(g,a)
+        result=prepare(g,a,note)
         if a.state:
             session.save(a.state,session.init(result['plan']),True)
         return result
@@ -436,7 +458,8 @@ def workflow(g,a):
         if a.reuse and not (a.input_id and a.state):
             raise ValueError('Reuse needs --input-id and --state')
         p=engine.plan(g,recipe,a.skill,a.exclude,a.context,a.budget,a.model,a.renderer,
-                      a.allow_memory,a.no_memory,[a.input_id,a.task] if a.input_id or a.task else '',profile=a.profile)
+                      a.allow_memory,a.no_memory,[a.input_id,a.task] if a.input_id or a.task else '',
+                      profile=a.profile,provider_note=note)
         if a.cmd=='start':
             if a.stage and a.state:
                 raise ValueError('Use next --load with saved state or --stage for a one-off read.')
@@ -454,11 +477,11 @@ def workflow(g,a):
     if a.cmd in ('next','resume'):
         status=session.status(s)
         if getattr(a,'load',False) and status['next']:
-            if engine.digest(a.model)!=s['plan']['model_hash']:
-                raise ValueError('Supply the model key used when planning')
+            if engine.model_hash(a.model,note)!=s['plan']['model_hash']:
+                raise ValueError('Supply the model key and provider used when planning')
             if 'memory' in status['next'] and not a.allow_memory:
                 raise ValueError('Memory needs explicit local permission')
-            status['skills']=materialize(status['next'],a.model,[])
+            status['skills']=materialize(status['next'],a.model,[],a.provider)
             contract=s['plan'].get('delivery',{})
             if contract.get('step') in status['next']:
                 if __package__:
@@ -513,6 +536,7 @@ def main(argv=None):
         q.add_argument("--json", action="store_true")
         q.add_argument("--debug", action="store_true")
         if name != "route":
+            prompts.provider_options(q)
             q.add_argument("--model", help="Exact local profile key")
             q.add_argument("--ref", "--include-reference", action="append", default=[])
     args = p.parse_args(argv)
@@ -552,8 +576,10 @@ def main(argv=None):
         return 0
     if args.cmd not in ('list','feedback','route','run','load'):
         result=workflow(g,args)
-        if args.cmd=='start' and not args.json and 'dependencies' in result:
-            print(short_plan(g,result,args.model))
+        if args.cmd=='prompt' and not args.json:
+            print(result['instructions']+'\n\n'+result['input'])
+        elif args.cmd=='start' and not args.json and 'dependencies' in result:
+            print(short_plan(g,result,args.model,args.provider))
         else:
             print(json.dumps(result,sort_keys=args.cmd not in ('adapt','next'),ensure_ascii=False))
         return 0
@@ -585,7 +611,7 @@ def main(argv=None):
     args.skill=[names[x] for x in args.skill]
     result = select(task, args.skill, args.allow_memory, args.no_memory, args.debug)
     if args.cmd != "route":
-        result["skills"] = materialize(result["selected_ids"], args.model, args.ref)
+        result["skills"] = materialize(result["selected_ids"], args.model, args.ref, args.provider)
     if args.json or args.cmd == "route" or args.debug:
         print(json.dumps(result, ensure_ascii=False, separators=(",", ":")))
     else:

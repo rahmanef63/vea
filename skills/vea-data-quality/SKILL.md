@@ -6,7 +6,9 @@ license: MIT
 
 # Data Quality
 
-Start with a snapshot, the expected row grain and a key definition. If the source is incomplete, state which result remains uncertain. Work on a copy and omit personal identifiers.
+**Inputs.** Snapshot, schema, key, row grain, source coverage and allowed missing values.
+
+Use a de-identified copy. Mark unsupported claims.
 
 1. Record row count, source period, time zone and units. Profile missingness separately from zeros and blanks.
 
@@ -18,9 +20,11 @@ Start with a snapshot, the expected row grain and a key definition. If the sourc
 
 A file has 101 payments but only 100 transaction IDs. Two rows share an ID and differ in status. They may be successive states. Compare timestamps and the status contract before counting revenue.
 
+Distinguish an absent field, an explicit null and a measured zero. Count each before coercion so a valid parse cannot hide data loss.
+
 ## Acceptance check
 
-Account for every original row once. Never merge on a display name alone. Return the quality report with the evidence behind each decision.
+Account for every original row once. Never merge on a display name alone. Return the quality report with evidence.
 
 ## Make a validation contract
 

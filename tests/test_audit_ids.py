@@ -59,7 +59,9 @@ class PublicIds(unittest.TestCase):
         plan_short = engine.plan(self.g, skills=['video-caption'])
         plan_long = engine.plan(self.g, skills=['vea-video-caption'])
         self.assertEqual(plan_short, plan_long)
-        self.assertTrue(engine.digest(self.g).startswith('9847b355'))
+        # New guide contents change the catalog hash and cost. Pin the complete graph.
+        self.assertEqual(engine.digest(self.g),
+                         '87fb9704e13878661528787b7d3bc355062e749470a753aa9ea916493b84e53e')
 
     def test_cli_table_all_47_public_short_ids(self):
         for key in sorted(set(self.g) - {'memory'}):

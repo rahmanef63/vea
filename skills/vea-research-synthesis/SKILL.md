@@ -6,7 +6,9 @@ license: MIT
 
 # Research Synthesis
 
-Start with consented notes and a bounded research question. If the source is incomplete, state which result remains uncertain. Work on a copy and omit personal identifiers.
+**Inputs.** Consented notes with IDs, question, population and decision to support.
+
+Use a de-identified copy. Mark unsupported claims.
 
 1. Split notes into single observations with source IDs. Label reported behavior, observed behavior and interpretations separately.
 
@@ -18,9 +20,11 @@ Start with consented notes and a bounded research question. If the source is inc
 
 Three comments came from one interview. Report one participant, not three votes. A second participant who completed the task supplies a useful contrasting path.
 
+Give the supporting and dissenting excerpts separate IDs. If a quote supports only one clause, narrow the finding or supply evidence for the other clause.
+
 ## Acceptance check
 
-Every quote must trace to a supplied note. Never extrapolate a convenience sample to a population. Return the evidence map with the evidence behind each decision.
+Every quote must trace to a supplied note. Never extrapolate a convenience sample to a population. Return the evidence map with evidence.
 
 ## Build a participant-by-theme matrix
 

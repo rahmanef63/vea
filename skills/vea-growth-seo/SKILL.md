@@ -4,7 +4,9 @@ description: Match a page to search intent and verify its crawl and sharing meta
 license: MIT
 ---
 
-# Growth Seo
+# Growth SEO
+
+**Inputs.** Page URL, query intent, locale and verifiable claims.
 
 1. State the searcher’s question and the page passage that answers it. Remove unsupported claims about volume or ranking.
 
@@ -14,7 +16,9 @@ license: MIT
 
 4. Return a path-by-path fix and verification table. Flag staging indexing or production noindex for owner review before altering deployment settings.
 
-**Hand off** the search brief, any unresolved constraints and the checks actually completed. Keep source files intact.
+Pair a direct answer with the supporting page section. Mark an inaccessible canonical target as unverified. Do not infer search position from metadata.
+
+**Deliver** the search brief. Keep originals. List checks run and gaps.
 
 ## Separate discovery from ranking
 

@@ -6,6 +6,8 @@ license: MIT
 
 # Video Generate
 
+**Inputs.** Authorized tool, starting reference, action, camera, end frame and spending limit.
+
 1. Lock aspect ratio, duration, permitted assets and a per-shot cost ceiling. Require explicit authorization before any paid render.
 
 2. For each shot specify the subject, motion, lens, setting, end frame and constraints. Maintain a continuity sheet across prompts.
@@ -14,7 +16,9 @@ license: MIT
 
 4. Reject inconsistent frames or return a local animation fallback. Clearly separate prompts from media actually rendered.
 
-**Hand off** the generated sequence, any unresolved constraints and the checks actually completed. Keep source files intact.
+For an approved still, describe motion positively. Example shot — a slow push toward the cup as steam rises, ending on the handle. Specify audio separately only if requested and supported.
+
+**Hand off** a shot prompt for review. Supply a rendered sequence only when authorized and actually produced.
 
 ## Review one shot before scaling
 

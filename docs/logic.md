@@ -21,10 +21,13 @@ Break ties by canonical ID. `vea search "kualitas data csv" --explain` shows the
 
 ~~~text
 cost(S) = sum(guide estimates + selected profile references) + batch reminder once
+          + stages × provider reminder estimate
 score(S) = fit + active enhancement links − stages − generation risk
            − sum(ceil(guide cost / 200)) − pair charge
 pair charge = k × (k − 1) / 2
 ~~~
+
+The optional local provider reminder costs ceil(UTF-8 bytes / 3) per stage returned by `next --load`. An `adapt` result with no skills counts it once. If the flag is absent, the cost is zero and the existing model digest rule applies. When present, the exact key and reminder text are hashed together. This prevents a changed profile from silently reusing work. These estimates cover guide payloads. They exclude the editable input and packaging of a standalone `prompt` template.
 
 Here k counts selected optional candidates. Three extras cost three coordination points, four cost six. Core considers only required work. Balanced applies the pair charge. Full removes it but still optimizes cost. A generated video brief incurs six risk points. Video captions carry eight optional points to retain an accessible repair path. Pin them explicitly if required. These are policy decisions. The guide length proxy was [measured separately](benchmark.md).
 

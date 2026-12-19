@@ -6,7 +6,9 @@ license: MIT
 
 # Support Reply
 
-Start with the issue summary, known facts, approved policy and channel. If the source is incomplete, state which result remains uncertain. Work on a copy and omit personal identifiers.
+**Inputs.** Customer goal, verified case state, approved policy, channel and next action.
+
+Use a de-identified copy. Mark unsupported claims.
 
 1. Open with the user-visible effect. Explain what is confirmed and what remains unknown in plain language.
 
@@ -18,9 +20,11 @@ Start with the issue summary, known facts, approved policy and channel. If the s
 
 “Your export is still queued. Please keep the job reference so we can check it without starting a second export. We have not confirmed a completion time.”
 
+Use the sample reply for tone only. If the sample promises a refund but the case shows a pending review, describe the review and omit the promise.
+
 ## Acceptance check
 
-Check all promises against the case record. Remove internal names and unsupported compensation. Return the customer reply with the evidence behind each decision.
+Check all promises against the case record. Remove internal names and unsupported compensation. Return the customer reply with evidence.
 
 ## Write two distinct records
 

@@ -6,15 +6,19 @@ license: MIT
 
 # Design Visual
 
+**Inputs.** Approved references, what each controls and details to preserve.
+
 1. Inventory supplied assets and permitted uses. Set a narrow palette, type roles and a repeatable scale relative to frame width.
 
 2. Translate each shot into background, focal subject and annotation layers. Reserve quiet space for captions and varying crops.
 
-3. Compare adjacent keyframes at thumbnail size. If the focal point shifts, motivate it with movement or a cut.
+3. Motivate a change of focus with movement or a cut.
 
 4. Give each asset a stable ID, provenance, dimensions and fallback. Flag missing rights before rendering.
 
-**Hand off** the style sheet, any unresolved constraints and the checks actually completed. Keep source files intact.
+Use A for framing and B for light. Change one detail per pass. Verify the original silhouette and label.
+
+**Deliver** the style sheet. Keep originals. List checks run and gaps.
 
 ## Direct attention across frames
 

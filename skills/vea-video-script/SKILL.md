@@ -6,6 +6,8 @@ license: MIT
 
 # Video Script
 
+**Inputs.** Audience, target duration, claim sources and audio constraints.
+
 1. Lock the duration, aspect ratio, language and silent or voiced format. Mark any sentence that needs a source.
 
 2. Use half-open time ranges. Assign one visible action per beat, with separate columns for words, image and sound. Reserve the last moment for a legible payoff.
@@ -14,7 +16,9 @@ license: MIT
 
 4. Sum the ranges and flag gaps, overlaps or missing proof. Hand off the exact final wording for caption alignment.
 
-**Hand off** the timed script, any unresolved constraints and the checks actually completed. Keep source files intact.
+For a silent brief, move essential dialogue on screen. Omit voice and effects.
+
+**Deliver** the timed script. Keep originals. List checks run and gaps.
 
 ## Track the information budget
 

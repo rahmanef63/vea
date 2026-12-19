@@ -6,7 +6,9 @@ license: MIT
 
 # Data Chart
 
-Start with a checked table, a question and the comparison that answers it. If the source is incomplete, state which result remains uncertain. Work on a copy and omit personal identifiers.
+**Inputs.** Checked table, decision, comparison, units, coverage and audience.
+
+Use a de-identified copy. Mark unsupported claims.
 
 1. Use aligned bars for magnitudes, lines for ordered time and a dot plot for differences. Keep units comparable. Avoid mixing totals and rates on one scale.
 
@@ -18,9 +20,11 @@ Start with a checked table, a question and the comparison that answers it. If th
 
 Plot 120 entries, 72 checkouts and 36 orders on one zero-based axis. Annotate 30% overall conversion separately so the annotation cannot be mistaken for a fourth count.
 
+For two rates with unequal bases, show each base beside its value. Recompute the combined rate from counts before labeling a total.
+
 ## Acceptance check
 
-Compare each rendered mark with the source. Check the longest label and monochrome rendering. Return the annotated chart with the evidence behind each decision.
+Compare each rendered mark with the source. Check the longest label and monochrome rendering. Return the annotated chart with evidence.
 
 ## Check the encoding
 

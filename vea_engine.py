@@ -126,8 +126,14 @@ def schedule(graph, nodes):
     return stages, {k:sorted(deps[k]) for k in sorted(nodes)}
 
 
+def model_hash(model, provider_note=''):
+    # Existing exact-model jobs keep their identity. A changed note invalidates reuse.
+    return digest([model, provider_note] if provider_note else model)
+
+
 def plan(graph, recipe='custom', skills=None, exclude=None, context=128000, budget=None,
-         model='', renderer='auto', allow_memory=False, deny_memory=False, inputs='', profile='balanced'):
+         model='', renderer='auto', allow_memory=False, deny_memory=False, inputs='', profile='balanced',
+         provider_note=''):
     if recipe not in RECIPES or renderer not in ('auto','code','generate'):
         raise ValueError('Unknown recipe or renderer')
     if type(context)!=int or context<1 or (budget is not None and (type(budget)!=int or budget<0)):
@@ -160,16 +166,18 @@ def plan(graph, recipe='custom', skills=None, exclude=None, context=128000, budg
     costs={k:r['cost']+r.get('guidance',{}).get(model,r.get('fallback_cost',0) if model else 0)
            for k,r in graph.items()}
     batch_cost=(len(BATCH_GUIDANCE.get(model,"").encode())+2)//3
+    provider_cost=(len(provider_note.encode())+2)//3
     for alt, mask in itertools.product(choices,range(1<<len(options))):
         chosen=required|alt|{k for i,k in enumerate(options) if (mask>>i)&1}
         nodes=closure(graph,chosen)
         if nodes & blocked or any(nodes.intersection(graph[k].get('conflicts',[])) for k in nodes):
             continue
-        cost=batch_cost+sum(costs[k] for k in nodes)
+        stages,deps=schedule(graph,nodes)
+        # Each next --load returns one stage, regardless of how many guides it contains.
+        cost=batch_cost+provider_cost*len(stages)+sum(costs[k] for k in nodes)
         minimum=cost if minimum is None else min(minimum,cost)
         if cost>cap:
             continue
-        stages,deps=schedule(graph,nodes)
         fit=sum(weights.get(k,0) for k in nodes)
         bonus=sum(len(nodes.intersection(graph[k].get('enhances',[]))) for k in nodes)
         risk=6*int('vea-video-generate' in nodes)
@@ -188,7 +196,7 @@ def plan(graph, recipe='custom', skills=None, exclude=None, context=128000, budg
     (_,cost,_,nodes),stages,deps,terms=best
     graph_id=digest(graph)
     result=dict(version=VERSION,profile=profile,minimum_tokens=minimum,graph=graph_id,recipe=recipe,stages=stages,dependencies=deps,
-                estimated_tokens=cost,cap=cap,utility=terms,limits=LIMITS,model_hash=digest(model),
+                estimated_tokens=cost,cap=cap,utility=terms,limits=LIMITS,model_hash=model_hash(model,provider_note),
                 inputs_hash=digest(inputs),excluded=sorted(blocked),
                 reasons={k:('required' if k in required else 'enhancement' if k in weights else
                             'renderer' if k in {'vea-code-animation','vea-video-generate'} else 'dependency')

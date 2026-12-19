@@ -6,15 +6,19 @@ license: MIT
 
 # Video Motion
 
+**Inputs.** Frame rate, start and end poses, easing and reading time.
+
 1. For each object identify purpose, start state, end state and hold time. Let primary movement finish before a competing label enters.
 
 2. Mark anticipation, acceleration, settle and readable hold in frames. Match position and velocity across connected shots.
 
-3. Plot parent and child transforms separately. Keep anchor points stable and provide a reduced-motion alternative where needed.
+3. Plot parent and child transforms separately. Fix anchors and offer reduced motion.
 
 4. Preview at full speed and scrub boundary frames. Flag unreadable holds, jumps and occlusion before code generation.
 
-**Hand off** the motion timeline, any unresolved constraints and the checks actually completed. Keep source files intact.
+Lock the camera. Compare one subject move and its landing pose with a still of equal duration.
+
+**Deliver** the motion timeline. Keep originals. List checks run and gaps.
 
 ## Separate movement from reading time
 

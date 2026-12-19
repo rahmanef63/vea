@@ -6,7 +6,9 @@ license: MIT
 
 # Education Assessment
 
-Start with the objective, learner level and permitted aids. If the source is incomplete, state which result remains uncertain. Work on a copy and omit personal identifiers.
+**Inputs.** Objective, learner level, allowed aids, points and response format.
+
+Use a de-identified copy. Mark unsupported claims.
 
 1. Map every item to a visible learner action. Keep the answer key in a separate section. Do not use trick wording.
 
@@ -18,9 +20,11 @@ Start with the objective, learner level and permitted aids. If the source is inc
 
 For 40 sign-ups from 200 visits, award one point for selecting 200 and one for computing 20%. An answer of 500% reverses the denominator. Supply a fresh example for remediation.
 
+Keep the scoring example in the grader copy. Test a plausible wrong answer and a different correct method before sharing the learner version.
+
 ## Acceptance check
 
-Sum points and remove accidental clues. Avoid inferring learner ability from one score. Return the answer key and rubric with the evidence behind each decision.
+Sum points and remove accidental clues. Avoid inferring learner ability from one score. Return the answer key and rubric with evidence.
 
 ## Make errors teachable
 

@@ -4,7 +4,9 @@ description: Time sound effects to visible actions and preserve intelligibility.
 license: MIT
 ---
 
-# Audio Sfx
+# Audio SFX
+
+**Inputs.** Locked picture, frame rate, dialogue track and approved sounds.
 
 1. List allowed sounds, silence requirements and available licensed recordings. Exclude music when unspecified.
 
@@ -14,7 +16,9 @@ license: MIT
 
 4. Return timecodes and asset provenance. Mark any unmeasured loudness requirement pending.
 
-**Hand off** the sound cue sheet, any unresolved constraints and the checks actually completed. Keep source files intact.
+Write the cue sheet as time, visible trigger, sound and fade. If a click masks the first syllable, lower the effect and audition that word again.
+
+**Deliver** the sound cue sheet. Keep originals. List checks run and gaps.
 
 ## Spot cues against a locked cut
 

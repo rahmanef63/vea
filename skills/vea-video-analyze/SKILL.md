@@ -6,6 +6,8 @@ license: MIT
 
 # Video Analyze
 
+**Inputs.** Source cut, timestamps, aspect ratio and analysis question.
+
 1. Confirm the accessible source and the allowed scope. Record the timebase before taking samples.
 
 2. Mark cuts and transitions with time ranges. For each, separate observable camera movement, subject action and text from inferred technique.
@@ -14,7 +16,9 @@ license: MIT
 
 4. Return a timecoded analysis and ideas for original treatments. Keep uncertain observations labeled.
 
-**Hand off** the shot analysis, any unresolved constraints and the checks actually completed. Keep source files intact.
+Anchor each shot observation to a time range. With only a transcript, report dialogue and timing evidence and leave camera movement unverified.
+
+**Deliver** the shot analysis. Keep originals. List checks run and gaps.
 
 ## Index the evidence
 

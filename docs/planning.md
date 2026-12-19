@@ -18,6 +18,8 @@ vea plan "Create a 30 second product launch video"
 
 A pack is a filter. A recipe describes required outcomes and optional help. Original IDs remain valid. For example, vea-code-review maps to code-review, vea-code-ui to vea-design-ui and vea-code-seo to vea-growth-seo. Use list to discover IDs and info to inspect relationships. Install also accepts `--pack video`. Update refreshes a clean managed folder from the current local checkout. Inspect the upstream revision before updating. Native skills rely on the host for consent.
 
+For a local host profile, run `vea start analytics --provider openai --state job.json` and `vea next --state job.json --load --provider openai`. Repeat the same provider and model key on every load. Public packets stay independent of provider settings. [Prompt examples and limits](prompts.md).
+
 ## What runs together
 
 ~~~mermaid

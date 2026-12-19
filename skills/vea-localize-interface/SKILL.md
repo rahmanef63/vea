@@ -6,7 +6,9 @@ license: MIT
 
 # Localize Interface
 
-Start with a keyed source string table, target locale, terminology and screenshots if available. If the source is incomplete, state which result remains uncertain. Work on a copy and omit personal identifiers.
+**Inputs.** Locale, keyed strings, terms, protected placeholders and adjacent UI.
+
+Use a de-identified copy. Mark unsupported claims.
 
 1. Identify the action behind each key. Lock variables, markup, names, units and plural branches. Request context for ambiguous verbs.
 
@@ -18,9 +20,11 @@ Start with a keyed source string table, target locale, terminology and screensho
 
 For Indonesian, “Save {count} items” can become “Simpan {count} item”. Preserve the count variable exactly. An action that publishes immediately needs a different verb from saving a draft.
 
+Pair one source and target string as a style example. Require the same placeholder names and counts on a second string, even when their order changes.
+
 ## Acceptance check
 
-List missing keys and unresolved context. Reject a translation that changes who can see the result. Return the localized string table with the evidence behind each decision.
+List missing keys and unresolved context. Reject a translation that changes who can see the result. Return the localized string table with evidence.
 
 ## Protect the string contract
 

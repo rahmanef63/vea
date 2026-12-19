@@ -6,7 +6,9 @@ license: MIT
 
 # Research Interview
 
-Start with the decision at stake, an audience and a consent boundary. If the source is incomplete, state which result remains uncertain. Work on a copy and omit personal identifiers.
+**Inputs.** Decision, research question, consent scope, audience and time available.
+
+Use a de-identified copy. Mark unsupported claims.
 
 1. Turn the strongest assumption into an observation that could contradict it. Separate recruitment criteria from interview questions.
 
@@ -18,9 +20,11 @@ Start with the decision at stake, an audience and a consent boundary. If the sou
 
 Replace “Would an easier export help?” with “Walk me through the last time you shared a report. What did you do after downloading it?” Probe workarounds before showing a design.
 
+Ask for a recent attempt before offering an example. Record a declined answer as missing. Never complete a participant’s story using a sample response.
+
 ## Acceptance check
 
-No forced agreement, assumed pain or invented participants. Mark unanswered questions. Return the interview guide with the evidence behind each decision.
+No forced agreement, assumed pain or invented participants. Mark unanswered questions. Return the interview guide with evidence.
 
 ## Seek a disconfirming event
 

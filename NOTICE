@@ -20,6 +20,8 @@ VEA synthesizes general, provider-agnostic behavioral principles from multiple
 independent public sources. No verbatim prose or code from reference-only,
 unclear-rights, or restrictive-license sources is copied into VEA skills.
 No endorsement by any upstream author or project is implied.
+The public documentation behind the optional prompt profiles is listed
+in registry/prompt-sources.json with practice notes in docs/prompts.md.
 
 1. Permissive Upstream Sources (`permitted_adapt` in registry/sources.json):
    - Recall Loom (Frappucc1no) — Apache-2.0
