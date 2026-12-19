@@ -6,15 +6,19 @@ license: MIT
 
 # Video Edit
 
+**Inputs.** Source IDs, locked beats, playback rates and timeline timebase.
+
 1. Index source clips with timebase and in/out points. Preserve originals. Mark unusable material and rights gaps.
 
 2. Build a non-destructive edit list. Cut filler only when the meaning, breathing and sync survive. Use a reaction or detail shot to cover distracting jumps.
 
-3. Compare the timeline against the intended duration and the locked script. Listen across each edit boundary and check for drift near the end.
+3. Check duration and locked script. Listen across cuts and for drift near the end.
 
 4. Export a review copy with a separate decision list and unresolved shot IDs.
 
-**Hand off** the rough cut, any unresolved constraints and the checks actually completed. Keep source files intact.
+Map source to destination by speed. Four seconds at 2× takes two seconds. Recheck sync after it.
+
+**Deliver** the rough cut. Keep originals. List checks run and gaps.
 
 ## Compose an editable cut
 

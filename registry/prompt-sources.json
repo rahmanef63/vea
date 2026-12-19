@@ -1,0 +1,411 @@
+{
+  "reviewed_utc": "2026-12-19",
+  "use": "reference_only",
+  "common": [
+    "spec",
+    "skills",
+    "codex",
+    "safety",
+    "openai"
+  ],
+  "profiles": {
+    "openai": [
+      "openai",
+      "reasoning"
+    ],
+    "claude": [
+      "claude"
+    ],
+    "gemini": [
+      "gemini",
+      "schema"
+    ],
+    "deepseek": [
+      "deepseek"
+    ],
+    "mistral": [
+      "mistral"
+    ],
+    "cohere": [
+      "cohere"
+    ],
+    "azure": [
+      "azure"
+    ],
+    "bedrock": [
+      "bedrock"
+    ],
+    "grok": [
+      "grok"
+    ],
+    "qwen": [
+      "qwen"
+    ],
+    "llama": [
+      "llama"
+    ],
+    "huggingface": [
+      "hf"
+    ],
+    "copilot": [
+      "copilot"
+    ]
+  },
+  "skills": {
+    "clear-writing": [
+      "openai",
+      "cohere"
+    ],
+    "code-review": [
+      "copilot",
+      "safety"
+    ],
+    "codebase-map": [
+      "copilot",
+      "cohere"
+    ],
+    "concise-output": [
+      "reasoning",
+      "gemini"
+    ],
+    "debugging": [
+      "copilot",
+      "safety"
+    ],
+    "memory": [
+      "safety",
+      "azure"
+    ],
+    "requirements": [
+      "claude",
+      "copilot"
+    ],
+    "ui-audit": [
+      "copilot",
+      "skills"
+    ],
+    "vea-audio-sfx": [
+      "veo",
+      "eleven"
+    ],
+    "vea-code-animation": [
+      "codex",
+      "copilot"
+    ],
+    "vea-code-frontend": [
+      "reasoning",
+      "codex"
+    ],
+    "vea-code-performance": [
+      "copilot",
+      "bedrock"
+    ],
+    "vea-data-chart": [
+      "schema",
+      "cohere"
+    ],
+    "vea-data-funnel": [
+      "deepseek",
+      "schema"
+    ],
+    "vea-data-quality": [
+      "schema",
+      "grok"
+    ],
+    "vea-design-tokens": [
+      "schema",
+      "image"
+    ],
+    "vea-design-ui": [
+      "image",
+      "gemini"
+    ],
+    "vea-design-visual": [
+      "image",
+      "veo"
+    ],
+    "vea-education-assessment": [
+      "mistral",
+      "claude"
+    ],
+    "vea-education-lesson": [
+      "gemini",
+      "mistral"
+    ],
+    "vea-growth-seo": [
+      "cohere",
+      "azure"
+    ],
+    "vea-localize-interface": [
+      "mistral",
+      "schema"
+    ],
+    "vea-ops-handoff": [
+      "safety",
+      "cohere"
+    ],
+    "vea-ops-sop": [
+      "skills",
+      "safety"
+    ],
+    "vea-quality-responsive": [
+      "copilot",
+      "codex"
+    ],
+    "vea-research-facts": [
+      "cohere",
+      "safety"
+    ],
+    "vea-research-interview": [
+      "claude",
+      "safety"
+    ],
+    "vea-research-synthesis": [
+      "cohere",
+      "claude"
+    ],
+    "vea-sales-discovery": [
+      "mistral",
+      "cohere"
+    ],
+    "vea-sales-proposal": [
+      "bedrock",
+      "schema"
+    ],
+    "vea-support-reply": [
+      "azure",
+      "claude"
+    ],
+    "vea-support-triage": [
+      "safety",
+      "grok"
+    ],
+    "vea-video-analyze": [
+      "gemini",
+      "veo"
+    ],
+    "vea-video-audit": [
+      "codex",
+      "gemini"
+    ],
+    "vea-video-caption": [
+      "gemini",
+      "reasoning"
+    ],
+    "vea-video-clip": [
+      "cohere",
+      "gemini"
+    ],
+    "vea-video-edit": [
+      "schema",
+      "codex"
+    ],
+    "vea-video-ffmpeg": [
+      "safety",
+      "copilot"
+    ],
+    "vea-video-generate": [
+      "runway",
+      "veo"
+    ],
+    "vea-video-motion": [
+      "veo",
+      "runway"
+    ],
+    "vea-video-product": [
+      "image",
+      "cohere"
+    ],
+    "vea-video-script": [
+      "veo",
+      "gemini"
+    ],
+    "vea-video-storyboard": [
+      "veo",
+      "runway"
+    ],
+    "vea-video-style": [
+      "image",
+      "veo"
+    ],
+    "vea-video-voice": [
+      "eleven",
+      "gemini"
+    ],
+    "vea-write-copy": [
+      "claude",
+      "cohere"
+    ],
+    "vea-write-humanize": [
+      "mistral",
+      "claude"
+    ],
+    "vea-write-storytelling": [
+      "cohere",
+      "gemini"
+    ]
+  },
+  "sources": {
+    "openai": {
+      "source": "OpenAI · Prompt engineering",
+      "practice": "Keep durable instructions apart from the request and test the resulting behavior.",
+      "url": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+      "sha256": "ed5808df1dc3e2fd06f53fd79df5eb098112bc0b8b9599f4ce22c5018a231661",
+      "sample": "response body"
+    },
+    "reasoning": {
+      "source": "OpenAI · Reasoning best practices",
+      "practice": "Specify the goal and observable checks. Start simply and omit requests for private reasoning.",
+      "url": "https://developers.openai.com/api/docs/guides/reasoning-best-practices",
+      "sha256": "16a73d278fbb2fa518be7086d094238fe176b9f02b932c2111aa739783ee045d",
+      "sample": "response body"
+    },
+    "safety": {
+      "source": "OpenAI · Safety best practices",
+      "practice": "Bound inputs, test misleading examples and route consequential operations through human authorization.",
+      "url": "https://developers.openai.com/api/docs/guides/safety-best-practices",
+      "sha256": "2cdbeffce2edf10fbcbf3af0a9fea5825d08aacb974324c8fb6720393b84bcac",
+      "sample": "response body"
+    },
+    "codex": {
+      "source": "OpenAI · Build skills",
+      "practice": "Name the expected inputs and result. Check real triggers, nearby cases and failures.",
+      "url": "https://developers.openai.com/codex/build-skills",
+      "sha256": "14feeb43033c4cf01f529a938f9194d8cc68cb2080e67398480b7d2303da0de4",
+      "sample": "response body"
+    },
+    "image": {
+      "source": "OpenAI · Image prompting",
+      "practice": "Give references distinct purposes. Change one attribute, then check what must stay fixed.",
+      "url": "https://developers.openai.com/api/docs/guides/image-prompting",
+      "sha256": "03a458765721743f479591010d00338e901763a4eb2cee330b5c048d03bfe707",
+      "sample": "response body"
+    },
+    "claude": {
+      "source": "Anthropic · Claude prompting",
+      "practice": "Separate sources, context and request. Ground a long-document answer in specific passages.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "sha256": "afc01027b530c89819fc1d62adbd9dafa9a6905c2ff2ee74d772041465a10795",
+      "sample": "indexed text excerpt"
+    },
+    "skills": {
+      "source": "Anthropic · Skill authoring",
+      "practice": "Keep task steps concise. Load extra material on demand and check examples against actual tasks.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices",
+      "sha256": "ccd7d0e7815c56bee4a1dd67e37397063e2232ddc53fd86cf44b33034a2c1e43",
+      "sample": "indexed text excerpt"
+    },
+    "gemini": {
+      "source": "Google · Gemini prompting strategies",
+      "practice": "State constraints clearly. Keep source material ahead of the final question. Use consistent examples.",
+      "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies",
+      "sha256": "e9f541345568791a1caf2989b953befa8b140081e14e714e90e7542ad7455f82",
+      "sample": "response body"
+    },
+    "schema": {
+      "source": "Google · Gemini structured outputs",
+      "practice": "Check values against the task after a structural check. Verify the model supports the requested schema.",
+      "url": "https://ai.google.dev/gemini-api/docs/structured-output",
+      "sha256": "eec91f06fa6de01bb006d81b2e32f946efa8d1e2b224f846013800e657febeb2",
+      "sample": "response body"
+    },
+    "veo": {
+      "source": "Google DeepMind · Veo prompt guide",
+      "practice": "Distinguish shot framing, subject action, camera motion and supported audio.",
+      "url": "https://deepmind.google/models/veo/prompt-guide/",
+      "sha256": "4a808605ed79e0560d0a702c935c15cd89a706a982fb9284ded82d9766a9d7d1",
+      "sample": "response body"
+    },
+    "deepseek": {
+      "source": "DeepSeek · JSON output",
+      "practice": "Describe the JSON shape with a relevant example. Check for empty or incomplete output.",
+      "url": "https://api-docs.deepseek.com/guides/json_mode/",
+      "sha256": "473c4c76f1610db6dea27824b09a0cd589a5ad4881e655ac5531d98b3f16e93c",
+      "sample": "response body"
+    },
+    "mistral": {
+      "source": "Mistral · Prompting",
+      "practice": "Make demonstration labels and layout match the requested result. Change values for each case.",
+      "url": "https://docs.mistral.ai/inference/prompting",
+      "sha256": "2d0c481aa11db56aca2b3fe7c3322323c036344bdebfb86dffd94956baab91b8",
+      "sample": "response body"
+    },
+    "cohere": {
+      "source": "Cohere · RAG citations",
+      "practice": "Pair claims with specific document IDs and the passages that support them.",
+      "url": "https://docs.cohere.com/docs/rag-citations",
+      "sha256": "dd6187bbb0e78291d292ddb03e4554b0cf1e8bf2a1290291b2f5cf53a78c18d5",
+      "sample": "indexed text excerpt"
+    },
+    "azure": {
+      "source": "Microsoft Azure · System messages",
+      "practice": "Define service boundaries, approved context and a response for missing information.",
+      "url": "https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/advanced-prompt-engineering",
+      "sha256": "9db484b3882938e232dca1cf19ff29825d0a5142074d5ef5edacb047319b716c",
+      "sample": "response body"
+    },
+    "bedrock": {
+      "source": "AWS Bedrock · Prompt engineering concepts",
+      "practice": "Give variable fields explicit names. Keep a consistent output pattern across inputs.",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html",
+      "sha256": "07f274c6f28a348255424f44ed33079c4f412516017c236e1c656f4598caf524",
+      "sample": "response body"
+    },
+    "grok": {
+      "source": "xAI Grok · Structured outputs",
+      "practice": "Use compatible, constrained fields when available and verify their meaning separately.",
+      "url": "https://docs.x.ai/docs/guides/structured-outputs",
+      "sha256": "b2f6d40f4368aaa688775b803cb77a7fdebdbf59f4ad34d52aab6215f39c2e12",
+      "sample": "response body"
+    },
+    "qwen": {
+      "source": "Qwen · Function calling",
+      "practice": "Use the host’s tool declarations and return real results through the expected channel.",
+      "url": "https://qwen.readthedocs.io/en/stable/framework/function_call.html",
+      "sha256": "8bf47514d21e72dea299ead9d577916a4972566dd8c3fc3fab7c6fe4f804a09d",
+      "sample": "indexed text excerpt"
+    },
+    "llama": {
+      "source": "Meta · Llama 3.3 prompt format",
+      "practice": "Preserve distinct roles for requests, calls and tool results. Check the target model template.",
+      "url": "https://raw.githubusercontent.com/meta-llama/llama-models/main/models/llama3_3/prompt_format.md",
+      "sha256": "cef22795e230003cfe64447a1af5490ac7633e69ab8df9a6d00bb71d56e8064b",
+      "sample": "response body"
+    },
+    "hf": {
+      "source": "Hugging Face · Chat templates",
+      "practice": "Let the tokenizer or host add generation markers once.",
+      "url": "https://huggingface.co/docs/transformers/chat_templating",
+      "sha256": "719276f9ead829e56b07254653807f2fc052f4a8a711c09e89ed9cb6367d4621",
+      "sample": "response body"
+    },
+    "copilot": {
+      "source": "GitHub Copilot · Prompt engineering",
+      "practice": "Ground changes in relevant files, expected behavior and a small regression case.",
+      "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering",
+      "sha256": "507afcfaff3610fe03d474e86c910445f4d00a6e97ff09dfc4b48bb320e7f6a2",
+      "sample": "response body"
+    },
+    "eleven": {
+      "source": "ElevenLabs · Text to speech",
+      "practice": "Test pronunciation in context. Select controls supported by the chosen voice and model.",
+      "url": "https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices",
+      "sha256": "2ce95e5b350221beb24d489411787554d4d81c47ba0aa9450d9b4fa870cff73e",
+      "sample": "indexed text excerpt"
+    },
+    "runway": {
+      "source": "Runway · Gen-4 video",
+      "practice": "With a supplied still, describe desired motion positively and test one move at a time.",
+      "url": "https://help.runwayml.com/hc/en-us/articles/39789879462419-Gen-4-Video-Prompting-Guide",
+      "sha256": "a8b2ac93f6d96b50107032fe269bfcd09269a11e73dce8b902725e98311a5e66",
+      "sample": "response body"
+    },
+    "spec": {
+      "source": "Agent Skills · Specification",
+      "practice": "Keep metadata compact. Load instructions and supporting resources progressively.",
+      "url": "https://agentskills.io/specification",
+      "sha256": "acbdc4d59714f24ec5a47031c9ea1e55c7f7074388406dbf5a11135f7d95b788",
+      "sample": "response body"
+    }
+  }
+}

@@ -12,6 +12,8 @@ metadata:
 
 # UI Audit
 
+**Inputs.** Page, target action, viewport and input method.
+
 ## Goal
 
 Produce a measurable, read-only technical audit of a web interface with comparable 0-4 dimension scores and verified, prioritized findings.
@@ -56,5 +58,7 @@ Produce a measurable, read-only technical audit of a web interface with comparab
 ## Test beyond the happy path
 
 Record viewport, theme, input method, route and build alongside each finding. Start at the first meaningful action. Follow it through empty, loading, error and recovery states. Compare computed styles and keyboard behavior with the screenshot before assigning severity.
+
+For a modal opened from a table row, record which control receives focus on open and on dismissal. Distinguish keyboard observations from code inspection.
 
 **Check the result.** A clipped drawer can leave document width unchanged. Tab through its last control and inspect the focused element bounds. Report unobserved states separately from failed checks.

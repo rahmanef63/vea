@@ -6,7 +6,9 @@ license: MIT
 
 # Design Tokens
 
-Start with existing styles, representative screens and the supported themes. If the source is incomplete, state which result remains uncertain. Work on a copy and omit personal identifiers.
+**Inputs.** Source styles, example screens, themes, semantic roles and state pairs.
+
+Use a de-identified copy. Mark unsupported claims.
 
 1. Inventory repeated values. Group by purpose before merging numbers. Map semantic roles such as surface, ink, action and focus to base values.
 
@@ -18,9 +20,11 @@ Start with existing styles, representative screens and the supported themes. If 
 
 Two links and a submit button share a blue today. Keep link ink and action fill separate so a dark theme can lighten the link without erasing the button label.
 
+For a theme override provide a before-and-after mapping with one component per role. Reject circular aliases even when the export parses.
+
 ## Acceptance check
 
-Trace each component to a role. Remove duplicated raw values only after verifying both themes. Return the token map with the evidence behind each decision.
+Trace each component to a role. Remove duplicated raw values only after verifying both themes. Return the token map with evidence.
 
 ## Test role changes
 

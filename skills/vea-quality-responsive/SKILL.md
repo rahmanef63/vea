@@ -6,7 +6,9 @@ license: MIT
 
 # Quality Responsive
 
-Start with a runnable page, the main user journey and a list of critical states. If the source is incomplete, state which result remains uncertain. Work on a copy and omit personal identifiers.
+**Inputs.** Runnable page, key journey and states, widths, zoom, long content and input devices.
+
+Use a de-identified copy. Mark unsupported claims.
 
 1. Run the same task at narrow phone, tablet and desktop widths. Inspect actual document width, clipped labels, focus rings and sticky regions. Include a 320 CSS pixel view.
 
@@ -18,9 +20,11 @@ Start with a runnable page, the main user journey and a list of critical states.
 
 An inspector below a long list updates offscreen on tap. Reproduce at 375 pixels, move its detail beside the selected row and verify that dismissing it returns focus to the row.
 
+Record viewport, action, visible result and evidence together. At high zoom verify a long label still leaves its submit action reachable without a pointer.
+
 ## Acceptance check
 
-Report untested states explicitly. A screenshot alone cannot prove keyboard support. Return the viewport test log with the evidence behind each decision.
+Report untested states explicitly. A screenshot alone cannot prove keyboard support. Return the viewport test log with evidence.
 
 ## Reproduce the exact breakpoint
 

@@ -6,7 +6,9 @@ license: MIT
 
 # Sales Discovery
 
-Start with the prospect’s stated goal, known context and permitted scope. If the source is incomplete, state which result remains uncertain. Work on a copy and omit personal identifiers.
+**Inputs.** Buyer’s goal, permitted scope, supplied notes, buyer role and open assumptions.
+
+Use a de-identified copy. Mark unsupported claims.
 
 1. Distinguish confirmed facts from assumptions about urgency, authority and budget. Choose three questions whose answers change the proposal.
 
@@ -18,9 +20,11 @@ Start with the prospect’s stated goal, known context and permitted scope. If t
 
 For a sponsor campaign, first establish whether the buyer wants reach or signed registrations. Ask which report they trust before agreeing to a success metric.
 
+Classify each constraint as stated, inferred or open. Pair an inferred deadline with a neutral question that could disprove it.
+
 ## Acceptance check
 
-Use the buyer’s own units and preserve unanswered questions. Return the discovery notes with the evidence behind each decision.
+Use the buyer’s own units and preserve unanswered questions. Return the discovery notes with evidence.
 
 ## Trace the buying decision
 

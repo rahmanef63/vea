@@ -6,6 +6,8 @@ license: MIT
 
 # Video Voice
 
+**Inputs.** Approved voice, script, pronunciation list, language and duration.
+
 1. Use approved wording and an authorized voice. Mark proper names, number readings and pronunciation uncertainties.
 
 2. Place pauses at meaning boundaries. Mark one emphasis per thought and match energy to the onscreen action.
@@ -14,7 +16,9 @@ license: MIT
 
 4. Provide cue times and identify any unrecorded lines. Keep a clean dialogue track for captioning.
 
-**Hand off** the voice cues, any unresolved constraints and the checks actually completed. Keep source files intact.
+Test a difficult name in the complete sentence with the chosen voice. Keep phonetic hints separate from display text and use only controls the voice supports.
+
+**Deliver** the voice cues. Keep originals. List checks run and gaps.
 
 ## Conform dialogue to picture
 

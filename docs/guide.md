@@ -17,7 +17,11 @@ python3 vea.py validate output.json
 
 The last command requires your own file. Validate checks structure locally, without executing files or uploading content. It accepts UTF-8 files up to 8 MiB. HTML requires a standalone root, title and closing tag. JSON rejects repeated keys and nonstandard constants. The SRT profile requires sequential numbers, positive intervals and no overlap. These checks cannot verify meaning, accessibility, rendering or sync with actual media. Review the result before recording a pass.
 
-For a compact machine-readable preview use `start website --json`. With a fresh state file, `next --load` reads only unfinished work in the next stage. Use the same model key when planning and loading. [Continue, verify or repair](planning.md).
+For a compact machine-readable preview use `start website --json`. With a fresh state file, `next --load` reads only unfinished work in the next stage. Repeat the same model key and optional provider when planning and loading. [Continue, verify or repair](planning.md).
+
+## Prepare a prompt
+
+Use `python3 vea.py prompt design-ui --provider gemini` for a reusable guide with input slots. Add `--json` to separate the instructions and input. [Provider profiles and worked examples](prompts.md) explain how to adapt the host instructions while keeping sources separate. The generator runs offline and accepts public skills only.
 
 ## Start with Memory
 

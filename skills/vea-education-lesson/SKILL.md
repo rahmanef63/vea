@@ -6,7 +6,9 @@ license: MIT
 
 # Education Lesson
 
-Start with the learner level, prerequisites, duration and evidence of success. If the source is incomplete, state which result remains uncertain. Work on a copy and omit personal identifiers.
+**Inputs.** Level, prerequisites, objective, duration, materials and success criteria.
+
+Use a de-identified copy. Mark unsupported claims.
 
 1. Write a single observable outcome. Ask a short diagnostic that reveals the likely misconception.
 
@@ -18,9 +20,11 @@ Start with the learner level, prerequisites, duration and evidence of success. I
 
 In 20 minutes, use 2 minutes to test denominators, 5 to model conversion, 6 for guided work, 5 on an unseen funnel and 2 for feedback.
 
+Demonstrate one solved case, change a meaningful input for guided practice, then remove the worked answer from the independent task.
+
 ## Acceptance check
 
-Sum the minutes. Learners must demonstrate the objective with an unseen example. Return the lesson plan with the evidence behind each decision.
+Sum the minutes. Learners must demonstrate the objective with an unseen example. Return the lesson plan with evidence.
 
 ## Build a recovery branch
 

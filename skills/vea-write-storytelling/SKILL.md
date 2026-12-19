@@ -6,6 +6,8 @@ license: MIT
 
 # Write Storytelling
 
+**Inputs.** Audience, starting state, turning point, outcome and source material.
+
 1. Write the starting situation, obstacle and desired change in one sentence each. Identify the proof that the change actually happened.
 
 2. Choose a single through-line. For each beat record what the audience knows before, the action and what becomes clear after. Remove beats that leave knowledge unchanged.
@@ -14,7 +16,9 @@ license: MIT
 
 4. Read the beats backwards from the payoff. Replace any missing cause with evidence from the brief. Keep fictional examples clearly labeled.
 
-**Hand off** the beat sheet, any unresolved constraints and the checks actually completed. Keep source files intact.
+Pin the change to a source moment. If two events only occur in sequence, describe their order and leave the causal link open.
+
+**Deliver** the beat sheet. Keep originals. List checks run and gaps.
 
 ## Build a causal edit
 

@@ -6,15 +6,19 @@ license: MIT
 
 # Video Caption
 
+**Inputs.** Final audio, language, offset, cue limits and target format.
+
 1. Work from the locked cut. Align each cue to actual speech and meaningful sounds. Preserve names, numbers and negations.
 
 2. Split at phrase boundaries. Keep cues within the requested reading speed and line limits. If a faithful cue cannot fit, flag the cut.
 
-3. Check that starts increase, end exceeds start, cues stay within the media and unintended overlaps are absent.
+3. Check increasing starts, positive lengths, media bounds and overlaps.
 
 4. Preview at the smallest target size with the platform overlay. Deliver UTF-8 SRT or WebVTT with uncertain words marked for review.
 
-**Hand off** the caption track, any unresolved constraints and the checks actually completed. Keep source files intact.
+SRT at +250 ms changes 00:00:01,800 to 00:00:02,050. For timing edits preserve words. Return raw cues on request.
+
+**Deliver** the caption track. Keep originals. List checks run and gaps.
 
 ## Rebuild captions after a cut
 

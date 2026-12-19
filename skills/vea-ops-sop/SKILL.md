@@ -4,9 +4,11 @@ description: Convert a repeatable process into an operator guide with decision a
 license: MIT
 ---
 
-# Ops Sop
+# Ops SOP
 
-Start with one real trigger, responsible role, approved tools and a definition of done. If the source is incomplete, state which result remains uncertain. Work on a copy and omit personal identifiers.
+**Inputs.** Trigger, operator, preconditions, approved tools, recovery point and completion test.
+
+Use a de-identified copy. Mark unsupported claims.
 
 1. List preconditions and the observable start signal. Assign each step to one role and specify the evidence that allows the next step.
 
@@ -18,9 +20,11 @@ Start with one real trigger, responsible role, approved tools and a definition o
 
 A duplicate request arrives. Match its case ID, link it to the existing case and check its state before creating any new work. If the ID is ambiguous, stop and request clarification.
 
+Give one normal and one stop example. When the last receipt is missing, check the current state before repeating a side effect.
+
 ## Acceptance check
 
-Someone unfamiliar with the task must be able to identify the next owner without asking the author. Return the operating procedure with the evidence behind each decision.
+Someone unfamiliar with the task must be able to identify the next owner without asking the author. Return the operating procedure with evidence.
 
 ## Design for interrupted work
 

@@ -6,6 +6,8 @@ license: MIT
 
 # Code Performance
 
+**Inputs.** Page, reproducible interaction, device, network and baseline trace.
+
 1. Choose one slow interaction, device and network condition. Separate cold and warm measurements and pin the build.
 
 2. Inspect resource timing, layout movement and long tasks. Connect the delay to a specific asset or handler before changing it.
@@ -14,7 +16,9 @@ license: MIT
 
 4. When instrumentation is unavailable, return hypotheses and a measurement plan. Avoid claiming gains from file size alone.
 
-**Hand off** the performance report, any unresolved constraints and the checks actually completed. Keep source files intact.
+Report one measured change with units and run count. A faster second visit after caching cannot stand in for a cold-load improvement.
+
+**Deliver** the performance report. Keep originals. List checks run and gaps.
 
 ## Isolate one measurable change
 

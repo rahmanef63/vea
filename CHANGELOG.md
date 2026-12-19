@@ -1,3 +1,7 @@
+# Unreleased
+
+All 48 guides include task inputs and a decision example. Build a reusable prompt for any of 47 public skills with `vea prompt ID`. Select optional [provider guidance](docs/prompts.md) for a local workflow. Memory stays local and permission-gated. Guide hashes changed. Complete old jobs on their original revision or replan in a fresh state file. Earlier benchmark results refer to their original guides.
+
 # VEA 3.3.0 · 2026-12-16
 
 Start a task with `vea start`, inspect a check with `vea check`, or validate a local file with `vea validate`. Ranked bilingual discovery, three planning profiles, state-aware loading and optional compact packets share the same dependency graph. See [the formulas](docs/logic.md), [transport contract](docs/compact.md) and [artifact pilot](docs/benchmark.md). Finish old jobs on their original version or replan in a fresh state file.

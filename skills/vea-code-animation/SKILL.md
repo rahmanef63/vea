@@ -6,7 +6,9 @@ license: MIT
 
 # Code Animation
 
-1. Use one integer frame clock and derive time from frame divided by frame rate. Pin randomness, fonts and asset versions. Avoid accumulating per-frame deltas.
+**Inputs.** Scene geometry, timing, frame rate and required end pose.
+
+1. Use time = integer frame / fps. Pin randomness, fonts and asset versions. Never accumulate frame deltas.
 
 2. Express transforms as functions of frame index. Interpolate each property between explicit endpoints. Clamp progress and handle a zero-duration cut separately.
 
@@ -14,7 +16,9 @@ license: MIT
 
 4. Export the sequence with frame rate, dimensions and frame count. State missing renderer dependencies clearly.
 
-**Hand off** the rendered sequence, any unresolved constraints and the checks actually completed. Keep source files intact.
+Loop two seconds at 24 fps over frames 0–47. Compare 48 to 0 separately to avoid a duplicate frame.
+
+**Deliver** the rendered sequence. Keep originals. List checks run and gaps.
 
 ## Make seeking reproducible
 

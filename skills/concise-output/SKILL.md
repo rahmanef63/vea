@@ -12,6 +12,8 @@ metadata:
 
 # Concise Output
 
+**Inputs.** Reader, length limit, required facts and exact output form.
+
 ## Goal
 
 Reduce output tokens without losing technical meaning: answer first, remove ceremony, keep exact payloads and negations intact.
@@ -52,5 +54,7 @@ Reduce output tokens without losing technical meaning: answer first, remove cere
 ## Set a loss budget
 
 Start with the requested decision or action. Reserve space for the decisive line, value with units, exceptions and recovery action. Replace repeated evidence with a count and a stable local reference only when the reader can retrieve it.
+
+For “three bullets”, spend one on each decision. Keep a blocking condition attached to its action. Drop the introduction before dropping a caveat.
 
 **Check the result.** Round trip the shortened instruction. Would a reader choose the same action before and after the cutoff? Restore any missing qualifier before cutting more words.

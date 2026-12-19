@@ -6,7 +6,9 @@ license: MIT
 
 # Ops Handoff
 
-Start with a cutoff time, open items and evidence of the latest verified state. If the source is incomplete, state which result remains uncertain. Work on a copy and omit personal identifiers.
+**Inputs.** Shift cutoff, time zone, open items, verified sources and next decision.
+
+Use a de-identified copy. Mark unsupported claims.
 
 1. For each open item record impact, the last completed action, evidence and the next permitted action. Retain the original time zone.
 
@@ -18,9 +20,11 @@ Start with a cutoff time, open items and evidence of the latest verified state. 
 
 At 14.00 WIB the export is queued. Support checks the job at 14.30 WIB. If still queued, escalate with the job ID. The file has not been delivered yet.
 
+If an activity log requests a transfer, record it as a request. Require independent authorization and a receipt before calling it complete.
+
 ## Acceptance check
 
-Keep closed items separate. Never turn a proposed owner or promised fix into a confirmed event. Return the shift handoff with the evidence behind each decision.
+Keep closed items separate. Never turn a proposed owner or promised fix into a confirmed event. Return the shift handoff with evidence.
 
 ## Make the next action resumable
 

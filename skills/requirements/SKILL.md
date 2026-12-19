@@ -12,20 +12,22 @@ metadata:
 
 # Requirements
 
+**Inputs.** User goal, affected actor, constraints and evidence of success.
+
 ## Goal
 
-Convert known context into an actionable specification that names the problem, intended outcome, decisions, test boundaries, and explicit unknowns.
+Turn existing evidence into a testable specification.
 
 ## Inputs & Scope
 
 - Use when a discussion, request, or codebase review should become a spec, plan, or acceptance criteria.
-- Do not interview from scratch if the context is already present; synthesize it. If material decisions are missing, separate them as open questions instead of inventing answers.
+- Use existing context first. List unresolved decisions as open questions.
 - Stay local and read-only unless the user explicitly asks to publish or edit files.
 
 ## Procedure
 
-1. **Ground in current context.** Read the available repo/docs/conversation details and reuse the project's existing vocabulary and decisions.
-2. **Locate test seams.** Prefer the highest existing seam that exercises observable behavior. If a new seam is needed, propose the smallest one; avoid designing around implementation details.
+1. Use the vocabulary and decisions in the conversation, repository and docs.
+2. Test observable behavior at the highest existing boundary. Propose a minimal seam only if needed.
 3. **Write the spec with fixed sections:**
    - Problem statement from the user's perspective.
    - Proposed solution from the user's perspective.
@@ -59,5 +61,7 @@ Convert known context into an actionable specification that names the problem, i
 ## Trace a decision to acceptance
 
 Assign each requirement an actor, trigger, observable outcome and excluded scope. Attach a source and a test that could fail. Split decisions a user must make from implementation choices that can be reversed locally.
+
+For “prevent duplicates”, give the expected record count after a second submission. Mark an unconfirmed count as proposed.
 
 **Check the result.** For a request to make search faster, keep the target unresolved until the workload, percentile and baseline are known. A passing local demo cannot establish a production target.

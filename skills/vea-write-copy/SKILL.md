@@ -6,6 +6,8 @@ license: MIT
 
 # Write Copy
 
+**Inputs.** Audience, supported benefit, offer limits and destination.
+
 1. Identify one visitor decision. Match a concrete problem to one demonstrated benefit and a verb that tells the user what happens next.
 
 2. Write headline, proof, objection and action in reading order. Match the action to the real destination. For a waitlist use “Join the waitlist” and explain what arrives next.
@@ -14,7 +16,9 @@ license: MIT
 
 4. Check each price, unit, timeframe and guarantee against the brief. Output named text slots that the interface can reuse.
 
-**Hand off** the page copy, any unresolved constraints and the checks actually completed. Keep source files intact.
+Use a reference for tone and length only. Verify every number against the offer. If access expires automatically, state that beside the trial duration.
+
+**Deliver** the page copy. Keep originals. List checks run and gaps.
 
 ## Match the next screen
 
