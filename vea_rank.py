@@ -53,6 +53,64 @@ CUES = {
     'write-humanize':'humanize|humanizer|manusiawi|lebih natural|luwes',
     'write-storytelling':'storytelling|alur cerita|story arc'
 }
+
+# Search vocabulary only. A row requires one alternative from *each* group,
+# in any order. Keep ambiguous terms (e.g. ticket, page, chart) contextual.
+# Unlike CUES, these associations never nominate a skill for automatic use.
+FOOTAGE = 'video|footage|rekaman|clip|klip'
+FORMS = 'form|forms|formulir'
+WEB_UI = FORMS + '|page|halaman|layar|checkout|interface|antarmuka|tampilan'
+TICKETS = 'ticket|tickets|tiket'
+REVIEW = 'check|review|inspect|audit|cek|periksa|tinjau|meninjau|evaluasi|assess|evaluate|nilai'
+SEARCH_HINTS = (
+    # Use paired intent and domain vocabulary only for discovery, never planning.
+    ('vea-video-product', FOOTAGE, 'demo|demonstrasi|produk|product|unboxing|showcase'),
+    ('vea-sales-proposal', 'sponsor|sponsorship|sponsoring|kemitraan|partnership',
+     'offer|proposal|pitch|deck|tawaran|penawaran|kerja sama|kerjasama'),
+    ('vea-data-funnel', 'tahap|tahapan|langkah|stage|step|steps|journey',
+     'drop off|drop offs|abandon|abandonment|batal|berhenti|gagal|gugur|lolos|konversi'),
+    ('vea-research-facts', 'check|verify|validate|cross check|cek|periksa|verifikasi|pastikan',
+     'claim|claims|statement|statements|references|klaim|pernyataan|referensi|kebenaran'),
+    ('vea-education-assessment', 'multiple choice|mark scheme|answer key|pilihan ganda|kunci jawaban|soal latihan'),
+    ('vea-ops-sop', 'operating instructions|operating procedure|operating procedures|prosedur operasional|panduan operasional'),
+    ('clear-writing', 'simplify|clarify|sederhanakan|perjelas|lebih jelas|mudah dipahami',
+     'memo|announcement|press release|email|text|message|note|notes|catatan|teks|pesan|pengumuman|kalimat'),
+    ('ui-audit', REVIEW, WEB_UI, 'navigation|usability|accessibility|navigasi|keterbacaan|aksesibilitas'),
+    ('vea-video-clip', 'reel|cuplikan|klip',
+     'highlight|highlights|interview|wawancara|video|instagram|social media|media sosial|short|pendek|obrolan|podcast|momen|excerpt'),
+    ('vea-video-audit', FOOTAGE, REVIEW),
+    ('vea-video-motion', 'animate|animated|animating|animation|animasi|animasikan|menganimasikan|gerakkan|bergerak',
+     'chart|charts|graph|graphs|diagram|grafik|bagan|infographic|infografik|logo|teks|text|lower third|judul|title|overlay'),
+    ('vea-video-edit', FOOTAGE,
+     'edit|editing|crop|cropping|reframe|reframing|resize|sunting|pangkas|bingkai ulang|ubah rasio|ubah ukuran'),
+    ('vea-video-edit', FOOTAGE, 'ubah|ganti|sesuaikan|convert|change|edit',
+     'vertical|vertikal|portrait|potret|landscape|horizontal|9 16|16 9'),
+    ('vea-video-voice', 'narasi|narator|narrator|voiceover|voice over|pengisi suara'),
+    ('vea-code-frontend', FORMS + '|page|halaman|layar',
+     'signup|sign up|register|registration|pendaftaran|registrasi|login|masuk|checkout|pembayaran|'
+     'booking|pemesanan|reservasi'),
+    ('vea-code-frontend', FORMS, 'accessible|aksesibel|html|web|implement|implementasi'),
+    ('code-review', 'code|kode|diff|patch|pull request|pr|commit|backend', REVIEW),
+    ('vea-data-quality', 'reconcile|reconciling|reconciliation|rekonsiliasi|direkonsiliasi|mencocokkan|cocokkan',
+     'data|sales|penjualan|refund|refunds|pengembalian dana|transaksi|transactions|orders|pesanan|records|laporan|csv'),
+    ('vea-write-copy', 'copy|copywriting|teks', 'trial|uji coba|offer|penawaran|promo|promosi|iklan'),
+    ('vea-write-storytelling', 'story|stories|cerita|kisah|narasi', 'customer|customers|client|pelanggan|klien|pengguna'),
+    ('vea-design-tokens', 'contrast|kontras', 'button|buttons|tombol|warna|color|colors|colour|colours|teks|text'),
+    ('ui-audit', REVIEW, WEB_UI),
+    ('vea-localize-interface', 'translate|localize|localise|terjemahkan|lokalisasi', WEB_UI),
+    ('vea-design-visual', 'poster|posters|flyer|flyers|selebaran|pamflet|spanduk'),
+    ('vea-research-synthesis', 'interview|interviews|wawancara|transcript|transcripts|transkrip',
+     'summarize|summarise|summary|synthesize|themes|findings|rangkum|merangkum|ringkas|ringkasan|rangkuman|temuan|simpulkan'),
+    ('vea-education-lesson', 'teach|teaching|ajarkan|ajarin|mengajar|mengajarkan|pelajari|pembelajaran'),
+    ('vea-sales-discovery', 'prospect|prospects|prospek|calon pelanggan|calon pembeli|calon klien|potential client|buyer|prospective|lead',
+     'call|meeting|agenda|discussion|pertemuan|rapat|diskusi|panggilan'),
+    ('vea-support-triage', TICKETS, 'support|bantuan|layanan'),
+    ('vea-support-reply', TICKETS, 'reply|respond|answer|balas|jawab|tanggapi'),
+    ('vea-support-triage', TICKETS + '|support|bantuan|keluhan|complaint|complaints',
+     'triage|triase|prioritize|prioritise|priority|priorities|classify|prioritas|prioritaskan|urutkan|klasifikasikan|categorize|categorise|urgency|urgensi'),
+    ('vea-ops-sop', 'checklist|checklists|daftar periksa|daftar cek|ceklis|daftar tilik'),
+)
+
 STOP=set('a the for of to and in with my this on please make create me your an buat bikin tolong buatkan saya aku untuk di dari dan yang dengan agar ini jadi pakai lebih'.split())
 NEG=r"\b(?:no|not|without|skip|never|avoid|avoiding|omit|exclude|disable|stop|don'?t|doesn'?t|didn'?t|can'?t|cannot|won'?t|wouldn'?t|shouldn'?t|couldn'?t|mustn'?t|isn'?t|aren'?t|jangan|tanpa|tidak|tak|kecuali|bukan|hindari)\b"
 SILENT=re.compile(r'\b(?:silent|tanpa suara|tanpa audio|no audio|without audio)\b')
@@ -102,7 +160,23 @@ def tokens(s):
     return set(normalize(s).split())-STOP-{'vea'}
 
 
+def _search_hints(query):
+    """Return the strongest matching group count and literal evidence per skill."""
+    padded = ' ' + normalize(positive(query)) + ' '
+    hints = {}
+    for skill, *groups in SEARCH_HINTS:
+        matches = [next((term for term in group.split('|') if ' ' + term + ' ' in padded), None)
+                   for group in groups]
+        if all(matches) and len(groups) > hints.get(skill, (0,))[0]:
+            hints[skill] = len(groups), tokens(' '.join(matches))
+    return hints
+
+
 def rank(graph,query,pack=''):
+    return _rank(graph, query, pack, _search_hints(query))
+
+
+def _rank(graph,query,pack,hints):
     q=normalize(query)
     words=tokens(q)
     if not words:
@@ -122,11 +196,14 @@ def rank(graph,query,pack=''):
     rarity={w:100*(n+1)//(1+freq[w]) for w in words if freq[w]}
     scores=[]
     for k,posting in postings.items():
-        hits=sorted(rarity.keys() & posting.keys())
-        if hits:
+        hits=rarity.keys() & posting.keys()
+        strength,evidence=hints.get(k,(0,set()))
+        if hits or strength:
             total=sum(rarity[w]*posting[w] for w in hits)
-            score=total*len(hits)//len(words)+200*(n+1)*phrase[k]
-            scores.append(dict(skill=k,score=score,matched=hits,cue=phrase[k]))
+            # Treat each independent concept as one phrase word. Don't count
+            # overlapping lexical and semantic matches twice.
+            score=total*len(hits)//len(words)+200*(n+1)*max(phrase[k],strength)
+            scores.append(dict(skill=k,score=score,matched=sorted(hits | evidence),cue=phrase[k]))
     return sorted(scores,key=lambda x:(-x['score'],x['skill']))
 
 
@@ -145,7 +222,7 @@ def intents(graph,text):
             clause=clause[:match.start()]
         if not clause.strip():
             continue
-        rows=rank(graph,clause)
+        rows=_rank(graph,clause,'',{})
         candidates=[r for r in rows if r['cue']]
         if not candidates:
             continue

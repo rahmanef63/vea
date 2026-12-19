@@ -1,0 +1,152 @@
+{
+  "launch": {
+    "skill": "vea-video-product",
+    "id": "demo produk vertikal",
+    "en": "vertical product demo"
+  },
+  "captions": {
+    "skill": "vea-video-caption",
+    "id": "takarir dua bahasa",
+    "en": "bilingual subtitles"
+  },
+  "reel": {
+    "skill": "vea-video-clip",
+    "id": "potong wawancara jadi video pendek",
+    "en": "interview highlight reel"
+  },
+  "motion": {
+    "skill": "vea-video-motion",
+    "id": "animasi grafik",
+    "en": "animate a chart"
+  },
+  "voice": {
+    "skill": "vea-video-voice",
+    "id": "narasi dan efek suara",
+    "en": "voiceover with sound cues"
+  },
+  "cutdown": {
+    "skill": "vea-video-edit",
+    "id": "ubah video ke format vertikal",
+    "en": "crop video for vertical feed"
+  },
+  "form": {
+    "skill": "vea-code-frontend",
+    "id": "formulir pendaftaran aksesibel",
+    "en": "accessible signup form"
+  },
+  "booking": {
+    "skill": "vea-code-frontend",
+    "id": "halaman pemesanan tiket",
+    "en": "ticket checkout page"
+  },
+  "pagination": {
+    "skill": "code-review",
+    "id": "tinjau kode paginasi",
+    "en": "review pagination code"
+  },
+  "retry": {
+    "skill": "code-review",
+    "id": "cek kode pesanan ganda",
+    "en": "check code for duplicate orders"
+  },
+  "funnel": {
+    "skill": "vea-data-funnel",
+    "id": "corong konversi",
+    "en": "conversion funnel"
+  },
+  "refunds": {
+    "skill": "vea-data-quality",
+    "id": "rekonsiliasi penjualan dan pengembalian dana",
+    "en": "reconcile sales and refunds"
+  },
+  "chart": {
+    "skill": "vea-data-chart",
+    "id": "perbaiki grafik yang menyesatkan",
+    "en": "fix a misleading chart"
+  },
+  "trial": {
+    "skill": "vea-write-copy",
+    "id": "teks penawaran uji coba",
+    "en": "trial offer copy"
+  },
+  "launch-note": {
+    "skill": "clear-writing",
+    "id": "tulis catatan rilis yang jelas",
+    "en": "write a clear release note"
+  },
+  "story": {
+    "skill": "vea-write-storytelling",
+    "id": "cerita sukses pelanggan",
+    "en": "customer success story"
+  },
+  "localize": {
+    "skill": "vea-localize-interface",
+    "id": "terjemahkan label antarmuka",
+    "en": "translate interface labels"
+  },
+  "contrast": {
+    "skill": "vea-design-tokens",
+    "id": "kontras warna tombol",
+    "en": "button color contrast"
+  },
+  "mobile": {
+    "skill": "ui-audit",
+    "id": "audit checkout seluler",
+    "en": "mobile checkout audit"
+  },
+  "poster": {
+    "skill": "vea-design-visual",
+    "id": "poster acara komunitas",
+    "en": "community event poster"
+  },
+  "interview": {
+    "skill": "vea-research-synthesis",
+    "id": "rangkum wawancara pelanggan",
+    "en": "summarize customer interviews"
+  },
+  "evidence": {
+    "skill": "vea-research-facts",
+    "id": "periksa fakta klaim pemasaran",
+    "en": "fact check marketing claim"
+  },
+  "lesson": {
+    "skill": "vea-education-lesson",
+    "id": "ajarkan pecahan",
+    "en": "teach fractions"
+  },
+  "quiz": {
+    "skill": "vea-education-assessment",
+    "id": "kuis diagnostik",
+    "en": "diagnostic quiz"
+  },
+  "sponsor": {
+    "skill": "vea-sales-proposal",
+    "id": "proposal kerja sama pengujian",
+    "en": "testing partnership proposal"
+  },
+  "discovery": {
+    "skill": "vea-sales-discovery",
+    "id": "agenda pertemuan calon pelanggan",
+    "en": "discovery call agenda"
+  },
+  "delay": {
+    "skill": "vea-support-reply",
+    "id": "balas keluhan pelanggan",
+    "en": "reply to a customer complaint"
+  },
+  "ticket": {
+    "skill": "vea-support-triage",
+    "id": "urutkan prioritas tiket bantuan",
+    "en": "prioritize support tickets"
+  },
+  "handoff": {
+    "skill": "vea-ops-handoff",
+    "id": "serah terima giliran kerja",
+    "en": "shift handover"
+  },
+  "sop": {
+    "skill": "vea-ops-sop",
+    "id": "daftar periksa buka ruangan",
+    "en": "opening checklist"
+  }
+}
