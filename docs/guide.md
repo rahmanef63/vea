@@ -1,6 +1,6 @@
 # Using VEA
 
-[Compose a VEA 3 plan](planning.md) · [See the v2 walkthrough](quickstart.gif)
+[Install CLI](install.md) · [Compose a VEA 3 plan](planning.md) · [See the v2 walkthrough](quickstart.gif)
 
 [Home](../README.md) · [Resources](resources.md) · [Benchmark](benchmark.md)
 
@@ -85,6 +85,8 @@ git -C vea sparse-checkout set skills/memory
 ```
 
 ## Optional Python installation
+
+[Follow the installation steps](install.md) for a virtual environment, Windows commands or the optional Rust CLI.
 
 To preserve the terminal entry point, install from an audited checkout in a virtual environment with `python3 -m pip install .`, then run `vea list`. Building the wheel uses setuptools. Running from a clone or extracted archive needs only Python. No package registry release is required.
 

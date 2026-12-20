@@ -2,7 +2,7 @@
 
 VEA picks the skills an AI agent needs for a task and puts them in order.
 
-**[Download vea.skill](https://github.com/rahmanef63/vea/raw/refs/heads/main/vea.skill)** · [Try the planner](https://vea.manef.dev/#planner) · [Connect MCP](https://vea.manef.dev/#setup)
+**[Install CLI](docs/install.md)** · [Download vea.skill](https://github.com/rahmanef63/vea/raw/refs/heads/main/vea.skill) · [Try the planner](https://vea.manef.dev/lab.html#planner) · [Connect MCP](https://vea.manef.dev/lab.html#setup)
 
 ## Make a reusable prompt
 
