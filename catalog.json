@@ -350,11 +350,11 @@
     "sha256": "b5a9010fcba4ea51f849ec3ee797a54e08b2c96818baf51b4cfc02750ffd5460"
   },
   "vea-video-motion": {
-    "cost": 287,
+    "cost": 259,
     "description": "Choreograph motion graphics around a sequence of visual beats.",
     "path": "skills/vea-video-motion/SKILL.md",
     "references": {},
-    "sha256": "a6baffec289c92a95bd0b6fd80998f5f70a556ca900a76259eafda46b3bcb24c"
+    "sha256": "a2fbfb08d2cf7825d1c9c87333d78c752eda28cf11089944a52d082cd2bcf1f1"
   },
   "vea-video-product": {
     "cost": 285,
