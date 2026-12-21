@@ -23,3 +23,6 @@ mso.md
 *.tmp
 *.bak
 build/
+
+# Optional Rust CLI build output
+/native/target/
