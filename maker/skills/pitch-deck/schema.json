@@ -1,0 +1,629 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pitch deck PPTX",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "purpose": {
+      "description": "A pitch must cover problem and solution.",
+      "default": "pitch",
+      "type": "string",
+      "enum": [
+        "pitch",
+        "general"
+      ]
+    },
+    "language": {
+      "description": "Language of the content.",
+      "default": "id",
+      "type": "string",
+      "enum": [
+        "id",
+        "en"
+      ]
+    },
+    "accent": {
+      "description": "Brand color. Choose the closest to the user's brand.",
+      "default": "cobalt",
+      "type": "string",
+      "enum": [
+        "cobalt",
+        "forest",
+        "ocean",
+        "brick",
+        "plum",
+        "graphite"
+      ]
+    },
+    "background": {
+      "description": "Dark suits a dim room. Light suits print and email.",
+      "default": "light",
+      "type": "string",
+      "enum": [
+        "light",
+        "dark"
+      ]
+    },
+    "company": {
+      "description": "Company, project or topic.",
+      "type": "string",
+      "maxLength": 40
+    },
+    "tagline": {
+      "description": "One sentence that says what it does and for whom.",
+      "type": "string",
+      "maxLength": 110
+    },
+    "presenter": {
+      "description": "Name and role of the speaker.",
+      "type": "string",
+      "maxLength": 80
+    },
+    "date": {
+      "description": "Date or event as it should appear.",
+      "type": "string",
+      "maxLength": 40
+    },
+    "slides": {
+      "description": "Slides between the cover and the closing.",
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 18,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "layout": {
+                "type": "string",
+                "enum": [
+                  "statement"
+                ]
+              },
+              "topic": {
+                "description": "Role in the story. Used by the pitch check.",
+                "default": "other",
+                "type": "string",
+                "enum": [
+                  "problem",
+                  "solution",
+                  "product",
+                  "market",
+                  "model",
+                  "traction",
+                  "competition",
+                  "team",
+                  "plan",
+                  "other"
+                ]
+              },
+              "title": {
+                "description": "The claim of this slide as a sentence, not a topic label.",
+                "type": "string",
+                "maxLength": 90
+              },
+              "text": {
+                "description": "The explanation or evidence for the title.",
+                "type": "string",
+                "maxLength": 260
+              }
+            },
+            "required": [
+              "layout",
+              "title",
+              "text"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "layout": {
+                "type": "string",
+                "enum": [
+                  "bullets"
+                ]
+              },
+              "topic": {
+                "description": "Role in the story. Used by the pitch check.",
+                "default": "other",
+                "type": "string",
+                "enum": [
+                  "problem",
+                  "solution",
+                  "product",
+                  "market",
+                  "model",
+                  "traction",
+                  "competition",
+                  "team",
+                  "plan",
+                  "other"
+                ]
+              },
+              "title": {
+                "description": "The claim of this slide as a sentence, not a topic label.",
+                "type": "string",
+                "maxLength": 90
+              },
+              "points": {
+                "description": "Short parallel points.",
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 5,
+                "items": {
+                  "type": "string",
+                  "maxLength": 120
+                }
+              }
+            },
+            "required": [
+              "layout",
+              "title",
+              "points"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "layout": {
+                "type": "string",
+                "enum": [
+                  "metrics"
+                ]
+              },
+              "topic": {
+                "description": "Role in the story. Used by the pitch check.",
+                "default": "other",
+                "type": "string",
+                "enum": [
+                  "problem",
+                  "solution",
+                  "product",
+                  "market",
+                  "model",
+                  "traction",
+                  "competition",
+                  "team",
+                  "plan",
+                  "other"
+                ]
+              },
+              "title": {
+                "description": "The claim of this slide as a sentence, not a topic label.",
+                "type": "string",
+                "maxLength": 90
+              },
+              "metrics": {
+                "description": "Numbers from the user or a named source.",
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 4,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "value": {
+                      "description": "Number with its unit, such as 38% or Rp12 M.",
+                      "type": "string",
+                      "maxLength": 12
+                    },
+                    "label": {
+                      "description": "What it measures and for which period.",
+                      "type": "string",
+                      "maxLength": 80
+                    }
+                  },
+                  "required": [
+                    "value",
+                    "label"
+                  ]
+                }
+              },
+              "source": {
+                "description": "Where the numbers come from, such as internal data for a month.",
+                "type": "string",
+                "maxLength": 120
+              }
+            },
+            "required": [
+              "layout",
+              "title",
+              "metrics",
+              "source"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "layout": {
+                "type": "string",
+                "enum": [
+                  "chart"
+                ]
+              },
+              "topic": {
+                "description": "Role in the story. Used by the pitch check.",
+                "default": "other",
+                "type": "string",
+                "enum": [
+                  "problem",
+                  "solution",
+                  "product",
+                  "market",
+                  "model",
+                  "traction",
+                  "competition",
+                  "team",
+                  "plan",
+                  "other"
+                ]
+              },
+              "title": {
+                "description": "The claim of this slide as a sentence, not a topic label.",
+                "type": "string",
+                "maxLength": 90
+              },
+              "unit": {
+                "description": "Unit of the values, such as juta rupiah.",
+                "type": "string",
+                "maxLength": 30
+              },
+              "bars": {
+                "description": "Bars from left to right.",
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 8,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "label": {
+                      "description": "Period or category.",
+                      "type": "string",
+                      "maxLength": 14
+                    },
+                    "value": {
+                      "description": "Value in the stated unit.",
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1000000000000
+                    }
+                  },
+                  "required": [
+                    "label",
+                    "value"
+                  ]
+                }
+              },
+              "source": {
+                "description": "Where the numbers come from.",
+                "type": "string",
+                "maxLength": 120
+              }
+            },
+            "required": [
+              "layout",
+              "title",
+              "unit",
+              "bars",
+              "source"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "layout": {
+                "type": "string",
+                "enum": [
+                  "compare"
+                ]
+              },
+              "topic": {
+                "description": "Role in the story. Used by the pitch check.",
+                "default": "other",
+                "type": "string",
+                "enum": [
+                  "problem",
+                  "solution",
+                  "product",
+                  "market",
+                  "model",
+                  "traction",
+                  "competition",
+                  "team",
+                  "plan",
+                  "other"
+                ]
+              },
+              "title": {
+                "description": "The claim of this slide as a sentence, not a topic label.",
+                "type": "string",
+                "maxLength": 90
+              },
+              "left": {
+                "description": "The current or competing way.",
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "heading": {
+                    "description": "Name of this side.",
+                    "type": "string",
+                    "maxLength": 36
+                  },
+                  "points": {
+                    "description": "Points in the same order as the other side.",
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 4,
+                    "items": {
+                      "type": "string",
+                      "maxLength": 80
+                    }
+                  }
+                },
+                "required": [
+                  "heading",
+                  "points"
+                ]
+              },
+              "right": {
+                "description": "The proposed way.",
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "heading": {
+                    "description": "Name of this side.",
+                    "type": "string",
+                    "maxLength": 36
+                  },
+                  "points": {
+                    "description": "Points in the same order as the other side.",
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 4,
+                    "items": {
+                      "type": "string",
+                      "maxLength": 80
+                    }
+                  }
+                },
+                "required": [
+                  "heading",
+                  "points"
+                ]
+              }
+            },
+            "required": [
+              "layout",
+              "title",
+              "left",
+              "right"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "layout": {
+                "type": "string",
+                "enum": [
+                  "steps"
+                ]
+              },
+              "topic": {
+                "description": "Role in the story. Used by the pitch check.",
+                "default": "other",
+                "type": "string",
+                "enum": [
+                  "problem",
+                  "solution",
+                  "product",
+                  "market",
+                  "model",
+                  "traction",
+                  "competition",
+                  "team",
+                  "plan",
+                  "other"
+                ]
+              },
+              "title": {
+                "description": "The claim of this slide as a sentence, not a topic label.",
+                "type": "string",
+                "maxLength": 90
+              },
+              "steps": {
+                "description": "Steps in order.",
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 5,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "name": {
+                      "description": "Step or period.",
+                      "type": "string",
+                      "maxLength": 28
+                    },
+                    "text": {
+                      "description": "What happens.",
+                      "type": "string",
+                      "maxLength": 90
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "text"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "layout",
+              "title",
+              "steps"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "layout": {
+                "type": "string",
+                "enum": [
+                  "team"
+                ]
+              },
+              "topic": {
+                "description": "Role in the story. Used by the pitch check.",
+                "default": "other",
+                "type": "string",
+                "enum": [
+                  "problem",
+                  "solution",
+                  "product",
+                  "market",
+                  "model",
+                  "traction",
+                  "competition",
+                  "team",
+                  "plan",
+                  "other"
+                ]
+              },
+              "title": {
+                "description": "The claim of this slide as a sentence, not a topic label.",
+                "type": "string",
+                "maxLength": 90
+              },
+              "people": {
+                "description": "People named by the user.",
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 4,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "name": {
+                      "description": "Full name.",
+                      "type": "string",
+                      "maxLength": 32
+                    },
+                    "role": {
+                      "description": "Role.",
+                      "type": "string",
+                      "maxLength": 40
+                    },
+                    "note": {
+                      "description": "Relevant experience, only if given.",
+                      "type": "string",
+                      "maxLength": 100
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "role"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "layout",
+              "title",
+              "people"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "layout": {
+                "type": "string",
+                "enum": [
+                  "quote"
+                ]
+              },
+              "topic": {
+                "description": "Role in the story. Used by the pitch check.",
+                "default": "other",
+                "type": "string",
+                "enum": [
+                  "problem",
+                  "solution",
+                  "product",
+                  "market",
+                  "model",
+                  "traction",
+                  "competition",
+                  "team",
+                  "plan",
+                  "other"
+                ]
+              },
+              "title": {
+                "description": "The claim of this slide as a sentence, not a topic label.",
+                "type": "string",
+                "maxLength": 90
+              },
+              "quote": {
+                "description": "Exact words supplied by the user.",
+                "type": "string",
+                "maxLength": 220
+              },
+              "person": {
+                "description": "Name and role of the speaker.",
+                "type": "string",
+                "maxLength": 80
+              }
+            },
+            "required": [
+              "layout",
+              "title",
+              "quote",
+              "person"
+            ]
+          }
+        ]
+      }
+    },
+    "closing": {
+      "description": "Last slide.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "description": "Closing claim or thank-you with a purpose.",
+          "type": "string",
+          "maxLength": 80
+        },
+        "ask": {
+          "description": "One concrete request.",
+          "type": "string",
+          "maxLength": 180
+        },
+        "contact": {
+          "description": "Email, phone or site, only if given.",
+          "type": "string",
+          "maxLength": 120
+        }
+      },
+      "required": [
+        "title",
+        "ask"
+      ]
+    }
+  },
+  "required": [
+    "company",
+    "tagline",
+    "slides",
+    "closing"
+  ]
+}

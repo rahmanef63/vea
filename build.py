@@ -5,6 +5,7 @@ import json
 import sys
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo
+import maker
 import vea
 import vea_prompt
 from vea_cases import CASES
@@ -56,6 +57,10 @@ def build(root):
         assets["vea/scripts/"+mod]=(root/mod).read_bytes()
     assets["vea/scripts/vea_cli.py"] = (root/"vea.py").read_bytes()
     assets["vea/SKILL.md"] = (root/"agents/vea/SKILL.md").read_bytes()
+    # Generated guides stay out of the archive, which must hold a single SKILL.md. The CLI prints them.
+    for path in sorted((root/"maker").rglob("*")):
+        if path.suffix in (".py", ".json") and path.name != "schema.json":
+            assets["vea/scripts/"+path.relative_to(root).as_posix()] = path.read_bytes()
     for file in ("registry/prompt-sources.json", "docs/prompts.md"):
         assets["vea/"+file] = (root/file).read_bytes()
     for file in ("LICENSE", "NOTICE", "LICENSE-APACHE-2.0"):
@@ -72,14 +77,23 @@ def build(root):
         examples.extend([f"## {row['title']}", '', row['brief'], '', row['prompt_id'], '',
                          '~~~sh', row['command'], '~~~', '', '**Example output**', '', row['sample'], '',
                          '**Check**', '', row['check'], '', f"[Inspect this plan](https://vea.manef.dev/#planner/{key})", ''])
-    return {"docs/examples.md":'\n'.join(examples).encode(),"catalog.json":local.encode(), "vea.skill":buffer.getvalue()}
+    made = {}
+    for name in maker.rules.names():
+        rules, sample = maker.rules.load(name), maker.rules.example(name)
+        if rules["name"] != name or set(rules["checks"]) != set(maker.ENGINES[name].CHECKS):
+            raise ValueError("Rules and code disagree for " + name)
+        here = f"maker/skills/{name}/"
+        made[here+"SKILL.md"] = maker.guide(name).encode()
+        made[here+"schema.json"] = (json.dumps(maker.rules.schema(rules), indent=2, ensure_ascii=False)+"\n").encode()
+        made[here+"example."+rules["output"]["extension"]] = maker.make(name, sample)[0]
+    return {**made, "docs/examples.md":'\n'.join(examples).encode(),"catalog.json":local.encode(), "vea.skill":buffer.getvalue()}
 
 
 if __name__ == "__main__":
     for name, data in build(vea.ROOT).items():
         out = vea.ROOT / name
         if "--check" in sys.argv:
-            if out.read_bytes() != data:
+            if not out.is_file() or out.read_bytes() != data:
                 raise SystemExit("Rebuild " + name)
         else:
             out.write_bytes(data)

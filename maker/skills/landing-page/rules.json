@@ -1,0 +1,88 @@
+{
+  "name": "landing-page",
+  "title": "Landing page HTML",
+  "description": "Make a finished responsive landing page in one HTML file. Use for landing page, website satu halaman, halaman promosi, company profile or link page for a business, product or event. Skip for online shops with checkout, web apps and multi-page sites.",
+  "result": "One HTML file with embedded CSS, no script and no external request. It can be hosted anywhere.",
+  "origin": "original",
+  "output": {"extension": "html", "mime": "text/html; charset=utf-8"},
+  "use": ["A local business, product, service or event that needs one page and one action.", "A page that sends visitors to WhatsApp, email, phone or an existing link."],
+  "avoid": ["Checkout, login, search or a working form. This file has no server.", "Editing a site that already has its own code."],
+  "steps": [
+    "Name the visitor and the single action they should take.",
+    "Write the headline as what the visitor gets. Keep the business name in `brand`.",
+    "Put two to four hard facts in `facts`, such as hours, address, price from or delivery area.",
+    "Choose sections from the facts available. Prices use `offers`, an order of events uses `steps`, reasons use `features`, common doubts use `faq`.",
+    "Choose `look`, `voice` and `accent` from the business, not by habit. A bakery and a law firm should not look the same.",
+    "Set the action. With a WhatsApp number, email or phone in `contact`, the code creates the link.",
+    "Call `vea_make`. On success give the link and name the assumed values."
+  ],
+  "ask": ["What the business or product is (`brand` and `headline`)", "Where the button should lead (`cta.href` or one entry in `contact`)"],
+  "fields": {
+    "language": {"type": "enum", "values": ["id", "en"], "default": "id", "about": "Language of the page."},
+    "look": {"type": "enum", "values": ["split", "poster"], "default": "split", "about": "`split` puts the facts beside the headline. `poster` fills the first screen with color and large type."},
+    "voice": {"type": "enum", "values": ["modern", "classic"], "default": "modern", "about": "`modern` uses sans headings. `classic` uses serif headings."},
+    "accent": {"type": "enum", "values": ["cobalt", "forest", "ocean", "brick", "plum", "graphite"], "default": "forest", "about": "Brand color. Choose the closest to the user's brand."},
+    "brand": {"type": "string", "max": 40, "required": true, "about": "Business, product or event name."},
+    "headline": {"type": "string", "min": 12, "max": 80, "required": true, "about": "What the visitor gets, in one sentence."},
+    "lead": {"type": "string", "min": 30, "max": 220, "required": true, "about": "Who it is for and what makes the headline true."},
+    "description": {"type": "string", "min": 50, "max": 160, "about": "Search and sharing summary. If absent the code uses the start of `lead`."},
+    "url": {"type": "string", "format": "url", "max": 200, "about": "Final address of the page, only if known."},
+    "cta": {"type": "object", "required": true, "about": "The single main action.", "fields": {
+      "label": {"type": "string", "max": 28, "required": true, "about": "Verb and object, such as “Pesan lewat WhatsApp”."},
+      "href": {"type": "string", "format": "url", "max": 300, "about": "Target link. If absent the code uses WhatsApp, then email, then phone."},
+      "note": {"type": "string", "max": 80, "about": "What happens next, such as the reply time, only if given."}}},
+    "facts": {"type": "array", "min": 2, "max": 4, "about": "Hard facts near the headline.", "items": {"type": "object", "fields": {
+      "label": {"type": "string", "max": 24, "required": true, "about": "Name of the fact."},
+      "value": {"type": "string", "max": 70, "required": true, "about": "The fact itself."}}}},
+    "sections": {"type": "array", "min": 1, "max": 7, "required": true, "about": "Sections in reading order.", "items": {"type": "variants", "key": "kind",
+      "fields": {"title": {"type": "string", "max": 70, "required": true, "about": "Section heading that states its point."}},
+      "variants": {
+        "features": {"about": "Reasons to choose this business.", "fields": {
+          "items": {"type": "array", "min": 2, "max": 6, "required": true, "about": "Reasons with evidence.", "items": {"type": "object", "fields": {
+            "name": {"type": "string", "max": 50, "required": true, "about": "The benefit."},
+            "text": {"type": "string", "max": 180, "required": true, "about": "The fact behind it."}}}}}},
+        "offers": {"about": "A menu, packages or price list.", "fields": {
+          "items": {"type": "array", "min": 2, "max": 16, "required": true, "about": "Offers in order.", "items": {"type": "object", "fields": {
+            "name": {"type": "string", "max": 50, "required": true, "about": "Name of the item."},
+            "price": {"type": "string", "max": 24, "required": true, "about": "Price as given, with its currency."},
+            "text": {"type": "string", "max": 120, "about": "What is included."}}}}}},
+        "steps": {"about": "How it works, in order.", "fields": {
+          "items": {"type": "array", "min": 2, "max": 5, "required": true, "about": "Steps in order.", "items": {"type": "object", "fields": {
+            "name": {"type": "string", "max": 50, "required": true, "about": "The step."},
+            "text": {"type": "string", "max": 180, "required": true, "about": "What the visitor does or receives."}}}}}},
+        "story": {"about": "Background in plain paragraphs.", "fields": {
+          "text": {"type": "string", "max": 900, "multiline": true, "required": true, "about": "Paragraphs separated by a line break."}}},
+        "quotes": {"about": "Real customer quotes.", "fields": {
+          "items": {"type": "array", "min": 1, "max": 3, "required": true, "about": "Quotes supplied by the user.", "items": {"type": "object", "fields": {
+            "quote": {"type": "string", "max": 240, "required": true, "about": "Exact words."},
+            "person": {"type": "string", "max": 60, "required": true, "about": "Name and context."}}}}}},
+        "faq": {"about": "Questions that stop a visitor from acting.", "fields": {
+          "items": {"type": "array", "min": 2, "max": 8, "required": true, "about": "Questions and answers.", "items": {"type": "object", "fields": {
+            "question": {"type": "string", "max": 110, "required": true, "about": "The question in the visitor's words."},
+            "answer": {"type": "string", "max": 320, "required": true, "about": "A direct answer from the supplied facts."}}}}}}
+      }}},
+    "contact": {"type": "object", "about": "Ways to reach the business.", "fields": {
+      "whatsapp": {"type": "string", "format": "phone", "max": 20, "about": "WhatsApp number. A leading 0 is read as an Indonesian number."},
+      "email": {"type": "string", "format": "email", "max": 80, "about": "Email address."},
+      "phone": {"type": "string", "format": "phone", "max": 20, "about": "Phone number."},
+      "address": {"type": "string", "max": 160, "multiline": true, "about": "Street address."},
+      "hours": {"type": "string", "max": 100, "about": "Opening hours."}}}
+  },
+  "writing": ["The headline names a result. “Kopi pagi siap dalam lima menit” works. “Selamat datang” does not.", "Use the same verb in the button and in the text around it.", "Write prices, hours and addresses exactly as given."],
+  "never": [
+    "Never invent reviews, customer counts, awards, certificates, prices or guarantees.",
+    "Never promise a form, booking system or payment that the link does not provide.",
+    "Never put HTML, Markdown or emoji decoration in a field."
+  ],
+  "design": {"smallest_width_px": 320, "content_width_px": 1120, "body_px": 17, "touch_target_px": 48, "minimum_contrast": 4.5, "scripts": 0, "external_requests": 0},
+  "checks": {
+    "structure": "The document parses with one root, one title, balanced tags and one main heading.",
+    "headings": "Heading levels never skip a step.",
+    "links": "Every link uses https, http, mailto, tel or an existing section on the page.",
+    "standalone": "The file has {scripts} scripts and {external_requests} external requests.",
+    "contrast": "Every text and background pair reaches {minimum_contrast}:1.",
+    "content": "Every supplied text can be read back from the page."
+  },
+  "delivery": ["Give the file link first and say it is one HTML file that any host accepts.", "State where the button leads.", "Name one missing fact that would help visitors most, such as opening hours."],
+  "brief": "Buat landing page Kopi Senja, kedai kopi di Bandung. Buka 07.00–21.00, ada kopi susu 22 ribu dan filter 28 ribu, pesan lewat WhatsApp 0811 0000 1234."
+}

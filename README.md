@@ -4,6 +4,17 @@ VEA picks the skills an AI agent needs for a task and puts them in order.
 
 **[Install CLI](docs/install.md)** · [Download vea.skill](https://github.com/rahmanef63/vea/raw/refs/heads/main/vea.skill) · [Try the planner](https://vea.manef.dev/lab.html#planner) · [Connect MCP](https://vea.manef.dev/lab.html#setup)
 
+## Get a finished file
+
+VEA can make an invoice PDF, a landing page or an editable pitch deck. Connect the MCP server, then say what you need, such as “@vea buat invoice untuk PT Arunika”. Your agent fills in the facts. Code applies the design, calculates the totals and checks the file.
+
+~~~sh
+python3 vea.py make invoice --guide
+python3 vea.py make invoice --spec maker/skills/invoice/example.json
+~~~
+
+[Set up the MCP server](docs/make.md) · [Invoice example](maker/skills/invoice/example.pdf) · [Landing page example](maker/skills/landing-page/example.html) · [Deck example](maker/skills/pitch-deck/example.pptx)
+
 ## Make a reusable prompt
 
 Run `python3 vea.py prompt data-funnel --provider claude --format json`. Fill the source, context and request slots with approved material. Omit `--provider` for a portable template. [See the profiles and examples](docs/prompts.md).

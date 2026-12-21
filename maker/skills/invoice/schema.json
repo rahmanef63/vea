@@ -1,0 +1,245 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Invoice PDF",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "language": {
+      "description": "Language of the labels. Match the buyer.",
+      "default": "id",
+      "type": "string",
+      "enum": [
+        "id",
+        "en"
+      ]
+    },
+    "currency": {
+      "description": "One currency for the whole invoice.",
+      "default": "IDR",
+      "type": "string",
+      "enum": [
+        "IDR",
+        "USD",
+        "EUR",
+        "GBP",
+        "SGD",
+        "MYR",
+        "AUD",
+        "JPY"
+      ]
+    },
+    "accent": {
+      "description": "Brand color. Choose the closest to the user's brand.",
+      "default": "cobalt",
+      "type": "string",
+      "enum": [
+        "cobalt",
+        "forest",
+        "ocean",
+        "brick",
+        "plum",
+        "graphite"
+      ]
+    },
+    "number": {
+      "description": "Invoice number. If absent the code uses INV-, the issue date and -001.",
+      "type": "string",
+      "maxLength": 32
+    },
+    "issue_date": {
+      "description": "Date of issue.",
+      "type": "string",
+      "maxLength": 10,
+      "format": "date"
+    },
+    "due_date": {
+      "description": "Payment deadline. If absent the code adds 14 days.",
+      "type": "string",
+      "maxLength": 10,
+      "format": "date"
+    },
+    "seller": {
+      "description": "The business or person that gets paid.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "description": "Name of the sender.",
+          "type": "string",
+          "maxLength": 60
+        },
+        "address": {
+          "description": "Postal address.",
+          "type": "string",
+          "maxLength": 160
+        },
+        "email": {
+          "description": "Billing email.",
+          "type": "string",
+          "maxLength": 60,
+          "format": "email"
+        },
+        "phone": {
+          "description": "Phone or WhatsApp.",
+          "type": "string",
+          "maxLength": 24
+        },
+        "tax_id": {
+          "description": "Tax number such as NPWP, only if given.",
+          "type": "string",
+          "maxLength": 40
+        }
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "buyer": {
+      "description": "The client that pays.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "description": "Name of the client.",
+          "type": "string",
+          "maxLength": 60
+        },
+        "address": {
+          "description": "Postal address.",
+          "type": "string",
+          "maxLength": 160
+        },
+        "email": {
+          "description": "Client email.",
+          "type": "string",
+          "maxLength": 60,
+          "format": "email"
+        },
+        "phone": {
+          "description": "Client phone.",
+          "type": "string",
+          "maxLength": 24
+        },
+        "tax_id": {
+          "description": "Client tax number, only if given.",
+          "type": "string",
+          "maxLength": 40
+        }
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "items": {
+      "description": "Billed lines in the order given.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 60,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "description": "What was sold, in the user's words.",
+            "type": "string",
+            "maxLength": 160
+          },
+          "quantity": {
+            "description": "Amount sold.",
+            "default": 1,
+            "type": "number",
+            "minimum": 0.001,
+            "maximum": 1000000
+          },
+          "unit": {
+            "description": "Unit such as pcs, jam or kg.",
+            "type": "string",
+            "maxLength": 12
+          },
+          "unit_price": {
+            "description": "Price of one unit before discount and tax.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000000000
+          }
+        },
+        "required": [
+          "description",
+          "unit_price"
+        ]
+      }
+    },
+    "discount_percent": {
+      "description": "Discount on the subtotal.",
+      "default": 0,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "tax_percent": {
+      "description": "Tax added after the discount. Only if the user asks for it.",
+      "default": 0,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 50
+    },
+    "tax_label": {
+      "description": "Name of the tax.",
+      "default": "PPN",
+      "type": "string",
+      "maxLength": 20
+    },
+    "paid_amount": {
+      "description": "Deposit or payment already received.",
+      "default": 0,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000000000
+    },
+    "stated_total": {
+      "description": "Total the user mentioned, including tax and before any deposit. Used for comparison only.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000000000
+    },
+    "payment": {
+      "description": "Where to pay.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "bank": {
+          "description": "Bank or payment service.",
+          "type": "string",
+          "maxLength": 40
+        },
+        "account_number": {
+          "description": "Account number exactly as given.",
+          "type": "string",
+          "maxLength": 40
+        },
+        "account_name": {
+          "description": "Name on the account.",
+          "type": "string",
+          "maxLength": 60
+        },
+        "instructions": {
+          "description": "Reference or payment steps.",
+          "type": "string",
+          "maxLength": 200
+        }
+      },
+      "required": []
+    },
+    "notes": {
+      "description": "Terms or a short thank-you, only if given.",
+      "type": "string",
+      "maxLength": 500
+    }
+  },
+  "required": [
+    "issue_date",
+    "seller",
+    "buyer",
+    "items"
+  ]
+}

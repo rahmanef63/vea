@@ -117,7 +117,8 @@ def call(name,args,graph,loader,compact=False):
     return loader(k) if name=='vea_load' else graph[k]
 
 
-def rpc(msg,graph,loader,compact=False):
+def respond(msg,tools,call,name='vea',instructions=''):
+    """Answer one JSON-RPC message. Shared by the read-only and the file-making servers."""
     def error(code,message):
         return dict(jsonrpc='2.0',id=ident,error=dict(code=code,message=message))
     ident=None
@@ -134,17 +135,19 @@ def rpc(msg,graph,loader,compact=False):
     if method=='initialize':
         v=p.get('protocolVersion')
         result=dict(protocolVersion=v if v in VERSIONS else VERSIONS[0],capabilities={'tools':{}},
-                    serverInfo=dict(name='vea',version=engine.VERSION))
+                    serverInfo=dict(name=name,version=engine.VERSION))
+        if instructions:
+            result['instructions']=instructions
     elif method=='ping':
         result={}
     elif method=='tools/list':
-        result=dict(tools=definitions(compact))
+        result=dict(tools=tools)
     elif method=='tools/call':
-        name=p.get('name')
-        if not isinstance(name,str) or name not in (COMPACT if compact else TOOLS):
+        tool=p.get('name')
+        if not isinstance(tool,str) or tool not in [t['name'] for t in tools]:
             return error(-32602,'Unknown tool')
         try:
-            value=call(name,p.get('arguments',{}),graph,loader,compact)
+            value=call(tool,p.get('arguments',{}))
             output=value if isinstance(value,str) else json.dumps(value,sort_keys=True)
             failed=False
         except (ValueError,OSError,KeyError) as e:
@@ -154,6 +157,10 @@ def rpc(msg,graph,loader,compact=False):
     else:
         return error(-32601,'Method not found')
     return dict(jsonrpc='2.0',id=ident,result=result)
+
+
+def rpc(msg,graph,loader,compact=False):
+    return respond(msg,definitions(compact),lambda name,args:call(name,args,graph,loader,compact))
 
 
 def handle(raw,graph,loader,compact=False):

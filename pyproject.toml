@@ -16,9 +16,10 @@ dependencies = []
 vea = "vea_runtime.vea:cli"
 
 [tool.setuptools]
-packages = ["vea_runtime"]
-package-dir = {vea_runtime = "."}
+packages = ["vea_runtime", "vea_runtime.maker"]
+package-dir = {vea_runtime = ".", "vea_runtime.maker" = "maker"}
 include-package-data = false
 
 [tool.setuptools.package-data]
 vea_runtime = ["LICENSE", "NOTICE", "LICENSE-APACHE-2.0", "graph.json","catalog.json", "skills/*/SKILL.md", "skills/*/NOTICE", "skills/*/LICENSE", "skills/*/references/*.md"]
+"vea_runtime.maker" = ["skills/palette.json", "skills/*/rules.json", "skills/*/example.json"]

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kopi Senja · Kopi pagi siap sebelum kamu sampai</title>
+<meta name="description" content="Pesan lewat WhatsApp dari rumah, lalu ambil di kedai kami di Bandung tanpa menunggu antrean.">
+<meta property="og:title" content="Kopi Senja · Kopi pagi siap sebelum kamu sampai">
+<meta property="og:description" content="Pesan lewat WhatsApp dari rumah, lalu ambil di kedai kami di Bandung tanpa menunggu antrean.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FFFFFF">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;color:#17191E;background:#FFFFFF;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-wrap:break-word}
+h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}
+h1,h2{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;font-weight:600;letter-spacing:-.015em;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(1.75rem,1.2rem + 2.2vw,2.75rem);max-width:20ch}
+h3{font-size:1.125rem;line-height:1.35}
+a{color:#9A2F1B;text-underline-offset:.2em}
+a:focus-visible,summary:focus-visible{outline:3px solid #17191E;outline-offset:3px;border-radius:4px}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:0;padding:.75rem 1rem;background:#FFFFFF;color:#17191E;z-index:2}
+.skip:focus{left:1rem}
+.bar{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;align-items:center;justify-content:space-between;padding-block:1.25rem}
+.bar strong{font:600 1.25rem/1.2 "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+.bar a{display:inline-flex;align-items:center;min-height:48px;font-weight:600}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:.75rem 1.75rem;border-radius:10px;background:#9A2F1B;color:#FFFFFF;font-weight:650;font-size:1.0625rem;text-decoration:none;text-align:center}
+.button:hover{background:#17191E}
+.lead{font-size:clamp(1.125rem,1rem + .6vw,1.375rem);line-height:1.5;color:#545A66;max-width:38ch}
+.note{color:#545A66;font-size:.9375rem}
+.act{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center}
+.hero h1{font-size:clamp(2.5rem,1.4rem + 5vw,5rem)}
+.split .hero{display:grid;gap:2.5rem;padding-block:clamp(2rem,6vw,5rem) clamp(3rem,8vw,6.5rem)}
+.split .words{display:grid;gap:1.75rem;justify-items:start;align-content:center}
+.split .facts{background:#9A2F1B;color:#FFFFFF;border-radius:16px;padding:clamp(1.5rem,4vw,2.75rem);display:grid;gap:1.5rem;align-content:end}
+.split .facts dd{font:600 clamp(1.375rem,1.1rem + 1.2vw,2rem)/1.2 "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+.facts dt{font-size:.9375rem}
+.poster .top{background:#9A2F1B;color:#FFFFFF}
+.poster .top a:not(.button),.poster .top .lead,.poster .top .note{color:#FFFFFF}
+.poster .top a:focus-visible{outline-color:#FFFFFF}
+.poster .hero{display:grid;gap:2rem;justify-items:start;padding-block:clamp(3rem,10vw,8rem) clamp(2.5rem,6vw,5rem)}
+.poster .hero h1{font-size:clamp(2.75rem,1rem + 8.5vw,7.5rem);line-height:1.06;max-width:14ch}
+.poster .top .button{background:#FFFFFF;color:#17191E}
+.poster .top .button:hover{background:#FBEAE6}
+.poster .facts{display:grid;gap:1.25rem 2rem;padding-block:1.75rem 2.25rem;border-top:1px solid #FFFFFF}
+.poster .facts dd{font-weight:650;font-size:1.125rem}
+section{padding-block:clamp(3rem,7vw,5.5rem)}
+section>.wrap{display:grid;gap:clamp(1.75rem,4vw,3rem)}
+section+section>.wrap{border-top:1px solid #DCDFE5;padding-top:clamp(3rem,7vw,5.5rem)}
+section+section{padding-top:0}
+.grid{display:grid;gap:2rem;list-style:none}
+.grid p,.offers p,.story p,details p{color:#545A66;max-width:62ch}
+.grid h3{margin-bottom:.375rem}
+.steps{counter-reset:n}
+.steps li{counter-increment:n;display:grid;grid-template-columns:2.75rem 1fr;gap:.75rem}
+.steps li::before{content:counter(n);font:600 2rem/1 "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;color:#9A2F1B}
+.offers{list-style:none}
+.offers li{display:grid;grid-template-columns:1fr auto;gap:.125rem 1.5rem;padding-block:1.125rem;border-bottom:1px solid #DCDFE5}
+.offers li:first-child{border-top:1px solid #DCDFE5}
+.offers .price{font-weight:650;font-variant-numeric:tabular-nums;text-align:right}
+.offers p{grid-column:1/-1}
+.story{display:grid;gap:1rem}
+.quotes{display:grid;gap:2.5rem}
+.quotes blockquote{font:600 clamp(1.375rem,1.1rem + 1.4vw,2.125rem)/1.3 "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;max-width:28ch}
+html[lang] blockquote{quotes:"c" "d"}
+blockquote::before{content:open-quote}
+blockquote::after{content:close-quote}
+.quotes figcaption{margin-top:.75rem;color:#545A66}
+details{border-bottom:1px solid #DCDFE5}
+details:first-child{border-top:1px solid #DCDFE5}
+summary{cursor:pointer;font-weight:650;padding-block:1.125rem;min-height:48px}
+details p{padding-bottom:1.25rem}
+.end{background:#FBEAE6}
+.end .wrap{display:grid;gap:2.5rem;padding-block:clamp(3rem,7vw,5.5rem)}
+.end .go{display:grid;gap:1.5rem;justify-items:start;align-content:start}
+.end dl{display:grid;gap:1.25rem}
+.end dt{color:#545A66;font-size:.9375rem}
+.end dd{white-space:pre-line}
+.end dd a{display:inline-block;padding-block:.375rem}
+@media (min-width:56rem){
+.split .hero{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+.split .hero.solo{grid-template-columns:1fr}
+.poster .facts{grid-template-columns:repeat(auto-fit,minmax(12rem,1fr))}
+section>.wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.steps{grid-template-columns:1fr}
+.end .wrap{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.button{border:1px solid #17191E}}
+</style>
+</head>
+<body class="split">
+<a class="skip" href="#main">Langsung ke isi</a>
+<header class="bar wrap"><strong>Kopi Senja</strong><a href="#contact">Kontak</a></header>
+<main id="main">
+<div class="hero wrap"><div class="words"><h1>Kopi pagi siap sebelum kamu sampai</h1>
+<p class="lead">Pesan lewat WhatsApp dari rumah, lalu ambil di kedai kami di Bandung tanpa menunggu antrean.</p>
+<div class="act"><a class="button" href="https://wa.me/6281100001234">Pesan lewat WhatsApp</a></div></div><dl class="facts"><div><dt>Buka</dt><dd>Setiap hari, 07.00–21.00</dd></div><div><dt>Alamat</dt><dd>Jl. Melati 8, Bandung</dd></div><div><dt>Mulai dari</dt><dd>Rp22.000</dd></div></dl></div>
+<section aria-labelledby="s1"><div class="wrap"><h2 id="s1">Menu yang paling sering dipesan</h2>
+<ul class="offers"><li><h3>Kopi susu senja</h3><span class="price">Rp22.000</span><p>Espresso, susu segar dan gula aren</p></li><li><h3>Filter harian</h3><span class="price">Rp28.000</span><p>Biji berganti setiap minggu</p></li><li><h3>Roti bakar mentega</h3><span class="price">Rp18.000</span></li></ul></div></section>
+<section aria-labelledby="s2"><div class="wrap"><h2 id="s2">Tiga langkah sampai kopi di tangan</h2>
+<ol class="grid steps"><li><div><h3>Kirim pesanan</h3><p>Tulis menu dan jam ambil di WhatsApp.</p></div></li><li><div><h3>Tunggu konfirmasi</h3><p>Kami membalas dengan total harga.</p></div></li><li><div><h3>Ambil di kedai</h3><p>Sebut namamu di meja depan, lalu bayar.</p></div></li></ol></div></section>
+<section aria-labelledby="s3"><div class="wrap"><h2 id="s3">Sebelum kamu memesan</h2>
+<div><details><summary>Apakah bisa minum di tempat?</summary><p>Bisa. Kedai buka setiap hari pukul 07.00–21.00.</p></details><details><summary>Bagaimana cara membayar?</summary><p>Bayar di kedai saat mengambil pesanan.</p></details></div></div></section>
+</main>
+<footer class="end" id="contact"><div class="wrap"><div class="go"><h2>Kopi Senja</h2><a class="button" href="https://wa.me/6281100001234">Pesan lewat WhatsApp</a></div><dl><div><dt>WhatsApp</dt><dd><a href="https://wa.me/6281100001234">0811 0000 1234</a></dd></div><div><dt>Alamat</dt><dd>Jl. Melati 8, Bandung</dd></div><div><dt>Jam buka</dt><dd>Setiap hari, 07.00–21.00</dd></div></dl></div></footer>
+</body>
+</html>

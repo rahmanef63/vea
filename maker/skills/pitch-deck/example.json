@@ -1,0 +1,22 @@
+{
+  "accent": "forest",
+  "company": "Kasirin",
+  "tagline": "Aplikasi stok untuk kedai kopi kecil yang masih mencatat di kertas",
+  "presenter": "Rani Putri, pendiri",
+  "date": "Desember 2026",
+  "slides": [
+    {"layout": "statement", "topic": "problem", "title": "Kedai kecil kehilangan waktu setiap malam untuk menghitung stok", "text": "Barista menghitung sisa susu, biji kopi dan gelas dengan tangan setelah tutup. Salah hitung baru ketahuan saat bahan habis di jam ramai."},
+    {"layout": "steps", "topic": "solution", "title": "Kasirin menghitung stok dari setiap penjualan", "steps": [
+      {"name": "Catat resep", "text": "Pemilik mengisi takaran tiap menu satu kali."},
+      {"name": "Jual", "text": "Setiap transaksi mengurangi bahan sesuai resep."},
+      {"name": "Belanja", "text": "Aplikasi menyusun daftar belanja sebelum bahan habis."}]},
+    {"layout": "metrics", "topic": "traction", "title": "Hitung stok turun dari 90 menjadi 15 menit di 12 kedai", "metrics": [
+      {"value": "12", "label": "kedai ikut uji coba"},
+      {"value": "90 mnt", "label": "waktu hitung stok sebelum uji coba"},
+      {"value": "15 mnt", "label": "waktu hitung stok saat uji coba"}], "source": "Data uji coba internal Kasirin"},
+    {"layout": "chart", "topic": "traction", "title": "Jumlah kedai aktif naik setiap bulan selama uji coba", "unit": "kedai aktif", "bars": [
+      {"label": "Sep", "value": 3}, {"label": "Okt", "value": 5}, {"label": "Nov", "value": 9}, {"label": "Des", "value": 12}], "source": "Data uji coba internal Kasirin"},
+    {"layout": "compare", "topic": "competition", "title": "Pemilik tidak perlu lagi memilih antara murah dan akurat", "left": {"heading": "Buku catatan", "points": ["Gratis, tetapi dihitung tiap malam", "Selisih baru terlihat di akhir bulan"]}, "right": {"heading": "Kasirin", "points": ["Terisi otomatis dari penjualan", "Selisih terlihat pada hari yang sama"]}}
+  ],
+  "closing": {"title": "Bantu 200 kedai berhenti menghitung stok dengan tangan", "ask": "Kami mencari Rp500 juta untuk pengembangan aplikasi dan pendampingan kedai.", "contact": "rani@kasirin.example"}
+}

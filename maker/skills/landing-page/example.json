@@ -1,0 +1,28 @@
+{
+  "look": "split",
+  "voice": "classic",
+  "accent": "brick",
+  "brand": "Kopi Senja",
+  "headline": "Kopi pagi siap sebelum kamu sampai",
+  "lead": "Pesan lewat WhatsApp dari rumah, lalu ambil di kedai kami di Bandung tanpa menunggu antrean.",
+  "cta": {"label": "Pesan lewat WhatsApp"},
+  "facts": [
+    {"label": "Buka", "value": "Setiap hari, 07.00–21.00"},
+    {"label": "Alamat", "value": "Jl. Melati 8, Bandung"},
+    {"label": "Mulai dari", "value": "Rp22.000"}
+  ],
+  "sections": [
+    {"kind": "offers", "title": "Menu yang paling sering dipesan", "items": [
+      {"name": "Kopi susu senja", "price": "Rp22.000", "text": "Espresso, susu segar dan gula aren"},
+      {"name": "Filter harian", "price": "Rp28.000", "text": "Biji berganti setiap minggu"},
+      {"name": "Roti bakar mentega", "price": "Rp18.000"}]},
+    {"kind": "steps", "title": "Tiga langkah sampai kopi di tangan", "items": [
+      {"name": "Kirim pesanan", "text": "Tulis menu dan jam ambil di WhatsApp."},
+      {"name": "Tunggu konfirmasi", "text": "Kami membalas dengan total harga."},
+      {"name": "Ambil di kedai", "text": "Sebut namamu di meja depan, lalu bayar."}]},
+    {"kind": "faq", "title": "Sebelum kamu memesan", "items": [
+      {"question": "Apakah bisa minum di tempat?", "answer": "Bisa. Kedai buka setiap hari pukul 07.00–21.00."},
+      {"question": "Bagaimana cara membayar?", "answer": "Bayar di kedai saat mengambil pesanan."}]}
+  ],
+  "contact": {"whatsapp": "0811 0000 1234", "address": "Jl. Melati 8, Bandung", "hours": "Setiap hari, 07.00–21.00"}
+}

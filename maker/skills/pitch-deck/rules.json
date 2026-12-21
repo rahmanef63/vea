@@ -1,0 +1,92 @@
+{
+  "name": "pitch-deck",
+  "title": "Pitch deck PPTX",
+  "description": "Make a finished, editable 16:9 PowerPoint deck. Use for pitch deck, presentasi, slide, PPT, investor deck, sales deck or company profile slides. Skip for documents, posters and filling an existing corporate template.",
+  "result": "One PPTX with editable text and shapes that opens in PowerPoint, Keynote, Google Slides and LibreOffice.",
+  "origin": "original",
+  "output": {"extension": "pptx", "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation"},
+  "use": ["An investor, partner or sales pitch.", "A general presentation with `purpose: general`."],
+  "avoid": ["Editing or restyling a PPTX the user uploaded.", "Slides that depend on photos. This version draws text, shapes and bar charts only."],
+  "steps": [
+    "List the facts the user gave. Mark every number with where it came from.",
+    "Write one claim per slide as its title. Read the titles alone and check that they tell the story.",
+    "Order a pitch as problem, solution, product, market, model, traction, competition, team, plan, then the ask. Skip a topic without facts instead of filling it.",
+    "Pick the layout from the content. Numbers use `metrics` or `chart`, two alternatives use `compare`, a sequence uses `steps`, people use `team`.",
+    "Use a layout at most twice in a row. Keep `bullets` below half of the slides.",
+    "Put the concrete request in `closing.ask`, such as an amount and its purpose, or the next meeting.",
+    "Call `vea_make`. Fix every reported overflow by shortening the text."
+  ],
+  "ask": ["What the company or topic is (`company` and `tagline`)", "The problem and the solution, for a pitch", "What the audience should do or fund (`closing.ask`)"],
+  "fields": {
+    "purpose": {"type": "enum", "values": ["pitch", "general"], "default": "pitch", "about": "A pitch must cover problem and solution."},
+    "language": {"type": "enum", "values": ["id", "en"], "default": "id", "about": "Language of the content."},
+    "accent": {"type": "enum", "values": ["cobalt", "forest", "ocean", "brick", "plum", "graphite"], "default": "cobalt", "about": "Brand color. Choose the closest to the user's brand."},
+    "background": {"type": "enum", "values": ["light", "dark"], "default": "light", "about": "Dark suits a dim room. Light suits print and email."},
+    "company": {"type": "string", "max": 40, "required": true, "about": "Company, project or topic."},
+    "tagline": {"type": "string", "max": 110, "required": true, "about": "One sentence that says what it does and for whom."},
+    "presenter": {"type": "string", "max": 80, "about": "Name and role of the speaker."},
+    "date": {"type": "string", "max": 40, "about": "Date or event as it should appear."},
+    "slides": {"type": "array", "min": 2, "max": 18, "required": true, "about": "Slides between the cover and the closing.", "items": {"type": "variants", "key": "layout",
+      "fields": {
+        "topic": {"type": "enum", "values": ["problem", "solution", "product", "market", "model", "traction", "competition", "team", "plan", "other"], "default": "other", "about": "Role in the story. Used by the pitch check."},
+        "title": {"type": "string", "max": 90, "required": true, "about": "The claim of this slide as a sentence, not a topic label."}
+      },
+      "variants": {
+        "statement": {"about": "One idea in large type.", "fields": {
+          "text": {"type": "string", "max": 260, "required": true, "about": "The explanation or evidence for the title."}}},
+        "bullets": {"about": "Parallel points without an order.", "fields": {
+          "points": {"type": "array", "min": 2, "max": 5, "required": true, "about": "Short parallel points.", "items": {"type": "string", "max": 120}}}},
+        "metrics": {"about": "Two to four numbers side by side.", "fields": {
+          "metrics": {"type": "array", "min": 2, "max": 4, "required": true, "about": "Numbers from the user or a named source.", "items": {"type": "object", "fields": {
+            "value": {"type": "string", "max": 12, "required": true, "about": "Number with its unit, such as 38% or Rp12 M."},
+            "label": {"type": "string", "max": 80, "required": true, "about": "What it measures and for which period."}}}},
+          "source": {"type": "string", "max": 120, "required": true, "about": "Where the numbers come from, such as internal data for a month."}}},
+        "chart": {"about": "A bar chart of one series. Bars start at zero.", "fields": {
+          "unit": {"type": "string", "max": 30, "required": true, "about": "Unit of the values, such as juta rupiah."},
+          "bars": {"type": "array", "min": 2, "max": 8, "required": true, "about": "Bars from left to right.", "items": {"type": "object", "fields": {
+            "label": {"type": "string", "max": 14, "required": true, "about": "Period or category."},
+            "value": {"type": "number", "min": 0, "max": 1000000000000, "decimals": 2, "required": true, "about": "Value in the stated unit."}}}},
+          "source": {"type": "string", "max": 120, "required": true, "about": "Where the numbers come from."}}},
+        "compare": {"about": "Two alternatives. The right side is highlighted.", "fields": {
+          "left": {"type": "object", "required": true, "about": "The current or competing way.", "fields": {
+            "heading": {"type": "string", "max": 36, "required": true, "about": "Name of this side."},
+            "points": {"type": "array", "min": 2, "max": 4, "required": true, "about": "Points in the same order as the other side.", "items": {"type": "string", "max": 80}}}},
+          "right": {"type": "object", "required": true, "about": "The proposed way.", "fields": {
+            "heading": {"type": "string", "max": 36, "required": true, "about": "Name of this side."},
+            "points": {"type": "array", "min": 2, "max": 4, "required": true, "about": "Points in the same order as the other side.", "items": {"type": "string", "max": 80}}}}}},
+        "steps": {"about": "An ordered process or a roadmap.", "fields": {
+          "steps": {"type": "array", "min": 3, "max": 5, "required": true, "about": "Steps in order.", "items": {"type": "object", "fields": {
+            "name": {"type": "string", "max": 28, "required": true, "about": "Step or period."},
+            "text": {"type": "string", "max": 90, "required": true, "about": "What happens."}}}}}},
+        "team": {"about": "Two to four people.", "fields": {
+          "people": {"type": "array", "min": 2, "max": 4, "required": true, "about": "People named by the user.", "items": {"type": "object", "fields": {
+            "name": {"type": "string", "max": 32, "required": true, "about": "Full name."},
+            "role": {"type": "string", "max": 40, "required": true, "about": "Role."},
+            "note": {"type": "string", "max": 100, "about": "Relevant experience, only if given."}}}}}},
+        "quote": {"about": "A real customer or expert quote.", "fields": {
+          "quote": {"type": "string", "max": 220, "required": true, "about": "Exact words supplied by the user."},
+          "person": {"type": "string", "max": 80, "required": true, "about": "Name and role of the speaker."}}}
+      }}},
+    "closing": {"type": "object", "required": true, "about": "Last slide.", "fields": {
+      "title": {"type": "string", "max": 80, "required": true, "about": "Closing claim or thank-you with a purpose."},
+      "ask": {"type": "string", "max": 180, "required": true, "about": "One concrete request."},
+      "contact": {"type": "string", "max": 120, "about": "Email, phone or site, only if given."}}}
+  },
+  "writing": ["Titles state a conclusion. “Kedai kehilangan 3 jam per hari” works. “Masalah” does not.", "Use one idea per point and start each point the same way.", "Keep the words of the audience. Explain an abbreviation once."],
+  "never": [
+    "Never invent traction, market size, customers, quotes, team members or funding.",
+    "Never write an estimate as a fact. Say “perkiraan” and name the basis in `source`.",
+    "Never shrink the text. Shorten or split the slide."
+  ],
+  "design": {"canvas_pt": "960 × 540", "margin_pt": 56, "typeface": "Arial", "cover_pt": 60, "title_pt": 32, "title_lines": 2, "body_pt": 20, "label_pt": 18, "metric_pt": 54, "minimum_pt": 11},
+  "checks": {
+    "story": "A pitch has a problem slide and a solution slide.",
+    "titles": "No two slides share a title.",
+    "variety": "No layout appears more than twice in a row and `bullets` stays at half of the slides or fewer.",
+    "layout": "Titles fit {title_lines} lines and every text fits its box at the fixed size.",
+    "package": "The PPTX archive is intact and every part is valid XML with resolvable links.",
+    "content": "Every supplied text can be read back from the slides."
+  },
+  "delivery": ["Give the file link first, then the slide count.", "Name the pitch topics you left out because no facts were supplied.", "State which numbers are estimates."],
+  "brief": "Buat pitch deck Kasirin, aplikasi stok untuk kedai kopi kecil. Uji coba 12 kedai: hitung stok dari 90 menit jadi 15 menit. Cari dana Rp500 juta."
+}
