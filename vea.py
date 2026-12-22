@@ -245,7 +245,22 @@ def configure(sub):
     q=sub.add_parser('examples',help='Show worked examples in English and Indonesian')
     q.add_argument('recipe',nargs='?',choices=[k for k in engine.RECIPES if k!='custom'])
     q.add_argument('--json',action='store_true')
-    sub.add_parser('mcp',help='Read-only stdio MCP server').add_argument('--compact',action='store_true')
+    q=sub.add_parser('mcp',help='Stdio MCP server. Read-only unless --make is given')
+    q.add_argument('--compact',action='store_true')
+    q.add_argument('--make',action='store_true',help='Serve the tools that write finished files to --out')
+    q.add_argument('--out',default='vea-output')
+    q=sub.add_parser('make',allow_abbrev=False,help='Make a finished invoice, landing page or pitch deck')
+    q.add_argument('name',nargs='?',help='Omit to list the deliverables')
+    q.add_argument('--guide',action='store_true',help='Print the rules, fields and an example')
+    q.add_argument('--spec',help='JSON file with the content, or - for stdin')
+    q.add_argument('--out',default='vea-output',help='Folder for the finished file')
+    q=sub.add_parser('serve',allow_abbrev=False,help='Host the file-making MCP server over HTTP. Receives user content')
+    q.add_argument('--host',default='127.0.0.1')
+    q.add_argument('--port',type=int,default=8787)
+    q.add_argument('--public-url',help='Address that users open, such as https://make.example')
+    q.add_argument('--ttl-hours',type=float,default=24)
+    q.add_argument('--per-minute',type=int,default=300,help='MCP requests per minute for all callers together')
+    q.add_argument('--allow-origin',action='append',default=[],help='Browser origin that may call /mcp')
     q=sub.add_parser('validate',help='Check a local raw HTML, JSON or SRT file without executing it')
     q.add_argument('file')
     q.add_argument('--format',choices=['html','json','srt'])
@@ -508,6 +523,52 @@ def workflow(g,a):
     return dict(session.status(s),**extra)
 
 
+def maker_command(a):
+    if __package__:
+        from . import maker
+        from .maker import server
+    else:
+        import maker
+        from maker import server
+    if a.cmd=='mcp':
+        if a.compact:
+            raise ValueError('Choose --compact or --make')
+        server.stdio(server.Folder(a.out))
+        return 0
+    if a.cmd=='serve':
+        if not 0<a.ttl_hours*3600<=server.MAX_TTL:
+            raise ValueError('Keep files for more than 0 and at most 168 hours')
+        if not 1<=a.per_minute<=100000:
+            raise ValueError('Allow 1–100000 requests per minute')
+        base=a.public_url or f'http://{a.host}:{a.port}'
+        if not re.fullmatch(r'https?://[^\s/?#]+(?:/[^\s?#]*)?',base):
+            raise ValueError('Use a public URL without a query, such as https://make.example')
+        with server.http(server.Memory(base,a.ttl_hours*3600),a.host,a.port,a.allow_origin,a.per_minute) as web:
+            print(f'VEA MCP: {base.rstrip("/")}/mcp',flush=True)
+            try:
+                web.serve_forever()
+            except KeyboardInterrupt:
+                pass
+        return 0
+    if not a.name:
+        for name,text in maker.menu().items():
+            print(f'- {name}: {text}')
+        return 0
+    if a.guide:
+        print(maker.guide(a.name),end='')
+        return 0
+    if not a.spec:
+        raise ValueError('Add --spec FILE, or --guide to see the fields')
+    text=sys.stdin.read(maker.MAX_SPEC+1) if a.spec=='-' else Path(a.spec).read_text(encoding='utf8')
+    try:
+        raw,report=maker.make(a.name,json.loads(text))
+    except maker.Rejected as error:
+        print(json.dumps(dict(made=False,problems=error.problems),ensure_ascii=False,indent=2),file=sys.stderr)
+        return 2
+    print(json.dumps(dict(made=True,**server.Folder(a.out).put(a.name,None,raw,report),**report),ensure_ascii=False,indent=2))
+    return 0
+
+
 def main(argv=None):
     argv=list(sys.argv[1:] if argv is None else argv)
     g=graph()
@@ -554,6 +615,8 @@ def main(argv=None):
             for key,row in CASES.items():
                 print(f"{key:12} {row['title']}")
         return 0
+    if args.cmd in ('make','serve') or (args.cmd=='mcp' and args.make):
+        return maker_command(args)
     if args.cmd=='ptc':
         print(json.dumps(mcp.ptc_definitions()))
         return 0

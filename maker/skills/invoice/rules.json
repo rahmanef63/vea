@@ -1,0 +1,72 @@
+{
+  "name": "invoice",
+  "title": "Invoice PDF",
+  "description": "Make a finished A4 invoice PDF with calculated totals. Use for invoice, bill, faktur, tagihan, nota tagihan or kuitansi tagihan. Skip for quotations, contracts and official tax e-invoices.",
+  "result": "One A4 PDF with calculated line amounts, discount, tax and total, ready to send.",
+  "origin": "original",
+  "output": {"extension": "pdf", "mime": "application/pdf"},
+  "use": ["Billing a client for goods, services or a deposit.", "Rebuilding an invoice from a chat message, a list or a spreadsheet."],
+  "avoid": ["Government e-invoicing such as Coretax e-Faktur. This PDF has no tax authority approval.", "Quotations, contracts and receipts that prove payment."],
+  "steps": [
+    "Copy the seller, buyer and items from the request. Keep names and descriptions exactly as given.",
+    "Write each price as a plain number. “1,5 juta” is 1500000. “75rb” is 75000.",
+    "Set `issue_date` to today in the user's time zone unless they name another date.",
+    "Leave every calculated amount out. The renderer computes them.",
+    "If the user states a total, copy it to `stated_total` so that the code can compare it.",
+    "Call `vea_make`. On success, report the total and the defaults listed in `assumed`."
+  ],
+  "ask": ["Who sends the invoice (`seller.name`)", "Who receives it (`buyer.name`)", "What is billed and its price (`items`)"],
+  "fields": {
+    "language": {"type": "enum", "values": ["id", "en"], "default": "id", "about": "Language of the labels. Match the buyer."},
+    "currency": {"type": "enum", "values": ["IDR", "USD", "EUR", "GBP", "SGD", "MYR", "AUD", "JPY"], "default": "IDR", "announce": true, "about": "One currency for the whole invoice."},
+    "accent": {"type": "enum", "values": ["cobalt", "forest", "ocean", "brick", "plum", "graphite"], "default": "cobalt", "about": "Brand color. Choose the closest to the user's brand."},
+    "number": {"type": "string", "max": 32, "about": "Invoice number. If absent the code uses INV-, the issue date and -001."},
+    "issue_date": {"type": "string", "format": "date", "max": 10, "required": true, "about": "Date of issue."},
+    "due_date": {"type": "string", "format": "date", "max": 10, "about": "Payment deadline. If absent the code adds 14 days."},
+    "seller": {"type": "object", "required": true, "about": "The business or person that gets paid.", "fields": {
+      "name": {"type": "string", "max": 60, "required": true, "about": "Name of the sender."},
+      "address": {"type": "string", "max": 160, "multiline": true, "about": "Postal address."},
+      "email": {"type": "string", "format": "email", "max": 60, "about": "Billing email."},
+      "phone": {"type": "string", "format": "phone", "max": 24, "about": "Phone or WhatsApp."},
+      "tax_id": {"type": "string", "max": 40, "about": "Tax number such as NPWP, only if given."}}},
+    "buyer": {"type": "object", "required": true, "about": "The client that pays.", "fields": {
+      "name": {"type": "string", "max": 60, "required": true, "about": "Name of the client."},
+      "address": {"type": "string", "max": 160, "multiline": true, "about": "Postal address."},
+      "email": {"type": "string", "format": "email", "max": 60, "about": "Client email."},
+      "phone": {"type": "string", "format": "phone", "max": 24, "about": "Client phone."},
+      "tax_id": {"type": "string", "max": 40, "about": "Client tax number, only if given."}}},
+    "items": {"type": "array", "min": 1, "max": 60, "required": true, "about": "Billed lines in the order given.", "items": {"type": "object", "fields": {
+      "description": {"type": "string", "max": 160, "required": true, "about": "What was sold, in the user's words."},
+      "quantity": {"type": "number", "min": 0.001, "max": 1000000, "decimals": 3, "default": 1, "about": "Amount sold."},
+      "unit": {"type": "string", "max": 12, "about": "Unit such as pcs, jam or kg."},
+      "unit_price": {"type": "number", "min": 0, "max": 1000000000000, "decimals": 2, "required": true, "about": "Price of one unit before discount and tax."}}}},
+    "discount_percent": {"type": "number", "min": 0, "max": 100, "decimals": 2, "default": 0, "about": "Discount on the subtotal."},
+    "tax_percent": {"type": "number", "min": 0, "max": 50, "decimals": 2, "default": 0, "announce": true, "about": "Tax added after the discount. Only if the user asks for it."},
+    "tax_label": {"type": "string", "max": 20, "default": "PPN", "about": "Name of the tax."},
+    "paid_amount": {"type": "number", "min": 0, "max": 1000000000000000, "decimals": 2, "default": 0, "about": "Deposit or payment already received."},
+    "stated_total": {"type": "number", "min": 0, "max": 1000000000000000, "decimals": 2, "about": "Total the user mentioned, including tax and before any deposit. Used for comparison only."},
+    "payment": {"type": "object", "about": "Where to pay.", "fields": {
+      "bank": {"type": "string", "max": 40, "about": "Bank or payment service."},
+      "account_number": {"type": "string", "max": 40, "about": "Account number exactly as given."},
+      "account_name": {"type": "string", "max": 60, "about": "Name on the account."},
+      "instructions": {"type": "string", "max": 200, "multiline": true, "about": "Reference or payment steps."}}},
+    "notes": {"type": "string", "max": 500, "multiline": true, "about": "Terms or a short thank-you, only if given."}
+  },
+  "writing": ["Item descriptions name the deliverable and period, for example “Desain logo, 3 konsep”.", "Keep notes factual and below three sentences."],
+  "never": [
+    "Never calculate or type a line amount, tax or total yourself.",
+    "Never add tax, a discount, a bank account or a tax number that the user did not give.",
+    "Never split or merge items to make a stated total match. Report the difference."
+  ],
+  "design": {"page": "A4 portrait", "margin_pt": 48, "typeface": "Helvetica", "body_pt": 9.5, "title_pt": 26, "total_pt": 18, "minimum_pt": 8},
+  "checks": {
+    "arithmetic": "Totals recomputed from the items match the amounts printed in the file.",
+    "stated_total": "The total equals `stated_total` when one was supplied.",
+    "dates": "The due date is on or after the issue date.",
+    "glyphs": "The built-in typeface contains every character.",
+    "layout": "No text leaves the {margin_pt} pt margin or overlaps other text on any page.",
+    "content": "Every supplied value can be read back from the PDF."
+  },
+  "delivery": ["Give the file link first, then the total and due date in one sentence.", "List assumed values in one line. Name the missing payment details if there are none.", "Offer one change at most. Use `vea_revise` for it."],
+  "brief": "Buatkan invoice dari Studio Senja untuk PT Arunika Kopi. Desain logo 3,5 juta, foto produk 12 foto @150rb, DP 1 juta sudah dibayar. Transfer BCA 1234567890."
+}

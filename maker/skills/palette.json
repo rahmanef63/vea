@@ -1,0 +1,8 @@
+{
+  "brick": {"solid": "#9A2F1B", "tint": "#FBEAE6"},
+  "cobalt": {"solid": "#1D3FBB", "tint": "#E9EEFC"},
+  "forest": {"solid": "#14532D", "tint": "#E6F2EA"},
+  "graphite": {"solid": "#26282C", "tint": "#EDEEF0"},
+  "ocean": {"solid": "#0B5563", "tint": "#E3F1F4"},
+  "plum": {"solid": "#6B1F5C", "tint": "#F6E9F3"}
+}

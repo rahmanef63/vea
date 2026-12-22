@@ -1,0 +1,452 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Landing page HTML",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "language": {
+      "description": "Language of the page.",
+      "default": "id",
+      "type": "string",
+      "enum": [
+        "id",
+        "en"
+      ]
+    },
+    "look": {
+      "description": "`split` puts the facts beside the headline. `poster` fills the first screen with color and large type.",
+      "default": "split",
+      "type": "string",
+      "enum": [
+        "split",
+        "poster"
+      ]
+    },
+    "voice": {
+      "description": "`modern` uses sans headings. `classic` uses serif headings.",
+      "default": "modern",
+      "type": "string",
+      "enum": [
+        "modern",
+        "classic"
+      ]
+    },
+    "accent": {
+      "description": "Brand color. Choose the closest to the user's brand.",
+      "default": "forest",
+      "type": "string",
+      "enum": [
+        "cobalt",
+        "forest",
+        "ocean",
+        "brick",
+        "plum",
+        "graphite"
+      ]
+    },
+    "brand": {
+      "description": "Business, product or event name.",
+      "type": "string",
+      "maxLength": 40
+    },
+    "headline": {
+      "description": "What the visitor gets, in one sentence.",
+      "type": "string",
+      "maxLength": 80,
+      "minLength": 12
+    },
+    "lead": {
+      "description": "Who it is for and what makes the headline true.",
+      "type": "string",
+      "maxLength": 220,
+      "minLength": 30
+    },
+    "description": {
+      "description": "Search and sharing summary. If absent the code uses the start of `lead`.",
+      "type": "string",
+      "maxLength": 160,
+      "minLength": 50
+    },
+    "url": {
+      "description": "Final address of the page, only if known.",
+      "type": "string",
+      "maxLength": 200,
+      "format": "uri"
+    },
+    "cta": {
+      "description": "The single main action.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "description": "Verb and object, such as “Pesan lewat WhatsApp”.",
+          "type": "string",
+          "maxLength": 28
+        },
+        "href": {
+          "description": "Target link. If absent the code uses WhatsApp, then email, then phone.",
+          "type": "string",
+          "maxLength": 300,
+          "format": "uri"
+        },
+        "note": {
+          "description": "What happens next, such as the reply time, only if given.",
+          "type": "string",
+          "maxLength": 80
+        }
+      },
+      "required": [
+        "label"
+      ]
+    },
+    "facts": {
+      "description": "Hard facts near the headline.",
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "description": "Name of the fact.",
+            "type": "string",
+            "maxLength": 24
+          },
+          "value": {
+            "description": "The fact itself.",
+            "type": "string",
+            "maxLength": 70
+          }
+        },
+        "required": [
+          "label",
+          "value"
+        ]
+      }
+    },
+    "sections": {
+      "description": "Sections in reading order.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 7,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "features"
+                ]
+              },
+              "title": {
+                "description": "Section heading that states its point.",
+                "type": "string",
+                "maxLength": 70
+              },
+              "items": {
+                "description": "Reasons with evidence.",
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 6,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "name": {
+                      "description": "The benefit.",
+                      "type": "string",
+                      "maxLength": 50
+                    },
+                    "text": {
+                      "description": "The fact behind it.",
+                      "type": "string",
+                      "maxLength": 180
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "text"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "kind",
+              "title",
+              "items"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "offers"
+                ]
+              },
+              "title": {
+                "description": "Section heading that states its point.",
+                "type": "string",
+                "maxLength": 70
+              },
+              "items": {
+                "description": "Offers in order.",
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 16,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "name": {
+                      "description": "Name of the item.",
+                      "type": "string",
+                      "maxLength": 50
+                    },
+                    "price": {
+                      "description": "Price as given, with its currency.",
+                      "type": "string",
+                      "maxLength": 24
+                    },
+                    "text": {
+                      "description": "What is included.",
+                      "type": "string",
+                      "maxLength": 120
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "price"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "kind",
+              "title",
+              "items"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "steps"
+                ]
+              },
+              "title": {
+                "description": "Section heading that states its point.",
+                "type": "string",
+                "maxLength": 70
+              },
+              "items": {
+                "description": "Steps in order.",
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 5,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "name": {
+                      "description": "The step.",
+                      "type": "string",
+                      "maxLength": 50
+                    },
+                    "text": {
+                      "description": "What the visitor does or receives.",
+                      "type": "string",
+                      "maxLength": 180
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "text"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "kind",
+              "title",
+              "items"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "story"
+                ]
+              },
+              "title": {
+                "description": "Section heading that states its point.",
+                "type": "string",
+                "maxLength": 70
+              },
+              "text": {
+                "description": "Paragraphs separated by a line break.",
+                "type": "string",
+                "maxLength": 900
+              }
+            },
+            "required": [
+              "kind",
+              "title",
+              "text"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "quotes"
+                ]
+              },
+              "title": {
+                "description": "Section heading that states its point.",
+                "type": "string",
+                "maxLength": 70
+              },
+              "items": {
+                "description": "Quotes supplied by the user.",
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 3,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "quote": {
+                      "description": "Exact words.",
+                      "type": "string",
+                      "maxLength": 240
+                    },
+                    "person": {
+                      "description": "Name and context.",
+                      "type": "string",
+                      "maxLength": 60
+                    }
+                  },
+                  "required": [
+                    "quote",
+                    "person"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "kind",
+              "title",
+              "items"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "faq"
+                ]
+              },
+              "title": {
+                "description": "Section heading that states its point.",
+                "type": "string",
+                "maxLength": 70
+              },
+              "items": {
+                "description": "Questions and answers.",
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 8,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "question": {
+                      "description": "The question in the visitor's words.",
+                      "type": "string",
+                      "maxLength": 110
+                    },
+                    "answer": {
+                      "description": "A direct answer from the supplied facts.",
+                      "type": "string",
+                      "maxLength": 320
+                    }
+                  },
+                  "required": [
+                    "question",
+                    "answer"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "kind",
+              "title",
+              "items"
+            ]
+          }
+        ]
+      }
+    },
+    "contact": {
+      "description": "Ways to reach the business.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "whatsapp": {
+          "description": "WhatsApp number. A leading 0 is read as an Indonesian number.",
+          "type": "string",
+          "maxLength": 20
+        },
+        "email": {
+          "description": "Email address.",
+          "type": "string",
+          "maxLength": 80,
+          "format": "email"
+        },
+        "phone": {
+          "description": "Phone number.",
+          "type": "string",
+          "maxLength": 20
+        },
+        "address": {
+          "description": "Street address.",
+          "type": "string",
+          "maxLength": 160
+        },
+        "hours": {
+          "description": "Opening hours.",
+          "type": "string",
+          "maxLength": 100
+        }
+      },
+      "required": []
+    }
+  },
+  "required": [
+    "brand",
+    "headline",
+    "lead",
+    "cta",
+    "sections"
+  ]
+}

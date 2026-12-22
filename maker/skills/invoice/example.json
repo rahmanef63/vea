@@ -1,0 +1,12 @@
+{
+  "accent": "cobalt",
+  "issue_date": "2026-12-21",
+  "seller": {"name": "Studio Senja", "address": "Jl. Melati 8\nBandung 40115", "email": "halo@senja.example"},
+  "buyer": {"name": "PT Arunika Kopi", "address": "Jl. Asia Afrika 21\nBandung 40111"},
+  "items": [
+    {"description": "Desain logo dan panduan warna", "unit_price": 3500000},
+    {"description": "Foto produk untuk menu dan media sosial", "quantity": 12, "unit": "foto", "unit_price": 150000}
+  ],
+  "paid_amount": 1000000,
+  "payment": {"bank": "BCA", "account_number": "1234567890", "account_name": "Studio Senja"}
+}
