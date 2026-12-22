@@ -298,6 +298,25 @@ class Service(unittest.TestCase):
         self.assertIsNone(store.get(ids[-1]))
         self.assertEqual((store.size, len(store.rows)), (0, 0))
 
+    def test_pace(self):
+        now = [0]
+        pace = server.Pace(2, lambda: now[0])
+        self.assertEqual([pace.allow() for _ in range(3)], [True, True, False])
+        now[0] = 60
+        self.assertTrue(pace.allow())
+        web = server.http(server.Memory('https://make.example'), '127.0.0.1', 0, per_minute=1)
+        self.addCleanup(web.server_close)
+        self.addCleanup(web.shutdown)
+        threading.Thread(target=web.serve_forever, daemon=True).start()
+        codes = []
+        for _ in range(2):
+            link = http.client.HTTPConnection('127.0.0.1', web.server_port, timeout=10)
+            link.request('POST', '/mcp', '{"jsonrpc":"2.0","id":1,"method":"ping"}', {'Content-Type': 'application/json'})
+            answer = link.getresponse()
+            codes.append((answer.status, answer.headers['Retry-After']))
+            link.close()
+        self.assertEqual(codes, [(200, None), (429, '60')])
+
     def test_http(self):
         store = server.Memory('https://make.example')
         web = server.http(store, '127.0.0.1', 0, ['https://ok.example'])

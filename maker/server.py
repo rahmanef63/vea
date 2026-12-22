@@ -1,5 +1,5 @@
 """MCP tools that return finished files. Local use writes to one folder. HTTP keeps files in memory for a limited time."""
-from collections import OrderedDict
+from collections import OrderedDict, deque
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
@@ -100,6 +100,23 @@ class Memory:
         return row and (row['skill'], row['spec'])
 
 
+class Pace:
+    """One limit for all callers. Nothing about a caller is read or kept."""
+    def __init__(self, per_minute, clock=time.monotonic):
+        self.per_minute, self.clock = per_minute, clock
+        self.times, self.lock = deque(), threading.Lock()
+
+    def allow(self):
+        with self.lock:
+            now = self.clock()
+            while self.times and self.times[0] <= now-60:
+                self.times.popleft()
+            if len(self.times) >= self.per_minute:
+                return False
+            self.times.append(now)
+            return True
+
+
 def call(store, name, args):
     tools = {t['name']: t['inputSchema'] for t in definitions()}
     if name not in tools:
@@ -141,7 +158,9 @@ def stdio(store):
             print(json.dumps(answer), flush=True)
 
 
-def http(store, host, port, origins=()):
+def http(store, host, port, origins=(), per_minute=300):
+    pace = Pace(per_minute)
+
     class Handler(BaseHTTPRequestHandler):
         protocol_version, timeout = 'HTTP/1.1', 20
         server_version, sys_version = 'VEA', ''
@@ -194,6 +213,8 @@ def http(store, host, port, origins=()):
                 return self.reply(403)
             if self.headers.get_content_type() != 'application/json':
                 return self.reply(415)
+            if not pace.allow():
+                return self.reply(429, Retry_After='60')
             answer = handle(body, store)
             if answer is None:
                 return self.reply(202)

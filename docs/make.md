@@ -31,10 +31,13 @@ No package is needed beyond Python 3.10. Files go to the folder in `--out`.
 ## Host it for users who install nothing
 
 ~~~sh
-python3 vea.py serve --host 0.0.0.0 --port 8787 --public-url https://make.example
+docker build -t vea-make .
+docker run -d --name vea-make --restart unless-stopped --read-only --cap-drop ALL \
+  --security-opt no-new-privileges --memory 512m --cpus 1 --pids-limit 128 \
+  -p 127.0.0.1:8787:8787 vea-make --public-url https://make.example
 ~~~
 
-Users add `https://make.example/mcp` as a connector once. Put an HTTPS proxy with rate limits in front. The server has no login, so anyone who has the address can make files.
+Users add `https://make.example/mcp` as a connector once. Put an HTTPS proxy in front. The server has no login, so anyone who has the address can make files. It accepts 300 MCP requests per minute from all callers together. Change this with `--per-minute`. One busy caller can use up the limit, so add limits per address at the proxy for wider use.
 
 Run one long-lived process. Files and their contents live in that process, so a serverless platform or several replicas would lose links between requests. A restart removes everything.
 

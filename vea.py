@@ -259,6 +259,7 @@ def configure(sub):
     q.add_argument('--port',type=int,default=8787)
     q.add_argument('--public-url',help='Address that users open, such as https://make.example')
     q.add_argument('--ttl-hours',type=float,default=24)
+    q.add_argument('--per-minute',type=int,default=300,help='MCP requests per minute for all callers together')
     q.add_argument('--allow-origin',action='append',default=[],help='Browser origin that may call /mcp')
     q=sub.add_parser('validate',help='Check a local raw HTML, JSON or SRT file without executing it')
     q.add_argument('file')
@@ -537,10 +538,12 @@ def maker_command(a):
     if a.cmd=='serve':
         if not 0<a.ttl_hours*3600<=server.MAX_TTL:
             raise ValueError('Keep files for more than 0 and at most 168 hours')
+        if not 1<=a.per_minute<=100000:
+            raise ValueError('Allow 1–100000 requests per minute')
         base=a.public_url or f'http://{a.host}:{a.port}'
         if not re.fullmatch(r'https?://[^\s/?#]+(?:/[^\s?#]*)?',base):
             raise ValueError('Use a public URL without a query, such as https://make.example')
-        with server.http(server.Memory(base,a.ttl_hours*3600),a.host,a.port,a.allow_origin) as web:
+        with server.http(server.Memory(base,a.ttl_hours*3600),a.host,a.port,a.allow_origin,a.per_minute) as web:
             print(f'VEA MCP: {base.rstrip("/")}/mcp',flush=True)
             try:
                 web.serve_forever()
