@@ -1,4 +1,6 @@
-# Workflow audit results
+# Initial workflow audit results
+
+This page records the original measurements in [PR #22](https://github.com/rahmanef63/vea/pull/22). The [candidate review](skill-audit.md#candidate-review) tracks subsequent source decisions and tests.
 
 Reviewed on 2026-12-23 against [main at 0ab28624](https://github.com/rahmanef63/vea/tree/0ab286244e7320d970345c81eb5ede36e19ef86a). See the [workflow and source matrix](skill-audit.md), [machine-readable evidence](../registry/skill-audit.json) and [explainer review](explainer-video.md).
 

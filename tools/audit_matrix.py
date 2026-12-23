@@ -20,7 +20,7 @@ def report(audit, registry):
         f"Reviewed {audit['reviewed_utc']} against [main {audit['baseline'][:8]}]"
         f"(https://github.com/rahmanef63/vea/tree/{audit['baseline']}). "
         '[JSON](../registry/skill-audit.json) · [Failure checks](audit.md) · '
-        '[Measurements](audit-results.md) · [Video QA](explainer-video.md)', '',
+        '[Candidate review](#candidate-review) · [Initial measurements](audit-results.md) · [Video QA](explainer-video.md)', '',
         f"{len(skills)} workflows have {links} declared links to {uses['mapped']} distinct sources. "
         f"Of these workflows, {counts[2]} have a procedure and {counts[3]} also have a tested subset. "
         "Coverage measures evidence for the named mechanism. It does not rate the quality of a finished artifact.", '',
@@ -49,7 +49,7 @@ def report(audit, registry):
     lines += [
         '', '## Source register', '',
         f"All {len(sources)} registered sources are below. {digests} registered file digests matched the pinned "
-        "bytes in this review, including skill overrides. Zero means the register contained no file digest. "
+        "bytes across the initial and follow-up reviews, including skill overrides. Zero means no registered digest. "
         "Live documents use dated observations. The table links one representative method per mapped source. "
         "See [file digests and license evidence](../registry/sources.json) for exact scope. "
         "Video Motion uses [two separate revisions](../registry/adaptations.json) as shown in its row.", '',
@@ -69,6 +69,30 @@ def report(audit, registry):
         else:
             detail = f"{source['score']} · {source['use']}"
         lines.append(f"| {link} | {source['license']} | {source['rights']} | {source['matched_digests']} | {detail} |")
+    decisions = audit['candidate_review']
+    adopted = {sid: d['applied_in'] for sid, d in decisions.items() if 'applied_in' in d}
+    touched = {skill for targets in adopted.values() for skill in targets}
+    lines += [
+        '', '## Candidate review', '',
+        f"Of the {len(decisions)} sources without a workflow in [PR #22](https://github.com/rahmanef63/vea/pull/22), "
+        f"{len(adopted)} contributed specific procedures to {len(touched)} guides. "
+        f"The remaining {len(decisions) - len(adopted)} have a reason for deferral below. "
+        "Historical attribution alone does not establish a current adaptation.", '',
+        "The [follow-up tests](../tests/test_candidate_review.py) check the packaged guide, the public CLI checks "
+        "and every combination in the optional Memory operation table. The table guides a human or agent. "
+        "No storage backend runs and the workflow scores are unchanged.", '',
+        '| Source evidence | Local evidence | Decision |',
+        '|---|---|---|',
+    ]
+    for sid, decision in decisions.items():
+        row = sources[sid]
+        path = row.get('example_file') or decision.get('file')
+        url = row['url']
+        if path:
+            url = url.replace('/tree/', '/blob/') + '/' + path
+        local = ', '.join(f'[{key}](../{target})' for key, target in decision.get('applied_in', {}).items())
+        reason = row['method'] if local else decision['defer']
+        lines.append(f"| [{labels[sid]}]({url}) | {local or 'Deferred'} | {reason} |")
     lines += ['', '## Separate vendor register', '',
               'The optional [prompt profiles](../registry/prompt-sources.json) have their own historical samples. '
               'Changed response bytes may reflect dynamic markup. None count toward workflow depth.', '',

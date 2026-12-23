@@ -28,6 +28,6 @@ Keep closed items separate. Never turn a proposed owner or promised fix into a c
 
 ## Make the next action resumable
 
-Give each open item an evidence link, accountable role, next permitted action, deadline with zone if confirmed, and escalation trigger. Distinguish who performs the action from who approves it. Mark unknowns visibly.
+Separate the time a promise was made, the deadline with zone and the observed completion time. Keep the evidence link and escalation trigger. Distinguish who performs the action from who approves it.
 
-**Check the result.** Have the next shift reconstruct the state using only the handoff. If the owner would need to repeat a side effect to learn whether it ran, add a read-only status check first.
+**Check the result.** At 15.00 WIB a 14.30 delivery promise has passed. With no receipt, report completion as unverified. Have the next shift check the job ID before retrying.
