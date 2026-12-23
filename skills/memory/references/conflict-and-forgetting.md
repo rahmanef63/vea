@@ -4,7 +4,7 @@ Load this reference only when a write or import collides with existing memory, o
 
 ## 1. Precedence Matrix
 
-Evaluate every candidate record against the currently active record for the same key in the same `(user_id, project_id)`.
+First establish the time the question concerns. Compare records for the same key in the same `(user_id, project_id)` only when applicable at that time. Keep a future correction pending until it takes effect. Unknown dates that could change the answer require clarification.
 
 | Incoming vs Active | Outcome |
 |---|---|
@@ -21,7 +21,7 @@ Rules:
 - `effective_at` is the real-world validity time of the fact, not the ingestion time. Later ingestion never defeats an earlier real-world time.
 - Authority tiers, highest first: `user_explicit`, `user_correction`, then `imported_snapshot`, `inferred`.
 - Always store `authority`, `source_type`, `effective_at`, and `recorded_at` on writes and imports.
-- A user correction to an existing value is a supersede, not an append: the prior record must not remain active.
+- Supersede the prior value when a confirmed correction becomes effective. Exclude quoted examples and generated command text from the evidence for user intent.
 
 ## 2. Stale Imports
 
@@ -52,3 +52,15 @@ Triggered by an explicit user request to forget or remove a fact.
 5. **Disclose limits honestly.** State any retention or propagation limits you cannot guarantee (soft-delete windows, backups, caches, downstream copies). Do not claim total erasure beyond verified scope.
 
 If deletion cannot be verified, report the failure and the exact remaining state rather than claiming success.
+
+## 5. Check what was true at the requested time
+
+A statement, its effective interval and its ingestion time can differ. Use the start inclusive and the end exclusive when an end is known. A current query excludes future, expired and superseded values. For historical questions use only authorized, retained evidence for the requested interval. Never restore a retired value as a side effect.
+
+| Evidence | Defensible answer |
+|---|---|
+| At 09.00 a team promised to ship by 14.00. At 15.00 there is no receipt. | The promise is documented. Completion is unknown. A deadline alone neither proves completion nor ends the fact that the promise was made. |
+| A shift change effective at 12.00 was entered at 10.00. | Use the earlier shift at 11.59 and the new shift at 12.00, in the same time zone. |
+| A temporary preference expired. A current-only query returned no match. | Exclude it from current advice. The empty result cannot verify erasure. |
+
+For the single deletion check in section 4, use a targeted read that distinguishes inactive or expired records if supported. If the host hides them, report only what is observable and disclose the retention limit.

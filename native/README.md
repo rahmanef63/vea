@@ -15,7 +15,7 @@ cargo build --release --locked --manifest-path native/Cargo.toml --bin vea-rs
 python3.12 native/test_cli.py native/target/release/vea-rs
 ```
 
-The comparison invokes `bin/vea` and an isolated copy of `vea-rs` with an empty executable search path for the native process. It compares exact output bytes, errors and exit codes across 1,065 public and synthetic cases including bilingual queries, ties, explicit skills, Memory denials and invalid arguments. The reference uses UTF-8 and 80 columns. The [discovery comparison](../docs/audit-results.md) also checks bilingual media requests and near misses. This suite tests the command contract. It does not assess real user outcomes.
+The comparison invokes `bin/vea` and an isolated copy of `vea-rs` with an empty executable search path for the native process. It compares exact output bytes, errors and exit codes across the public and synthetic cases, including bilingual queries, ties, explicit skills, Memory denials and invalid arguments, and reports the number checked. The reference uses UTF-8 and 80 columns. The [discovery comparison](../docs/audit-results.md) also checks bilingual media requests and near misses. This suite tests the command contract. It does not assess real user outcomes.
 
 `route` only suggests IDs and reports the reference CLI's permission state. Negation detection is heuristic. For example, the synthetic input `jangan ٢ dengan memori` with `--allow-memory` yields `allowed` in both implementations. Never pass that flag without explicit permission. Use `--no-memory` to enforce denial.
 

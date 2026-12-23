@@ -20,7 +20,7 @@ Use a de-identified copy. Mark unsupported claims.
 
 Three comments came from one interview. Report one participant, not three votes. A second participant who completed the task supplies a useful contrasting path.
 
-Give conflicting excerpts separate IDs. For each theme report how many people were asked and how many answered. Exclude unasked participants from the denominator.
+Date each excerpt and give it an ID. For each theme report how many people were asked and how many answered. Exclude unasked participants. Compare the same participant, task and period before labeling a contradiction.
 
 ## Acceptance check
 
@@ -30,4 +30,4 @@ Every quote must trace to a supplied note. Never extrapolate a convenience sampl
 
 Give each observation a source ID and theme. Record agreement, contradiction and absence of evidence separately. Count distinct contributors per theme and disclose recruitment bias. Keep isolated but severe failures visible.
 
-**Check the result.** For each recommendation identify the smallest next test and what result would reverse it. A theme supported by one vocal participant stays a lead even if it fills most of the transcript.
+**Check the result.** One person failed a task before onboarding and succeeded afterward. Keep both observations and count one participant. If dates are missing, leave the order unresolved. Name a result that would reverse the recommendation.

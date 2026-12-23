@@ -1,6 +1,6 @@
 {
   "reviewed_utc": "2026-12-23",
-  "baseline": "0ab286244e7320d970345c81eb5ede36e19ef86a",
+  "baseline": "48fe7890275b42a49f6aa70b238c4d4e57b8f17d",
   "scale": {
     "0": "Absent or blocked",
     "1": "Reference only or no current mapping",
@@ -27,12 +27,13 @@
       "upstream": {
         "superpowers-systematic-debugging-obra": "522986dabe61efd8bee711a6ffe30df679cf6195",
         "affaan-m-ecc": "bf100d562a6643406a67a0ec3c63a6b68058112f",
-        "garrytan-gstack": "0018547dc8ae41c72dc3097e510484362f064f0d"
+        "garrytan-gstack": "0018547dc8ae41c72dc3097e510484362f064f0d",
+        "dietrichgebert-ponytail": "c01848810e995f356b91dfcf5d1d24fa8c5dda67"
       },
       "guide": "skills/code-review/SKILL.md#L49",
       "anchor": "Try a counterexample on both revisions.",
-      "mechanism": "Trace a changed invariant to its caller and replay one input on both revisions. Comparing the results separates new defects from pre-existing failures.",
-      "gap": "Review a diff with a pre-existing failure and a new pagination error. Require only the regression to block merge."
+      "mechanism": "Compare the same request on both revisions. Trace overlapping workers against shared state and check dynamic registration before recommending removal.",
+      "gap": "Provide a config-selected handler and a one-slot limit. Require the review to retain the handler and show a two-worker counterexample."
     },
     "codebase-map": {
       "score": 2,
@@ -65,12 +66,13 @@
       "claim": "Find the first divergence",
       "upstream": {
         "superpowers-systematic-debugging-obra": "522986dabe61efd8bee711a6ffe30df679cf6195",
-        "affaan-m-ecc": "bf100d562a6643406a67a0ec3c63a6b68058112f"
+        "affaan-m-ecc": "bf100d562a6643406a67a0ec3c63a6b68058112f",
+        "skill-everything-sordi-ai": "4e7dae3ff0c77e36538af2b1296904456919e73a"
       },
       "guide": "skills/debugging/SKILL.md#L58",
       "anchor": "Predict one observation that would disprove your favored explanation.",
-      "mechanism": "Compare matching inputs across component boundaries, isolate the first divergence and change one variable against a control. A failing test anchors the fix.",
-      "gap": "Inject a cache failure masked by a restart. Verify the unchanged control and reproduction distinguish the fix from a temporary recovery."
+      "mechanism": "Isolate the first divergence and pair the failing and passing evidence by revision, input and executed assertion.",
+      "gap": "Supply a green rerun that skipped the original assertion. Require a real replay before closing the issue."
     },
     "memory": {
       "score": 3,
@@ -78,12 +80,18 @@
       "upstream": {
         "recall-loom-frappucc1no": "a103b6d2083ca472fdd369427059081ec5e3df82",
         "thedotmack-claude-mem": "780b7497788f33795acdf4b7cb9d6c985760dbc0",
-        "mem0-library": "01e71093f862b7a76d83384433f7be3a955da06e"
+        "mem0-library": "01e71093f862b7a76d83384433f7be3a955da06e",
+        "second-brain-stancsz": "f21e3d7ede8bcb28b254da549200876b59e2ecb4",
+        "memanto-agent-skills-moorcheh": "83d86e7c4e653cb2e0dd3c880f2c43d8a1ce2a20",
+        "claude-reflect-bayramannakov": "b6c42326903af3dd2bf3772b979730a44d8548ca",
+        "langmem-library": "fe6d15e70d8bb0747683be4ac251f7841d8fafad",
+        "graphiti-library": "7a8efd5b27a24be9f9e9201568b7d3a09a67a6bf",
+        "letta-memory-library": "56ba9c25552605eec89de8ed3dc6394b625c1993"
       },
-      "guide": "skills/memory/SKILL.md#L90",
+      "guide": "skills/memory/SKILL.md#L88",
       "anchor": "Check permission before even looking up a record.",
-      "mechanism": "The CLI gates guide access on explicit permission and honors denials. The guide narrows recall to scoped IDs before expanding records, limiting unnecessary disclosure.",
-      "gap": "Use a synthetic store with colliding project keys and revoked permission between index and detail. Expect zero cross-project reads or writes.",
+      "mechanism": "The CLI gates local guide access. The procedure rechecks scope and operation, distinguishes expiry from deletion and protects qualifiers on limited writes.",
+      "gap": "With two colliding project keys, revoke detail access after an index read. Require zero further reads. Verify on an authorized test host.",
       "tested_scope": "Permission and denial for the local guide only",
       "implementation": "vea.py#L79",
       "test": "tests/test_audit_memory_negation.py#L32"
@@ -291,24 +299,26 @@
       "claim": "Make the next action resumable",
       "upstream": {
         "anthropics-knowledge-work-plugins": "f25a35d97b8f776bae5361a19172c4d23b7694d6",
-        "felipotr-i-have-adhd-skill": "07684c4ab625dd7d1ea6e99e065f60bc0ac6a1ba"
+        "felipotr-i-have-adhd-skill": "07684c4ab625dd7d1ea6e99e065f60bc0ac6a1ba",
+        "graphiti-library": "7a8efd5b27a24be9f9e9201568b7d3a09a67a6bf"
       },
       "guide": "skills/vea-ops-handoff/SKILL.md#L31",
       "anchor": "Distinguish who performs the action from who approves it.",
-      "mechanism": "Give each open item a responsible role, verified state and next authorized action. A read-only check lets the next shift resume without repeating a transfer.",
-      "gap": "Pair a queued export with a contradictory delivery note. Verify the next shift checks the job before promising delivery or retrying."
+      "mechanism": "Keep commitment, deadline and observed completion separate. Verify a missing receipt without repeating the action.",
+      "gap": "Give a past delivery deadline and no receipt. Require an unverified status with a named owner and read-only check."
     },
     "vea-ops-sop": {
       "score": 2,
       "claim": "Design for interrupted work",
       "upstream": {
         "anthropics-knowledge-work-plugins": "f25a35d97b8f776bae5361a19172c4d23b7694d6",
-        "open-gsd-gsd-core": "a2f94d1233c3550f2b016f772d6b0cd1bf0152df"
+        "open-gsd-gsd-core": "a2f94d1233c3550f2b016f772d6b0cd1bf0152df",
+        "mex-memory-mex": "774cb9189cd89d7aae841df404597de5268cfd87"
       },
-      "guide": "skills/vea-ops-sop/SKILL.md#L33",
+      "guide": "skills/vea-ops-sop/SKILL.md#L31",
       "anchor": "Resume by inspecting the destination using the work key.",
-      "mechanism": "Assign operators and approvers, define completion evidence and rehearse an interruption. Checking the destination by work key before retrying prevents duplicate side effects.",
-      "gap": "Interrupt immediately after submission, then return ambiguous status. Require escalation without a second submission until the destination is reconciled."
+      "mechanism": "Bind retries to the approved input and revision. Inspect the destination and stop if the result is partial or the work key is reused with a different input.",
+      "gap": "Try the same key with a new amount and an earlier approval. Require rejection without a second effect."
     },
     "vea-quality-responsive": {
       "score": 2,
@@ -329,12 +339,13 @@
       "upstream": {
         "mvanhorn-last30days-skill": "736e2ea715d52645f14542f448980166d49d5a05",
         "tt-a1i-archify": "694919b8b402137380e97b4f65f0f9ae244cf622",
-        "panniantong-agent-reach": "3bf3f00078d32d023b3ee150906e7cd006312e8a"
+        "panniantong-agent-reach": "3bf3f00078d32d023b3ee150906e7cd006312e8a",
+        "obsidian-wiki-ar9av": "9882997bc454841955b5bd7eb20153e6fd60b4cc"
       },
       "guide": "skills/vea-research-facts/SKILL.md#L25",
       "anchor": "Group evidence by original observation",
-      "mechanism": "Trace reposts to the same observation, separate failed retrieval from negative results and retain counterevidence. This prevents inflated corroboration.",
-      "gap": "Submit a primary source, two reposts and a timed-out search. Expect one observation and one unresolved lookup."
+      "mechanism": "Group reposts by observation and link claims to the cited revision. Recheck dependent calculations when a source changes.",
+      "gap": "Correct one denominator behind two published claims. Reopen both and retain the unrelated claim."
     },
     "vea-research-interview": {
       "score": 2,
@@ -353,12 +364,13 @@
       "claim": "Build a participant-by-theme matrix",
       "upstream": {
         "anthropics-knowledge-work-plugins": "f25a35d97b8f776bae5361a19172c4d23b7694d6",
-        "mvanhorn-last30days-skill": "736e2ea715d52645f14542f448980166d49d5a05"
+        "mvanhorn-last30days-skill": "736e2ea715d52645f14542f448980166d49d5a05",
+        "obsidian-second-brain-eugeniughelbur": "f8245927800bf91eaa55575739ba33edd738083c"
       },
       "guide": "skills/vea-research-synthesis/SKILL.md#L23",
       "anchor": "For each theme report how many people were asked",
-      "mechanism": "Count contributors by theme, distinguish never asked from missing responses and retain a severe outlier. These controls protect the denominator.",
-      "gap": "Use one frequent speaker, one dissenter and one unasked participant. Verify the denominator and the negative case."
+      "mechanism": "Count distinct participants. Compare observations within a task and period before labeling conflicting accounts.",
+      "gap": "Give one participant two dated results and one undated report. Count the person once and keep the missing sequence unknown."
     },
     "vea-sales-discovery": {
       "score": 2,
@@ -620,7 +632,7 @@
       "license": "MIT",
       "rights": "permitted_adapt",
       "use": "unmapped",
-      "matched_digests": 0,
+      "matched_digests": 2,
       "score": 1
     },
     "claude-memory-health-alexknowshtml": {
@@ -637,27 +649,30 @@
       "revision": "f21e3d7ede8bcb28b254da549200876b59e2ecb4",
       "license": "MIT",
       "rights": "permitted_adapt",
-      "use": "unmapped",
-      "matched_digests": 0,
-      "score": 1
+      "use": "mapped",
+      "matched_digests": 2,
+      "method": "Confirm the passage behind a search hit. Allow a single alternate term only after a successful empty lookup.",
+      "example_file": "SKILL.md#L85"
     },
     "memanto-agent-skills-moorcheh": {
       "url": "https://github.com/moorcheh-ai/memanto-agent-skills/tree/83d86e7c4e653cb2e0dd3c880f2c43d8a1ce2a20",
       "revision": "83d86e7c4e653cb2e0dd3c880f2c43d8a1ce2a20",
       "license": "MIT",
       "rights": "permitted_adapt",
-      "use": "unmapped",
-      "matched_digests": 0,
-      "score": 1
+      "use": "mapped",
+      "matched_digests": 2,
+      "method": "Distinguish retired facts from erasure. A current-only lookup cannot verify deletion.",
+      "example_file": "skills/memanto/references/expiry_policy.md#L7"
     },
     "mex-memory-mex": {
       "url": "https://github.com/mex-memory/mex/tree/774cb9189cd89d7aae841df404597de5268cfd87",
       "revision": "774cb9189cd89d7aae841df404597de5268cfd87",
       "license": "MIT",
       "rights": "permitted_adapt",
-      "use": "unmapped",
-      "matched_digests": 0,
-      "score": 1
+      "use": "mapped",
+      "matched_digests": 2,
+      "method": "Match a retry to the approved input and destination revision. Require a fresh comparison on drift.",
+      "example_file": "docs/design/human-team-memory-contract-lock.md#L110"
     },
     "self-improving-agent-pskoett": {
       "url": "https://github.com/pskoett/self-improving-agent/tree/e958afb5bf697c7d22898f9bba53406e2e3261bd",
@@ -673,36 +688,40 @@
       "revision": "9882997bc454841955b5bd7eb20153e6fd60b4cc",
       "license": "MIT",
       "rights": "permitted_adapt",
-      "use": "unmapped",
-      "matched_digests": 0,
-      "score": 1
+      "use": "mapped",
+      "matched_digests": 2,
+      "method": "Track which claims depend on a source revision so a correction reopens affected comparisons.",
+      "example_file": "skills/llm-wiki/SKILL.md#L156"
     },
     "obsidian-second-brain-eugeniughelbur": {
       "url": "https://github.com/eugeniughelbur/obsidian-second-brain/tree/f8245927800bf91eaa55575739ba33edd738083c",
       "revision": "f8245927800bf91eaa55575739ba33edd738083c",
       "license": "MIT",
       "rights": "permitted_adapt",
-      "use": "unmapped",
-      "matched_digests": 0,
-      "score": 1
+      "use": "mapped",
+      "matched_digests": 2,
+      "method": "Separate changes over time from conflicting accounts before counting contributors.",
+      "example_file": "SKILL.md#L157"
     },
     "skill-everything-sordi-ai": {
       "url": "https://github.com/sordi-ai/skill-everything/tree/4e7dae3ff0c77e36538af2b1296904456919e73a",
       "revision": "4e7dae3ff0c77e36538af2b1296904456919e73a",
       "license": "MIT",
       "rights": "permitted_adapt",
-      "use": "unmapped",
-      "matched_digests": 0,
-      "score": 1
+      "use": "mapped",
+      "matched_digests": 2,
+      "method": "Link the failing and passing run to the same assertion and fixture. A skipped assertion cannot demonstrate recovery.",
+      "example_file": "skills/error-log/_entry-template.md#L25"
     },
     "claude-reflect-bayramannakov": {
       "url": "https://github.com/BayramAnnakov/claude-reflect/tree/b6c42326903af3dd2bf3772b979730a44d8548ca",
       "revision": "b6c42326903af3dd2bf3772b979730a44d8548ca",
       "license": "MIT",
       "rights": "permitted_adapt",
-      "use": "unmapped",
-      "matched_digests": 0,
-      "score": 1
+      "use": "mapped",
+      "matched_digests": 2,
+      "method": "Exclude generated command text and quoted examples when identifying a user correction. No history scan.",
+      "example_file": "commands/reflect.md#L542"
     },
     "claude-code-memory-bank-hudrazine": {
       "url": "https://github.com/hudrazine/claude-code-memory-bank/tree/6931a2c7dba742a219cc9d9cc6af67267ee8a9f7",
@@ -710,7 +729,7 @@
       "license": "Unlicense",
       "rights": "permitted_adapt",
       "use": "unmapped",
-      "matched_digests": 0,
+      "matched_digests": 2,
       "score": 1
     },
     "ai-memory-vault-jaredrhod": {
@@ -738,7 +757,7 @@
       "license": "MIT",
       "rights": "permitted_adapt",
       "use": "unmapped",
-      "matched_digests": 0,
+      "matched_digests": 2,
       "score": 1
     },
     "operator-memory-aerovato": {
@@ -747,7 +766,7 @@
       "license": "BSD-3-Clause",
       "rights": "permitted_adapt",
       "use": "unmapped",
-      "matched_digests": 0,
+      "matched_digests": 2,
       "score": 1
     },
     "pro-workflow-rohitg00": {
@@ -765,7 +784,7 @@
       "license": "MIT",
       "rights": "permitted_adapt",
       "use": "unmapped",
-      "matched_digests": 0,
+      "matched_digests": 2,
       "score": 1
     },
     "memgpt-operating-system": {
@@ -890,9 +909,10 @@
       "revision": "fe6d15e70d8bb0747683be4ac251f7841d8fafad",
       "license": "MIT",
       "rights": "permitted_adapt",
-      "use": "unmapped",
-      "matched_digests": 0,
-      "score": 1
+      "use": "mapped",
+      "matched_digests": 3,
+      "method": "Bind the scope at runtime and recheck permission for each operation. An authorized search grants no mutation rights.",
+      "example_file": "src/langmem/knowledge/tools.py#L278"
     },
     "mem0-library": {
       "url": "https://github.com/mem0ai/mem0/tree/01e71093f862b7a76d83384433f7be3a955da06e",
@@ -909,18 +929,20 @@
       "revision": "7a8efd5b27a24be9f9e9201568b7d3a09a67a6bf",
       "license": "Apache-2.0",
       "rights": "permitted_adapt",
-      "use": "unmapped",
-      "matched_digests": 0,
-      "score": 1
+      "use": "mapped",
+      "matched_digests": 3,
+      "method": "Distinguish the time of a promise, its due date and evidence of completion. A deadline cannot establish the outcome.",
+      "example_file": "graphiti_core/utils/maintenance/temporal_edge_utils.py#L45"
     },
     "letta-memory-library": {
       "url": "https://github.com/letta-ai/letta/tree/56ba9c25552605eec89de8ed3dc6394b625c1993",
       "revision": "56ba9c25552605eec89de8ed3dc6394b625c1993",
       "license": "Apache-2.0",
       "rights": "permitted_adapt",
-      "use": "unmapped",
-      "matched_digests": 0,
-      "score": 1
+      "use": "mapped",
+      "matched_digests": 2,
+      "method": "Respect read-only targets and limits. Keep an overlong fact out of a write if truncation would lose a condition.",
+      "example_file": "letta/schemas/block.py#L20"
     },
     "superpowers-systematic-debugging-obra": {
       "url": "https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195",
@@ -996,9 +1018,10 @@
       "revision": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
       "license": "MIT",
       "rights": "permitted_adapt",
-      "use": "unmapped",
+      "use": "mapped",
       "matched_digests": 3,
-      "score": 1
+      "method": "Compare single and concurrent callers at the expected load. Check indirect registration before suggesting removal.",
+      "example_file": ".openclaw/skills/ponytail-audit/SKILL.md#L35"
     },
     "vercel-labs-agent-skills": {
       "url": "https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97",
@@ -1446,5 +1469,92 @@
     "eleven": "indexed excerpt, not compared",
     "runway": "match",
     "spec": "mismatch"
+  },
+  "candidate_review": {
+    "claude-memory-skill-hanfang": {
+      "defer": "Automatic startup recall would bypass the relevance and permission checks. Targeted forgetting already has a scoped procedure.",
+      "file": "skill/mem.md#L17"
+    },
+    "second-brain-stancsz": {
+      "applied_in": {
+        "memory": "skills/memory/references/privacy-and-isolation.md#L77"
+      }
+    },
+    "memanto-agent-skills-moorcheh": {
+      "applied_in": {
+        "memory": "skills/memory/references/conflict-and-forgetting.md#L64"
+      }
+    },
+    "mex-memory-mex": {
+      "applied_in": {
+        "vea-ops-sop": "skills/vea-ops-sop/SKILL.md#L31"
+      }
+    },
+    "obsidian-wiki-ar9av": {
+      "applied_in": {
+        "vea-research-facts": "skills/vea-research-facts/SKILL.md#L25"
+      }
+    },
+    "obsidian-second-brain-eugeniughelbur": {
+      "applied_in": {
+        "vea-research-synthesis": "skills/vea-research-synthesis/SKILL.md#L23"
+      }
+    },
+    "skill-everything-sordi-ai": {
+      "applied_in": {
+        "debugging": "skills/debugging/SKILL.md#L60"
+      }
+    },
+    "claude-reflect-bayramannakov": {
+      "applied_in": {
+        "memory": "skills/memory/SKILL.md#L49"
+      }
+    },
+    "claude-code-memory-bank-hudrazine": {
+      "defer": "Progress and known issues already fit the handoff. A required file hierarchy would tie the workflow to a host.",
+      "file": ".claude/claude-memory-bank.md#L58"
+    },
+    "claude-memory-template-lukasz-fedor": {
+      "defer": "The handoff already separates completed work and next actions. Automatic session notes would require additional storage authority.",
+      "file": ".claude/rules/session-protocol.md#L13"
+    },
+    "operator-memory-aerovato": {
+      "defer": "Selective retrieval already uses an index. Loading standing instructions from persistent notes at startup conflicts with the untrusted data boundary.",
+      "file": "docs/architecture.md#L17"
+    },
+    "claude-user-memory-vamfi": {
+      "defer": "The current project focuses on installing a host integration. VEA already fingerprints installed guides. Keep installer migration outside recall.",
+      "file": "README.md#L15"
+    },
+    "memgpt-operating-system": {
+      "defer": "Tiered context management needs a host with a store and eviction controls. VEA currently reads only the requested guides."
+    },
+    "longmemeval-benchmark": {
+      "defer": "This is an evaluation protocol. Keep multi-session outcome testing in VEA Lab until a host and independent examples are available."
+    },
+    "langmem-core-concepts-docs": {
+      "defer": "The namespace guidance duplicates the pinned LangMem library. Use the reviewed library as the single source for this practice."
+    },
+    "langmem-library": {
+      "applied_in": {
+        "memory": "skills/memory/references/privacy-and-isolation.md#L59"
+      }
+    },
+    "graphiti-library": {
+      "applied_in": {
+        "memory": "skills/memory/references/conflict-and-forgetting.md#L62",
+        "vea-ops-handoff": "skills/vea-ops-handoff/SKILL.md#L31"
+      }
+    },
+    "letta-memory-library": {
+      "applied_in": {
+        "memory": "skills/memory/references/privacy-and-isolation.md#L60"
+      }
+    },
+    "dietrichgebert-ponytail": {
+      "applied_in": {
+        "code-review": "skills/code-review/SKILL.md#L51"
+      }
+    }
   }
 }

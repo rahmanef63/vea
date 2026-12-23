@@ -10,7 +10,8 @@
     "sources": [
       "superpowers-systematic-debugging-obra",
       "affaan-m-ecc",
-      "garrytan-gstack"
+      "garrytan-gstack",
+      "dietrichgebert-ponytail"
     ],
     "practice": "Prove the regression"
   },
@@ -33,7 +34,8 @@
   "debugging": {
     "sources": [
       "superpowers-systematic-debugging-obra",
-      "affaan-m-ecc"
+      "affaan-m-ecc",
+      "skill-everything-sordi-ai"
     ],
     "practice": "Find the first divergence"
   },
@@ -41,7 +43,13 @@
     "sources": [
       "recall-loom-frappucc1no",
       "thedotmack-claude-mem",
-      "mem0-library"
+      "mem0-library",
+      "second-brain-stancsz",
+      "memanto-agent-skills-moorcheh",
+      "claude-reflect-bayramannakov",
+      "langmem-library",
+      "graphiti-library",
+      "letta-memory-library"
     ],
     "practice": "Check a retrieval decision"
   },
@@ -176,14 +184,16 @@
   "vea-ops-handoff": {
     "sources": [
       "anthropics-knowledge-work-plugins",
-      "felipotr-i-have-adhd-skill"
+      "felipotr-i-have-adhd-skill",
+      "graphiti-library"
     ],
     "practice": "Make the next action resumable"
   },
   "vea-ops-sop": {
     "sources": [
       "anthropics-knowledge-work-plugins",
-      "open-gsd-gsd-core"
+      "open-gsd-gsd-core",
+      "mex-memory-mex"
     ],
     "practice": "Design for interrupted work"
   },
@@ -199,7 +209,8 @@
     "sources": [
       "mvanhorn-last30days-skill",
       "tt-a1i-archify",
-      "panniantong-agent-reach"
+      "panniantong-agent-reach",
+      "obsidian-wiki-ar9av"
     ],
     "practice": "Count independent sources"
   },
@@ -213,7 +224,8 @@
   "vea-research-synthesis": {
     "sources": [
       "anthropics-knowledge-work-plugins",
-      "mvanhorn-last30days-skill"
+      "mvanhorn-last30days-skill",
+      "obsidian-second-brain-eugeniughelbur"
     ],
     "practice": "Build a participant-by-theme matrix"
   },
