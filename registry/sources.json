@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-16T00:00:00Z",
+  "updated_at": "2026-12-23T14:13:53Z",
   "counts": {
-    "total": 71,
+    "total": 85,
     "skill_repos": 49,
     "permitted_adapt": 51,
     "blocked_unclear_rights": 7,
     "blocked_restrictive": 2,
-    "permitted_reference_only": 11,
-    "methods": 22
+    "permitted_reference_only": 25,
+    "methods": 36
   },
   "sources": [
     {
@@ -2065,6 +2065,440 @@
         "src/compile/scale/domain.ts": "dd4546fe0392dc0702b1e6a2a149b092493b3eaf917f5984f6866607f5a1f6eb",
         "README.md": "fc43a69cb2874d9ecf8e94e0e560cd86620d916170ecdba5d308f3efc12845eb",
         "LICENSE": "f618900fd0d64046963b29f40590cdd1e341a2f41449f99110d82fd81fea808c"
+      }
+    },
+    {
+      "id": "remotion-dev-remotion",
+      "fields": [
+        "resource-catalog",
+        "vea-code-animation",
+        "vea-video-motion"
+      ],
+      "canonical_url": "https://github.com/remotion-dev/remotion",
+      "kind": "method_library",
+      "author": "remotion-dev",
+      "origin_family": "remotion-dev",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "README.md",
+        "LICENSE.md"
+      ],
+      "revision": "97c018041429308d272e88a1028880d003bac2ce",
+      "access_date": "2026-12-23",
+      "license": "Remotion License (custom)",
+      "license_evidence": "https://github.com/remotion-dev/remotion/blob/97c018041429308d272e88a1028880d003bac2ce/LICENSE.md",
+      "attribution_required": true,
+      "rights_status": "permitted_reference_only",
+      "notes": "Reference only. Compose a product demo in React at specific frames and render it to a video file. Not the separately tracked Remotion agent skills. Check the Remotion License for the intended use.",
+      "review_name": "Remotion framework",
+      "review_revision": "97c018041429308d272e88a1028880d003bac2ce",
+      "review_commit_date": "2026-12-23T14:10:37Z",
+      "audited_files": {
+        "README.md": "2206827db004f0d2404fdb0c816bd9a7d6431846176e75b37971bd48090556dd",
+        "LICENSE.md": "53e92b6560f26f9d913a8ac97e4861e013c99ee9164fa0b11c25d8a02672fc09"
+      }
+    },
+    {
+      "id": "motion-canvas-motion-canvas",
+      "fields": [
+        "resource-catalog",
+        "vea-code-animation",
+        "vea-video-motion"
+      ],
+      "canonical_url": "https://github.com/motion-canvas/motion-canvas",
+      "kind": "method_library",
+      "author": "motion-canvas",
+      "origin_family": "motion-canvas",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "README.md",
+        "LICENSE"
+      ],
+      "revision": "7b91435c301d530351dcf5ebb91dd139c002e405",
+      "access_date": "2026-12-23",
+      "license": "MIT",
+      "license_evidence": "https://github.com/motion-canvas/motion-canvas/blob/7b91435c301d530351dcf5ebb91dd139c002e405/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_reference_only",
+      "notes": "Reference only. Time an illustrated explanation to a narration cue using TypeScript scenes and its editor. Choose a video/render workflow rather than a live interface animation.",
+      "review_name": "Motion Canvas",
+      "review_revision": "7b91435c301d530351dcf5ebb91dd139c002e405",
+      "review_commit_date": "2026-07-02T20:01:32Z",
+      "audited_files": {
+        "README.md": "9895daa20be79849a312b5cb5b9ed36db2d1a6dfe9731b5e53a67b222abe9cd9",
+        "LICENSE": "b3f12201916c5d478263cd210cf17f3d0c007d03bd574e0b77cac6307953068e"
+      }
+    },
+    {
+      "id": "motiondivision-motion",
+      "fields": [
+        "resource-catalog",
+        "vea-code-animation",
+        "vea-code-frontend"
+      ],
+      "canonical_url": "https://github.com/motiondivision/motion",
+      "kind": "method_library",
+      "author": "motiondivision",
+      "origin_family": "motiondivision",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "README.md",
+        "LICENSE.md"
+      ],
+      "revision": "95c12c662dafdc03a923567d930a132b33e585f4",
+      "access_date": "2026-12-23",
+      "license": "MIT",
+      "license_evidence": "https://github.com/motiondivision/motion/blob/95c12c662dafdc03a923567d930a132b33e585f4/LICENSE.md",
+      "attribution_required": true,
+      "rights_status": "permitted_reference_only",
+      "notes": "Reference only. Animate the layout and entrance of cards in an interactive JavaScript or React interface. Browser motion is not a finished video; verify focus and reduced motion in the interface.",
+      "review_name": "Motion",
+      "review_revision": "95c12c662dafdc03a923567d930a132b33e585f4",
+      "review_commit_date": "2026-12-15T11:20:10Z",
+      "audited_files": {
+        "README.md": "5b707041e48afae2fa9c122fbf527e6b01c18f864c529cb220bf550248aa041e",
+        "LICENSE.md": "1bf0dc3f7727723e5a032ed12164a47cf92c05204cb1a3485f123c24e2833ed1"
+      }
+    },
+    {
+      "id": "franciscop-ola",
+      "fields": [
+        "resource-catalog",
+        "vea-code-animation",
+        "vea-data-chart"
+      ],
+      "canonical_url": "https://github.com/franciscop/ola",
+      "kind": "method_library",
+      "author": "franciscop",
+      "origin_family": "franciscop",
+      "monitored_ref": "master",
+      "monitored_paths": [
+        "readme.md",
+        "LICENSE"
+      ],
+      "revision": "b269059c570405421acfcc55c84b3347cbeb0674",
+      "access_date": "2026-12-23",
+      "license": "MIT",
+      "license_evidence": "https://github.com/franciscop/ola/blob/b269059c570405421acfcc55c84b3347cbeb0674/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_reference_only",
+      "notes": "Reference only. Smooth a numeric readout that keeps receiving new target values. An interpolator does not draw or encode frames; define the time source for repeatable export.",
+      "review_name": "Ola",
+      "review_revision": "b269059c570405421acfcc55c84b3347cbeb0674",
+      "review_commit_date": "2026-10-24T18:23:28Z",
+      "audited_files": {
+        "readme.md": "b17a1b0a2ae8cee0cd6f153ea938f5a3cd6fe82cef50edc0bb9f42e277750c7e",
+        "LICENSE": "0ec9334bb161acffd662d2c5a630179f600cc362714926fc6f71c2404efef270"
+      }
+    },
+    {
+      "id": "juliangarnier-anime",
+      "fields": [
+        "resource-catalog",
+        "vea-code-animation",
+        "vea-video-motion"
+      ],
+      "canonical_url": "https://github.com/juliangarnier/anime",
+      "kind": "method_library",
+      "author": "juliangarnier",
+      "origin_family": "juliangarnier",
+      "monitored_ref": "master",
+      "monitored_paths": [
+        "README.md",
+        "LICENSE.md"
+      ],
+      "revision": "271ec6787976305647d63cb4d406a8b3ca4fe447",
+      "access_date": "2026-12-23",
+      "license": "MIT",
+      "license_evidence": "https://github.com/juliangarnier/anime/blob/271ec6787976305647d63cb4d406a8b3ca4fe447/LICENSE.md",
+      "attribution_required": true,
+      "rights_status": "permitted_reference_only",
+      "notes": "Reference only. Sequence staggered SVG or DOM transitions on one timeline. A timeline still needs an explicit output size, clock and renderer for video export.",
+      "review_name": "Anime.js",
+      "review_revision": "271ec6787976305647d63cb4d406a8b3ca4fe447",
+      "review_commit_date": "2026-12-16T08:51:44Z",
+      "audited_files": {
+        "README.md": "48ff7f3c59f1f43168df081ffb3412a6c6635db518db0dc9144761e6f4045371",
+        "LICENSE.md": "3f3e835a9952cfc2a6ca836fb95b3257c981f24fa3ef51249055acb09931897b"
+      }
+    },
+    {
+      "id": "manimcommunity-manim",
+      "fields": [
+        "resource-catalog",
+        "vea-code-animation",
+        "vea-education-lesson"
+      ],
+      "canonical_url": "https://github.com/ManimCommunity/manim",
+      "kind": "method_library",
+      "author": "ManimCommunity",
+      "origin_family": "ManimCommunity",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "README.md",
+        "LICENSE",
+        "LICENSE.community"
+      ],
+      "revision": "a3176232eb267ff6990bde7856f607641720a00d",
+      "access_date": "2026-12-23",
+      "license": "MIT (original and community notices)",
+      "license_evidence": "https://github.com/ManimCommunity/manim/blob/a3176232eb267ff6990bde7856f607641720a00d/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_reference_only",
+      "notes": "Reference only. Explain an equation or geometry proof with mathematical objects in a Python scene. Use the community edition named here; keep mathematical labels readable at the target size.",
+      "review_name": "Manim Community",
+      "review_revision": "a3176232eb267ff6990bde7856f607641720a00d",
+      "review_commit_date": "2026-12-22T15:49:55Z",
+      "audited_files": {
+        "README.md": "41cac8aeb33a726c1b0a70d10233ee06d9cd73c6df0bace8145637d75c5fc283",
+        "LICENSE": "c6a922fc1cfaed7ac0f87aa1dc77ebf5a3c8d1ccc5ab01da33153f0d013bf019",
+        "LICENSE.community": "78e87bb648bdf08c827dd398a11e29cbdf74c3203969d3738dba3eb09d5c2022"
+      }
+    },
+    {
+      "id": "jeremyckahn-shifty",
+      "fields": [
+        "resource-catalog",
+        "vea-code-animation"
+      ],
+      "canonical_url": "https://github.com/jeremyckahn/shifty",
+      "kind": "method_library",
+      "author": "jeremyckahn",
+      "origin_family": "jeremyckahn",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "README.md",
+        "LICENSE-MIT"
+      ],
+      "revision": "cfef1157a8f9278e7ca4d4e5723c53faad8ed31e",
+      "access_date": "2026-12-23",
+      "license": "MIT",
+      "license_evidence": "https://github.com/jeremyckahn/shifty/blob/cfef1157a8f9278e7ca4d4e5723c53faad8ed31e/LICENSE-MIT",
+      "attribution_required": true,
+      "rights_status": "permitted_reference_only",
+      "notes": "Reference only. Calculate eased property values when the application already owns the drawing loop. Bring a renderer; a stream of tweened values is not an image sequence.",
+      "review_name": "Shifty",
+      "review_revision": "cfef1157a8f9278e7ca4d4e5723c53faad8ed31e",
+      "review_commit_date": "2026-12-07T03:58:05Z",
+      "audited_files": {
+        "README.md": "4599fe6f29c7bfff3ebfed285210de49ab3d021eff6500803ed76796206d14ec",
+        "LICENSE-MIT": "ab31d110d71930dab25d489b1caa75da96b3ccc0a2491904a8d25bba20ac4f9c"
+      }
+    },
+    {
+      "id": "jonobr1-two-js",
+      "fields": [
+        "resource-catalog",
+        "vea-code-animation",
+        "vea-design-visual"
+      ],
+      "canonical_url": "https://github.com/jonobr1/two.js",
+      "kind": "method_library",
+      "author": "jonobr1",
+      "origin_family": "jonobr1",
+      "monitored_ref": "dev",
+      "monitored_paths": [
+        "README.md",
+        "LICENSE"
+      ],
+      "revision": "05c9c624ddc3c93efacb0cf8dce19c558945d4e9",
+      "access_date": "2026-12-23",
+      "license": "MIT",
+      "license_evidence": "https://github.com/jonobr1/two.js/blob/05c9c624ddc3c93efacb0cf8dce19c558945d4e9/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_reference_only",
+      "notes": "Reference only. Describe a 2D scene once and choose SVG, Canvas or WebGL output. Compare the intended renderer at export size rather than assuming their pixels match.",
+      "review_name": "Two.js",
+      "review_revision": "05c9c624ddc3c93efacb0cf8dce19c558945d4e9",
+      "review_commit_date": "2026-12-22T20:23:12Z",
+      "audited_files": {
+        "README.md": "536c3b08dc40fbf16dac80827bee1704d281e6f153ddb4ce862bb2b55244178f",
+        "LICENSE": "56bd7f604990029d3871c91cefc7acd9de26f17e58c3c64a2537934eff0c8f9d"
+      }
+    },
+    {
+      "id": "airbnb-lottie-web",
+      "fields": [
+        "resource-catalog",
+        "vea-code-animation",
+        "vea-code-frontend"
+      ],
+      "canonical_url": "https://github.com/airbnb/lottie-web",
+      "kind": "method_library",
+      "author": "airbnb",
+      "origin_family": "airbnb",
+      "monitored_ref": "master",
+      "monitored_paths": [
+        "README.md",
+        "LICENSE.md"
+      ],
+      "revision": "bede03d25d232826e0c9dca1733d542d8a7754fb",
+      "access_date": "2026-12-23",
+      "license": "MIT",
+      "license_evidence": "https://github.com/airbnb/lottie-web/blob/bede03d25d232826e0c9dca1733d542d8a7754fb/LICENSE.md",
+      "attribution_required": true,
+      "rights_status": "permitted_reference_only",
+      "notes": "Reference only. Play an existing Bodymovin animation export in a web page. A player does not author the composition. Validate supported features and license the animation assets separately.",
+      "review_name": "Lottie Web",
+      "review_revision": "bede03d25d232826e0c9dca1733d542d8a7754fb",
+      "review_commit_date": "2024-11-19T12:25:21Z",
+      "audited_files": {
+        "README.md": "c65c2b4ebb100e75b9145d1822019cc5d1d9679a2646b84db266a8719d7696f9",
+        "LICENSE.md": "9d8d4d8b4bb99572ee8b51025a30b8493d949798cac465c6c15b1b29420bcb06"
+      }
+    },
+    {
+      "id": "createjs-tweenjs",
+      "fields": [
+        "resource-catalog",
+        "vea-code-animation"
+      ],
+      "canonical_url": "https://github.com/CreateJS/TweenJS",
+      "kind": "method_library",
+      "author": "CreateJS",
+      "origin_family": "CreateJS",
+      "monitored_ref": "master",
+      "monitored_paths": [
+        "README.md",
+        "LICENSE.txt"
+      ],
+      "revision": "6df2b9ce7e68d3d824cc490b67cab2bc3204810a",
+      "access_date": "2026-12-23",
+      "license": "MIT",
+      "license_evidence": "https://github.com/CreateJS/TweenJS/blob/6df2b9ce7e68d3d824cc490b67cab2bc3204810a/LICENSE.txt",
+      "attribution_required": true,
+      "rights_status": "permitted_reference_only",
+      "notes": "Reference only. Chain property changes, waits and callbacks on a JavaScript object. It does not draw the object or produce a video by itself.",
+      "review_name": "TweenJS",
+      "review_revision": "6df2b9ce7e68d3d824cc490b67cab2bc3204810a",
+      "review_commit_date": "2021-03-27T15:49:43Z",
+      "audited_files": {
+        "README.md": "ec2bfe329bd4cd1b20c5f2d445bb07b45666711301b720c9778ad74d9a524699",
+        "LICENSE.txt": "550bf73ead08a888cf0f48e0945e71e38d5e6609c1b3508ee6f5eee18824fd90"
+      }
+    },
+    {
+      "id": "lume-lume",
+      "fields": [
+        "resource-catalog",
+        "vea-code-animation",
+        "vea-code-frontend"
+      ],
+      "canonical_url": "https://github.com/lume/lume",
+      "kind": "method_library",
+      "author": "lume",
+      "origin_family": "lume",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "README.md",
+        "LICENSE"
+      ],
+      "revision": "6336e365f1c02af6316017bcd6d7f79bd2efe13b",
+      "access_date": "2026-12-23",
+      "license": "MIT",
+      "license_evidence": "https://github.com/lume/lume/blob/6336e365f1c02af6316017bcd6d7f79bd2efe13b/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_reference_only",
+      "notes": "Reference only. Build an interactive, GPU-rendered 3D scene with HTML elements. Use for a browser scene; for an offline animated shot, compare Blender instead.",
+      "review_name": "LUME",
+      "review_revision": "6336e365f1c02af6316017bcd6d7f79bd2efe13b",
+      "review_commit_date": "2025-10-14T00:54:01Z",
+      "audited_files": {
+        "README.md": "f0afdce7bbbf14d422817e860ac26b9363ecd12de8afcc8bbeaf3a351c700979",
+        "LICENSE": "ffdde25ff523bceffd27b9ed672fa2266ffeb60f71c25592570a3f34993e1742"
+      }
+    },
+    {
+      "id": "mattdesl-gifenc",
+      "fields": [
+        "resource-catalog",
+        "vea-code-animation",
+        "vea-video-ffmpeg"
+      ],
+      "canonical_url": "https://github.com/mattdesl/gifenc",
+      "kind": "method_library",
+      "author": "mattdesl",
+      "origin_family": "mattdesl",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "README.md",
+        "LICENSE.md"
+      ],
+      "revision": "27db5b982dba701ca440b55ea36fad3999040973",
+      "access_date": "2026-12-23",
+      "license": "MIT",
+      "license_evidence": "https://github.com/mattdesl/gifenc/blob/27db5b982dba701ca440b55ea36fad3999040973/LICENSE.md",
+      "attribution_required": true,
+      "rights_status": "permitted_reference_only",
+      "notes": "Reference only. Encode a short, pre-rendered frame sequence with a palette and frame delays. It encodes frames, not motion; check color quantization and loop timing.",
+      "review_name": "gifenc",
+      "review_revision": "27db5b982dba701ca440b55ea36fad3999040973",
+      "review_commit_date": "2024-09-19T16:55:32Z",
+      "audited_files": {
+        "README.md": "8633fc850f83801cd54b5c0d439a1186bea3d59fb1eb357bfe4bedc8f80eff40",
+        "LICENSE.md": "1610b01533a777ff952669a7d4fcb1e03b0d088c3409fd606d130f2d97cb017f"
+      }
+    },
+    {
+      "id": "konvajs-konva",
+      "fields": [
+        "resource-catalog",
+        "vea-code-animation",
+        "vea-code-frontend"
+      ],
+      "canonical_url": "https://github.com/konvajs/konva",
+      "kind": "method_library",
+      "author": "konvajs",
+      "origin_family": "konvajs",
+      "monitored_ref": "master",
+      "monitored_paths": [
+        "README.md",
+        "LICENSE"
+      ],
+      "revision": "3f6f51f7c3b1a99d0ddfabafe3a9d61b99bce9ce",
+      "access_date": "2026-12-23",
+      "license": "MIT",
+      "license_evidence": "https://github.com/konvajs/konva/blob/3f6f51f7c3b1a99d0ddfabafe3a9d61b99bce9ce/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_reference_only",
+      "notes": "Reference only. Build a canvas editor that selects, drags and transforms shapes. Choose a scene graph for interaction; exporting a still does not create a timed sequence.",
+      "review_name": "Konva",
+      "review_revision": "3f6f51f7c3b1a99d0ddfabafe3a9d61b99bce9ce",
+      "review_commit_date": "2026-12-20T15:03:22Z",
+      "audited_files": {
+        "README.md": "ff71f27bc60b00e8b72d6d533e6bf07bd736b3bac7d6625087d0569873d512e1",
+        "LICENSE": "7190132c82df30243dc2ba512c9509ea3b629329b4266e9f2c3b5dbd04029613"
+      }
+    },
+    {
+      "id": "blender-blender",
+      "fields": [
+        "resource-catalog",
+        "vea-code-animation",
+        "vea-video-product"
+      ],
+      "canonical_url": "https://github.com/blender/blender",
+      "kind": "method_library",
+      "author": "blender",
+      "origin_family": "blender",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "README.md",
+        "doc/license/GPL3-license.txt"
+      ],
+      "revision": "fd544825489ae00bc60451a5adcd85de71648eef",
+      "access_date": "2026-12-23",
+      "license": "GPL-3.0 (project; file-level terms vary)",
+      "license_evidence": "https://github.com/blender/blender/blob/fd544825489ae00bc60451a5adcd85de71648eef/doc/license/GPL3-license.txt",
+      "attribution_required": true,
+      "rights_status": "permitted_reference_only",
+      "notes": "Reference only. Model, light and animate a product turntable for offline rendering. The GitHub repo is the official mirror. Review file-level terms before reusing code or assets.",
+      "review_name": "Blender",
+      "review_revision": "fd544825489ae00bc60451a5adcd85de71648eef",
+      "review_commit_date": "2026-12-23T13:46:12Z",
+      "audited_files": {
+        "README.md": "1bbb333e5196ba3d5cdc42830e5f1db6b77c311da96d4ff4d9a6f8143d9821e1",
+        "doc/license/GPL3-license.txt": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
       }
     }
   ]

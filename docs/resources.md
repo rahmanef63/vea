@@ -12,6 +12,8 @@ Ambiguous names use the linked owners. Agent Skills refers to Vercel, REA to isT
 
 VEA refreshed [Video Motion](../skills/vea-video-motion/SKILL.md) on 2026-12-21 using [HyperFrames](https://github.com/heygen-com/hyperframes/tree/148faad757026b1a9cd9308c43c0d9bd1d762058) (2026-12-21) and [Diagram Design](https://github.com/cathrynlavery/diagram-design/tree/95425ddeaa260935288e498ac36f1a8a7cbd90e6) (2026-12-19). Dates in parentheses are upstream commit dates in UTC. The [per-skill pins](../registry/adaptations.json) record the reviewed files and licenses. Other skills retain the review below.
 
+For animation engines, players and encoders, see [Pick an animation reference by the deliverable](animation-references.md). These 14 link-only technical references are separate from adopted skill practices.
+
 ## Code
 
 | Project | Commit date | Scope | Decision |
@@ -75,7 +77,7 @@ VEA refreshed [Video Motion](../skills/vea-video-motion/SKILL.md) on 2026-12-21 
 | [Great Expectations](https://github.com/fivetran/great_expectations/tree/8af0e83b93a538f6a7e6438efdaa892ad2fb4f00) | 2026-12-15 | Apache-2.0 | Practice |
 | [Carpentries](https://github.com/carpentries/instructor-training/tree/de88d17a318fe936be9ddadd5d070b496c110f30) | 2026-12-14 | CC-BY-4.0 (lesson material) | Practice |
 | [FFmpeg](https://github.com/FFmpeg/FFmpeg/tree/bb656ea1c5eda6ad094645d9532b8623ac74c3a1) | 2026-12-16 | LGPL-2.1-or-later (mixed) | Track |
-| [Remotion](https://github.com/remotion-dev/skills/tree/5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a) | 2026-12-14 | Unverified | Track |
+| [Remotion agent skills](https://github.com/remotion-dev/skills/tree/5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a) | 2026-12-14 | Unverified | Track |
 | [i18next](https://github.com/i18next/i18next/tree/cd5777939e45b9d29e31db5d4489eb5c1090e8d6) | 2026-12-15 | MIT | Practice |
 | [Recall Loom](https://github.com/Frappucc1no/recall-loom/tree/a103b6d2083ca472fdd369427059081ec5e3df82) | 2026-08-06 | Apache-2.0 | Practice |
 | [Mem0](https://github.com/mem0ai/mem0/tree/01e71093f862b7a76d83384433f7be3a955da06e) | 2026-12-16 | Apache-2.0 | Practice |
