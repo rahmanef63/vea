@@ -59,18 +59,6 @@ const USAGE: &str = "usage: vea.py check [-h] name";
 const HELP: &str =
     "\npositional arguments:\n  name\n\noptions:\n  -h, --help  show this help message and exit";
 
-fn negative_number(s: &str) -> bool {
-    let Some(t) = s.strip_prefix('-') else {
-        return false;
-    };
-    let (left, right) = t.split_once('.').unwrap_or(("", t));
-    !right.is_empty()
-        && left
-            .bytes()
-            .chain(right.bytes())
-            .all(|c| c.is_ascii_digit())
-}
-
 pub(super) fn run(args: &[String]) -> Result<String, String> {
     if args.len() == 1 && matches!(args[0].as_str(), "-h" | "--help") {
         return Ok("usage: vea-rs check [-h] name".into());
@@ -80,38 +68,43 @@ pub(super) fn run(args: &[String]) -> Result<String, String> {
     }
     let mut positional = false;
     let mut name = None;
+    let mut extra_after_name = false;
     let mut excess = Vec::new();
     for arg in &args[1..] {
         let value = arg.as_str();
         if !positional && value == "--" {
+            if extra_after_name {
+                excess.push(value);
+            }
             positional = true;
             continue;
         }
-        if !positional && value.starts_with('-') && value != "-" && !negative_number(value) {
+        if !positional && super::flag("check", value) {
+            extra_after_name = name.is_some();
             let (option, attached) = match value.split_once('=') {
                 Some((k, v)) => (k, Some(v)),
                 None => (value, None),
             };
-            if (option.starts_with("--h") && "--help".starts_with(option))
+            if (option.starts_with("--") && "--help".starts_with(option))
                 || option.starts_with("-h")
             {
                 if let Some(extra) = attached
                     && (option == "-h" || option.starts_with("--"))
                 {
                     return Err(format!(
-                        "{USAGE}\nvea.py check: error: argument -h/--help: ignored explicit argument '{extra}'"
+                        "{USAGE}\nvea.py check: error: argument -h/--help: ignored explicit argument {}",
+                        super::quoted(extra)
                     ));
                 }
                 return Ok(format!("{USAGE}\n{HELP}"));
             }
-            if !value.contains(' ') {
-                excess.push(value);
-                continue;
-            }
+            excess.push(value);
+            continue;
         }
         if name.is_none() {
             name = Some(value);
         } else {
+            extra_after_name = true;
             excess.push(value);
         }
     }

@@ -28,6 +28,7 @@ struct Data {
     patterns: Vec<(String, String)>,
     stop: Set<String>,
     hints: Vec<Vec<String>>,
+    media: Vec<Vec<String>>,
     negative: String,
     clause: String,
     silent: String,
@@ -47,7 +48,7 @@ struct Data {
 fn space(c: char) -> bool {
     c.is_whitespace() || matches!(c, '\u{1c}'..='\u{1f}')
 }
-fn in_ranges(c: char, ranges: &[[u32; 2]]) -> bool {
+pub(crate) fn in_ranges(c: char, ranges: &[[u32; 2]]) -> bool {
     let n = c as u32;
     ranges
         .get(ranges.partition_point(|r| r[1] < n))
@@ -247,6 +248,29 @@ impl Index {
             .collect::<Vec<_>>()
             .join(" ")
     }
+    fn compound(&self, text: &str) -> bool {
+        let clean = self.d.clean(text);
+        let body = clean.trim_matches(['.', ',', ';', '!', '?', ' ']);
+        self.clause.is_match(&self.d.projection(body))
+    }
+    fn media_match(&self, text: &str) -> Option<(&str, Vec<&str>)> {
+        if self.compound(text) {
+            return None;
+        }
+        let padded = format!(" {} ", self.d.normalize(text));
+        self.d.media.iter().find_map(|row| {
+            let (name, groups) = row.split_first()?;
+            let terms = groups
+                .iter()
+                .map(|group| {
+                    group
+                        .split('|')
+                        .find(|term| padded.contains(&format!(" {term} ")))
+                })
+                .collect::<Option<Vec<_>>>()?;
+            Some((name.as_str(), terms))
+        })
+    }
     fn hints(&self, q: &str) -> Map<&str, (u64, Set<String>)> {
         let padded = format!(" {} ", self.d.normalize(&self.positive(q)));
         let mut ret = Map::new();
@@ -280,7 +304,20 @@ impl Index {
             return Vec::new();
         }
         let padded = format!(" {normalized} ");
-        let hints = if discover { self.hints(q) } else { Map::new() };
+        let mut hints = if discover { self.hints(q) } else { Map::new() };
+        let focus = if discover && !self.compound(q) {
+            self.media_match(&self.positive(q)).map(|(name, terms)| {
+                if !name.is_empty() {
+                    hints.insert(name, (terms.len() as u64, self.d.tokens(&terms.join(" "))));
+                }
+                name
+            })
+        } else {
+            None
+        };
+        if focus == Some("") {
+            return Vec::new();
+        }
         let rows = self
             .d
             .rows
@@ -300,6 +337,12 @@ impl Index {
             .collect();
         let mut result = Vec::new();
         for r in rows {
+            if focus.is_some_and(|name| {
+                name != r.key
+                    && (r.key.starts_with("vea-video-") || r.key == "vea-localize-interface")
+            }) {
+                continue;
+            }
             let mut hits = Set::new();
             let mut total = 0;
             for (word, weight) in &rarity {
@@ -347,6 +390,12 @@ impl Index {
         }
         let mut chosen = Vec::new();
         for (i, j) in spans {
+            if let Some((name, _)) = self.media_match(&normal[i..j]) {
+                if !name.is_empty() && !chosen.iter().any(|k| k == name) {
+                    chosen.push(name.to_string());
+                }
+                continue;
+            }
             let rows = self.rank(&normal[i..j], "", false);
             let mut candidates = rows.into_iter().filter(|v| v.cue > 0);
             let Some(first) = candidates.next() else {
@@ -399,7 +448,7 @@ impl Index {
     // Route only uses the core profile's default budget and no optional additions.
     fn recipe(&self, text: &str) -> Vec<String> {
         let task = self.positive(text);
-        if task.chars().count() > 4096 {
+        if task.chars().count() > 4096 || matches!(self.media_match(&task), Some(("", _))) {
             return vec![];
         }
         let mask = self.d.projection(&self.d.clean(&task));
@@ -535,7 +584,13 @@ impl Index {
                         selected.push(name.clone());
                     }
                 }
-                for name in self.intents(&text) {
+                let intents = self.intents(&text);
+                if intents == ["vea-video-edit"]
+                    && matches!(self.media_match(&text), Some(("vea-video-edit", _)))
+                {
+                    selected.retain(|name| name != "clear-writing");
+                }
+                for name in intents {
                     if !selected.contains(&name)
                         && (selected.is_empty() || name.starts_with("vea-"))
                     {

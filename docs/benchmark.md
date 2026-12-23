@@ -54,6 +54,10 @@ The original five-task comparison supplied the intended skill directly. DeepSeek
 
 The legacy Memory experiment tested 12 synthetic cases three times each. Its results describe that specific protocol, not general memory quality. Live runs and retrospective rescoring must be reported separately.
 
+## Workflow audit
+
+See [the offline comparison](audit-results.md) for the 40 media cases, original bilingual targets, build checks and limits of the evidence.
+
 ## Reproduce local checks
 
 ```sh

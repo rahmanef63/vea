@@ -12,7 +12,7 @@ license: MIT
 
 2. Translate each shot into background, focal subject and annotation layers. Reserve quiet space for captions and varying crops.
 
-3. Motivate a change of focus with movement or a cut.
+3. Lock the crop and asset placement across a comparison. Change only the annotation. If the narrow view crowds the proof, split the reveal before shrinking labels.
 
 4. Give each asset a stable ID, provenance, dimensions and fallback. Flag missing rights before rendering.
 

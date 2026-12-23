@@ -61,7 +61,7 @@ class PublicIds(unittest.TestCase):
         self.assertEqual(plan_short, plan_long)
         # New guide contents change the catalog hash and cost. Pin the complete graph.
         self.assertEqual(engine.digest(self.g),
-                         '1363049a183c08e9a993ffd421248ec5acc8801d79b01d3e96f6cb0bd6193fec')
+                         '3f49ec9974e49d13be7aa9bfd6d259c986f15298f654256c7f72cc6174191c8c')
 
     def test_cli_table_all_47_public_short_ids(self):
         for key in sorted(set(self.g) - {'memory'}):

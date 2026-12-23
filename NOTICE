@@ -56,9 +56,9 @@ in registry/prompt-sources.json with practice notes in docs/prompts.md.
      https://github.com/langchain-ai/langmem @ fe6d15e70d8bb0747683be4ac251f7841d8fafad
      Runtime namespace binding and allowlist concepts referenced.
    - MemGPT: Towards LLMs as Operating Systems (Packer et al.) — CC BY 4.0
-     https://arxiv.org/abs/2310.08560 (arXiv:2310.08560)
+     https://arxiv.org/abs/2310.08560v2 (arXiv:2310.08560)
    - LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory (Wu et al.) — CC BY 4.0
-     https://arxiv.org/abs/2410.10813 (arXiv:2410.10813)
+     https://arxiv.org/abs/2410.10813v2 (arXiv:2410.10813)
 
 2. Reference-Only Citations (`permitted_reference_only`; ideas cited only, zero text copied):
    - Greshake et al., "Not what you've signed up for: Compromising Real-World LLM-Integrated
@@ -202,3 +202,9 @@ https://github.com/vega/vega-lite/tree/3b5f5d4c3f084420d8abbbfc7a8dd5bdbf7b1adc
 
 The Carpentries, Instructor Training (CC BY 4.0). New lesson and assessment exercises by VEA.
 https://creativecommons.org/licenses/by/4.0/
+
+Explainer Video (doorlessai/explainer-video) — MIT
+https://github.com/doorlessai/explainer-video/tree/54a75ec737d3f184998b5efeff1e823d6253c048
+Copyright (c) 2026 Crazy Mei (@CrazyKaomei / github.com/kaomei)
+VEA wrote original guidance and frame-plan checks after reviewing the method.
+No upstream software, templates, media, branding or voices are bundled.

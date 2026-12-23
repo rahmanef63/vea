@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-23T14:13:53Z",
+  "updated_at": "2026-12-23T15:27:44Z",
   "counts": {
-    "total": 85,
-    "skill_repos": 49,
-    "permitted_adapt": 51,
+    "total": 86,
+    "skill_repos": 50,
+    "permitted_adapt": 52,
     "blocked_unclear_rights": 7,
     "blocked_restrictive": 2,
     "permitted_reference_only": 25,
@@ -316,7 +316,7 @@
       "license_evidence": "https://github.com/jaredrhod/ai-memory-vault/blob/659bba9c8b351c937dd393b3042801d1ff1b502c/LICENSE",
       "attribution_required": false,
       "rights_status": "blocked_restrictive",
-      "notes": "CC BY-SA 4.0 (Attribution-ShareAlike 4.0 International) is share-alike and incompatible with VEA's pending-license portable skill unless separately approved; copying or adapting is blocked (link-only record)."
+      "notes": "VEA keeps this share-alike source as a link only and excludes copying and adaptation."
     },
     {
       "id": "recall-loom-frappucc1no",
@@ -335,7 +335,10 @@
         "skills/recallloom/references/operation-playbooks.md",
         "skills/recallloom/references/anti-patterns.md",
         "LICENSE",
-        "README.md"
+        "README.md",
+        "skills/recallloom/LICENSE",
+        "skills/recallloom/NOTICE",
+        "NOTICE"
       ],
       "revision": "a103b6d2083ca472fdd369427059081ec5e3df82",
       "access_date": "2026-12-16",
@@ -349,8 +352,13 @@
       "review_commit_date": "2026-08-06T12:07:08Z",
       "audited_files": {
         "README.md": "2dae6e8bf91fa33609db97c55c8c2d98dca4982d94967a9c54f8d4e2abfff7aa",
-        "LICENSE": "6727ef7a9b1844ba225c76436938c66a049ae5ddb4cb2936455f471be657493b"
-      }
+        "LICENSE": "6727ef7a9b1844ba225c76436938c66a049ae5ddb4cb2936455f471be657493b",
+        "skills/recallloom/SKILL.md": "99a2f7d81c0bcb1b1ad133193d12a2feae889dfdf81785d3b1feaa491f42d633",
+        "skills/recallloom/LICENSE": "6727ef7a9b1844ba225c76436938c66a049ae5ddb4cb2936455f471be657493b",
+        "skills/recallloom/NOTICE": "37139906b4bf083a35a8f5baa5abba4f1da1fef9330aba7ec2d8738fe763bfb3",
+        "NOTICE": "37139906b4bf083a35a8f5baa5abba4f1da1fef9330aba7ec2d8738fe763bfb3"
+      },
+      "review_extended_utc": "2026-12-23"
     },
     {
       "id": "claude-memory-template-lukasz-fedor",
@@ -514,7 +522,7 @@
       "revision": "arXiv:2502.12110v11",
       "access_date": "2026-12-16",
       "license": "arXiv.org perpetual non-exclusive license",
-      "license_evidence": "https://arxiv.org/html/2502.12110v11",
+      "license_evidence": "https://arxiv.org/abs/2502.12110v11",
       "attribution_required": true,
       "rights_status": "permitted_reference_only",
       "notes": "Cite authors, title, arXiv:2502.12110v11, and link; ideas/principles may be cited with attribution; do NOT copy or adapt paper text, figures, or code."
@@ -556,10 +564,10 @@
       "revision": "arXiv:2501.13956v1",
       "access_date": "2026-12-16",
       "license": "CC BY-NC-SA 4.0",
-      "license_evidence": "https://arxiv.org/html/2501.13956v1",
+      "license_evidence": "https://arxiv.org/abs/2501.13956v1",
       "attribution_required": false,
       "rights_status": "blocked_restrictive",
-      "notes": "CC BY-NC-SA 4.0 (non-commercial, share-alike) found on arXiv:2501.13956v1; incompatible with VEA's pending-license portable skill. Paper text/figures must not be copied or adapted (link-only record). Same-family Graphiti library is separately Apache-2.0."
+      "notes": "VEA excludes reuse of this noncommercial, share-alike paper. The Graphiti library has its own Apache-2.0 license."
     },
     {
       "id": "longmemeval-benchmark",
@@ -769,7 +777,8 @@
         "mem0/configs/prompts.py",
         "mem0/memory/storage.py",
         "LICENSE",
-        "README.md"
+        "README.md",
+        "integrations/codex-plugin/skills/search/SKILL.md"
       ],
       "revision": "50d6f4435b39a94fcc410fc25b45e237849d3bc5",
       "access_date": "2026-12-16",
@@ -780,11 +789,14 @@
       "notes": "Apache License 2.0 — retain all copyright, patent, trademark, and attribution notices; include a copy of the Apache-2.0 license; state changes if modified. No root NOTICE file found at pinned SHA (HTTP 404).",
       "review_name": "Mem0",
       "review_revision": "01e71093f862b7a76d83384433f7be3a955da06e",
+      "review_license_evidence": "https://github.com/mem0ai/mem0/blob/01e71093f862b7a76d83384433f7be3a955da06e/LICENSE",
       "review_commit_date": "2026-12-16T11:29:40Z",
       "audited_files": {
         "LICENSE": "0bbcbe931c353293a2fafce08326181dfeea0e568c566afd4ce8337a70f5e219",
-        "README.md": "bc1ee4f8e9c017e5ea1ff26465cb98e410e32ff283bb1cd4e14016c0c236ec8a"
-      }
+        "README.md": "bc1ee4f8e9c017e5ea1ff26465cb98e410e32ff283bb1cd4e14016c0c236ec8a",
+        "integrations/codex-plugin/skills/search/SKILL.md": "7d4f9afee9646f584fb63a0d98601ab1c78eee66b51205a26c570150af29b236"
+      },
+      "review_extended_utc": "2026-12-23"
     },
     {
       "id": "graphiti-library",
@@ -1144,7 +1156,8 @@
       "monitored_ref": "main",
       "monitored_paths": [
         "LICENSE",
-        "README.md"
+        "README.md",
+        "agent_reach/skill/SKILL.md"
       ],
       "revision": "3bf3f00078d32d023b3ee150906e7cd006312e8a",
       "access_date": "2026-12-16",
@@ -1158,8 +1171,10 @@
       "review_commit_date": "2026-12-12T07:17:13Z",
       "audited_files": {
         "LICENSE": "e94c131ac1c2f78cfd8f7e69da354c0ff58e4e54071697703d56856c036de402",
-        "README.md": "a110755fc0e8279fcd299ebdc85973df215d9da1bfb34e9c6afea881225ba2cb"
-      }
+        "README.md": "a110755fc0e8279fcd299ebdc85973df215d9da1bfb34e9c6afea881225ba2cb",
+        "agent_reach/skill/SKILL.md": "c1ca4791098e4c4f93006639ef10aa5c4180e1b143229baf598a1b8ad1b0c794"
+      },
+      "review_extended_utc": "2026-12-23"
     },
     {
       "id": "knowifylab-understand-anything",
@@ -1173,7 +1188,8 @@
       "monitored_ref": "main",
       "monitored_paths": [
         "LICENSE",
-        "README.md"
+        "README.md",
+        "docs/incremental/source-evidence-audit.md"
       ],
       "revision": "c5268627d325b496b381e3ee2488a3e6a0416008",
       "access_date": "2026-12-16",
@@ -1187,8 +1203,10 @@
       "review_commit_date": "2026-12-16T14:22:11Z",
       "audited_files": {
         "LICENSE": "24c4b35344840f1abaf3a3a4a44f5e29ee0e73b6bf25e42ef108e0afebd402bc",
-        "README.md": "58084de306bae394ffd2976fb0b8e67e0d8cbef3255b1b6c91c2c41adaecdc0c"
-      }
+        "README.md": "58084de306bae394ffd2976fb0b8e67e0d8cbef3255b1b6c91c2c41adaecdc0c",
+        "docs/incremental/source-evidence-audit.md": "aa67c56dcd40310535671401349a8d60066da85525e465f550daa96e952de9d0"
+      },
+      "review_extended_utc": "2026-12-23"
     },
     {
       "id": "mvanhorn-last30days-skill",
@@ -1235,7 +1253,8 @@
       "monitored_ref": "main",
       "monitored_paths": [
         "LICENSE",
-        "README.md"
+        "README.md",
+        "modes/interview/debrief.md"
       ],
       "revision": "a05c1ecf52cd52b9f51afb821ac5ce63c239a151",
       "access_date": "2026-12-16",
@@ -1249,8 +1268,10 @@
       "review_commit_date": "2026-12-16T14:03:23Z",
       "audited_files": {
         "LICENSE": "51989d2589b2aa87ca6cbb253391bcb476a21cbafdc71eea4410548538510870",
-        "README.md": "a43a9e6127d67974be442b97043a8fab2deb95aaabf736fa3799379439efcfe9"
-      }
+        "README.md": "a43a9e6127d67974be442b97043a8fab2deb95aaabf736fa3799379439efcfe9",
+        "modes/interview/debrief.md": "018c2f2a12b31dab97dc0989b59a6c154b91f986745b34c34d78f02d8c61817b"
+      },
+      "review_extended_utc": "2026-12-23"
     },
     {
       "id": "isturn-rea",
@@ -1360,7 +1381,9 @@
       "monitored_ref": "main",
       "monitored_paths": [
         "LICENSE",
-        "README.md"
+        "README.md",
+        "tests/test_bash_search_lossless_fold.py",
+        "NOTICE"
       ],
       "revision": "74a13aea52bf2075ad0f15583491803c099b89c7",
       "access_date": "2026-12-16",
@@ -1374,8 +1397,11 @@
       "review_commit_date": "2026-12-16T13:44:06Z",
       "audited_files": {
         "LICENSE": "f14dd440c8e3152b4d4d324615de8251ddb011dc81f484daad0b6902093539cc",
-        "README.md": "ac0df70429f8f4171c0fe4763b8768c1dbd51d07187294a35a0422b68990e9d3"
-      }
+        "README.md": "ac0df70429f8f4171c0fe4763b8768c1dbd51d07187294a35a0422b68990e9d3",
+        "tests/test_bash_search_lossless_fold.py": "b6da035790e2c85b78df76aa1f930aad52db206c144238cece387490de9c9fd2",
+        "NOTICE": "88dc0f4a90a8742dcdd1c61e19050b73a9dba7e45ec9ac41a62ba0ae005aa6aa"
+      },
+      "review_extended_utc": "2026-12-23"
     },
     {
       "id": "open-gsd-gsd-core",
@@ -1390,7 +1416,9 @@
       "monitored_ref": "main",
       "monitored_paths": [
         "LICENSE",
-        "README.md"
+        "README.md",
+        "gsd-core/workflows/pause-work.md",
+        "gsd-core/templates/requirements.md"
       ],
       "revision": "a2f94d1233c3550f2b016f772d6b0cd1bf0152df",
       "access_date": "2026-12-16",
@@ -1404,8 +1432,11 @@
       "review_commit_date": "2026-12-16T13:41:57Z",
       "audited_files": {
         "LICENSE": "3a160aec61eeb28e75e8017346ee190db07986a09c4bd72555cc706f1d99e27e",
-        "README.md": "66fe062ee3705af835b09ffa8da112fd14bc8a6025f0d4fb22b4291d353268a9"
-      }
+        "README.md": "66fe062ee3705af835b09ffa8da112fd14bc8a6025f0d4fb22b4291d353268a9",
+        "gsd-core/workflows/pause-work.md": "8b025d3ad5acdc5aafa0e1e1067bcc2a31633a059b51eb587873a03458a9ba8c",
+        "gsd-core/templates/requirements.md": "a44de4c2f146e473265777500951b12642553606b613168001ed2577d9e968d4"
+      },
+      "review_extended_utc": "2026-12-23"
     },
     {
       "id": "bmad-code-org-bmad-method",
@@ -1419,7 +1450,8 @@
       "monitored_ref": "main",
       "monitored_paths": [
         "LICENSE",
-        "README.md"
+        "README.md",
+        "docs/plan/write-a-prd.md"
       ],
       "revision": "466d3822ba28eeff215d08a52500b2aa4df06cf3",
       "access_date": "2026-12-16",
@@ -1433,8 +1465,10 @@
       "review_commit_date": "2026-12-13T02:48:06Z",
       "audited_files": {
         "LICENSE": "0aa79baf6328b4a1e694ce10a12ffc36d7666554da128dff0e8fcda0fc536a66",
-        "README.md": "ffc5ccb680533f1beb84fe086cfedb8319f2ed621d6e36c71c32e06ddf42fad4"
-      }
+        "README.md": "ffc5ccb680533f1beb84fe086cfedb8319f2ed621d6e36c71c32e06ddf42fad4",
+        "docs/plan/write-a-prd.md": "2e448d54f2e105391ea16eaecd487dbdebccfff9d2ace6cb05e34ac93b47b8d0"
+      },
+      "review_extended_utc": "2026-12-23"
     },
     {
       "id": "nextlevelbuilder-ui-ux-pro-max-skill",
@@ -1483,7 +1517,8 @@
       "monitored_ref": "main",
       "monitored_paths": [
         "README.md",
-        "LICENSE"
+        "LICENSE",
+        "skills/taste-skill/SKILL.md"
       ],
       "revision": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
       "access_date": "2026-12-16",
@@ -1497,8 +1532,10 @@
       "review_commit_date": "2026-11-26T23:58:09Z",
       "audited_files": {
         "README.md": "efa058312130b7a2d8de83a69ed52819aeb4901f9d95d61d116de8640147dafc",
-        "LICENSE": "4575a543ab88dad12ccea7d97e563d0bce5b448b06072e65d3264497dad326df"
-      }
+        "LICENSE": "4575a543ab88dad12ccea7d97e563d0bce5b448b06072e65d3264497dad326df",
+        "skills/taste-skill/SKILL.md": "0c7a5852a5217be79cab422c6d58329b776f0c25bd6da8a7a01707ce75be6206"
+      },
+      "review_extended_utc": "2026-12-23"
     },
     {
       "id": "tt-a1i-archify",
@@ -1513,7 +1550,9 @@
       "monitored_ref": "main",
       "monitored_paths": [
         "README.md",
-        "LICENSE"
+        "LICENSE",
+        "archify/SKILL.md",
+        "NOTICE"
       ],
       "revision": "694919b8b402137380e97b4f65f0f9ae244cf622",
       "access_date": "2026-12-16",
@@ -1527,8 +1566,11 @@
       "review_commit_date": "2026-12-15T17:48:19Z",
       "audited_files": {
         "README.md": "4f992cb01c793f2e460daaa1b69127da9be8af2ca985c25dcc635d1149a568b3",
-        "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
-      }
+        "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "archify/SKILL.md": "f3f2d1f3c8f08a8ec506d340279d1eeff58265fd248c5c7edf8a647b5431ef3f",
+        "NOTICE": "4c88357b600f24214bd6d12ee70e37d66a160c6069bba2aec2d35486f6ff1a3a"
+      },
+      "review_extended_utc": "2026-12-23"
     },
     {
       "id": "hugohe3-ppt-master",
@@ -1543,7 +1585,8 @@
       "monitored_ref": "main",
       "monitored_paths": [
         "LICENSE",
-        "README.md"
+        "README.md",
+        "skills/ppt-master/references/image-layout-patterns.md"
       ],
       "revision": "5d146fca59fa812de134feaf4e3d8c60a4b9c0f1",
       "access_date": "2026-12-16",
@@ -1557,8 +1600,10 @@
       "review_commit_date": "2026-12-16T12:30:14Z",
       "audited_files": {
         "LICENSE": "80cefc234c1ec12a8cece4344f16300c634fa03df7891686fcf979e3828f0921",
-        "README.md": "60538a162c03d8d9713a636041de381ce9e798a48982f8f0362c5a40b0557f82"
-      }
+        "README.md": "60538a162c03d8d9713a636041de381ce9e798a48982f8f0362c5a40b0557f82",
+        "skills/ppt-master/references/image-layout-patterns.md": "1a9dd0ba22ac923a4db055b275370176c518194d6a6e96fb907ba266110ac65a"
+      },
+      "review_extended_utc": "2026-12-23"
     },
     {
       "id": "cathrynlavery-diagram-design",
@@ -1576,7 +1621,9 @@
       "monitored_ref": "main",
       "monitored_paths": [
         "README.md",
-        "LICENSE"
+        "LICENSE",
+        "skills/diagram-design/references/layout-budget.md",
+        "THIRD_PARTY_LICENSES.md"
       ],
       "revision": "f2013f5efdaedc65706aaf4fecedce7687c1223e",
       "access_date": "2026-12-16",
@@ -1590,8 +1637,11 @@
       "review_commit_date": "2026-12-16T00:51:16Z",
       "audited_files": {
         "README.md": "162014f522aea7eeecc4eb98e11efb84358b36c1469dcb98c1285135900e5e10",
-        "LICENSE": "bb7e12e91fecef43024111123ff784cec6c485585561d8b552557c0173b3ed29"
-      }
+        "LICENSE": "bb7e12e91fecef43024111123ff784cec6c485585561d8b552557c0173b3ed29",
+        "skills/diagram-design/references/layout-budget.md": "1e34cc5cf8e41cd4d5c57206c576550c5f46f92ef5ff0b375b3aca8d575324aa",
+        "THIRD_PARTY_LICENSES.md": "ad931154e2f91bf545fc9c442666a2159aa56c0af3cca0b7246e02c6efeab6ba"
+      },
+      "review_extended_utc": "2026-12-23"
     },
     {
       "id": "anthropics-skills",
@@ -1890,7 +1940,8 @@
       "monitored_ref": "develop",
       "monitored_paths": [
         "README.md",
-        "LICENSE"
+        "LICENSE",
+        "great_expectations/expectations/core/expect_column_values_to_be_unique.py"
       ],
       "revision": "8af0e83b93a538f6a7e6438efdaa892ad2fb4f00",
       "access_date": "2026-12-16",
@@ -1904,8 +1955,10 @@
       "review_commit_date": "2026-12-15T17:08:52Z",
       "audited_files": {
         "README.md": "768598900a253668f84df1c6689e14527e647a9155f280184adea5dddabbdf98",
-        "LICENSE": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
-      }
+        "LICENSE": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+        "great_expectations/expectations/core/expect_column_values_to_be_unique.py": "fae3e885c4615fcabd79d7c649a22cd650d96933424be051486bd74f394e63f4"
+      },
+      "review_extended_utc": "2026-12-23"
     },
     {
       "id": "carpentries-instructor-training",
@@ -2499,6 +2552,68 @@
       "audited_files": {
         "README.md": "1bbb333e5196ba3d5cdc42830e5f1db6b77c311da96d4ff4d9a6f8143d9821e1",
         "doc/license/GPL3-license.txt": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+      }
+    },
+    {
+      "id": "doorlessai-explainer-video",
+      "fields": [
+        "vea-code-animation",
+        "vea-video-audit",
+        "vea-video-product",
+        "vea-video-style"
+      ],
+      "canonical_url": "https://github.com/doorlessai/explainer-video",
+      "kind": "skill_repo",
+      "author": "doorlessai",
+      "origin_family": "doorlessai",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "LICENSE",
+        "README.md",
+        "skills/explainer-video/SKILL.md",
+        "skills/explainer-video/references/dual-aspect-qa.md",
+        "skills/explainer-video/references/director-playbook.md",
+        "skills/explainer-video/references/audio-tts-guide.md",
+        "styles/INDEX.md",
+        "styles/cli-terminal-launch/style.json",
+        "styles/saas-spatial-tour/style.json",
+        "core/render/readcheck.mjs",
+        "core/render/render-video.mjs",
+        "core/runtime/player.js",
+        "core/audio/mix_master.py",
+        "core/audio/tts_align.py",
+        "core/tests/run-all-tests.mjs",
+        "core/scripts/build-catalog.mjs",
+        "core/build-film.mjs"
+      ],
+      "revision": "54a75ec737d3f184998b5efeff1e823d6253c048",
+      "access_date": "2026-12-23",
+      "license": "MIT",
+      "license_evidence": "https://github.com/doorlessai/explainer-video/blob/54a75ec737d3f184998b5efeff1e823d6253c048/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "Copyright (c) 2026 Crazy Mei (@CrazyKaomei / github.com/kaomei). Original VEA workflow and plan checks only. Retain copyright and MIT permission notice for any substantial reuse. No template, creator identity, logo, voice, music, footage, artwork or service rights assumed.",
+      "review_name": "Explainer Video",
+      "review_revision": "54a75ec737d3f184998b5efeff1e823d6253c048",
+      "review_commit_date": "2026-12-20T11:40:13Z",
+      "audited_files": {
+        "LICENSE": "9bfd90cd031a80c5f09dc32ca79f8a8c94061fcbc88900d48763f2de8f020ca2",
+        "README.md": "cec5bf76c42a9e8ba3aa105e1e341fd6e55efdd792175d7cbe69211f31387d22",
+        "skills/explainer-video/SKILL.md": "1196fae01522d265d2e1adbaa072177898f85dba7a30d36a60e52d55a34374de",
+        "skills/explainer-video/references/dual-aspect-qa.md": "1cf6691f2f1ee543772109e932bd6b7c5edb0091fb80cc96c8dd95a5c34d9667",
+        "skills/explainer-video/references/director-playbook.md": "e47816318ca5eaab8442a7d259610c73a3b3909de148433bfeaaf5791bec826b",
+        "skills/explainer-video/references/audio-tts-guide.md": "ab09bb5a5bf42cf328baadae1c6fda4127a23eb6cad829209b01c582aaa170c5",
+        "styles/INDEX.md": "38a8c77ee2a17d81868248b3db82d018f44e072e62d1a0e5ebbfcfdb44d602c0",
+        "styles/cli-terminal-launch/style.json": "eb1ad8de8ed1b7ed741b4456f2bc1af1448012d6b276b5214a36f518a1137f6b",
+        "styles/saas-spatial-tour/style.json": "0db30fcfb465be4619e9dffc988ced8099f5c51489a35162ba688515091b6b22",
+        "core/render/readcheck.mjs": "2a3a7cb81a52f85aab801783b7e8fea9098b56c642e0d93f9358f91b974f4a9c",
+        "core/render/render-video.mjs": "b51661fe617d63e114e2c398b1b2e062f19d51d57be23e5c5556bec5bf1b056c",
+        "core/runtime/player.js": "8c8533ac25db4da2b401faa41a3c0fefcd38fa97570a8f00c5ac6b524b3298e0",
+        "core/audio/mix_master.py": "f2557c20c0df1a4a208d23fdd8e3260539f53149200f9bb6344b616ce075d049",
+        "core/audio/tts_align.py": "ef228159ae08be1dafaa5d61fd1342da31e979775a10557642e4eff7cb2916db",
+        "core/tests/run-all-tests.mjs": "06126fd00226e67b07976d521379e19d93db4e7022af5d61dd99db19bf03d7bf",
+        "core/scripts/build-catalog.mjs": "223f3b7160445f7dd1826156f312d9b4d443eeb1e7f089e656ab6d8a6ea0d9cb",
+        "core/build-film.mjs": "33deea4cac637f7d08d7b513dcaa9915f8862e1344a3bd323a6fdb9554814ae1"
       }
     }
   ]

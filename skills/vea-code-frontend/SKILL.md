@@ -16,16 +16,16 @@ license: MIT
 
 4. Run the project checks. Exercise narrow and wide screens and a failed submission. Report the changed paths and actual verification evidence.
 
-For a raw HTML file start with the document itself. Keep tests outside it. Compare the submitted field names and action with the brief, even if the page looks correct.
+For standalone HTML, return the raw document with tests kept separate. If available, run `vea validate FILE --format html` for structure only. For forms, intercept a synthetic submission locally and compare its method, destination and field names with the brief.
 
 **Deliver** the implemented page. Keep originals. List checks run and gaps.
 
 ## Regression example
 
-Change the selected example twice while the first response is delayed. The older response must never replace the newer selection. Abort stale requests or compare a monotonically increasing request ID. Test an offline reload, an invalid deep link and a failed clipboard write. Keep a selectable command when copying is unavailable.
+Test an offline reload, an invalid deep link and a failed clipboard write. Keep a selectable command when copying is unavailable.
 
 ## Exercise a stale response
 
-List the component state, event, permitted transition and user-visible result. For overlapping requests associate each result with its initiating selection. Abort obsolete work or ignore it when the selection changes.
+List the component state, event, permitted transition and user-visible result. Number requests per control. Only the latest may update data, errors or loading state, even if the user selects A, then B, then A again.
 
 **Check the result.** Delay a first response until a second one is visible. Confirm the second selection remains, focus stays meaningful and a failed retry preserves entered data. Test the same action without a mouse.

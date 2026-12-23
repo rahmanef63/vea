@@ -1,0 +1,1450 @@
+{
+  "reviewed_utc": "2026-12-23",
+  "baseline": "0ab286244e7320d970345c81eb5ede36e19ef86a",
+  "scale": {
+    "0": "Absent or blocked",
+    "1": "Reference only or no current mapping",
+    "2": "Actionable procedure with a failure check",
+    "3": "A named subset has an implementation and a behavioral test",
+    "4": "Outcome benchmark for the specific practice at this revision"
+  },
+  "skills": {
+    "clear-writing": {
+      "score": 2,
+      "claim": "Decision-first edit",
+      "upstream": {
+        "blader-humanizer": "a7d8ee075f06e624024beac0d4485b179a5e16ab",
+        "felipotr-i-have-adhd-skill": "07684c4ab625dd7d1ea6e99e065f60bc0ac6a1ba"
+      },
+      "guide": "skills/clear-writing/SKILL.md#L45",
+      "anchor": "Read only the subject line and the first sentence.",
+      "mechanism": "Keep approval conditions beside the decision and compare a ledger of claims against the rewrite. Skimming the opening checks what readers might promise.",
+      "gap": "Compare two release notices with conditional dates. A reader must distinguish the proposed date from an approved deadline."
+    },
+    "code-review": {
+      "score": 2,
+      "claim": "Prove the regression",
+      "upstream": {
+        "superpowers-systematic-debugging-obra": "522986dabe61efd8bee711a6ffe30df679cf6195",
+        "affaan-m-ecc": "bf100d562a6643406a67a0ec3c63a6b68058112f",
+        "garrytan-gstack": "0018547dc8ae41c72dc3097e510484362f064f0d"
+      },
+      "guide": "skills/code-review/SKILL.md#L49",
+      "anchor": "Try a counterexample on both revisions.",
+      "mechanism": "Trace a changed invariant to its caller and replay one input on both revisions. Comparing the results separates new defects from pre-existing failures.",
+      "gap": "Review a diff with a pre-existing failure and a new pagination error. Require only the regression to block merge."
+    },
+    "codebase-map": {
+      "score": 2,
+      "claim": "Audit one path through the graph",
+      "upstream": {
+        "graphify-codebase-map": "27692ddcecec0e183315329e8f418a7c1ff62244",
+        "knowifylab-understand-anything": "c5268627d325b496b381e3ee2488a3e6a0416008",
+        "tt-a1i-archify": "694919b8b402137380e97b4f65f0f9ae244cf622"
+      },
+      "guide": "skills/codebase-map/SKILL.md#L58",
+      "anchor": "Competing handlers with no known key remain `AMBIGUOUS`.",
+      "mechanism": "Classify registration, inferred calls and unresolved dispatch separately. Pin each hop to a revision and isolate test doubles so a dependency map preserves uncertainty.",
+      "gap": "Swap a handler binding between revisions. Check that the old edge disappears and an unknown dispatch key stays unresolved."
+    },
+    "concise-output": {
+      "score": 2,
+      "claim": "Set a loss budget",
+      "upstream": {
+        "caveman-concise-output": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+        "headroomlabs-ai-headroom": "74a13aea52bf2075ad0f15583491803c099b89c7",
+        "felipotr-i-have-adhd-skill": "07684c4ab625dd7d1ea6e99e065f60bc0ac6a1ba"
+      },
+      "guide": "skills/concise-output/SKILL.md#L56",
+      "anchor": "Collapse repeated matches only when the reader can reconstruct",
+      "mechanism": "Reserve room for units, conditions and recovery. Collapse only recoverable repetitions, then compare the decision a reader would make from each version.",
+      "gap": "Shorten a multi-file error report with one conflicting line. Recover every affected path and preserve the exception."
+    },
+    "debugging": {
+      "score": 2,
+      "claim": "Find the first divergence",
+      "upstream": {
+        "superpowers-systematic-debugging-obra": "522986dabe61efd8bee711a6ffe30df679cf6195",
+        "affaan-m-ecc": "bf100d562a6643406a67a0ec3c63a6b68058112f"
+      },
+      "guide": "skills/debugging/SKILL.md#L58",
+      "anchor": "Predict one observation that would disprove your favored explanation.",
+      "mechanism": "Compare matching inputs across component boundaries, isolate the first divergence and change one variable against a control. A failing test anchors the fix.",
+      "gap": "Inject a cache failure masked by a restart. Verify the unchanged control and reproduction distinguish the fix from a temporary recovery."
+    },
+    "memory": {
+      "score": 3,
+      "claim": "Check a retrieval decision",
+      "upstream": {
+        "recall-loom-frappucc1no": "a103b6d2083ca472fdd369427059081ec5e3df82",
+        "thedotmack-claude-mem": "780b7497788f33795acdf4b7cb9d6c985760dbc0",
+        "mem0-library": "01e71093f862b7a76d83384433f7be3a955da06e"
+      },
+      "guide": "skills/memory/SKILL.md#L90",
+      "anchor": "Check permission before even looking up a record.",
+      "mechanism": "The CLI gates guide access on explicit permission and honors denials. The guide narrows recall to scoped IDs before expanding records, limiting unnecessary disclosure.",
+      "gap": "Use a synthetic store with colliding project keys and revoked permission between index and detail. Expect zero cross-project reads or writes.",
+      "tested_scope": "Permission and denial for the local guide only",
+      "implementation": "vea.py#L79",
+      "test": "tests/test_audit_memory_negation.py#L32"
+    },
+    "requirements": {
+      "score": 2,
+      "claim": "Trace a decision to acceptance",
+      "upstream": {
+        "mattpocock-skills-requirements": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
+        "bmad-code-org-bmad-method": "466d3822ba28eeff215d08a52500b2aa4df06cf3",
+        "open-gsd-gsd-core": "a2f94d1233c3550f2b016f772d6b0cd1bf0152df"
+      },
+      "guide": "skills/requirements/SKILL.md#L63",
+      "anchor": "Attach a source and a test that could fail.",
+      "mechanism": "Tie each story to a decision, evidence and an observable test at an existing boundary. Separate unresolved choices from confirmed scope before implementation.",
+      "gap": "Give conflicting duplicate-submission policies. Require the spec to flag the conflict and leave the expected record count provisional."
+    },
+    "ui-audit": {
+      "score": 2,
+      "claim": "Test beyond the happy path",
+      "upstream": {
+        "impeccable-ui-audit": "637e3adaa1adc72a38bbb80c82e1f200f239ceec",
+        "anthropics-skills": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "garrytan-gstack": "0018547dc8ae41c72dc3097e510484362f064f0d"
+      },
+      "guide": "skills/ui-audit/SKILL.md#L30",
+      "anchor": "Cite the worst verified impact in each dimension.",
+      "mechanism": "Rate five dimensions by observed impact, surface blocking failures regardless of total and withhold scores when evidence is missing. This keeps repeated reviews comparable.",
+      "gap": "Give reviewers a screenshot without timing evidence, then a trace with a keyboard trap. Expect abstention first and a prominent blocker second."
+    },
+    "vea-audio-sfx": {
+      "score": 2,
+      "claim": "Spot cues against a locked cut",
+      "upstream": {
+        "heygen-com-hyperframes": "a81aca21b25e88d5cd2ba88ab9eb04d11d36822c"
+      },
+      "guide": "skills/vea-audio-sfx/SKILL.md#L13",
+      "anchor": "Anchor each transient to a visible contact frame.",
+      "mechanism": "Map contact frames to cue times at the sequence rate, then solo each effect and replay it under dialogue to catch masking and clipped tails.",
+      "gap": "Retime one contact after a speed ramp and verify unaffected cues stay put and the first syllable remains clear."
+    },
+    "vea-code-animation": {
+      "score": 2,
+      "claim": "Make seeking reproducible",
+      "upstream": {
+        "heygen-com-hyperframes": "a81aca21b25e88d5cd2ba88ab9eb04d11d36822c",
+        "doorlessai-explainer-video": "54a75ec737d3f184998b5efeff1e823d6253c048"
+      },
+      "guide": "skills/vea-code-animation/SKILL.md#L20",
+      "anchor": "Compare frame 24 on a cold start, in playback and after seeking back from 47.",
+      "mechanism": "Derive poses from absolute frames, seed objects consistently and compare cold, sequential and reverse seeks to expose hidden state. Project labels through the camera.",
+      "gap": "Render a seeded 48-frame loop externally. Compare frame 24 pixels and label bounds across all three seek paths."
+    },
+    "vea-code-frontend": {
+      "score": 3,
+      "claim": "Exercise a stale response",
+      "upstream": {
+        "affaan-m-ecc": "bf100d562a6643406a67a0ec3c63a6b68058112f",
+        "anthropics-skills": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+      },
+      "guide": "skills/vea-code-frontend/SKILL.md#L19",
+      "anchor": "If available, run `vea validate FILE --format html` for structure only.",
+      "mechanism": "Validate standalone HTML structure, then compare an intercepted form submission with its contract. Sequence requests so late results cannot overwrite a newer choice.",
+      "gap": "With valid HTML and a wrong form action, expect structural success and a failed submission check. Replay stale errors after reselection.",
+      "tested_scope": "HTML structure and checkpoint delivery only",
+      "implementation": "vea_validate.py#L114",
+      "test": "tests/test_prompts.py#L194"
+    },
+    "vea-code-performance": {
+      "score": 2,
+      "claim": "Isolate one measurable change",
+      "upstream": {
+        "affaan-m-ecc": "bf100d562a6643406a67a0ec3c63a6b68058112f",
+        "garrytan-gstack": "0018547dc8ae41c72dc3097e510484362f064f0d"
+      },
+      "guide": "skills/vea-code-performance/SKILL.md#L27",
+      "anchor": "Compare paired cold runs and paired warm runs.",
+      "mechanism": "Measure one change against a pinned build under matching cache conditions. Report range and median to expose regressions that a faster typical run can conceal.",
+      "gap": "Compare cold runs of 80, 90, 100 ms with 70, 80, 180 ms. Report the lower median and slower worst run."
+    },
+    "vea-data-chart": {
+      "score": 2,
+      "claim": "Check the encoding",
+      "upstream": {
+        "anthropics-knowledge-work-plugins": "f25a35d97b8f776bae5361a19172c4d23b7694d6",
+        "vega-vega-lite": "3b5f5d4c3f084420d8abbbfc7a8dd5bdbf7b1adc",
+        "cathrynlavery-diagram-design": "f2013f5efdaedc65706aaf4fecedce7687c1223e"
+      },
+      "guide": "skills/vea-data-chart/SKILL.md#L33",
+      "anchor": "For horizontal bars in equal-width panels, use one scale spanning both datasets.",
+      "mechanism": "Choose the mark by comparison, share a scale across panels and check against an accessible table. Equal values stay comparable and missing periods remain visible.",
+      "gap": "Render equal-width panels with maxima 10 and 100. Compare bar lengths for 10 and verify a missing month leaves a gap."
+    },
+    "vea-data-funnel": {
+      "score": 2,
+      "claim": "Reconcile cohort loss",
+      "upstream": {
+        "anthropics-knowledge-work-plugins": "f25a35d97b8f776bae5361a19172c4d23b7694d6",
+        "coreyhaines31-marketingskills": "913b9028f33948979784d5fe012f604d42eb9b7c"
+      },
+      "guide": "skills/vea-data-funnel/SKILL.md#L31",
+      "anchor": "Select the earliest valid event for each next step after its predecessor.",
+      "mechanism": "Build one ordered path per eligible identity and reconcile losses before rounding rates. Separate traffic mix changes from instrumentation errors before interpreting a drop.",
+      "gap": "Replay out-of-order events and a zero-eligible cohort. Verify the undefined rate and reconcile advanced, exited and pending counts independently of JSON validity."
+    },
+    "vea-data-quality": {
+      "score": 2,
+      "claim": "Make a validation contract",
+      "upstream": {
+        "anthropics-knowledge-work-plugins": "f25a35d97b8f776bae5361a19172c4d23b7694d6",
+        "fivetran-great-expectations": "8af0e83b93a538f6a7e6438efdaa892ad2fb4f00"
+      },
+      "guide": "skills/vea-data-quality/SKILL.md#L33",
+      "anchor": "Two payments and two lookup rows for the same key would produce four matches.",
+      "mechanism": "Report violations against each column contract and block duplicate lookup keys before a many-to-one join. This catches inflated payments even when unmatched rows offset totals.",
+      "gap": "Join two payments to two matching lookup rows. Require both offending rows flagged before aggregation, even when another payment has no match."
+    },
+    "vea-design-tokens": {
+      "score": 2,
+      "claim": "Test role changes",
+      "upstream": {
+        "nextlevelbuilder-ui-ux-pro-max-skill": "4c3e245ba35b05be63768977a7e185acb95d77d4",
+        "impeccable-ui-audit": "637e3adaa1adc72a38bbb80c82e1f200f239ceec"
+      },
+      "guide": "skills/vea-design-tokens/SKILL.md#L33",
+      "anchor": "Swap one semantic role in a local preview.",
+      "mechanism": "Trace component states through semantic roles in both themes, then change one role to expose unintended coupling between visually similar elements.",
+      "gap": "Override focus color in one theme. Verify the focus ring changes, dividers stay fixed and circular references fail review."
+    },
+    "vea-design-ui": {
+      "score": 2,
+      "claim": "Choose an interaction by evidence",
+      "upstream": {
+        "nextlevelbuilder-ui-ux-pro-max-skill": "4c3e245ba35b05be63768977a7e185acb95d77d4",
+        "leonxlnx-taste-skill": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+        "impeccable-ui-audit": "637e3adaa1adc72a38bbb80c82e1f200f239ceec",
+        "anthropics-skills": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+      },
+      "guide": "skills/vea-design-ui/SKILL.md#L31",
+      "anchor": "Sketch two arrangements with identical real content.",
+      "mechanism": "Compare layouts with the same content by effort to reach the first action, hidden choices and recovery cost. Keep keyboard access when the layout collapses.",
+      "gap": "Compare a wide picker with its narrow equivalent. Check that keyboard users reach the selected result before the next unrelated choice."
+    },
+    "vea-design-visual": {
+      "score": 2,
+      "claim": "Direct attention across frames",
+      "upstream": {
+        "leonxlnx-taste-skill": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+        "hugohe3-ppt-master": "5d146fca59fa812de134feaf4e3d8c60a4b9c0f1",
+        "cathrynlavery-diagram-design": "f2013f5efdaedc65706aaf4fecedce7687c1223e"
+      },
+      "guide": "skills/vea-design-visual/SKILL.md#L27",
+      "anchor": "Compare two adjacent frames at thumbnail size and in grayscale.",
+      "mechanism": "Reuse meaningful markers and type roles across shots. Compare small grayscale previews and narrow crops to reveal competing accents or obscured annotations.",
+      "gap": "Use adjacent frames whose markers differ only in hue. Check the narrow grayscale view still communicates which data source changed."
+    },
+    "vea-education-assessment": {
+      "score": 2,
+      "claim": "Make errors teachable",
+      "upstream": {
+        "carpentries-instructor-training": "de88d17a318fe936be9ddadd5d070b496c110f30"
+      },
+      "guide": "skills/vea-education-assessment/SKILL.md#L15",
+      "anchor": "Derive distractors from concrete mistakes.",
+      "mechanism": "Attach feedback to the mistaken rule behind a distractor and score an alternate solution against the same outcome. This avoids rewarding a preferred method.",
+      "gap": "Blind-grade two correct strategies and a denominator reversal. Both correct strategies must earn equal credit."
+    },
+    "vea-education-lesson": {
+      "score": 2,
+      "claim": "Build a recovery branch",
+      "upstream": {
+        "carpentries-instructor-training": "de88d17a318fe936be9ddadd5d070b496c110f30",
+        "felipotr-i-have-adhd-skill": "07684c4ab625dd7d1ea6e99e065f60bc0ac6a1ba"
+      },
+      "guide": "skills/vea-education-lesson/SKILL.md#L31",
+      "anchor": "Plan backward from a performance the learner can show unaided.",
+      "mechanism": "Use a prerequisite diagnostic, remove hints in stages and protect an unseen final attempt. Swap in a recovery exercise when the diagnostic fails.",
+      "gap": "Simulate a failed prerequisite and a shortened lesson. The revised time budget must still include unprompted practice."
+    },
+    "vea-growth-seo": {
+      "score": 2,
+      "claim": "Separate discovery from ranking",
+      "upstream": {
+        "coreyhaines31-marketingskills": "913b9028f33948979784d5fe012f604d42eb9b7c"
+      },
+      "guide": "skills/vea-growth-seo/SKILL.md#L27",
+      "anchor": "Compare raw HTML with the rendered DOM before reporting missing structured data.",
+      "mechanism": "Record discovery, index directives and canonical targets by URL. Compare rendered markup with source to avoid falsely reporting missing structured data after client rendering.",
+      "gap": "Inject structured data during rendering and point the canonical to an unrelated page. Flag the mismatch without claiming absent markup or ranking impact."
+    },
+    "vea-localize-interface": {
+      "score": 2,
+      "claim": "Protect the string contract",
+      "upstream": {
+        "i18next-i18next": "cd5777939e45b9d29e31db5d4489eb5c1090e8d6",
+        "anthropics-skills": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+      },
+      "guide": "skills/vea-localize-interface/SKILL.md#L31",
+      "anchor": "Interpolate `0`, `false` and an empty string separately, then omit the variable.",
+      "mechanism": "Compare placeholder counts and formatting by branch. Exercise valid zero, false and empty values independently from missing input to catch accidental fallback text.",
+      "gap": "Reorder two placeholders and drop one repeated variable in a single plural form. Accept the reorder and identify the damaged branch."
+    },
+    "vea-ops-handoff": {
+      "score": 2,
+      "claim": "Make the next action resumable",
+      "upstream": {
+        "anthropics-knowledge-work-plugins": "f25a35d97b8f776bae5361a19172c4d23b7694d6",
+        "felipotr-i-have-adhd-skill": "07684c4ab625dd7d1ea6e99e065f60bc0ac6a1ba"
+      },
+      "guide": "skills/vea-ops-handoff/SKILL.md#L31",
+      "anchor": "Distinguish who performs the action from who approves it.",
+      "mechanism": "Give each open item a responsible role, verified state and next authorized action. A read-only check lets the next shift resume without repeating a transfer.",
+      "gap": "Pair a queued export with a contradictory delivery note. Verify the next shift checks the job before promising delivery or retrying."
+    },
+    "vea-ops-sop": {
+      "score": 2,
+      "claim": "Design for interrupted work",
+      "upstream": {
+        "anthropics-knowledge-work-plugins": "f25a35d97b8f776bae5361a19172c4d23b7694d6",
+        "open-gsd-gsd-core": "a2f94d1233c3550f2b016f772d6b0cd1bf0152df"
+      },
+      "guide": "skills/vea-ops-sop/SKILL.md#L33",
+      "anchor": "Resume by inspecting the destination using the work key.",
+      "mechanism": "Assign operators and approvers, define completion evidence and rehearse an interruption. Checking the destination by work key before retrying prevents duplicate side effects.",
+      "gap": "Interrupt immediately after submission, then return ambiguous status. Require escalation without a second submission until the destination is reconciled."
+    },
+    "vea-quality-responsive": {
+      "score": 2,
+      "claim": "Reproduce the exact breakpoint",
+      "upstream": {
+        "impeccable-ui-audit": "637e3adaa1adc72a38bbb80c82e1f200f239ceec",
+        "anthropics-skills": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "garrytan-gstack": "0018547dc8ae41c72dc3097e510484362f064f0d"
+      },
+      "guide": "skills/vea-quality-responsive/SKILL.md#L31",
+      "anchor": "Record the first broken width, closest working width, font scale, theme and focused control.",
+      "mechanism": "Bracket the failing width and trace keyboard focus against the usable viewport. This catches a covered submit button even when document width stays constant.",
+      "gap": "Reproduce a sticky footer covering retry at high zoom, then verify keyboard recovery at the failing width and its nearest passing neighbor."
+    },
+    "vea-research-facts": {
+      "score": 2,
+      "claim": "Count independent sources",
+      "upstream": {
+        "mvanhorn-last30days-skill": "736e2ea715d52645f14542f448980166d49d5a05",
+        "tt-a1i-archify": "694919b8b402137380e97b4f65f0f9ae244cf622",
+        "panniantong-agent-reach": "3bf3f00078d32d023b3ee150906e7cd006312e8a"
+      },
+      "guide": "skills/vea-research-facts/SKILL.md#L25",
+      "anchor": "Group evidence by original observation",
+      "mechanism": "Trace reposts to the same observation, separate failed retrieval from negative results and retain counterevidence. This prevents inflated corroboration.",
+      "gap": "Submit a primary source, two reposts and a timed-out search. Expect one observation and one unresolved lookup."
+    },
+    "vea-research-interview": {
+      "score": 2,
+      "claim": "Seek a disconfirming event",
+      "upstream": {
+        "anthropics-knowledge-work-plugins": "f25a35d97b8f776bae5361a19172c4d23b7694d6",
+        "career-ops-hq-career-ops": "a05c1ecf52cd52b9f51afb821ac5ce63c239a151"
+      },
+      "guide": "skills/vea-research-interview/SKILL.md#L23",
+      "anchor": "Ask for unaided recall before giving examples.",
+      "mechanism": "Open with unaided recall of a recent event. Keep conflicting accounts separate and distinguish note-taking permission from quotation rights.",
+      "gap": "Test a participant who declines quotation and contradicts an earlier date. Preserve both dates and disclose no quote."
+    },
+    "vea-research-synthesis": {
+      "score": 2,
+      "claim": "Build a participant-by-theme matrix",
+      "upstream": {
+        "anthropics-knowledge-work-plugins": "f25a35d97b8f776bae5361a19172c4d23b7694d6",
+        "mvanhorn-last30days-skill": "736e2ea715d52645f14542f448980166d49d5a05"
+      },
+      "guide": "skills/vea-research-synthesis/SKILL.md#L23",
+      "anchor": "For each theme report how many people were asked",
+      "mechanism": "Count contributors by theme, distinguish never asked from missing responses and retain a severe outlier. These controls protect the denominator.",
+      "gap": "Use one frequent speaker, one dissenter and one unasked participant. Verify the denominator and the negative case."
+    },
+    "vea-sales-discovery": {
+      "score": 2,
+      "claim": "Trace the buying decision",
+      "upstream": {
+        "anthropics-knowledge-work-plugins": "f25a35d97b8f776bae5361a19172c4d23b7694d6",
+        "career-ops-hq-career-ops": "a05c1ecf52cd52b9f51afb821ac5ce63c239a151"
+      },
+      "guide": "skills/vea-sales-discovery/SKILL.md#L31",
+      "anchor": "Map each stakeholder to their role",
+      "mechanism": "Identify who can veto the purchase, what evidence they need and which commitments were confirmed. Keep reported budgets provisional.",
+      "gap": "A champion reports a yearly budget and finance quotes a monthly limit. Flag the discrepancy before pricing."
+    },
+    "vea-sales-proposal": {
+      "score": 2,
+      "claim": "Make scope auditable",
+      "upstream": {
+        "coreyhaines31-marketingskills": "913b9028f33948979784d5fe012f604d42eb9b7c",
+        "anthropics-knowledge-work-plugins": "f25a35d97b8f776bae5361a19172c4d23b7694d6"
+      },
+      "guide": "skills/vea-sales-proposal/SKILL.md#L31",
+      "anchor": "Use an acceptance table with quantity",
+      "mechanism": "Connect commitments to approved terms, dependencies and sign-off evidence. Keep optional work separate so a review allowance cannot silently migrate between assets.",
+      "gap": "Price two assets with distinct review caps and a missing rate. No final total or transferred allowance until confirmed."
+    },
+    "vea-support-reply": {
+      "score": 2,
+      "claim": "Write two distinct records",
+      "upstream": {
+        "anthropics-knowledge-work-plugins": "f25a35d97b8f776bae5361a19172c4d23b7694d6",
+        "blader-humanizer": "a7d8ee075f06e624024beac0d4485b179a5e16ab"
+      },
+      "guide": "skills/vea-support-reply/SKILL.md#L31",
+      "anchor": "Keep internal hypotheses, escalation contacts",
+      "mechanism": "Draft a customer-visible action separately from the internal record and reconcile the promise with the latest job status. This prevents disclosure and premature closure.",
+      "gap": "Pair a healthy dashboard with one stalled job. Reject internal severity labels, unapproved refunds and closure claims."
+    },
+    "vea-support-triage": {
+      "score": 2,
+      "claim": "Distinguish tickets from incidents",
+      "upstream": {
+        "anthropics-knowledge-work-plugins": "f25a35d97b8f776bae5361a19172c4d23b7694d6"
+      },
+      "guide": "skills/vea-support-triage/SKILL.md#L31",
+      "anchor": "Count distinct users, jobs and reports separately.",
+      "mechanism": "Group incidents by operation and time window. Count unique jobs separately from tickets and use supplied severity policy to prevent duplicate escalation.",
+      "gap": "Submit two reports for the same job and a third with a similar symptom. Count separately until identifiers agree."
+    },
+    "vea-video-analyze": {
+      "score": 2,
+      "claim": "Index the evidence",
+      "upstream": {
+        "heygen-com-hyperframes": "a81aca21b25e88d5cd2ba88ab9eb04d11d36822c",
+        "cathrynlavery-diagram-design": "f2013f5efdaedc65706aaf4fecedce7687c1223e"
+      },
+      "guide": "skills/vea-video-analyze/SKILL.md#L25",
+      "anchor": "For each change describe what can be measured in frame coordinates",
+      "mechanism": "Separate timed observations from inferred camera effects. Comparing object scale with nearby background landmarks prevents overclaiming a zoom from a transcript or isolated frame.",
+      "gap": "Withhold source frames for a claimed zoom and verify the report keeps camera movement unresolved."
+    },
+    "vea-video-audit": {
+      "score": 3,
+      "claim": "Separate export checks from playback",
+      "upstream": {
+        "heygen-com-hyperframes": "a81aca21b25e88d5cd2ba88ab9eb04d11d36822c",
+        "affaan-m-ecc": "bf100d562a6643406a67a0ec3c63a6b68058112f",
+        "doorlessai-explainer-video": "54a75ec737d3f184998b5efeff1e823d6253c048"
+      },
+      "guide": "skills/vea-video-audit/SKILL.md#L20",
+      "anchor": "In fast product demos, flag static spans over three seconds, even across cuts.",
+      "mechanism": "Separate stream inspection from playback, check peak zoom and mixed speech against captions, and review extended stills so valid metadata cannot hide freezes.",
+      "gap": "Compare a four-second accidental freeze with an approved reading hold. Inspect actual pixels and listen for silent narration placeholders.",
+      "tested_scope": "Declared hold gaps and protected boxes only",
+      "implementation": "vea_video.py#L48",
+      "test": "tests/test_video_plan.py#L47"
+    },
+    "vea-video-caption": {
+      "score": 3,
+      "claim": "Rebuild captions after a cut",
+      "upstream": {
+        "heygen-com-hyperframes": "a81aca21b25e88d5cd2ba88ab9eb04d11d36822c"
+      },
+      "guide": "skills/vea-video-caption/SKILL.md#L25",
+      "anchor": "Apply each edit's time mapping, then regroup on the final timeline.",
+      "mechanism": "Remap words to the final cut and check reading speed. The SRT validator rejects malformed or overlapping intervals before delivery.",
+      "gap": "Test a correctly numbered SRT that exceeds the cut or loses a negation. Structure alone cannot establish sync or meaning.",
+      "tested_scope": "SRT interval and cue structure only",
+      "implementation": "vea_validate.py#L134",
+      "test": "tests/test_audit_unicode.py#L86"
+    },
+    "vea-video-clip": {
+      "score": 2,
+      "claim": "Keep the source traceable",
+      "upstream": {
+        "heygen-com-hyperframes": "a81aca21b25e88d5cd2ba88ab9eb04d11d36822c",
+        "blader-humanizer": "a7d8ee075f06e624024beac0d4485b179a5e16ab"
+      },
+      "guide": "skills/vea-video-clip/SKILL.md#L27",
+      "anchor": "If a later exception changes the claim, include it or discard this candidate.",
+      "mechanism": "Preserve source handles and surrounding qualifications, then rebase cues after deletions so a short clip remains traceable and accurate outside its original context.",
+      "gap": "Cut a source with a late exception and an internal pause. Confirm both the exception and recalculated cue survive the vertical edit."
+    },
+    "vea-video-edit": {
+      "score": 2,
+      "claim": "Compose an editable cut",
+      "upstream": {
+        "heygen-com-hyperframes": "a81aca21b25e88d5cd2ba88ab9eb04d11d36822c"
+      },
+      "guide": "skills/vea-video-edit/SKILL.md#L25",
+      "anchor": "Represent each segment with source ID, source interval, destination start, playback rate and sound policy.",
+      "mechanism": "Store reversible edit decisions with source and destination intervals. Recompute duration and attached cues when speed changes to prevent drift.",
+      "gap": "A four-second segment at double speed should last two seconds. Compare a cue at the join and one near the end."
+    },
+    "vea-video-ffmpeg": {
+      "score": 2,
+      "claim": "Verify stream selection",
+      "upstream": {
+        "heygen-com-hyperframes": "a81aca21b25e88d5cd2ba88ab9eb04d11d36822c"
+      },
+      "guide": "skills/vea-video-ffmpeg/SKILL.md#L13",
+      "anchor": "Reserve audio and mux overhead before video.",
+      "mechanism": "Allocate a byte budget across selected streams, protect the original and inspect decoded samples at three points to catch mapping or encoding errors.",
+      "gap": "Test a two-language file, an aliased destination and missing required audio. Confirm stream selection and reject unsafe exports before encoding."
+    },
+    "vea-video-generate": {
+      "score": 2,
+      "claim": "Review one shot before scaling",
+      "upstream": {
+        "heygen-com-hyperframes": "a81aca21b25e88d5cd2ba88ab9eb04d11d36822c",
+        "nextlevelbuilder-ui-ux-pro-max-skill": "4c3e245ba35b05be63768977a7e185acb95d77d4"
+      },
+      "guide": "skills/vea-video-generate/SKILL.md#L25",
+      "anchor": "Track approved spend, generated duration and usable seconds separately.",
+      "mechanism": "Define one movement and an end state per shot. Review an authorized trial against approved product layers and spend limits before further generation.",
+      "gap": "Use a mock trial with altered lettering and exhausted approval. Require a protected product layer and no further paid attempt."
+    },
+    "vea-video-motion": {
+      "score": 2,
+      "claim": "Separate movement from reading time",
+      "upstream": {
+        "heygen-com-hyperframes": "148faad757026b1a9cd9308c43c0d9bd1d762058",
+        "cathrynlavery-diagram-design": "95425ddeaa260935288e498ac36f1a8a7cbd90e6"
+      },
+      "guide": "skills/vea-video-motion/SKILL.md#L14",
+      "anchor": "Show the complete still for reduced motion, print and script failure.",
+      "mechanism": "Budget movement separately from reading time and provide a complete still so the outcome survives reduced motion or script failure.",
+      "gap": "Check that frames 12–59 give two seconds at 24 fps and every required label remains readable in the static crop."
+    },
+    "vea-video-product": {
+      "score": 3,
+      "claim": "Pair each promise with proof",
+      "upstream": {
+        "heygen-com-hyperframes": "a81aca21b25e88d5cd2ba88ab9eb04d11d36822c",
+        "coreyhaines31-marketingskills": "913b9028f33948979784d5fe012f604d42eb9b7c",
+        "doorlessai-explainer-video": "54a75ec737d3f184998b5efeff1e823d6253c048"
+      },
+      "guide": "skills/vea-video-product/SKILL.md#L13",
+      "anchor": "Settle the camera before the cursor lands.",
+      "mechanism": "Pair each claim with a visible control change or actual CLI output. Sequence camera, contact and reveal, then check planned frame ranges and boxes.",
+      "gap": "Review a real export where the pointer masks the result or a simulated speedup goes unlabeled despite valid cue geometry.",
+      "tested_scope": "Frame and interaction order in a declared shot plan",
+      "implementation": "vea_video.py#L78",
+      "test": "tests/test_video_plan.py#L90"
+    },
+    "vea-video-script": {
+      "score": 2,
+      "claim": "Track the information budget",
+      "upstream": {
+        "heygen-com-hyperframes": "a81aca21b25e88d5cd2ba88ab9eb04d11d36822c",
+        "blader-humanizer": "a7d8ee075f06e624024beac0d4485b179a5e16ab"
+      },
+      "guide": "skills/vea-video-script/SKILL.md#L13",
+      "anchor": "Use half-open time ranges.",
+      "mechanism": "Give each timed beat a single action and evidence, with speech and effects on separate tracks. A muted review exposes missing visual explanations.",
+      "gap": "Mute a voiced draft and remove a key reveal. Verify the review catches the missing payoff and reconciles total duration."
+    },
+    "vea-video-storyboard": {
+      "score": 3,
+      "claim": "Budget frames cumulatively",
+      "upstream": {
+        "heygen-com-hyperframes": "a81aca21b25e88d5cd2ba88ab9eb04d11d36822c",
+        "hugohe3-ppt-master": "5d146fca59fa812de134feaf4e3d8c60a4b9c0f1"
+      },
+      "guide": "skills/vea-video-storyboard/SKILL.md#L25",
+      "anchor": "Round cumulative shot boundaries once.",
+      "mechanism": "Round cumulative boundaries before subtracting adjacent frame indices so fractional durations preserve total length. Keep transitions inside the delivery budget.",
+      "gap": "At 24 fps split one second into five equal beats. Expect contiguous ranges totaling 24 frames, each four or five frames long.",
+      "tested_scope": "Contiguous scene bounds and exact end frame only",
+      "implementation": "vea_video.py#L81",
+      "test": "tests/test_video_plan.py#L90"
+    },
+    "vea-video-style": {
+      "score": 2,
+      "claim": "Test a style against content",
+      "upstream": {
+        "leonxlnx-taste-skill": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+        "heygen-com-hyperframes": "a81aca21b25e88d5cd2ba88ab9eb04d11d36822c",
+        "doorlessai-explainer-video": "54a75ec737d3f184998b5efeff1e823d6253c048"
+      },
+      "guide": "skills/vea-video-style/SKILL.md#L11",
+      "anchor": "Favor a close view for a control, a timed reveal for a sequence, or a cutaway for a hidden mechanism.",
+      "mechanism": "Select framing by what viewers need to see. Compare original treatments on identical content and recheck narrow layouts, caption contrast and separate asset permissions.",
+      "gap": "Show a crowded control view in landscape and portrait. Verify the smallest label survives platform overlays and all assets have permission."
+    },
+    "vea-video-voice": {
+      "score": 2,
+      "claim": "Conform dialogue to picture",
+      "upstream": {
+        "heygen-com-hyperframes": "a81aca21b25e88d5cd2ba88ab9eb04d11d36822c",
+        "blader-humanizer": "a7d8ee075f06e624024beac0d4485b179a5e16ab"
+      },
+      "guide": "skills/vea-video-voice/SKILL.md#L25",
+      "anchor": "Any text change invalidates its matching caption until reviewed.",
+      "mechanism": "Match measured takes and pauses to shot intervals, flag uncertain pronunciations and reopen captions after wording changes to avoid stale dialogue.",
+      "gap": "Test a take that overruns a shot and changes a name. Require approved edits, a measured reread and caption review."
+    },
+    "vea-write-copy": {
+      "score": 2,
+      "claim": "Match the next screen",
+      "upstream": {
+        "coreyhaines31-marketingskills": "913b9028f33948979784d5fe012f604d42eb9b7c",
+        "blader-humanizer": "a7d8ee075f06e624024beac0d4485b179a5e16ab"
+      },
+      "guide": "skills/vea-write-copy/SKILL.md#L25",
+      "anchor": "Trace the CTA through its destination",
+      "mechanism": "Trace the action label to its confirmation and recovery state. Check price, expiry and approval conditions so copy reflects the actual offer.",
+      "gap": "Run a waitlist with approval required. Reject a button promising immediate access and check the error recovery message."
+    },
+    "vea-write-humanize": {
+      "score": 2,
+      "claim": "Restore voice without inventing experience",
+      "upstream": {
+        "blader-humanizer": "a7d8ee075f06e624024beac0d4485b179a5e16ab",
+        "felipotr-i-have-adhd-skill": "07684c4ab625dd7d1ea6e99e065f60bc0ac6a1ba"
+      },
+      "guide": "skills/vea-write-humanize/SKILL.md#L11",
+      "anchor": "Lock names, quotes, dates, links, quantities, qualifiers",
+      "mechanism": "Test observed voice traits on one paragraph and compare locked claims and qualifiers after editing. A personal tone cannot introduce a new anecdote.",
+      "gap": "Use a draft with a negation and a conditional promise. Reject added experience or increased certainty."
+    },
+    "vea-write-storytelling": {
+      "score": 2,
+      "claim": "Build a causal edit",
+      "upstream": {
+        "blader-humanizer": "a7d8ee075f06e624024beac0d4485b179a5e16ab",
+        "coreyhaines31-marketingskills": "913b9028f33948979784d5fe012f604d42eb9b7c",
+        "cathrynlavery-diagram-design": "f2013f5efdaedc65706aaf4fecedce7687c1223e"
+      },
+      "guide": "skills/vea-write-storytelling/SKILL.md#L27",
+      "anchor": "Remove the middle beat temporarily.",
+      "mechanism": "Track knowledge before and after each beat. Removing a middle beat tests whether it explains the payoff or only repeats information.",
+      "gap": "Use unrelated events that follow each other closely. Preserve order without asserting a causal link."
+    }
+  },
+  "sources": {
+    "claude-memory-skill-hanfang": {
+      "url": "https://github.com/hanfang/claude-memory-skill/tree/c290e3eea033aede1617efdb5b7ad2f58ee0b415",
+      "revision": "c290e3eea033aede1617efdb5b7ad2f58ee0b415",
+      "license": "MIT",
+      "rights": "permitted_adapt",
+      "use": "unmapped",
+      "matched_digests": 0,
+      "score": 1
+    },
+    "claude-memory-health-alexknowshtml": {
+      "url": "https://github.com/alexknowshtml/claude-memory-health/tree/09c5f8fd08787b680ec5717ac13334c4caaa0f7b",
+      "revision": "09c5f8fd08787b680ec5717ac13334c4caaa0f7b",
+      "license": "UNKNOWN",
+      "rights": "blocked_unclear_rights",
+      "use": "blocked",
+      "matched_digests": 0,
+      "score": 0
+    },
+    "second-brain-stancsz": {
+      "url": "https://github.com/stancsz/second-brain/tree/f21e3d7ede8bcb28b254da549200876b59e2ecb4",
+      "revision": "f21e3d7ede8bcb28b254da549200876b59e2ecb4",
+      "license": "MIT",
+      "rights": "permitted_adapt",
+      "use": "unmapped",
+      "matched_digests": 0,
+      "score": 1
+    },
+    "memanto-agent-skills-moorcheh": {
+      "url": "https://github.com/moorcheh-ai/memanto-agent-skills/tree/83d86e7c4e653cb2e0dd3c880f2c43d8a1ce2a20",
+      "revision": "83d86e7c4e653cb2e0dd3c880f2c43d8a1ce2a20",
+      "license": "MIT",
+      "rights": "permitted_adapt",
+      "use": "unmapped",
+      "matched_digests": 0,
+      "score": 1
+    },
+    "mex-memory-mex": {
+      "url": "https://github.com/mex-memory/mex/tree/774cb9189cd89d7aae841df404597de5268cfd87",
+      "revision": "774cb9189cd89d7aae841df404597de5268cfd87",
+      "license": "MIT",
+      "rights": "permitted_adapt",
+      "use": "unmapped",
+      "matched_digests": 0,
+      "score": 1
+    },
+    "self-improving-agent-pskoett": {
+      "url": "https://github.com/pskoett/self-improving-agent/tree/e958afb5bf697c7d22898f9bba53406e2e3261bd",
+      "revision": "e958afb5bf697c7d22898f9bba53406e2e3261bd",
+      "license": "UNKNOWN",
+      "rights": "blocked_unclear_rights",
+      "use": "blocked",
+      "matched_digests": 0,
+      "score": 0
+    },
+    "obsidian-wiki-ar9av": {
+      "url": "https://github.com/Ar9av/obsidian-wiki/tree/9882997bc454841955b5bd7eb20153e6fd60b4cc",
+      "revision": "9882997bc454841955b5bd7eb20153e6fd60b4cc",
+      "license": "MIT",
+      "rights": "permitted_adapt",
+      "use": "unmapped",
+      "matched_digests": 0,
+      "score": 1
+    },
+    "obsidian-second-brain-eugeniughelbur": {
+      "url": "https://github.com/eugeniughelbur/obsidian-second-brain/tree/f8245927800bf91eaa55575739ba33edd738083c",
+      "revision": "f8245927800bf91eaa55575739ba33edd738083c",
+      "license": "MIT",
+      "rights": "permitted_adapt",
+      "use": "unmapped",
+      "matched_digests": 0,
+      "score": 1
+    },
+    "skill-everything-sordi-ai": {
+      "url": "https://github.com/sordi-ai/skill-everything/tree/4e7dae3ff0c77e36538af2b1296904456919e73a",
+      "revision": "4e7dae3ff0c77e36538af2b1296904456919e73a",
+      "license": "MIT",
+      "rights": "permitted_adapt",
+      "use": "unmapped",
+      "matched_digests": 0,
+      "score": 1
+    },
+    "claude-reflect-bayramannakov": {
+      "url": "https://github.com/BayramAnnakov/claude-reflect/tree/b6c42326903af3dd2bf3772b979730a44d8548ca",
+      "revision": "b6c42326903af3dd2bf3772b979730a44d8548ca",
+      "license": "MIT",
+      "rights": "permitted_adapt",
+      "use": "unmapped",
+      "matched_digests": 0,
+      "score": 1
+    },
+    "claude-code-memory-bank-hudrazine": {
+      "url": "https://github.com/hudrazine/claude-code-memory-bank/tree/6931a2c7dba742a219cc9d9cc6af67267ee8a9f7",
+      "revision": "6931a2c7dba742a219cc9d9cc6af67267ee8a9f7",
+      "license": "Unlicense",
+      "rights": "permitted_adapt",
+      "use": "unmapped",
+      "matched_digests": 0,
+      "score": 1
+    },
+    "ai-memory-vault-jaredrhod": {
+      "url": "https://github.com/jaredrhod/ai-memory-vault/tree/659bba9c8b351c937dd393b3042801d1ff1b502c",
+      "revision": "659bba9c8b351c937dd393b3042801d1ff1b502c",
+      "license": "CC-BY-SA-4.0",
+      "rights": "blocked_restrictive",
+      "use": "blocked",
+      "matched_digests": 0,
+      "score": 0
+    },
+    "recall-loom-frappucc1no": {
+      "url": "https://github.com/Frappucc1no/recall-loom/tree/a103b6d2083ca472fdd369427059081ec5e3df82",
+      "revision": "a103b6d2083ca472fdd369427059081ec5e3df82",
+      "license": "Apache-2.0",
+      "rights": "permitted_adapt",
+      "use": "mapped",
+      "matched_digests": 6,
+      "method": "Stage context reads and check freshness before updating a summary. No external memory dispatcher.",
+      "example_file": "skills/recallloom/SKILL.md#L241"
+    },
+    "claude-memory-template-lukasz-fedor": {
+      "url": "https://github.com/lukasz-fedor/claude-memory-template/tree/bcc1771c80d1248465568fd5c93eeb22f5b57b82",
+      "revision": "bcc1771c80d1248465568fd5c93eeb22f5b57b82",
+      "license": "MIT",
+      "rights": "permitted_adapt",
+      "use": "unmapped",
+      "matched_digests": 0,
+      "score": 1
+    },
+    "operator-memory-aerovato": {
+      "url": "https://github.com/aerovato/operator-memory/tree/6724b78a6960ca17692f073237298a2910d15504",
+      "revision": "6724b78a6960ca17692f073237298a2910d15504",
+      "license": "BSD-3-Clause",
+      "rights": "permitted_adapt",
+      "use": "unmapped",
+      "matched_digests": 0,
+      "score": 1
+    },
+    "pro-workflow-rohitg00": {
+      "url": "https://github.com/rohitg00/pro-workflow/tree/489c5ed6b14264380a767b550bad2664ad864014",
+      "revision": "489c5ed6b14264380a767b550bad2664ad864014",
+      "license": "UNKNOWN",
+      "rights": "blocked_unclear_rights",
+      "use": "blocked",
+      "matched_digests": 0,
+      "score": 0
+    },
+    "claude-user-memory-vamfi": {
+      "url": "https://github.com/VAMFI/claude-user-memory/tree/256406680630ad642e10532f3e92f51d3c54ffb9",
+      "revision": "256406680630ad642e10532f3e92f51d3c54ffb9",
+      "license": "MIT",
+      "rights": "permitted_adapt",
+      "use": "unmapped",
+      "matched_digests": 0,
+      "score": 1
+    },
+    "memgpt-operating-system": {
+      "url": "https://arxiv.org/abs/2310.08560v2",
+      "revision": "arXiv:2310.08560v2",
+      "license": "CC BY 4.0",
+      "rights": "permitted_adapt",
+      "use": "unmapped",
+      "matched_digests": 0,
+      "score": 1
+    },
+    "generative-agents-retrieval": {
+      "url": "https://arxiv.org/abs/2304.03442v2",
+      "revision": "arXiv:2304.03442v2",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "rights": "permitted_reference_only",
+      "use": "reference",
+      "matched_digests": 0,
+      "score": 1
+    },
+    "a-mem-agentic-memory": {
+      "url": "https://arxiv.org/abs/2502.12110v11",
+      "revision": "arXiv:2502.12110v11",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "rights": "permitted_reference_only",
+      "use": "reference",
+      "matched_digests": 0,
+      "score": 1
+    },
+    "mem0-scalable-long-term-memory": {
+      "url": "https://arxiv.org/abs/2504.19413v1",
+      "revision": "arXiv:2504.19413v1",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "rights": "permitted_reference_only",
+      "use": "reference",
+      "matched_digests": 0,
+      "score": 1
+    },
+    "zep-temporal-knowledge-graph": {
+      "url": "https://arxiv.org/abs/2501.13956v1",
+      "revision": "arXiv:2501.13956v1",
+      "license": "CC BY-NC-SA 4.0",
+      "rights": "blocked_restrictive",
+      "use": "blocked",
+      "matched_digests": 0,
+      "score": 0
+    },
+    "longmemeval-benchmark": {
+      "url": "https://arxiv.org/abs/2410.10813v2",
+      "revision": "arXiv:2410.10813v2",
+      "license": "CC BY 4.0",
+      "rights": "permitted_adapt",
+      "use": "unmapped",
+      "matched_digests": 0,
+      "score": 1
+    },
+    "memorybank-ebbinghaus-forgetting": {
+      "url": "https://arxiv.org/abs/2305.10250v3",
+      "revision": "arXiv:2305.10250v3",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "rights": "permitted_reference_only",
+      "use": "reference",
+      "matched_digests": 0,
+      "score": 1
+    },
+    "indirect-prompt-injection": {
+      "url": "https://arxiv.org/abs/2302.12173v2",
+      "revision": "arXiv:2302.12173v2",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "rights": "permitted_reference_only",
+      "use": "reference",
+      "matched_digests": 0,
+      "score": 1
+    },
+    "agentpoison-memory-poisoning": {
+      "url": "https://arxiv.org/abs/2407.12784v1",
+      "revision": "arXiv:2407.12784v1",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "rights": "permitted_reference_only",
+      "use": "reference",
+      "matched_digests": 0,
+      "score": 1
+    },
+    "anthropic-effective-context-engineering": {
+      "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+      "revision": "2025-09-29",
+      "license": "All rights reserved (Anthropic PBC copyright)",
+      "rights": "permitted_reference_only",
+      "use": "reference",
+      "matched_digests": 0,
+      "score": 1
+    },
+    "anthropic-memory-tool-spec": {
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool",
+      "revision": "2026-12-16",
+      "license": "All rights reserved (Anthropic PBC documentation)",
+      "rights": "permitted_reference_only",
+      "use": "reference",
+      "matched_digests": 0,
+      "score": 1
+    },
+    "owasp-llm01-prompt-injection": {
+      "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+      "revision": "LLM01:2025",
+      "license": "Unspecified (no license stated; default all rights reserved)",
+      "rights": "blocked_unclear_rights",
+      "use": "blocked",
+      "matched_digests": 0,
+      "score": 0
+    },
+    "langmem-core-concepts-docs": {
+      "url": "https://langchain-ai.github.io/langmem/concepts/conceptual_guide/",
+      "revision": "2026-12-16",
+      "license": "MIT",
+      "rights": "permitted_adapt",
+      "use": "unmapped",
+      "matched_digests": 0,
+      "score": 1
+    },
+    "langmem-library": {
+      "url": "https://github.com/langchain-ai/langmem/tree/fe6d15e70d8bb0747683be4ac251f7841d8fafad",
+      "revision": "fe6d15e70d8bb0747683be4ac251f7841d8fafad",
+      "license": "MIT",
+      "rights": "permitted_adapt",
+      "use": "unmapped",
+      "matched_digests": 0,
+      "score": 1
+    },
+    "mem0-library": {
+      "url": "https://github.com/mem0ai/mem0/tree/01e71093f862b7a76d83384433f7be3a955da06e",
+      "revision": "01e71093f862b7a76d83384433f7be3a955da06e",
+      "license": "Apache-2.0",
+      "rights": "permitted_adapt",
+      "use": "mapped",
+      "matched_digests": 3,
+      "method": "Scope a retrieval to the requested project or run. VEA never inherits a default shared store.",
+      "example_file": "integrations/codex-plugin/skills/search/SKILL.md#L14"
+    },
+    "graphiti-library": {
+      "url": "https://github.com/getzep/graphiti/tree/7a8efd5b27a24be9f9e9201568b7d3a09a67a6bf",
+      "revision": "7a8efd5b27a24be9f9e9201568b7d3a09a67a6bf",
+      "license": "Apache-2.0",
+      "rights": "permitted_adapt",
+      "use": "unmapped",
+      "matched_digests": 0,
+      "score": 1
+    },
+    "letta-memory-library": {
+      "url": "https://github.com/letta-ai/letta/tree/56ba9c25552605eec89de8ed3dc6394b625c1993",
+      "revision": "56ba9c25552605eec89de8ed3dc6394b625c1993",
+      "license": "Apache-2.0",
+      "rights": "permitted_adapt",
+      "use": "unmapped",
+      "matched_digests": 0,
+      "score": 1
+    },
+    "superpowers-systematic-debugging-obra": {
+      "url": "https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195",
+      "revision": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "license": "MIT",
+      "rights": "permitted_adapt",
+      "use": "mapped",
+      "matched_digests": 5,
+      "method": "Trace the first divergent observation and verify the fix against a control.",
+      "example_file": "skills/systematic-debugging/SKILL.md#L48"
+    },
+    "mattpocock-skills-requirements": {
+      "url": "https://github.com/mattpocock/skills/tree/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
+      "revision": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
+      "license": "MIT",
+      "rights": "permitted_adapt",
+      "use": "mapped",
+      "matched_digests": 3,
+      "method": "Connect user stories to implementation decisions and a test boundary.",
+      "example_file": "skills/engineering/to-spec/SKILL.md#L31"
+    },
+    "graphify-codebase-map": {
+      "url": "https://github.com/Graphify-Labs/graphify/tree/27692ddcecec0e183315329e8f418a7c1ff62244",
+      "revision": "27692ddcecec0e183315329e8f418a7c1ff62244",
+      "license": "Apache-2.0",
+      "rights": "permitted_adapt",
+      "use": "mapped",
+      "matched_digests": 3,
+      "method": "Label uncertain graph edges and preserve missing evidence.",
+      "example_file": "graphify/skill.md#L832"
+    },
+    "caveman-concise-output": {
+      "url": "https://github.com/JuliusBrussee/caveman/tree/c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+      "revision": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+      "license": "Apache-2.0",
+      "rights": "permitted_adapt",
+      "use": "mapped",
+      "matched_digests": 3,
+      "method": "Lead with the result and remove repeated framing while preserving exact technical payloads.",
+      "example_file": "skills/caveman/SKILL.md#L30"
+    },
+    "impeccable-ui-audit": {
+      "url": "https://github.com/pbakaus/impeccable/tree/637e3adaa1adc72a38bbb80c82e1f200f239ceec",
+      "revision": "637e3adaa1adc72a38bbb80c82e1f200f239ceec",
+      "license": "Apache-2.0",
+      "rights": "permitted_adapt",
+      "use": "mapped",
+      "matched_digests": 3,
+      "method": "Check interaction failures across accessibility, responsiveness and performance using observed evidence.",
+      "example_file": ".claude/skills/impeccable/reference/audit.md#L7"
+    },
+    "affaan-m-ecc": {
+      "url": "https://github.com/affaan-m/ECC/tree/bf100d562a6643406a67a0ec3c63a6b68058112f",
+      "revision": "bf100d562a6643406a67a0ec3c63a6b68058112f",
+      "license": "MIT",
+      "rights": "permitted_adapt",
+      "use": "mapped",
+      "matched_digests": 3,
+      "method": "Separate build, behavior and review gates. Report the failed step.",
+      "example_file": ".agents/skills/verification-loop/SKILL.md#L19"
+    },
+    "multica-ai-andrej-karpathy-skills": {
+      "url": "https://github.com/multica-ai/andrej-karpathy-skills/tree/2c606141936f1eeef17fa3043a72095b4765b9c2",
+      "revision": "2c606141936f1eeef17fa3043a72095b4765b9c2",
+      "license": "Unverified",
+      "rights": "blocked_unclear_rights",
+      "use": "blocked",
+      "matched_digests": 2,
+      "score": 0
+    },
+    "dietrichgebert-ponytail": {
+      "url": "https://github.com/DietrichGebert/ponytail/tree/c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+      "revision": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+      "license": "MIT",
+      "rights": "permitted_adapt",
+      "use": "unmapped",
+      "matched_digests": 3,
+      "score": 1
+    },
+    "vercel-labs-agent-skills": {
+      "url": "https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "revision": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "license": "Unverified",
+      "rights": "blocked_unclear_rights",
+      "use": "blocked",
+      "matched_digests": 3,
+      "score": 0
+    },
+    "panniantong-agent-reach": {
+      "url": "https://github.com/Panniantong/Agent-Reach/tree/3bf3f00078d32d023b3ee150906e7cd006312e8a",
+      "revision": "3bf3f00078d32d023b3ee150906e7cd006312e8a",
+      "license": "MIT",
+      "rights": "permitted_adapt",
+      "use": "mapped",
+      "matched_digests": 3,
+      "method": "Distinguish retrieval failures from returned observations. No login or channel automation.",
+      "example_file": "agent_reach/skill/SKILL.md#L37"
+    },
+    "knowifylab-understand-anything": {
+      "url": "https://github.com/KnowifyLab/Understand-Anything/tree/c5268627d325b496b381e3ee2488a3e6a0416008",
+      "revision": "c5268627d325b496b381e3ee2488a3e6a0416008",
+      "license": "MIT",
+      "rights": "permitted_adapt",
+      "use": "mapped",
+      "matched_digests": 3,
+      "method": "An incomplete extraction cannot prove absence. Mark unresolved dispatch and preserve scope.",
+      "example_file": "docs/incremental/source-evidence-audit.md#L33"
+    },
+    "mvanhorn-last30days-skill": {
+      "url": "https://github.com/mvanhorn/last30days-skill/tree/736e2ea715d52645f14542f448980166d49d5a05",
+      "revision": "736e2ea715d52645f14542f448980166d49d5a05",
+      "license": "MIT",
+      "rights": "permitted_adapt",
+      "use": "mapped",
+      "matched_digests": 3,
+      "method": "Trace time-bounded findings to source records. VEA separately checks independence.",
+      "example_file": "skills/last30days/SKILL.md#L161"
+    },
+    "career-ops-hq-career-ops": {
+      "url": "https://github.com/career-ops-hq/career-ops/tree/a05c1ecf52cd52b9f51afb821ac5ce63c239a151",
+      "revision": "a05c1ecf52cd52b9f51afb821ac5ce63c239a151",
+      "license": "MIT",
+      "rights": "permitted_adapt",
+      "use": "mapped",
+      "matched_digests": 3,
+      "method": "Use unaided recall and record contradictions. Applying it to buyer discovery is an analogy.",
+      "example_file": "modes/interview/debrief.md#L42"
+    },
+    "isturn-rea": {
+      "url": "https://github.com/isTurn/REA/tree/68f817cdee7bc46071c6cb4693a0a9de4aa374a1",
+      "revision": "68f817cdee7bc46071c6cb4693a0a9de4aa374a1",
+      "license": "MIT",
+      "rights": "permitted_reference_only",
+      "use": "reference",
+      "matched_digests": 2,
+      "score": 1
+    },
+    "garrytan-gstack": {
+      "url": "https://github.com/garrytan/gstack/tree/0018547dc8ae41c72dc3097e510484362f064f0d",
+      "revision": "0018547dc8ae41c72dc3097e510484362f064f0d",
+      "license": "MIT",
+      "rights": "permitted_adapt",
+      "use": "mapped",
+      "matched_digests": 4,
+      "method": "Anchor review to a base revision and reproduce the changed behavior.",
+      "example_file": "qa/SKILL.md#L60"
+    },
+    "thedotmack-claude-mem": {
+      "url": "https://github.com/thedotmack/claude-mem/tree/780b7497788f33795acdf4b7cb9d6c985760dbc0",
+      "revision": "780b7497788f33795acdf4b7cb9d6c985760dbc0",
+      "license": "Apache-2.0",
+      "rights": "permitted_adapt",
+      "use": "mapped",
+      "matched_digests": 3,
+      "method": "Narrow to IDs before expanding details when permission exists.",
+      "example_file": "plugin/skills/mem-search/SKILL.md#L35"
+    },
+    "headroomlabs-ai-headroom": {
+      "url": "https://github.com/headroomlabs-ai/headroom/tree/74a13aea52bf2075ad0f15583491803c099b89c7",
+      "revision": "74a13aea52bf2075ad0f15583491803c099b89c7",
+      "license": "Apache-2.0",
+      "rights": "permitted_adapt",
+      "use": "mapped",
+      "matched_digests": 4,
+      "method": "Use recovery as a check on compressed evidence. No compressor is embedded.",
+      "example_file": "tests/test_bash_search_lossless_fold.py#L129"
+    },
+    "open-gsd-gsd-core": {
+      "url": "https://github.com/open-gsd/gsd-core/tree/a2f94d1233c3550f2b016f772d6b0cd1bf0152df",
+      "revision": "a2f94d1233c3550f2b016f772d6b0cd1bf0152df",
+      "license": "MIT",
+      "rights": "permitted_adapt",
+      "use": "mapped",
+      "matched_digests": 4,
+      "method": "Bind suspended work to a specific run, then check the handoff and its requirements.",
+      "example_file": "gsd-core/workflows/pause-work.md#L49"
+    },
+    "bmad-code-org-bmad-method": {
+      "url": "https://github.com/bmad-code-org/BMAD-METHOD/tree/466d3822ba28eeff215d08a52500b2aa4df06cf3",
+      "revision": "466d3822ba28eeff215d08a52500b2aa4df06cf3",
+      "license": "MIT",
+      "rights": "permitted_adapt",
+      "use": "mapped",
+      "matched_digests": 3,
+      "method": "Separate assumptions requiring a decision from confirmed requirements.",
+      "example_file": "docs/plan/write-a-prd.md#L52"
+    },
+    "nextlevelbuilder-ui-ux-pro-max-skill": {
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/4c3e245ba35b05be63768977a7e185acb95d77d4",
+      "revision": "4c3e245ba35b05be63768977a7e185acb95d77d4",
+      "license": "MIT",
+      "rights": "permitted_adapt",
+      "use": "mapped",
+      "matched_digests": 3,
+      "method": "Constrain design choices by purpose, context and state. No vendor database or ranking port.",
+      "example_file": ".claude/skills/ui-ux-pro-max/SKILL.md#L47"
+    },
+    "leonxlnx-taste-skill": {
+      "url": "https://github.com/Leonxlnx/taste-skill/tree/952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+      "revision": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+      "license": "MIT",
+      "rights": "permitted_adapt",
+      "use": "mapped",
+      "matched_digests": 3,
+      "method": "Choose visual emphasis for the actual content and delivery surface. No copied house style.",
+      "example_file": "skills/taste-skill/SKILL.md#L58"
+    },
+    "tt-a1i-archify": {
+      "url": "https://github.com/tt-a1i/archify/tree/694919b8b402137380e97b4f65f0f9ae244cf622",
+      "revision": "694919b8b402137380e97b4f65f0f9ae244cf622",
+      "license": "Apache-2.0",
+      "rights": "permitted_adapt",
+      "use": "mapped",
+      "matched_digests": 4,
+      "method": "Attach evidence to a diagram or claim before review. No diagram engine.",
+      "example_file": "archify/SKILL.md#L43"
+    },
+    "hugohe3-ppt-master": {
+      "url": "https://github.com/hugohe3/ppt-master/tree/5d146fca59fa812de134feaf4e3d8c60a4b9c0f1",
+      "revision": "5d146fca59fa812de134feaf4e3d8c60a4b9c0f1",
+      "license": "MIT",
+      "rights": "permitted_adapt",
+      "use": "mapped",
+      "matched_digests": 3,
+      "method": "Keep comparison assets stable across adjacent states before changing a crop or annotation.",
+      "example_file": "skills/ppt-master/references/image-layout-patterns.md#L198"
+    },
+    "cathrynlavery-diagram-design": {
+      "url": "https://github.com/cathrynlavery/diagram-design/tree/f2013f5efdaedc65706aaf4fecedce7687c1223e",
+      "revision": "f2013f5efdaedc65706aaf4fecedce7687c1223e",
+      "license": "MIT",
+      "rights": "permitted_adapt",
+      "use": "mapped",
+      "matched_digests": 7,
+      "method": "Limit competing annotations and split crowded views. Exclude third-party icon libraries.",
+      "example_file": "skills/diagram-design/references/layout-budget.md#L18"
+    },
+    "anthropics-skills": {
+      "url": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "revision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "license": "Apache-2.0 (two directories only)",
+      "rights": "permitted_adapt",
+      "use": "mapped",
+      "matched_digests": 5,
+      "method": "Inspect rendered state before interaction. Only webapp-testing and frontend-design are in scope.",
+      "example_file": "skills/webapp-testing/SKILL.md#L65"
+    },
+    "openmontageinc-openmontage": {
+      "url": "https://github.com/OpenMontageInc/OpenMontage/tree/5e978c76d30dd8f209f27ef332be02099ec2807e",
+      "revision": "5e978c76d30dd8f209f27ef332be02099ec2807e",
+      "license": "AGPL-3.0",
+      "rights": "permitted_reference_only",
+      "use": "reference",
+      "matched_digests": 2,
+      "score": 1
+    },
+    "heygen-com-hyperframes": {
+      "url": "https://github.com/heygen-com/hyperframes/tree/a81aca21b25e88d5cd2ba88ab9eb04d11d36822c",
+      "revision": "a81aca21b25e88d5cd2ba88ab9eb04d11d36822c",
+      "license": "Apache-2.0",
+      "rights": "permitted_adapt",
+      "use": "mapped",
+      "matched_digests": 9,
+      "method": "Use editable timeline ranges, deterministic frame state and retimed captions. No media service.",
+      "example_file": "skills/hyperframes/SKILL.md#L18"
+    },
+    "blader-humanizer": {
+      "url": "https://github.com/blader/humanizer/tree/a7d8ee075f06e624024beac0d4485b179a5e16ab",
+      "revision": "a7d8ee075f06e624024beac0d4485b179a5e16ab",
+      "license": "MIT",
+      "rights": "permitted_adapt",
+      "use": "mapped",
+      "matched_digests": 3,
+      "method": "Protect verifiable details while changing tone, pace and emphasis.",
+      "example_file": "SKILL.md#L25"
+    },
+    "felipotr-i-have-adhd-skill": {
+      "url": "https://github.com/felipotr/i-have-adhd-skill/tree/07684c4ab625dd7d1ea6e99e065f60bc0ac6a1ba",
+      "revision": "07684c4ab625dd7d1ea6e99e065f60bc0ac6a1ba",
+      "license": "MIT",
+      "rights": "permitted_adapt",
+      "use": "mapped",
+      "matched_digests": 3,
+      "method": "Expose the next action and stage longer instructions.",
+      "example_file": "skills/i-have-adhd/SKILL.md#L35"
+    },
+    "coreyhaines31-marketingskills": {
+      "url": "https://github.com/coreyhaines31/marketingskills/tree/913b9028f33948979784d5fe012f604d42eb9b7c",
+      "revision": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "license": "MIT",
+      "rights": "permitted_adapt",
+      "use": "mapped",
+      "matched_digests": 6,
+      "method": "Tie a promise to audience, offer and action. Separate SEO, buying and proof checks.",
+      "example_file": "skills/copywriting/SKILL.md#L20"
+    },
+    "anthropics-knowledge-work-plugins": {
+      "url": "https://github.com/anthropics/knowledge-work-plugins/tree/f25a35d97b8f776bae5361a19172c4d23b7694d6",
+      "revision": "f25a35d97b8f776bae5361a19172c4d23b7694d6",
+      "license": "Apache-2.0",
+      "rights": "permitted_adapt",
+      "use": "mapped",
+      "matched_digests": 10,
+      "method": "Use issue evidence and duplicate checks. Domain references also cover chart choice and call preparation.",
+      "example_file": "customer-support/skills/ticket-triage/SKILL.md#L45"
+    },
+    "fivetran-great-expectations": {
+      "url": "https://github.com/fivetran/great_expectations/tree/8af0e83b93a538f6a7e6438efdaa892ad2fb4f00",
+      "revision": "8af0e83b93a538f6a7e6438efdaa892ad2fb4f00",
+      "license": "Apache-2.0",
+      "rights": "permitted_adapt",
+      "use": "mapped",
+      "matched_digests": 3,
+      "method": "Flag every row sharing a duplicate key. Check join cardinality before trusting totals.",
+      "example_file": "great_expectations/expectations/core/expect_column_values_to_be_unique.py#L62"
+    },
+    "carpentries-instructor-training": {
+      "url": "https://github.com/carpentries/instructor-training/tree/de88d17a318fe936be9ddadd5d070b496c110f30",
+      "revision": "de88d17a318fe936be9ddadd5d070b496c110f30",
+      "license": "CC-BY-4.0 (lesson material)",
+      "rights": "permitted_adapt",
+      "use": "mapped",
+      "matched_digests": 5,
+      "method": "Use diagnostic feedback to choose the next exercise before independent assessment.",
+      "example_file": "learners/reference.md#L85"
+    },
+    "ffmpeg-ffmpeg": {
+      "url": "https://github.com/FFmpeg/FFmpeg/tree/bb656ea1c5eda6ad094645d9532b8623ac74c3a1",
+      "revision": "bb656ea1c5eda6ad094645d9532b8623ac74c3a1",
+      "license": "LGPL-2.1-or-later (mixed)",
+      "rights": "permitted_reference_only",
+      "use": "reference",
+      "matched_digests": 3,
+      "score": 1
+    },
+    "remotion-dev-skills": {
+      "url": "https://github.com/remotion-dev/skills/tree/5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
+      "revision": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
+      "license": "Unverified",
+      "rights": "blocked_unclear_rights",
+      "use": "blocked",
+      "matched_digests": 2,
+      "score": 0
+    },
+    "i18next-i18next": {
+      "url": "https://github.com/i18next/i18next/tree/cd5777939e45b9d29e31db5d4489eb5c1090e8d6",
+      "revision": "cd5777939e45b9d29e31db5d4489eb5c1090e8d6",
+      "license": "MIT",
+      "rights": "permitted_adapt",
+      "use": "mapped",
+      "matched_digests": 4,
+      "method": "Separate false, zero and empty replacements from missing variables.",
+      "example_file": "src/Interpolator.js#L20"
+    },
+    "vega-vega-lite": {
+      "url": "https://github.com/vega/vega-lite/tree/3b5f5d4c3f084420d8abbbfc7a8dd5bdbf7b1adc",
+      "revision": "3b5f5d4c3f084420d8abbbfc7a8dd5bdbf7b1adc",
+      "license": "BSD-3-Clause",
+      "rights": "permitted_adapt",
+      "use": "mapped",
+      "matched_digests": 3,
+      "method": "Check how scale domains combine across panels before comparing visual marks.",
+      "example_file": "src/compile/scale/domain.ts#L554"
+    },
+    "remotion-dev-remotion": {
+      "url": "https://github.com/remotion-dev/remotion/tree/97c018041429308d272e88a1028880d003bac2ce",
+      "revision": "97c018041429308d272e88a1028880d003bac2ce",
+      "license": "Remotion License (custom)",
+      "rights": "permitted_reference_only",
+      "use": "reference",
+      "matched_digests": 2,
+      "score": 1
+    },
+    "motion-canvas-motion-canvas": {
+      "url": "https://github.com/motion-canvas/motion-canvas/tree/7b91435c301d530351dcf5ebb91dd139c002e405",
+      "revision": "7b91435c301d530351dcf5ebb91dd139c002e405",
+      "license": "MIT",
+      "rights": "permitted_reference_only",
+      "use": "reference",
+      "matched_digests": 2,
+      "score": 1
+    },
+    "motiondivision-motion": {
+      "url": "https://github.com/motiondivision/motion/tree/95c12c662dafdc03a923567d930a132b33e585f4",
+      "revision": "95c12c662dafdc03a923567d930a132b33e585f4",
+      "license": "MIT",
+      "rights": "permitted_reference_only",
+      "use": "reference",
+      "matched_digests": 2,
+      "score": 1
+    },
+    "franciscop-ola": {
+      "url": "https://github.com/franciscop/ola/tree/b269059c570405421acfcc55c84b3347cbeb0674",
+      "revision": "b269059c570405421acfcc55c84b3347cbeb0674",
+      "license": "MIT",
+      "rights": "permitted_reference_only",
+      "use": "reference",
+      "matched_digests": 2,
+      "score": 1
+    },
+    "juliangarnier-anime": {
+      "url": "https://github.com/juliangarnier/anime/tree/271ec6787976305647d63cb4d406a8b3ca4fe447",
+      "revision": "271ec6787976305647d63cb4d406a8b3ca4fe447",
+      "license": "MIT",
+      "rights": "permitted_reference_only",
+      "use": "reference",
+      "matched_digests": 2,
+      "score": 1
+    },
+    "manimcommunity-manim": {
+      "url": "https://github.com/ManimCommunity/manim/tree/a3176232eb267ff6990bde7856f607641720a00d",
+      "revision": "a3176232eb267ff6990bde7856f607641720a00d",
+      "license": "MIT (original and community notices)",
+      "rights": "permitted_reference_only",
+      "use": "reference",
+      "matched_digests": 3,
+      "score": 1
+    },
+    "jeremyckahn-shifty": {
+      "url": "https://github.com/jeremyckahn/shifty/tree/cfef1157a8f9278e7ca4d4e5723c53faad8ed31e",
+      "revision": "cfef1157a8f9278e7ca4d4e5723c53faad8ed31e",
+      "license": "MIT",
+      "rights": "permitted_reference_only",
+      "use": "reference",
+      "matched_digests": 2,
+      "score": 1
+    },
+    "jonobr1-two-js": {
+      "url": "https://github.com/jonobr1/two.js/tree/05c9c624ddc3c93efacb0cf8dce19c558945d4e9",
+      "revision": "05c9c624ddc3c93efacb0cf8dce19c558945d4e9",
+      "license": "MIT",
+      "rights": "permitted_reference_only",
+      "use": "reference",
+      "matched_digests": 2,
+      "score": 1
+    },
+    "airbnb-lottie-web": {
+      "url": "https://github.com/airbnb/lottie-web/tree/bede03d25d232826e0c9dca1733d542d8a7754fb",
+      "revision": "bede03d25d232826e0c9dca1733d542d8a7754fb",
+      "license": "MIT",
+      "rights": "permitted_reference_only",
+      "use": "reference",
+      "matched_digests": 2,
+      "score": 1
+    },
+    "createjs-tweenjs": {
+      "url": "https://github.com/CreateJS/TweenJS/tree/6df2b9ce7e68d3d824cc490b67cab2bc3204810a",
+      "revision": "6df2b9ce7e68d3d824cc490b67cab2bc3204810a",
+      "license": "MIT",
+      "rights": "permitted_reference_only",
+      "use": "reference",
+      "matched_digests": 2,
+      "score": 1
+    },
+    "lume-lume": {
+      "url": "https://github.com/lume/lume/tree/6336e365f1c02af6316017bcd6d7f79bd2efe13b",
+      "revision": "6336e365f1c02af6316017bcd6d7f79bd2efe13b",
+      "license": "MIT",
+      "rights": "permitted_reference_only",
+      "use": "reference",
+      "matched_digests": 2,
+      "score": 1
+    },
+    "mattdesl-gifenc": {
+      "url": "https://github.com/mattdesl/gifenc/tree/27db5b982dba701ca440b55ea36fad3999040973",
+      "revision": "27db5b982dba701ca440b55ea36fad3999040973",
+      "license": "MIT",
+      "rights": "permitted_reference_only",
+      "use": "reference",
+      "matched_digests": 2,
+      "score": 1
+    },
+    "konvajs-konva": {
+      "url": "https://github.com/konvajs/konva/tree/3f6f51f7c3b1a99d0ddfabafe3a9d61b99bce9ce",
+      "revision": "3f6f51f7c3b1a99d0ddfabafe3a9d61b99bce9ce",
+      "license": "MIT",
+      "rights": "permitted_reference_only",
+      "use": "reference",
+      "matched_digests": 2,
+      "score": 1
+    },
+    "blender-blender": {
+      "url": "https://github.com/blender/blender/tree/fd544825489ae00bc60451a5adcd85de71648eef",
+      "revision": "fd544825489ae00bc60451a5adcd85de71648eef",
+      "license": "GPL-3.0 (project; file-level terms vary)",
+      "rights": "permitted_reference_only",
+      "use": "reference",
+      "matched_digests": 2,
+      "score": 1
+    },
+    "doorlessai-explainer-video": {
+      "url": "https://github.com/doorlessai/explainer-video/tree/54a75ec737d3f184998b5efeff1e823d6253c048",
+      "revision": "54a75ec737d3f184998b5efeff1e823d6253c048",
+      "license": "MIT",
+      "rights": "permitted_adapt",
+      "use": "mapped",
+      "matched_digests": 17,
+      "method": "Protect projected labels in each output aspect and inspect gaps between samples. No assets or renderer.",
+      "example_file": "core/render/readcheck.mjs#L74"
+    }
+  },
+  "prompt_samples": {
+    "openai": "mismatch",
+    "reasoning": "mismatch",
+    "safety": "mismatch",
+    "codex": "mismatch",
+    "image": "mismatch",
+    "claude": "indexed excerpt, not compared",
+    "skills": "indexed excerpt, not compared",
+    "gemini": "mismatch",
+    "schema": "mismatch",
+    "veo": "mismatch",
+    "deepseek": "match",
+    "mistral": "mismatch",
+    "cohere": "indexed excerpt, not compared",
+    "azure": "mismatch",
+    "bedrock": "HTTP 403",
+    "grok": "mismatch",
+    "qwen": "indexed excerpt, not compared",
+    "llama": "match",
+    "hf": "mismatch",
+    "copilot": "mismatch",
+    "eleven": "indexed excerpt, not compared",
+    "runway": "match",
+    "spec": "mismatch"
+  }
+}

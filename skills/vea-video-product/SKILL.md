@@ -8,20 +8,17 @@ license: MIT
 
 **Inputs.** Product state, approved claim, visible proof and final action.
 
-1. Choose the user problem, one action and the visible result. Confirm the product build and redact sensitive demo data.
+1. Confirm the build, problem and desired result. Redact data and check asset rights.
+2. Show the control and changed state for an app or the command and actual output for a CLI. Label simulated steps.
+3. Settle the camera before the cursor lands. Show contact, then move the pointer off the result. Keep exact labels legible in each crop.
+4. Close with one available action. Drop unsupported comparisons and invented endorsements.
 
-2. Plan before, action and after shots with identical starting conditions. Preserve loading time or clearly disclose edits.
-
-3. Reserve space for one call to action linked to the available product. Remove unsupported comparisons and invented social proof.
-
-4. Provide shot durations, capture requirements and the evidence behind each claim.
-
-For an exact label, use the approved layer and verify the lettering frame by frame.
-
-**Deliver** the demo outline. Keep originals. List checks run and gaps.
+**Deliver** the demo outline with capture needs, checks and gaps. Preserve originals.
 
 ## Pair each promise with proof
 
-Build a shot ledger with user problem, starting state, visible interaction, changed state and permitted claim. Use the same dataset and controls for comparisons. Connect the final action to the product state actually demonstrated.
+Log each shot’s frame range, starting state, action, result and supported claim. Match data and controls across comparisons. Time reveals to recorded speech or allow a silent reading hold.
+
+For optional frame and box checks, see `vea load --skill video-product --ref video-plan.md` and run `vea validate plan.json --format video-plan`. Inspect the actual render separately.
 
 **Check the result.** If a clip skips processing time, disclose the omission beside the demonstration. Without a measured baseline describe the observed outcome rather than claiming a speedup.

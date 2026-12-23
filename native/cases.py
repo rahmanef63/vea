@@ -110,6 +110,7 @@ def queries(root):
             [r[lang] for r in pairs.values() for lang in ["id", "en"]]
             + [x[1] for x in SAMPLE.values()]
             + EXTRA
+            + [row[0] for row in json.loads((root / "tests/media_queries.json").read_text())]
         )
     )
 
@@ -356,6 +357,39 @@ def regressions():
             ("extra", ["search", "--exp", "audit"]),
             ("extra", ["search", "--explain=false", "video"]),
             ("extra", ["route", "--allow-memory=yes"]),
+            ("separator", ["route", "SEO", "--debug", "--"]),
+            ("separator", ["route", "SEO", "--json", "--"]),
+            ("separator", ["search", "SEO", "--explain", "--"]),
+            ("separator", ["search", "SEO", "--explain", "--", "extra"]),
+            ("separator", ["check", "debugging", "--bad", "--"]),
+            ("separator", ["route", "--debug", "SEO", "--"]),
+            ("separator", ["search", "SEO", "--"]),
+            ("separator", ["search", "SEO", "extra", "--"]),
+            ("separator", ["route", "SEO", "extra", "--"]),
+            ("separator", ["check", "debugging", "extra", "--"]),
+            ("separator", ["search", "--unknown", "SEO", "--"]),
+            ("separator", ["search", "--=some words"]),
+            ("separator", ["search", "--="]),
+            ("separator", ["check", "--=oops"]),
+            ("separator", ["check", "--=some words"]),
+            ("separator", ["route", "--=some words"]),
+            ("separator", ["search", "--", "--=oops"]),
+            ("separator", ["check", "--", "--=oops"]),
+            ("parser", ["search", "-١٢"]),
+            ("parser", ["route", "-１２.٣"]),
+            ("parser", ["route", "--task", "-.٢"]),
+            ("parser", ["search", "-hfoo"]),
+            ("parser", ["route", "-hx"]),
+            ("parser", ["route", "-h=x"]),
+            ("parser", ["search", "--exp=two words"]),
+            ("parser", ["route", "--skill=two words"]),
+            ("parser", ["route", "--task=review kode", "--debug"]),
+            ("parser", ["route", "--skill", "no\u200b-such"]),
+            ("parser", ["route", "--skill", "\x01bad"]),
+            ("parser", ["check", "-٢.٢"]),
+            ("parser", ["check", "--he=\x01a"]),
+            ("parser", ["check", "--help=text with spaces"]),
+            ("parser", ["route", "--skill", "\U000e0001'\\\t\n"]),
             (
                 "extra",
                 [

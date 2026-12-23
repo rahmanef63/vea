@@ -53,7 +53,7 @@ Reduce output tokens without losing technical meaning: answer first, remove cere
 
 ## Set a loss budget
 
-Start with the requested decision or action. Reserve space for the decisive line, value with units, exceptions and recovery action. Replace repeated evidence with a count and a stable local reference only when the reader can retrieve it.
+Start with the requested decision or action. Reserve space for the decisive line, value with units, exceptions and recovery action. Collapse repeated matches only when the reader can reconstruct the paths and line numbers. Keep conflicting lines verbatim.
 
 For “three bullets”, spend one on each decision. Keep a blocking condition attached to its action. Drop the introduction before dropping a caveat.
 

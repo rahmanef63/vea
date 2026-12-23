@@ -95,10 +95,15 @@ def select(task, ids, allow, deny, debug=False):
                     if negated_at is None or negated_at >= match.start():
                         selected.append(name)
                         break
-            for candidate in engine.ranker.intents(g, text):
+            candidates = engine.ranker.intents(g, text)
+            # Only a positive request to edit the cut can displace a writing cue.
+            if (candidates == ['vea-video-edit'] and 'clear-writing' in selected and
+                    engine.ranker.media_match(text)[0] == 'vea-video-edit'):
+                selected.remove('clear-writing')
+            for candidate in candidates:
                 if candidate not in selected and (not selected or candidate.startswith('vea-')):
                     selected.append(candidate)
-            if not selected:
+            if not selected and engine.ranker.media_match(engine.ranker.positive(text))[0] != '':
                 try:
                     recipe=engine.suggest(engine.ranker.positive(text))
                 except ValueError:
@@ -261,9 +266,9 @@ def configure(sub):
     q.add_argument('--ttl-hours',type=float,default=24)
     q.add_argument('--per-minute',type=int,default=300,help='MCP requests per minute for all callers together')
     q.add_argument('--allow-origin',action='append',default=[],help='Browser origin that may call /mcp')
-    q=sub.add_parser('validate',help='Check a local raw HTML, JSON or SRT file without executing it')
+    q=sub.add_parser('validate',help='Check local HTML, JSON, SRT or a video plan without executing it')
     q.add_argument('file')
-    q.add_argument('--format',choices=['html','json','srt'])
+    q.add_argument('--format',choices=['html','json','srt','video-plan'])
     q=sub.add_parser('adapt',allow_abbrev=False,help='Choose minimal guides for one raw output')
     q.add_argument('task',nargs='?',default='')
     q.add_argument('--format',choices=['html','json','srt'],required=True)
@@ -359,6 +364,14 @@ def resolve_start(g,a):
         if 'redesign' in matches and 'website' in matches:
             matches.remove('website')
         hits=engine.ranker.intents(g,working)
+        # A qualifier such as "with captions" should not turn an explainer
+        # into a product demo. Inspect the initial deliverable independently.
+        first_clause = engine.ranker.CLAUSE.split(working, maxsplit=1)[0]
+        focus, _ = engine.ranker.media_match(first_clause)
+        if not a.recipe and focus is not None and focus != 'vea-video-product':
+            matches=[key for key in matches if key not in ('video','localize')]
+            if focus == 'ui-audit' and matches == ['website']:
+                matches=[]
         # Specific edit requests take precedence over generic media nouns.
         new_video=re.search(r'\b(?:buat|buatkan|bikin|create|make|build) (?:a )?video\b',working)
         if matches==['video'] and not new_video and any(k.startswith('vea-video-') and k!='vea-video-product' for k in hits):
@@ -382,6 +395,10 @@ def resolve_start(g,a):
             if a.renderer=='code':
                 raise ValueError('Renderer conflicts with requested generated video')
             a.renderer='generate'
+        if a.recipe == 'custom' and 'vea-video-storyboard' in hits and a.renderer != 'auto':
+            hits.append('vea-code-animation' if a.renderer == 'code' else 'vea-video-generate')
+        if focus in ('vea-code-animation','vea-video-ffmpeg') and a.recipe == 'custom':
+            hits.append('vea-video-storyboard')
         if had_silent:
             video_context=a.recipe=='video' or any(
                 engine.resolve(g,x).startswith('vea-video-') for x in [*a.skill,*hits])

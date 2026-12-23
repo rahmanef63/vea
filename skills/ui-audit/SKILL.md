@@ -27,7 +27,7 @@ Produce a measurable, read-only technical audit of a web interface with comparab
 ## Procedure
 
 1. **Establish evidence.** Identify the target, how it runs or which static/screenshot artifacts exist, and what cannot be verified. Separate deterministic findings from visual judgment.
-2. **Score five dimensions 0-4:**
+2. **Score five dimensions 0-4.** Cite the worst verified impact in each dimension. Give 0 for a blocked primary task, 1 for a major disruption, 2 for repeated minor failures, 3 for one minor failure and 4 when all scoped checks pass. If evidence cannot support a score, return `cannot_audit` and name the missing check.
    - Accessibility: contrast, keyboard/focus, roles/labels/states, semantics, alt text, forms, motion sensitivity.
    - Performance: layout thrashing, expensive animation/filter/blur, asset loading, bundle/render cost.
    - Theming: token use, hard-coded colors, dark-mode correctness, theme updates.
@@ -35,7 +35,7 @@ Produce a measurable, read-only technical audit of a web interface with comparab
    - Implementation integrity: repeated drift, interchangeable/decorative shortcuts, misleading content, consistency with the product system.
 3. **Verify each finding in context.** Cite location, category, impact, applicable standard, concrete recommendation, and whether it was directly verified. Call out false positives you checked.
 4. **Compute the report.** Total = sum of five scores (0-20) with the matching rating band: 18-20 excellent, 14-17 good, 10-13 acceptable, 6-9 poor, 0-5 critical. Tag findings P0 blocking, P1 major, P2 minor, P3 polish.
-5. **Include positives and gaps.** Note what works well and exactly what remained unverified (e.g., no rendered browser, no touch hardware).
+5. **Include positives and gaps.** Lead with any P0 even if the total rates well. State what passed and what remains unverified.
 
 ## Verification
 
@@ -51,9 +51,7 @@ Produce a measurable, read-only technical audit of a web interface with comparab
 
 ## Failure Checks
 
-- Do not report unverified assumptions as defects or skip positive findings.
-- Do not collapse distinct issues into vague advice; keep findings specific and prioritized.
-- Do not claim a browser/touch/device check that was not actually performed.
+- A screenshot can show clipping. It cannot establish keyboard reachability or load time.
 
 ## Test beyond the happy path
 

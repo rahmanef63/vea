@@ -20,11 +20,11 @@ Use a de-identified copy. Mark unsupported claims.
 
 Three comments came from one interview. Report one participant, not three votes. A second participant who completed the task supplies a useful contrasting path.
 
-Give the supporting and dissenting excerpts separate IDs. If a quote supports only one clause, narrow the finding or supply evidence for the other clause.
+Give conflicting excerpts separate IDs. For each theme report how many people were asked and how many answered. Exclude unasked participants from the denominator.
 
 ## Acceptance check
 
-Every quote must trace to a supplied note. Never extrapolate a convenience sample to a population. Return the evidence map with evidence.
+Every quote must trace to a supplied note. Never extrapolate a convenience sample to a population. Return the evidence map.
 
 ## Build a participant-by-theme matrix
 

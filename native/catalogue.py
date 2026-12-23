@@ -83,6 +83,7 @@ def metadata(vea, graph, names):
         patterns=list(vea.RULES.items()),
         stop=sorted(rank.STOP | {"vea"}),
         hints=rank.SEARCH_HINTS,
+        media=rank.MEDIA_RULES,
         negative=rank.NEG,
         clause=rank.CLAUSE.pattern,
         silent=rank.SILENT.pattern,
@@ -119,6 +120,8 @@ def parser_help(vea, names):
             for option in ("--no-memory", "--json", "--debug"):
                 child.add_argument(option, action="store_true")
     result = {"root": parser.format_usage(), "choices": ", ".join(names)}
+    result["decimal"] = list(ranges(str.isdecimal))
+    result["nonprintable"] = list(ranges(lambda c: not c.isprintable()))
     for cmd in ("search", "route"):
         child = sub.choices[cmd]
         result[cmd] = child.format_help()

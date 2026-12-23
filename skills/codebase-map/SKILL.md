@@ -53,8 +53,8 @@ Build a small, verifiable map of how a codebase or corpus is structured so later
 
 ## Audit one path through the graph
 
-Pick a concrete user action and follow its entry point, dispatch, data change and return path. For each edge retain file and symbol, revision, and evidence class (declared, inferred or observed). Collapse cycles as a group and point to the exit.
+Follow one request from entry through dispatch, state change and return. Record the revision, file and symbol at each hop. Group cycles and mark the exit. Keep test doubles on separate paths.
 
-Trace a single request through its actual imports. Mark each edge as observed or inferred. A test double belongs on a separate path.
+A registration is `EXTRACTED`. A call suggested by a default binding is `INFERRED`. Competing handlers with no known key remain `AMBIGUOUS`. Recheck affected callers after a change.
 
 **Check the result.** For a dynamically chosen handler, inspect registration and one trace. A manifest proves availability only. Leave an unresolved link where the dispatch key is unknown.
