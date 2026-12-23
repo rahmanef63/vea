@@ -48,9 +48,9 @@ Turn existing evidence into a testable specification.
 
 ## Stop / Abstain
 
-- If core inputs are too thin to write an honest spec, return `needs_clarification` with specific questions rather than fabricating a plan.
-- If the conversation conflicts with existing repo decisions, surface the conflict and ask which source wins.
-- Skip when no written specification is requested.
+- If evidence is too thin for a spec, return `needs_clarification` with specific questions. Do not invent a plan.
+- If the conversation and repo disagree, name the conflict and ask which source wins.
+- Skip unless asked for a written spec or an opt-in [Grill Me decision brief](references/grill-me.md).
 
 ## Failure Checks
 

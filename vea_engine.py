@@ -54,12 +54,17 @@ def digest(data):
     return hashlib.sha256(json.dumps(data, sort_keys=True, separators=(',',':')).encode()).hexdigest()
 
 
+def mode_aliases(row):
+    """Exact, opt-in entry points. Their words never enter lexical rankings."""
+    return {name: ref for ref, names in row.get('modes', {}).items() for name in names}
+
+
 def index(graph):
     mapping = {}
     for k in sorted(graph):
         v = graph[k]
         short = k[4:] if k.startswith('vea-') else k
-        for word in dict.fromkeys((k, short, v['id'], *v.get('aliases', []))):
+        for word in dict.fromkeys((k, short, v['id'], *v.get('aliases', []), *mode_aliases(v))):
             if word in mapping:
                 if mapping[word] != k:
                     raise ValueError('Alias collision')

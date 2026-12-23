@@ -59,9 +59,9 @@ class PublicIds(unittest.TestCase):
         plan_short = engine.plan(self.g, skills=['video-caption'])
         plan_long = engine.plan(self.g, skills=['vea-video-caption'])
         self.assertEqual(plan_short, plan_long)
-        # New guide contents change the catalog hash and cost. Pin the complete graph.
+        # New opt-in modes and checked assets change the catalog hash. Pin the complete graph.
         self.assertEqual(engine.digest(self.g),
-                         '3f49ec9974e49d13be7aa9bfd6d259c986f15298f654256c7f72cc6174191c8c')
+                         'a9353015c4205cb9334bc702906c2ee302d38f08f1288b7ff92499204cbbd764')
 
     def test_cli_table_all_47_public_short_ids(self):
         for key in sorted(set(self.g) - {'memory'}):
