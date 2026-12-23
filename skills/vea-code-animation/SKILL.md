@@ -8,20 +8,15 @@ license: MIT
 
 **Inputs.** Scene geometry, timing, frame rate and required end pose.
 
-1. Use time = integer frame / fps. Pin randomness, fonts and asset versions. Never accumulate frame deltas.
+1. Set time to integer frame / fps. Pin renderer, fonts and assets. Seed each object consistently across seeks.
+2. Interpolate between explicit endpoints, clamp progress and handle zero-duration cuts separately. Resolve parent transforms first.
+3. Wait for assets. Project label bounds through the camera at peak zoom and check collisions, including captions, in each target aspect.
+4. Export with frame rate, dimensions and frame count. State missing renderer dependencies.
 
-2. Express transforms as functions of frame index. Interpolate each property between explicit endpoints. Clamp progress and handle a zero-duration cut separately.
-
-3. Render the same frame twice from a cold start. Compare the results, then inspect first, last and transition frames for drift, clipping and broken hierarchy.
-
-4. Export the sequence with frame rate, dimensions and frame count. State missing renderer dependencies clearly.
-
-Loop two seconds at 24 fps over frames 0–47. Compare 48 to 0 separately to avoid a duplicate frame.
-
-**Deliver** the rendered sequence. Keep originals. List checks run and gaps.
+**Deliver** the rendered sequence when available. Keep originals. List checks run and gaps.
 
 ## Make seeking reproducible
 
-Define a frame evaluator that can reconstruct every property without prior draws. Resolve nested transforms from parent to child. Freeze asset readiness and random seeds. Compare a direct seek with a sequential render at the same time.
+Derive poses from absolute time. For a two-second loop at 24 fps, export frames 0–47. Compare frame 24 on a cold start, in playback and after seeking back from 47. Compare 48 to 0 separately.
 
 **Check the result.** Sample the frame before a cut, the cut itself and the next frame. If positions match but the object jerks, inspect anchor and velocity continuity. Store the first divergent frame with the renderer version.

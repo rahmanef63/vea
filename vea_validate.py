@@ -8,7 +8,7 @@ import sys
 import re
 import unicodedata
 
-FORMATS=('html','json','srt')
+FORMATS=('html','json','srt','video-plan')
 
 
 def visible(text):
@@ -93,7 +93,7 @@ def read_local(path):
 
 def check_bytes(raw,fmt):
     if fmt not in FORMATS:
-        raise ValueError('Choose html, json or srt')
+        raise ValueError('Choose html, json, srt or video-plan')
     if not 0<len(raw)<=MAX_BYTES:
         raise ValueError('Expected a nonempty file of at most 8 MiB')
     body=raw.decode('utf-8-sig').replace('\r\n','\n').replace('\r','\n')
@@ -103,8 +103,14 @@ def check_bytes(raw,fmt):
     if not body or body.startswith(('~~~','```')) or body.endswith(('~~~','```')):
         raise ValueError('Expected raw file contents without Markdown fences')
     result=dict(format=fmt,passed=True,sha256=hashlib.sha256(raw).hexdigest(),scope="structure")
-    if fmt=='json':
-        json.loads(body,object_pairs_hook=unique,parse_constant=reject_constant,parse_float=finite)
+    if fmt in ('json', 'video-plan'):
+        value=json.loads(body,object_pairs_hook=unique,parse_constant=reject_constant,parse_float=finite)
+        if fmt=='video-plan':
+            if __package__:
+                from .vea_video import check_plan
+            else:
+                from vea_video import check_plan
+            result.update(check_plan(value))
     elif fmt=='html':
         doc=Document()
         doc.feed(body)

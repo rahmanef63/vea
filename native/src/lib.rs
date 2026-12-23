@@ -10,6 +10,8 @@ use std::sync::OnceLock;
 struct Help {
     root: String,
     choices: String,
+    decimal: Vec<[u32; 2]>,
+    nonprintable: Vec<[u32; 2]>,
     route: String,
     route_usage: String,
     search: String,
@@ -46,19 +48,42 @@ fn usage(cmd: &str, msg: &str) -> String {
 fn py_space(c: char) -> bool {
     c.is_whitespace() || matches!(c, '\u{1c}'..='\u{1f}')
 }
-fn flag(s: &str) -> bool {
+// Match CPython's Unicode tables for argparse's negative numbers and repr().
+fn flag(cmd: &str, s: &str) -> bool {
     let Some(t) = s.strip_prefix('-') else {
         return false;
     };
-    if t.is_empty() || s.contains(' ') {
-        return false;
+    if t.starts_with('h') {
+        return true;
     }
-    let (left, right) = t.split_once('.').unwrap_or(("", t));
-    right.is_empty()
-        || !left
-            .bytes()
-            .chain(right.bytes())
-            .all(|b| b.is_ascii_digit())
+    if s.contains(' ') {
+        // An attached value may contain spaces. Unknown options with spaces
+        // are positional arguments in argparse.
+        return s.split_once('=').is_some_and(|(key, _)| {
+            key == "--help"
+                || (cmd == "route"
+                    && matches!(
+                        key,
+                        "--task"
+                            | "--skill"
+                            | "--debug"
+                            | "--json"
+                            | "--allow-memory"
+                            | "--no-memory"
+                    ))
+                || (key.len() >= 2
+                    && ((cmd == "search" && "--explain".starts_with(key))
+                        || (cmd != "route" && "--help".starts_with(key))))
+        });
+    }
+    let number = t.strip_suffix('\n').unwrap_or(t);
+    let (left, right) = number.split_once('.').unwrap_or(("", number));
+    !t.is_empty()
+        && (right.is_empty()
+            || !left.chars().chain(right.chars()).all(|c| {
+                c.is_ascii_digit()
+                    || (!c.is_ascii() && help().is_ok_and(|h| port::in_ranges(c, &h.decimal)))
+            }))
 }
 fn quoted(value: &str) -> String {
     let q = if value.contains('\'') && !value.contains('"') {
@@ -66,13 +91,30 @@ fn quoted(value: &str) -> String {
     } else {
         '\''
     };
-    let v = value
-        .replace('\\', "\\\\")
-        .replace(q, &format!("\\{q}"))
-        .replace('\n', "\\n")
-        .replace('\t', "\\t")
-        .replace('\r', "\\r");
-    format!("{q}{v}{q}")
+    let mut out = String::new();
+    out.push(q);
+    for c in value.chars() {
+        match c {
+            '\n' => out.push_str("\\n"),
+            '\t' => out.push_str("\\t"),
+            '\r' => out.push_str("\\r"),
+            c if c == q || c == '\\' => {
+                out.push('\\');
+                out.push(c);
+            }
+            c if help().is_ok_and(|h| port::in_ranges(c, &h.nonprintable)) => {
+                let n = c as u32;
+                out.push_str(&match n {
+                    0..=0xff => format!("\\x{n:02x}"),
+                    0x100..=0xffff => format!("\\u{n:04x}"),
+                    _ => format!("\\U{n:08x}"),
+                });
+            }
+            c => out.push(c),
+        }
+    }
+    out.push(q);
+    out
 }
 
 // Match json.dumps(ensure_ascii=False,sort_keys=True) for search. The compact
@@ -146,6 +188,7 @@ pub fn run(
     }
     let mut positional = false;
     let mut query = None;
+    let mut extra_after_query = false;
     let mut task = None;
     let mut ids = Vec::new();
     let mut unknown = Vec::new();
@@ -154,10 +197,16 @@ pub fn run(
     while let Some(argument) = iter.next() {
         let raw = argument.as_str();
         if !positional && raw == "--" {
+            // argparse can consume the separator with a positional argument
+            // only until the next option or excess positional argument.
+            if extra_after_query {
+                unknown.push(raw);
+            }
             positional = true;
             continue;
         }
-        if !positional && flag(raw) {
+        if !positional && flag(cmd, raw) {
+            extra_after_query = query.is_some();
             let (key, attached) = raw
                 .split_once('=')
                 .map_or((raw, None), |(k, v)| (k, Some(v)));
@@ -166,11 +215,13 @@ pub fn run(
             } else {
                 key
             };
-            if key == "-h"
+            if key.starts_with("-h")
                 || key == "--help"
                 || (cmd == "search" && key.starts_with("--h") && "--help".starts_with(key))
             {
-                if let Some(extra) = attached {
+                if let Some(extra) = attached
+                    && (key == "-h" || key.starts_with("--"))
+                {
                     return Err(usage(
                         cmd,
                         &format!(
@@ -191,7 +242,7 @@ pub fn run(
                     let value = match attached {
                         Some(x) => x,
                         None => iter
-                            .next_if(|s| !flag(s))
+                            .next_if(|s| !flag(cmd, s))
                             .ok_or_else(|| {
                                 usage(cmd, &format!("argument {key}: expected one argument"))
                             })?
@@ -215,6 +266,12 @@ pub fn run(
                     }
                     continue;
                 }
+                ("search", "--") => {
+                    return Err(usage(
+                        cmd,
+                        &format!("ambiguous option: {raw} could match --help, --explain"),
+                    ));
+                }
                 ("search", "--explain") => explain = true,
                 ("route", "--allow-memory") => allow = true,
                 ("route", "--no-memory") => deny = true,
@@ -237,6 +294,7 @@ pub fn run(
         } else if query.is_none() {
             query = Some(raw)
         } else {
+            extra_after_query = true;
             unknown.push(raw)
         }
     }

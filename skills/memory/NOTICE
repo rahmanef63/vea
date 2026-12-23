@@ -31,9 +31,11 @@ Permissive upstream sources (`permitted_adapt`):
 - claude-reflect (BayramAnnakov, MIT): https://github.com/BayramAnnakov/claude-reflect @ b6c42326903af3dd2bf3772b979730a44d8548ca
 - Graphiti (getzep, Apache-2.0): https://github.com/getzep/graphiti @ 7a8efd5b27a24be9f9e9201568b7d3a09a67a6bf
 - Mem0 (mem0ai, Apache-2.0): https://github.com/mem0ai/mem0 @ 50d6f4435b39a94fcc410fc25b45e237849d3bc5
+- Mem0 retrieval review (Apache-2.0) https://github.com/mem0ai/mem0/tree/01e71093f862b7a76d83384433f7be3a955da06e
+- Claude-Mem (Apache-2.0) https://github.com/thedotmack/claude-mem/tree/780b7497788f33795acdf4b7cb9d6c985760dbc0
 - LangMem (langchain-ai, MIT): https://github.com/langchain-ai/langmem @ fe6d15e70d8bb0747683be4ac251f7841d8fafad
-- MemGPT (Packer et al., CC BY 4.0): https://arxiv.org/abs/2310.08560
-- LongMemEval (Wu et al., CC BY 4.0): https://arxiv.org/abs/2410.10813
+- MemGPT (Packer et al., CC BY 4.0): https://arxiv.org/abs/2310.08560v2
+- LongMemEval (Wu et al., CC BY 4.0): https://arxiv.org/abs/2410.10813v2
 
 Reference-only citations (concepts cited only, zero text copied):
 - Greshake et al., Indirect Prompt Injection (arXiv:2302.12173v2, arXiv perpetual license)

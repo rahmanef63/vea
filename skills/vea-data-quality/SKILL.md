@@ -28,6 +28,8 @@ Account for every original row once. Never merge on a display name alone. Return
 
 ## Make a validation contract
 
-For each critical column record grain, allowed values, unit, null policy and the action on violation. Distinguish hard failures from review flags. Keep rejected examples redacted and link them to original row numbers.
+Record grain, allowed values, unit, null policy and action for each critical column. Report violation counts with denominators. Separate blockers from review flags and link redacted examples to original rows.
+
+For a many-to-one join, require unique, non-null lookup keys. Two payments and two lookup rows for the same key would produce four matches. Block the join and flag both lookup rows.
 
 **Check the result.** Before joining, count unique keys on each side. A many-to-many join can multiply a valid total. Reconcile pre-join and post-join counts and amounts, including unmatched records.

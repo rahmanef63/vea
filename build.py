@@ -53,7 +53,7 @@ def build(root):
             ref["path"] = "blobs/" + ref["sha256"]
     assets["vea/assets/catalog.json"] = json.dumps(portable, sort_keys=True).encode()
     assets["vea/assets/graph.json"] = (root/"graph.json").read_bytes()
-    for mod in ("vea_prompt.py","vea_adapt.py","vea_validate.py","vea_rank.py","vea_cases.py","vea_engine.py","vea_mcp.py","vea_session.py"):
+    for mod in ("vea_prompt.py","vea_adapt.py","vea_validate.py","vea_video.py","vea_rank.py","vea_cases.py","vea_engine.py","vea_mcp.py","vea_session.py"):
         assets["vea/scripts/"+mod]=(root/mod).read_bytes()
     assets["vea/scripts/vea_cli.py"] = (root/"vea.py").read_bytes()
     assets["vea/SKILL.md"] = (root/"agents/vea/SKILL.md").read_bytes()

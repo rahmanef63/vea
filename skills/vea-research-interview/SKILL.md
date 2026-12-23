@@ -20,7 +20,7 @@ Use a de-identified copy. Mark unsupported claims.
 
 Replace “Would an easier export help?” with “Walk me through the last time you shared a report. What did you do after downloading it?” Probe workarounds before showing a design.
 
-Ask for a recent attempt before offering an example. Record a declined answer as missing. Never complete a participant’s story using a sample response.
+Ask for unaided recall before giving examples. If two accounts disagree, keep both with dates and ask which event changed. Leave declined answers blank.
 
 ## Acceptance check
 

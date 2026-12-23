@@ -8,6 +8,8 @@ These are the projects matched to the requested names, grouped by job. Dates are
 
 Ambiguous names use the linked owners. Agent Skills refers to Vercel, REA to isTurn and GSD to the [successor of get-shit-done](https://github.com/gsd-build/get-shit-done). Anthropic review is limited to webapp-testing and frontend-design. We did not import plugin code, templates or media.
 
+[Workflow depth and source evidence](skill-audit.md) · [Machine-readable audit](../registry/skill-audit.json)
+
 ## Skill-specific updates
 
 VEA refreshed [Video Motion](../skills/vea-video-motion/SKILL.md) on 2026-12-21 using [HyperFrames](https://github.com/heygen-com/hyperframes/tree/148faad757026b1a9cd9308c43c0d9bd1d762058) (2026-12-21) and [Diagram Design](https://github.com/cathrynlavery/diagram-design/tree/95425ddeaa260935288e498ac36f1a8a7cbd90e6) (2026-12-19). Dates in parentheses are upstream commit dates in UTC. The [per-skill pins](../registry/adaptations.json) record the reviewed files and licenses. Other skills retain the review below.
@@ -65,6 +67,7 @@ For animation engines, players and encoders, see [Pick an animation reference by
 | [Anthropic Skills](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0) | 2026-12-04 | Apache-2.0 (two directories only) | Practice |
 | [OpenMontage](https://github.com/OpenMontageInc/OpenMontage/tree/5e978c76d30dd8f209f27ef332be02099ec2807e) | 2026-12-15 | AGPL-3.0 | Track |
 | [HyperFrames](https://github.com/heygen-com/hyperframes/tree/a81aca21b25e88d5cd2ba88ab9eb04d11d36822c) | 2026-12-16 | Apache-2.0 | Practice |
+| [Explainer Video](https://github.com/doorlessai/explainer-video/tree/54a75ec737d3f184998b5efeff1e823d6253c048) | 2026-12-20 | MIT, method only. Excludes media and identity | [Practice](explainer-video.md) |
 | [Humanizer](https://github.com/blader/humanizer/tree/a7d8ee075f06e624024beac0d4485b179a5e16ab) | 2026-12-13 | MIT | Practice |
 | [I Have ADHD](https://github.com/felipotr/i-have-adhd-skill/tree/07684c4ab625dd7d1ea6e99e065f60bc0ac6a1ba) | 2026-07-28 | MIT | Practice |
 | [Marketing Skills](https://github.com/coreyhaines31/marketingskills/tree/913b9028f33948979784d5fe012f604d42eb9b7c) | 2026-12-14 | MIT | Practice |

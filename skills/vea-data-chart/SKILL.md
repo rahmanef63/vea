@@ -28,6 +28,8 @@ Compare each rendered mark with the source. Check the longest label and monochro
 
 ## Check the encoding
 
-Write one sentence naming the comparison. Map every channel to a field, scale, unit and missing-value policy. Retain raw values in an accessible table. Validate a low value, a high value and an absent observation against the rendered chart.
+Name the comparison. Map channels to fields, scales, units and missing-value rules. Keep raw values in an accessible table. Check both extremes and one missing value against the chart.
+
+For horizontal bars in equal-width panels, use one scale spanning both datasets. If the maxima are 10 and 100, bars for 10 must match in length.
 
 **Check the result.** For a monthly series that skips April, draw a gap and mark coverage. A zero-height mark would assert a measurement. For side-by-side bars, check that both use the same baseline.

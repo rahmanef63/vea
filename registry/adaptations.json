@@ -69,7 +69,8 @@
   },
   "vea-code-animation": {
     "sources": [
-      "heygen-com-hyperframes"
+      "heygen-com-hyperframes",
+      "doorlessai-explainer-video"
     ],
     "practice": "Make seeking reproducible"
   },
@@ -240,7 +241,8 @@
   "vea-video-audit": {
     "sources": [
       "heygen-com-hyperframes",
-      "affaan-m-ecc"
+      "affaan-m-ecc",
+      "doorlessai-explainer-video"
     ],
     "practice": "Separate export checks from playback"
   },
@@ -312,7 +314,8 @@
   "vea-video-product": {
     "sources": [
       "heygen-com-hyperframes",
-      "coreyhaines31-marketingskills"
+      "coreyhaines31-marketingskills",
+      "doorlessai-explainer-video"
     ],
     "practice": "Pair each promise with proof"
   },
@@ -333,7 +336,8 @@
   "vea-video-style": {
     "sources": [
       "leonxlnx-taste-skill",
-      "heygen-com-hyperframes"
+      "heygen-com-hyperframes",
+      "doorlessai-explainer-video"
     ],
     "practice": "Test a style against content"
   },

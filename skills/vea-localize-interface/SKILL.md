@@ -20,7 +20,7 @@ Use a de-identified copy. Mark unsupported claims.
 
 For Indonesian, “Save {count} items” can become “Simpan {count} item”. Preserve the count variable exactly. An action that publishes immediately needs a different verb from saving a draft.
 
-Pair one source and target string as a style example. Require the same placeholder names and counts on a second string, even when their order changes.
+Use a translated pair to set tone. Allow variables to move while preserving their names and counts.
 
 ## Acceptance check
 
@@ -28,6 +28,6 @@ List missing keys and unresolved context. Reject a translation that changes who 
 
 ## Protect the string contract
 
-Compare keys and placeholder counts by branch, including format specifiers. Keep variable escaping consistent with the host. Test plural and fallback behavior with representative locale values. Report unresolved keys separately from intentionally shared brand terms.
+Compare placeholders, format specifiers and escaping per branch. Exercise the host’s plural rules. Interpolate `0`, `false` and an empty string separately, then omit the variable. Check that valid values survive and record how missing input is handled. Separate unresolved keys from shared brand terms.
 
 **Check the result.** Pseudo-expand the longest button label and test wrapping and focus. Substitute sample values containing punctuation. A translated label that silently truncates the amount or changes publication scope must block handoff.

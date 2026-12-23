@@ -97,6 +97,7 @@ SEARCH_HINTS = (
     ('vea-write-storytelling', 'story|stories|cerita|kisah|narasi', 'customer|customers|client|pelanggan|klien|pengguna'),
     ('vea-design-tokens', 'contrast|kontras', 'button|buttons|tombol|warna|color|colors|colour|colours|teks|text'),
     ('ui-audit', REVIEW, WEB_UI),
+    ('ui-audit', REVIEW, 'ui|ux'),
     ('vea-localize-interface', 'translate|localize|localise|terjemahkan|lokalisasi', WEB_UI),
     ('vea-design-visual', 'poster|posters|flyer|flyers|selebaran|pamflet|spanduk'),
     ('vea-research-synthesis', 'interview|interviews|wawancara|transcript|transcripts|transkrip',
@@ -115,6 +116,53 @@ STOP=set('a the for of to and in with my this on please make create me your an b
 NEG=r"\b(?:no|not|without|skip|never|avoid|avoiding|omit|exclude|disable|stop|don'?t|doesn'?t|didn'?t|can'?t|cannot|won'?t|wouldn'?t|shouldn'?t|couldn'?t|mustn'?t|isn'?t|aren'?t|jangan|tanpa|tidak|tak|kecuali|bukan|hindari)\b"
 SILENT=re.compile(r'\b(?:silent|tanpa suara|tanpa audio|no audio|without audio)\b')
 CLAUSE=re.compile(r'[,;.!?+&\n]|\b(?:and|dan|lalu|then|dengan|with|but|tapi|namun)\b')
+
+
+# First specific deliverable wins within one positive clause. An empty target
+# means the request needs clarification. Never infer dubbing vs. subtitles.
+_VIDEO = 'video|videos|footage|rekaman'
+_TRANSLATE = 'translate|translation|localize|localise|terjemahkan|terjemahan|lokalisasi'
+_CAPTIONS = 'subtitle|subtitles|caption|captions|takarir|srt|webvtt'
+_EXPLAIN = 'explainer|penjelasan|penjelas|eksplainer'
+_PRODUCT = 'product|produk|demo|demonstrasi|saas|cli|aplikasi|app'
+MEDIA_RULES = (
+    ('ui-audit', _VIDEO, REVIEW, 'ui|ux|interface|antarmuka|aksesibilitas|accessibility'),
+    ('ui-audit', 'review ui|review ux'),
+    ('code-review', _VIDEO, 'code review|review kode|review code|audit code|audit kode'),
+    ('vea-localize-interface', _VIDEO, _TRANSLATE, 'interface|antarmuka|ui|page|halaman', 'labels|label|button|tombol'),
+    ('vea-video-caption', _VIDEO, _TRANSLATE, _CAPTIONS),
+    ('vea-video-caption', _TRANSLATE, 'subtitle|subtitles|takarir|srt|webvtt'),
+    ('vea-video-voice', _TRANSLATE, 'voiceover|voice over|dubbing|sulih suara'),
+    ('vea-localize-interface', _VIDEO, _TRANSLATE, 'interface|antarmuka|ui|page|halaman'),
+    ('', _VIDEO, _TRANSLATE),
+    ('', 'presentation|presentasi|slides|slide deck', 'product|produk|demo|explainer|video|videos'),
+    ('vea-video-clip', _VIDEO, 'shorts|reels|potong video', _PRODUCT + '|' + _EXPLAIN),
+    ('vea-video-audit', _VIDEO, REVIEW, _PRODUCT + '|' + _EXPLAIN + '|export|ekspor'),
+    ('vea-video-script', _VIDEO, 'script|naskah|skrip', _PRODUCT + '|' + _EXPLAIN),
+    ('vea-video-edit', _VIDEO, 'edit|editing|sunting|trim|pangkas', _PRODUCT + '|' + _EXPLAIN),
+    ('vea-video-caption', _VIDEO, _CAPTIONS, _PRODUCT + '|' + _EXPLAIN),
+    ('vea-video-motion', _VIDEO, 'motion graphics|grafis gerak', _EXPLAIN),
+    ('vea-video-voice', _VIDEO, 'voiceover|voice over|sulih suara', _PRODUCT + '|' + _EXPLAIN),
+    ('vea-video-storyboard', _VIDEO, 'storyboard|shot list|papan cerita', _PRODUCT + '|' + _EXPLAIN),
+    ('vea-video-ffmpeg', _VIDEO, _EXPLAIN, 'ffmpeg'),
+    ('vea-video-product', _VIDEO, _PRODUCT, _EXPLAIN),
+    ('vea-video-generate', _VIDEO, _EXPLAIN, 'generate video|video generation|text to video'),
+    ('vea-code-animation', _VIDEO, _EXPLAIN, 'using code|pakai kode|in code'),
+    ('vea-video-product', _VIDEO, 'demo|demonstrasi'),
+    ('vea-video-storyboard', _VIDEO + '|animation|animasi', _EXPLAIN),
+)
+
+
+def media_match(text):
+    if CLAUSE.search(clean(text).strip('.,;!? ')):
+        return None, []
+    padded = ' ' + normalize(text) + ' '
+    for target, *groups in MEDIA_RULES:
+        terms = [next((term for term in group.split('|') if ' ' + term + ' ' in padded), None)
+                 for group in groups]
+        if all(terms):
+            return target, terms
+    return None, []
 
 
 def normalize(text):
@@ -173,7 +221,20 @@ def _search_hints(query):
 
 
 def rank(graph,query,pack=''):
-    return _rank(graph, query, pack, _search_hints(query))
+    clean_query = clean(query).strip('.,;!? ')
+    focus, terms = media_match(positive(query)) if not CLAUSE.search(clean_query) else (None, [])
+    if focus == '':
+        return []
+    hints = _search_hints(query)
+    if focus:
+        # Supply the same concept evidence as a search hint, without altering
+        # the posting frequencies or promoting a keyword to a global cue.
+        hints[focus] = len(terms), tokens(' '.join(terms))
+    rows = _rank(graph, query, pack, hints)
+    if focus is None:
+        return rows
+    return [r for r in rows if r['skill'] == focus or
+            (not r['skill'].startswith('vea-video-') and r['skill'] != 'vea-localize-interface')]
 
 
 def _rank(graph,query,pack,hints):
@@ -221,6 +282,11 @@ def intents(graph,text):
         if match:
             clause=clause[:match.start()]
         if not clause.strip():
+            continue
+        focus, _ = media_match(clause)
+        if focus is not None:
+            if focus and focus not in chosen:
+                chosen.append(focus)
             continue
         rows=_rank(graph,clause,'',{})
         candidates=[r for r in rows if r['cue']]

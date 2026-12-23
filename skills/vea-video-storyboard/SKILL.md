@@ -16,7 +16,7 @@ license: MIT
 
 4. Check the final frame count against the target. Flag shots needing substitute assets and cuts that hide a required detail.
 
-Show entry, one camera or subject action and exit. Match the exit to the next shot’s entry.
+Match each exit to the next entry. For optional frame checks use the product guide’s video-plan reference. Verify fractional rates in the editor.
 
 **Deliver** the shot list. Keep originals. List checks run and gaps.
 
