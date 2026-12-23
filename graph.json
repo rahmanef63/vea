@@ -116,7 +116,14 @@
     "tags": [
       "scope",
       "acceptance"
-    ]
+    ],
+    "modes": {
+      "grill-me.md": [
+        "/grill-me",
+        "grill-me",
+        "grill me"
+      ]
+    }
   },
   "ui-audit": {
     "aliases": [

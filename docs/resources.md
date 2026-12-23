@@ -1,5 +1,7 @@
 # Sources and weekly review
 
+The Requirements pack also offers a separately pinned [Grill Me interview mode](guide.md#grill-me-opt-in-plan-interview). Its [per-workflow pin and audited files](../registry/adaptations.json) supplement, rather than replace, the historical spec-synthesis review below.
+
 [48 workflow decisions](audit.md) · [File digests and rights](../registry/sources.json) · [Weekly checker](https://github.com/official-manef/vea-lab/tree/main/tools/watch)
 
 For public vendor documentation see [prompt practices](prompts.md) and the [separate reference-only register](../registry/prompt-sources.json). The following project review covers repositories.

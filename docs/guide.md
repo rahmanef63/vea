@@ -107,3 +107,16 @@ Preview without state first. Tasks with no clear specialist use just the final i
 Give a short positive brief. Use `--skill ID` to pin required work, `--exclude ID` for exclusions and `--budget N` for estimated guide and final reminder tokens. Explicit IDs replace inference. Dependencies and the final reminder must fit. Memory requires a separate authorized local plan. Repeat the same exact `--model` on adapt and next. Recognized keys are `ollama-cloud/deepseek-v4.1-flash:1017`, `ollama-cloud/deepseek-v4.1-flash:1214` and `gemini-4-neon-high`. Other keys use generic output checks. No provider is contacted.
 
 The strict HTML subset requires one html root, explicit closing tags on non-void elements and one nonempty title. JSON rejects duplicate keys and nonfinite numbers. SRT requires sequential nonoverlapping cues. Check requirements, calculations and displayed behavior separately. The CLI reads data without executing it. Keep reports and verification receipts separate from raw output.
+
+## Grill Me: opt-in plan interview
+
+For a plan that needs pressure-testing, use the existing `requirements` workflow in its named interview mode. The interactive conversation happens in your agent; VEA's offline CLI only selects and prints a checked guide.
+
+```sh
+vea search /grill-me --explain
+vea route /grill-me --json
+vea load --skill grill-me
+vea run --skill grill-me 'Decide who may export our CSV report'
+```
+
+`/grill-me`, `grill-me` and the whole phrase `grill me` are exact selectors, not keyword triggers. Pass a brief separately with `run --skill grill-me`. In a host that does not register slash commands, use the CLI form. `load --skill requirements` alone keeps the ordinary spec workflow; it does not request an interview or automatically load the optional interview reference. A plan or `start` selects the base workflow; use the explicit `load` or `run` form above to include the interview guide. See the [procedure and worked example](../skills/requirements/references/grill-me.md).

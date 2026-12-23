@@ -138,14 +138,14 @@ def read_verified(entry):
     return raw.decode("utf8")
 
 
-def materialize(names, model, refs, provider=''):
+def materialize(names, model, refs, provider='', modes=None):
     index = catalog()
     rows = []
     if refs and len(names) != 1:
         raise ValueError("Use --ref with exactly one permitted skill.")
     for name in names:
         item = index[name]
-        extra = list(refs)
+        extra = list(refs) + (modes or {}).get(name, [])
         if model:
             extra.extend(item.get("fallback", []))
             extra.extend(item.get("profiles", {}).get(model, []))
@@ -688,10 +688,18 @@ def main(argv=None):
         task = sys.stdin.read(32001)
     if not args.skill and not task.strip():
         p.error("Supply a task, '-' for stdin or --skill ID.")
+    # Match a trusted, explicit --skill argument, never text inside the brief.
+    modes = {}
+    if args.cmd in ('load', 'run'):
+        for alias in args.skill:
+            key = names[alias]
+            ref = engine.mode_aliases(g[key]).get(alias)
+            if ref:
+                modes.setdefault(key, []).append(ref)
     args.skill=[names[x] for x in args.skill]
     result = select(task, args.skill, args.allow_memory, args.no_memory, args.debug)
     if args.cmd != "route":
-        result["skills"] = materialize(result["selected_ids"], args.model, args.ref, args.provider)
+        result["skills"] = materialize(result["selected_ids"], args.model, args.ref, args.provider, modes)
     if args.json or args.cmd == "route" or args.debug:
         print(json.dumps(result, ensure_ascii=False, separators=(",", ":")))
     else:

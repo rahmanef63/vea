@@ -52,7 +52,7 @@ def report(audit, registry):
         "bytes across the initial and follow-up reviews, including skill overrides. Zero means no registered digest. "
         "Live documents use dated observations. The table links one representative method per mapped source. "
         "See [file digests and license evidence](../registry/sources.json) for exact scope. "
-        "Video Motion uses [two separate revisions](../registry/adaptations.json) as shown in its row.", '',
+        "Video Motion and Requirements use [per-workflow revision pins](../registry/adaptations.json).", '',
         f"{uses['unmapped']} permitted candidates have no current mapping. Historical credits remain. "
         f"{uses['reference']} pointers stay reference-only, including [14 animation projects](animation-references.md). "
         f"{uses['blocked']} blocked sources are excluded from reuse. Keep unclear or restricted content out of "

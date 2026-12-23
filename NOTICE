@@ -248,3 +248,9 @@ https://github.com/letta-ai/letta/tree/56ba9c25552605eec89de8ed3dc6394b625c1993
 
 Ponytail (MIT) — Copyright (c) 2026 DietrichGebert
 https://github.com/DietrichGebert/ponytail/tree/c01848810e995f356b91dfcf5d1d24fa8c5dda67
+
+Optional Requirements / Grill Me interview: original VEA adaptation of the named
+adapter and grilling method in mattpocock/skills (MIT; Copyright (c) 2026 Matt Pocock).
+https://github.com/mattpocock/skills/tree/688f28b1fffc493a91d0d92f4a41ec1a8a853194
+LICENSE: https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/LICENSE
+This additional pin does not replace the historical requirements synthesis credit above.

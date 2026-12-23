@@ -101,9 +101,14 @@
         "cost": 260,
         "path": "skills/requirements/references/fallback-guidance.md",
         "sha256": "ce615d164458989c8e00bccb4b1b767d1ef70a860396c208c319eca0d8b46258"
+      },
+      "grill-me.md": {
+        "cost": 845,
+        "path": "skills/requirements/references/grill-me.md",
+        "sha256": "cbd519f8fdc606b8ff27ea894287a4b5fcf85c2316b8e0dd4f1cda8223b49c7c"
       }
     },
-    "sha256": "6066186fcd42281844c9a21371b9c27fbfb92f9bc0d47a339f63f6b3f521d598"
+    "sha256": "a648a0b8d6c808f6dbacc976951cccd12e4765b93ba4a0ac7f4ac2f3f81ad207"
   },
   "ui-audit": {
     "cost": 894,

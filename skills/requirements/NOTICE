@@ -25,3 +25,9 @@ endorsement by upstream authors or projects is implied.
   brittle paths, explicit out-of-scope. Rejected: automatic issue-tracker
   publishing, triage-label side effects, plugin setup dependency, nested
   skill-call delegation. No upstream code or scripts included.
+
+Optional Grill Me interview method — original VEA wording, not copied upstream prose.
+Copyright (c) 2026 Matt Pocock, MIT: https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/LICENSE
+Reviewed adapter: https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/productivity/grill-me/SKILL.md
+Reviewed method: https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/productivity/grilling/SKILL.md
+The current method groups independent decisions; a historical one-question adapter is at https://github.com/mattpocock/skills/blob/62f43a18177be6ec82da242e59ffbc490a4c22ea/skills/productivity/grill-me/SKILL.md. VEA defaults to one question and makes batching optional. No other extension, service or issue tracker is needed.

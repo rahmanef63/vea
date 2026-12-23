@@ -59,7 +59,20 @@
       "bmad-code-org-bmad-method",
       "open-gsd-gsd-core"
     ],
-    "practice": "Trace a decision to acceptance"
+    "practice": "Trace a decision to acceptance",
+    "pins": {
+      "mattpocock-skills-requirements": {
+        "revision": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+        "commit_date": "2026-12-23T14:30:31Z",
+        "reviewed_utc": "2026-12-23",
+        "license_evidence": "https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/LICENSE",
+        "audited_files": {
+          "skills/productivity/grill-me/SKILL.md": "caaf8b8de1684f96e26b28f3c29189db5c89cce4b73e1c93d86164f66ef88637",
+          "skills/productivity/grilling/SKILL.md": "f0596f6b01bf15857a2f237f1243cb70e38663d6bf44f13955c83fb0263ca5bb",
+          "LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
+        }
+      }
+    }
   },
   "ui-audit": {
     "sources": [

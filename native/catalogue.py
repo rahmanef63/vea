@@ -143,7 +143,7 @@ def checks(vea, graph, usage, out):
     ]
     catalog = vea.catalog()
     for i, (key, row) in enumerate(sorted(graph.items())):
-        names = ", ".join(map(literal, [row["id"], *row["aliases"]]))
+        names = ", ".join(map(literal, [row["id"], *row["aliases"], *vea.engine.mode_aliases(row)]))
         body, output = "None", ""
         if key != "memory":
             item = catalog[key]

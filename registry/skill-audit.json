@@ -100,7 +100,7 @@
       "score": 2,
       "claim": "Trace a decision to acceptance",
       "upstream": {
-        "mattpocock-skills-requirements": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
+        "mattpocock-skills-requirements": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
         "bmad-code-org-bmad-method": "466d3822ba28eeff215d08a52500b2aa4df06cf3",
         "open-gsd-gsd-core": "a2f94d1233c3550f2b016f772d6b0cd1bf0152df"
       },
@@ -960,7 +960,7 @@
       "license": "MIT",
       "rights": "permitted_adapt",
       "use": "mapped",
-      "matched_digests": 3,
+      "matched_digests": 6,
       "method": "Connect user stories to implementation decisions and a test boundary.",
       "example_file": "skills/engineering/to-spec/SKILL.md#L31"
     },
