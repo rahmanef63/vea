@@ -7,11 +7,11 @@
     "sha256": "330e3c3f28c23369fc45859fb31018e2404345626abd7b07d6eb3b018ba18ab4"
   },
   "code-review": {
-    "cost": 702,
+    "cost": 728,
     "description": "Use when performing read-only, defect-first reviews of source code, git diffs, pull requests, security boundaries, error handling, or test coverage to report changed location, concrete trigger, impact, minimum fix, and required regression test. Skip when no code, diff, or implementation artifact is being inspected.",
     "path": "skills/code-review/SKILL.md",
     "references": {},
-    "sha256": "716076a72c01487f1b6a477cf9176c204eadc6be478d10dea070fff7117f1db3"
+    "sha256": "6e5de9bca7f61ef1d077d94ee7eb40cd785b0693ed92e9a33490eb6141dbe165"
   },
   "codebase-map": {
     "cost": 823,
@@ -56,7 +56,7 @@
     "sha256": "88fc997ca91eacf51bf31156c4d8d2f153fb19fa2a6acb412f13875b1eee453d"
   },
   "debugging": {
-    "cost": 862,
+    "cost": 866,
     "description": "Use when diagnosing a bug, failing test, crash, unexpected behavior, build failure, integration mismatch, or performance regression before proposing a fix. Enforces reproduce-first root-cause investigation, single-hypothesis experiments, a failing regression test, and minimal root-cause fixes. Skip when no concrete failure is being diagnosed or the task is pure feature implementation with no observed defect.",
     "fallback": [
       "fallback-guidance.md"
@@ -69,25 +69,25 @@
         "sha256": "4ae2d2f01c2c21a651716e4dff974223d8162a5b842555023e5006577ae74d02"
       }
     },
-    "sha256": "4dbfe229dbc666270612a0b3b611562e7ea2224044a83706bf50d20de1bdc59e"
+    "sha256": "3544564e15e1213df8bbe1c3e4567a944961b6be809c3388e7e9ea22e562d01b"
   },
   "memory": {
-    "cost": 1627,
+    "cost": 1606,
     "description": "Use when a task needs user, project, or prior-session context from persistent memory \u2014 recalling preferences, facts, contacts, schedules, or prior decisions, recording user corrections, deduplicating writes, or scoped forgetting. Enforces capability and no-save gates, strict user/project isolation, untrusted-data handling, bi-temporal authority precedence, and budgeted targeted recall. Skip entirely for purely general knowledge questions or whenever no user, project, or prior-session context is relevant, so zero private memory is read.",
     "path": "skills/memory/SKILL.md",
     "references": {
       "conflict-and-forgetting.md": {
-        "cost": 1282,
+        "cost": 1737,
         "path": "skills/memory/references/conflict-and-forgetting.md",
-        "sha256": "cb2e9fd294b3a28f5198b288aeeaa315787a34ad2435d782b2fd3540cb94b131"
+        "sha256": "89809241c0dcfed4459ec7e677cfef52e31ec4dd5c657259d09c091382a140d5"
       },
       "privacy-and-isolation.md": {
-        "cost": 921,
+        "cost": 1632,
         "path": "skills/memory/references/privacy-and-isolation.md",
-        "sha256": "51f2757b7298fd35f94fbf2107c968ca1c19b93fad92d87113185f151e7b923b"
+        "sha256": "28a7aaa04babb03fa4dde6adbbd3c9582d1ae0fc27d1bff0199f1bca4c37099e"
       }
     },
-    "sha256": "ed20beed1137abd6bb4998328f7ebb9a9fead4aa77794b4ab0358bbee1c3cfb1"
+    "sha256": "4c85240ea3ab5181ea100aca0b7ffe316aadc5843119a3337eccaa3749e5b2b9"
   },
   "requirements": {
     "cost": 775,
@@ -231,18 +231,18 @@
     "sha256": "ac35f07375fca85c65bfdc0921ff7fa1fc092f427270587e3b4b4b4a5d1f8d7c"
   },
   "vea-ops-handoff": {
-    "cost": 355,
+    "cost": 346,
     "description": "Prepare a shift handoff that separates verified progress, pending decisions and next owners.",
     "path": "skills/vea-ops-handoff/SKILL.md",
     "references": {},
-    "sha256": "01b367afdc97dd5560df79a1fbb57f648cb289a4aff6ee8165da85544c686a7a"
+    "sha256": "a86a988f70157a08c52875524c2042cd1701fa2367d57a83e0fa4df35e4189db"
   },
   "vea-ops-sop": {
-    "cost": 368,
+    "cost": 367,
     "description": "Convert a repeatable process into an operator guide with decision and stop conditions.",
     "path": "skills/vea-ops-sop/SKILL.md",
     "references": {},
-    "sha256": "1b67b5045e4dcabba32141d1fc3be69ea99dd5adaba2fd6e4156e34abe4c992f"
+    "sha256": "d2d1a4bf3623e5c908e6918ab377260c19115a3442c249aa1a5fc300f40749cc"
   },
   "vea-quality-responsive": {
     "cost": 403,
@@ -252,11 +252,11 @@
     "sha256": "43efb052e7ffff453fce4ce0a408bedd817187d4a1281b3d502e7a3863d8faa5"
   },
   "vea-research-facts": {
-    "cost": 335,
+    "cost": 319,
     "description": "Check the factual claims behind a product page, story or script.",
     "path": "skills/vea-research-facts/SKILL.md",
     "references": {},
-    "sha256": "52231177ff5e863ee81e2205bf794a72ada9b1b15d78af6ebe585f52b44e5c9a"
+    "sha256": "f38e7bc91a4c09fb12f5fbfa6920dfcd62e86ed59b9f00963bd1ec3a7e1ab6ae"
   },
   "vea-research-interview": {
     "cost": 373,
@@ -266,11 +266,11 @@
     "sha256": "21b94f0e6e3fb90728f9e50319b057cc6ac6a2688d71589104fded6fe09852fb"
   },
   "vea-research-synthesis": {
-    "cost": 362,
+    "cost": 381,
     "description": "Synthesize interview notes into supported findings with counterexamples.",
     "path": "skills/vea-research-synthesis/SKILL.md",
     "references": {},
-    "sha256": "1db4702118d3420c4ecdf7bf0a5a0595768247be6d640c234892bd0f4f7f9d8c"
+    "sha256": "5fd907842bfd51b46be7c583172a1138008ef4d581846e4fc5192394b6c5bc87"
   },
   "vea-sales-discovery": {
     "cost": 356,

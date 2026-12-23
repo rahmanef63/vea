@@ -28,6 +28,6 @@ Someone unfamiliar with the task must be able to identify the next owner without
 
 ## Design for interrupted work
 
-Name the inputs, unique work key, responsible operator, approver and completion record. At each external change specify the check that proves completion, what can be retried, and the condition that requires a human decision.
+Bind the work key to the approved input and destination revision. Resume by inspecting the destination using the work key. Reuse an exact receipt. Stop on partial or uncertain results. If nothing landed, recheck the revision and approval before retrying.
 
-**Check the result.** Simulate interruption immediately after an action but before logging success. Resume by inspecting the destination using the work key. If the result is ambiguous, stop rather than repeating the action.
+**Check the result.** Simulate a retry with the same key and a changed amount. Reject the mismatch even when a receipt exists. A stale preview requires a fresh comparison before approval.

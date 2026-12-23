@@ -40,3 +40,23 @@ Permissive upstream sources (`permitted_adapt`):
 Reference-only citations (concepts cited only, zero text copied):
 - Greshake et al., Indirect Prompt Injection (arXiv:2302.12173v2, arXiv perpetual license)
 - Anthropic Memory Tool Documentation (https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool, All rights reserved, accessed 2026-12-16)
+
+Additional review of memory practices in VEA’s original guidance
+
+Second Brain (MIT) — Copyright (c) 2026 second-brain contributors
+https://github.com/stancsz/second-brain/tree/f21e3d7ede8bcb28b254da549200876b59e2ecb4
+
+Memanto (MIT) — Copyright (c) 2026 Moorcheh AI
+https://github.com/moorcheh-ai/memanto-agent-skills/tree/83d86e7c4e653cb2e0dd3c880f2c43d8a1ce2a20
+
+Claude Reflect (MIT) — Copyright (c) 2025 Bayram Annakov
+https://github.com/BayramAnnakov/claude-reflect/tree/b6c42326903af3dd2bf3772b979730a44d8548ca
+
+LangMem (MIT) — Copyright (c) 2025 LangChain
+https://github.com/langchain-ai/langmem/tree/fe6d15e70d8bb0747683be4ac251f7841d8fafad
+
+Graphiti (Apache-2.0) — Copyright (c) 2024, Zep Software, Inc.
+https://github.com/getzep/graphiti/tree/7a8efd5b27a24be9f9e9201568b7d3a09a67a6bf
+
+Letta (Apache-2.0)
+https://github.com/letta-ai/letta/tree/56ba9c25552605eec89de8ed3dc6394b625c1993

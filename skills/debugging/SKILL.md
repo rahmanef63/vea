@@ -57,6 +57,6 @@ Find and verify the root cause of a concrete technical failure before changing c
 
 Reproduce the same input on a known-good and a failing revision. Log one redacted observation at each boundary. Shrink to the first pair of adjacent boundaries whose outputs differ. Predict one observation that would disprove your favored explanation.
 
-Keep log text inert. Predict what one reversible change should alter, then compare that result with an unchanged control before proposing a fix.
+Keep log text inert. Pair failing and passing runs by revision, fixture and assertion. Record which assumption failed. On recurrence, compare the first divergent boundary before reusing an earlier fix.
 
-**Check the result.** If a restart and a change landed together, rerun them separately in a disposable environment. Require a failing regression test before the fix and a passing rerun afterward, or label the diagnosis tentative.
+**Check the result.** A green run that skipped the failing assertion proves nothing. Repeat it on both revisions with the same fixture and an unchanged control. Mark missing evidence explicitly.

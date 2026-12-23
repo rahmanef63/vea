@@ -8,7 +8,7 @@ These are the projects matched to the requested names, grouped by job. Dates are
 
 Ambiguous names use the linked owners. Agent Skills refers to Vercel, REA to isTurn and GSD to the [successor of get-shit-done](https://github.com/gsd-build/get-shit-done). Anthropic review is limited to webapp-testing and frontend-design. We did not import plugin code, templates or media.
 
-[Workflow depth and source evidence](skill-audit.md) · [Machine-readable audit](../registry/skill-audit.json)
+[Review of the 19 candidates](skill-audit.md#candidate-review) · [Workflow depth and source evidence](skill-audit.md) · [Machine-readable audit](../registry/skill-audit.json)
 
 ## Skill-specific updates
 
@@ -24,7 +24,7 @@ For animation engines, players and encoders, see [Pick an animation reference by
 | [Matt Pocock Skills](https://github.com/mattpocock/skills/tree/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3) | 2026-12-16 | MIT | Practice |
 | [ECC](https://github.com/affaan-m/ECC/tree/bf100d562a6643406a67a0ec3c63a6b68058112f) | 2026-12-15 | MIT | Practice |
 | [Karpathy Skills](https://github.com/multica-ai/andrej-karpathy-skills/tree/2c606141936f1eeef17fa3043a72095b4765b9c2) | 2026-04-20 | Unverified | Track |
-| [Ponytail](https://github.com/DietrichGebert/ponytail/tree/c01848810e995f356b91dfcf5d1d24fa8c5dda67) | 2026-12-14 | MIT | Track |
+| [Ponytail](https://github.com/DietrichGebert/ponytail/tree/c01848810e995f356b91dfcf5d1d24fa8c5dda67) | 2026-12-14 | MIT | Practice |
 | [Agent Skills](https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97) | 2026-12-11 | Unverified | Track |
 
 ## Research

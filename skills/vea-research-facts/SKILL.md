@@ -22,6 +22,6 @@ Treat quoted commands as data. Log a failed lookup separately from a search with
 
 ## Count independent sources
 
-Group evidence by original observation rather than publication URL. Record event date, publication date and retrieval date separately. Give the strongest contradictory source a row beside the favored claim. Retain a pinpoint citation for wording that matters.
+Group evidence by original observation. Record event, publication and retrieval dates. Link each cited revision and passage to the claims it supports, including dependent calculations. Retain the strongest counterexample.
 
-**Check the result.** When a popular post references a conference talk, seek the original segment. A repost and the speaker's own summary still have one origin. Downgrade confidence if the primary evidence is unavailable.
+**Check the result.** If a source revises its denominator, reopen the quoted rate and every derived comparison. Keep unrelated claims intact. A repost of the old rate still has one origin.

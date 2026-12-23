@@ -208,3 +208,43 @@ https://github.com/doorlessai/explainer-video/tree/54a75ec737d3f184998b5efeff1e8
 Copyright (c) 2026 Crazy Mei (@CrazyKaomei / github.com/kaomei)
 VEA wrote original guidance and frame-plan checks after reviewing the method.
 No upstream software, templates, media, branding or voices are bundled.
+
+Follow-up practice review
+=========================
+
+VEA wrote new procedures and examples. No upstream implementation, templates,
+transcripts, command text or personal records are distributed. See the MIT
+permission terms in LICENSE and the Apache terms in LICENSE-APACHE-2.0.
+
+Second Brain (MIT) — Copyright (c) 2026 second-brain contributors
+https://github.com/stancsz/second-brain/tree/f21e3d7ede8bcb28b254da549200876b59e2ecb4
+
+Memanto (MIT) — Copyright (c) 2026 Moorcheh AI
+https://github.com/moorcheh-ai/memanto-agent-skills/tree/83d86e7c4e653cb2e0dd3c880f2c43d8a1ce2a20
+
+MEX (MIT) — Copyright (c) 2026 Daksh Jaitly
+https://github.com/mex-memory/mex/tree/774cb9189cd89d7aae841df404597de5268cfd87
+
+Obsidian Wiki (MIT) — Copyright (c) 2026 Ar9av
+https://github.com/Ar9av/obsidian-wiki/tree/9882997bc454841955b5bd7eb20153e6fd60b4cc
+
+Obsidian Second Brain (MIT) — Copyright (c) 2026 Eugeniu Ghelbur
+https://github.com/eugeniughelbur/obsidian-second-brain/tree/f8245927800bf91eaa55575739ba33edd738083c
+
+Skill Everything (MIT) — Copyright (c) 2026 skill-everything Contributors
+https://github.com/sordi-ai/skill-everything/tree/4e7dae3ff0c77e36538af2b1296904456919e73a
+
+Claude Reflect (MIT) — Copyright (c) 2025 Bayram Annakov
+https://github.com/BayramAnnakov/claude-reflect/tree/b6c42326903af3dd2bf3772b979730a44d8548ca
+
+LangMem (MIT) — Copyright (c) 2025 LangChain
+https://github.com/langchain-ai/langmem/tree/fe6d15e70d8bb0747683be4ac251f7841d8fafad
+
+Graphiti (Apache-2.0) — Copyright (c) 2024, Zep Software, Inc.
+https://github.com/getzep/graphiti/tree/7a8efd5b27a24be9f9e9201568b7d3a09a67a6bf
+
+Letta (Apache-2.0)
+https://github.com/letta-ai/letta/tree/56ba9c25552605eec89de8ed3dc6394b625c1993
+
+Ponytail (MIT) — Copyright (c) 2026 DietrichGebert
+https://github.com/DietrichGebert/ponytail/tree/c01848810e995f356b91dfcf5d1d24fa8c5dda67
