@@ -63,9 +63,9 @@ Procedural skills can be complete at 2. Discovery tests, packaging checks and th
 
 ## Source register
 
-All 86 registered sources are below. 228 registered file digests matched the pinned bytes across the initial and follow-up reviews, including skill overrides. Zero means no registered digest. Live documents use dated observations. The table links one representative method per mapped source. See [file digests and license evidence](../registry/sources.json) for exact scope. Video Motion and Requirements use [per-workflow revision pins](../registry/adaptations.json).
+All 87 registered sources are below. 242 registered file digests matched the pinned bytes across the initial and follow-up reviews, including skill overrides. Zero means no registered digest. Live documents use dated observations. The table links one representative method per mapped source. See [file digests and license evidence](../registry/sources.json) for exact scope. Video Motion and Requirements use [per-workflow revision pins](../registry/adaptations.json).
 
-8 permitted candidates have no current mapping. Historical credits remain. 25 pointers stay reference-only, including [14 animation projects](animation-references.md). 9 blocked sources are excluded from reuse. Keep unclear or restricted content out of the guides and use independently documented, authorized methods.
+8 permitted candidates have no current mapping. Historical credits remain. 26 pointers stay reference-only, including [14 animation projects](animation-references.md). 9 blocked sources are excluded from reuse. Keep unclear or restricted content out of the guides and use independently documented, authorized methods.
 
 | Source | License | Rights status | Files checked | Current use and evidence |
 |---|---|---|---:|---|
@@ -155,6 +155,7 @@ All 86 registered sources are below. 228 registered file digests matched the pin
 | [Konva](https://github.com/konvajs/konva/tree/3f6f51f7c3b1a99d0ddfabafe3a9d61b99bce9ce) | MIT | permitted_reference_only | 2 | 1 · reference |
 | [Blender](https://github.com/blender/blender/tree/fd544825489ae00bc60451a5adcd85de71648eef) | GPL-3.0 (project; file-level terms vary) | permitted_reference_only | 2 | 1 · reference |
 | [Explainer Video](https://github.com/doorlessai/explainer-video/tree/54a75ec737d3f184998b5efeff1e823d6253c048) | MIT | permitted_adapt | 17 | [Method](https://github.com/doorlessai/explainer-video/blob/54a75ec737d3f184998b5efeff1e823d6253c048/core/render/readcheck.mjs#L74) · Protect projected labels in each output aspect and inspect gaps between samples. No assets or renderer. |
+| [Open UI](https://github.com/21ar/open-ui/tree/9cb21bdeb84792eefdb07a08a99145890113c048) | Unverified (no root license found) | permitted_reference_only | 14 | 1 · reference |
 
 ## Candidate review
 

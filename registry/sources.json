@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-23T15:56:20Z",
+  "updated_at": "2026-12-24T21:49:10Z",
   "counts": {
-    "total": 86,
+    "total": 87,
     "skill_repos": 50,
     "permitted_adapt": 52,
     "blocked_unclear_rights": 7,
     "blocked_restrictive": 2,
-    "permitted_reference_only": 25,
-    "methods": 36
+    "permitted_reference_only": 26,
+    "methods": 37
   },
   "sources": [
     {
@@ -2749,6 +2749,65 @@
         "core/tests/run-all-tests.mjs": "06126fd00226e67b07976d521379e19d93db4e7022af5d61dd99db19bf03d7bf",
         "core/scripts/build-catalog.mjs": "223f3b7160445f7dd1826156f312d9b4d443eeb1e7f089e656ab6d8a6ea0d9cb",
         "core/build-film.mjs": "33deea4cac637f7d08d7b513dcaa9915f8862e1344a3bd323a6fdb9554814ae1"
+      }
+    },
+    {
+      "id": "21ar-open-ui",
+      "fields": [
+        "resource-catalog",
+        "vea-design-ui",
+        "vea-code-frontend",
+        "vea-quality-responsive",
+        "ui-audit",
+        "vea-code-animation"
+      ],
+      "canonical_url": "https://github.com/21ar/open-ui",
+      "mirror_url": "https://github.com/rahmanef63/open-ui",
+      "kind": "method_library",
+      "author": "21ar",
+      "origin_family": "21ar",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "README.md",
+        "AI.md",
+        "guides/index.json",
+        "browse/tags.md",
+        "guides/references/1597364899/DESIGN.md",
+        "guides/references/1551272824/DESIGN.md",
+        "guides/references/1281036628/DESIGN.md",
+        "guides/references/1379141033/DESIGN.md",
+        "guides/references/1541533203/DESIGN.md",
+        "guides/references/1487118317/DESIGN.md",
+        "guides/references/1962185361/DESIGN.md",
+        "guides/references/1406669000/DESIGN.md",
+        "guides/references/1439201877/DESIGN.md",
+        "guides/references/1637014975/DESIGN.md"
+      ],
+      "revision": "9cb21bdeb84792eefdb07a08a99145890113c048",
+      "access_date": "2026-12-24",
+      "license": "Unverified (no root license found)",
+      "license_evidence": "https://github.com/21ar/open-ui/blob/9cb21bdeb84792eefdb07a08a99145890113c048/AI.md",
+      "attribution_required": true,
+      "rights_status": "permitted_reference_only",
+      "notes": "AI.md describes reference use. No redistribution license verified. Links and IDs only. Do not import prompts, media, marks, code or brand styling.",
+      "review_name": "Open UI",
+      "review_revision": "9cb21bdeb84792eefdb07a08a99145890113c048",
+      "review_commit_date": "2026-12-24T03:59:24Z",
+      "audited_files": {
+        "README.md": "7919ea25700e0b825193e86f72ccf70cd63f56570aac591f3fb83a79a26b2723",
+        "AI.md": "d60a45bf6d56890c95f69115153d2a4b6adaa8dc87278bd91ad7a876eec5f285",
+        "guides/index.json": "8f656148982e5e369c20e8434caa62b78be683f4e6a24730681349ce2f4d566a",
+        "browse/tags.md": "892f02863bddc9332d06d35c25b383a484d4a2476630c2614494a7a26534ab5c",
+        "guides/references/1597364899/DESIGN.md": "b4d0941a06930d8403cd0b8cb0aecfb9242a4292a347c56ab5bcfbfe631b181e",
+        "guides/references/1551272824/DESIGN.md": "5cfc6f97133f63b9941d56388c5f47225761cad770e47d2d94374e5e7a938dbd",
+        "guides/references/1281036628/DESIGN.md": "910b1304088754cea0ca407adbece7d88e7d9a37828eaa84a66b9846d018a5de",
+        "guides/references/1379141033/DESIGN.md": "735827c01f9e17ef8a946b700195ae72fe9ae89fdb014ac41054364a1d5ff98c",
+        "guides/references/1541533203/DESIGN.md": "fa77ef977c57ebc93e853b027a5b8596a821a02b01daa75e6b106702b3f4d8ca",
+        "guides/references/1487118317/DESIGN.md": "635569095e944e2148d46793df52df5e8d8a565d634e273f120806054e6a4b8e",
+        "guides/references/1962185361/DESIGN.md": "a7149d34a1440f8eb9ed542fd98bf656d7f52db663b4dfd13c3733862c2122aa",
+        "guides/references/1406669000/DESIGN.md": "f36425cf93661a51bba082b12e4ea9e52f806a736c062b244e704c7d3734def0",
+        "guides/references/1439201877/DESIGN.md": "a1a69322392c0e8cbd9e0cf267db65b09ab8c6654be604b4725a8ea90556200d",
+        "guides/references/1637014975/DESIGN.md": "554ff5711da5e73b81b477a5a0d1bbf06a7664529d45f3d73b5c67aee9cf2066"
       }
     }
   ]

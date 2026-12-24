@@ -192,4 +192,4 @@ Record the first broken width, closest working width, font scale, theme and focu
 
 ---
 
-Core `designer` version `65d96fb3e98f`. Name this version when you report your result. The latest core is always at https://vea.manef.dev/agents/designer.md. All agents: https://vea.manef.dev/agents/index.md.
+Core `designer` version `1285e9130172`. Name this version when you report your result. The latest core is always at https://vea.manef.dev/agents/designer.md. All agents: https://vea.manef.dev/agents/index.md.

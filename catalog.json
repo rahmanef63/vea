@@ -197,7 +197,13 @@
     "cost": 474,
     "description": "Design a responsive interface from content, priorities and interaction states.",
     "path": "skills/vea-design-ui/SKILL.md",
-    "references": {},
+    "references": {
+      "open-ui.md": {
+        "cost": 1151,
+        "path": "skills/vea-design-ui/references/open-ui.md",
+        "sha256": "e8fd10b268586d4ca9e24291a373935263c431cc5ee2be36e43e690ea8c0b56b"
+      }
+    },
     "sha256": "b490934424c344b7ca5e6c0ec17c91f07f7aecd71e2a228c2db32029509a9f3a"
   },
   "vea-design-visual": {
