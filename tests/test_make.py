@@ -267,7 +267,7 @@ class Service(unittest.TestCase):
         store = server.Folder(self.work)
         hello = self.rpc(store, 'initialize', protocolVersion='2025-06-18')
         self.assertIn('vea_make', hello['instructions'])
-        self.assertEqual([t['name'] for t in self.rpc(store, 'tools/list')['tools']], ['vea_start', 'vea_make', 'vea_revise'])
+        self.assertEqual([t['name'] for t in self.rpc(store, 'tools/list')['tools']], ['vea_start', 'vea_make', 'vea_revise', 'vea_agent'])
         failed, text = self.tool(store, 'vea_start', skill='invoice')
         self.assertFalse(failed)
         self.assertIn('## Never', text)
@@ -371,7 +371,7 @@ class Service(unittest.TestCase):
             self.assertEqual((bad.returncode, bad.stdout), (2, ''))
             self.assertIn('issue_date', bad.stderr)
             listed = run('mcp', '--make', input='{"jsonrpc":"2.0","id":1,"method":"tools/list"}\n')
-            self.assertEqual(len(json.loads(listed.stdout)['result']['tools']), 3)
+            self.assertEqual(len(json.loads(listed.stdout)['result']['tools']), 4)
 
 
 if __name__ == '__main__':

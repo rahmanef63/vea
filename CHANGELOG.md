@@ -1,5 +1,7 @@
 # Unreleased
 
+`vea agents` shares one agent, such as SEO, between projects. Paste its public link, or keep it in an Agent@Manef hub where an update reaches every project and leaves each context untouched. The MCP servers gain the read-only tool `vea_agent`. See [shared agents](docs/agents.md).
+
 `vea make`, `vea mcp --make` and `vea serve` turn a description into a finished invoice PDF, landing page or pitch deck. One rules file per skill generates its instructions, its schema and its validation. `vea serve` receives user content and is off by default. See [how to run it](docs/make.md). The existing guides, planner and read-only MCP servers behave as before.
 
 All 48 guides include task inputs and a decision example. Build a reusable prompt for any of 47 public skills with `vea prompt ID`. Select optional [provider guidance](docs/prompts.md) for a local workflow. Memory stays local and permission-gated. Guide hashes changed. Complete old jobs on their original revision or replan in a fresh state file. Earlier benchmark results refer to their original guides.

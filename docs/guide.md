@@ -2,7 +2,7 @@
 
 [Install CLI](install.md) · [Compose a VEA 3 plan](planning.md) · [See the v2 walkthrough](quickstart.gif)
 
-[Home](../README.md) · [Resources](resources.md) · [Benchmark](benchmark.md)
+[Home](../README.md) · [Resources](resources.md) · [Shared agents](agents.md) · [Benchmark](benchmark.md)
 
 ## Run a task
 

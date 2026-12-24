@@ -177,7 +177,7 @@ class V3(unittest.TestCase):
         out=self.runcli('mcp',stdin='\n'.join(map(json.dumps,messages)))
         rows=[json.loads(line)['result'] for line in out.splitlines()]
         self.assertEqual(rows[0]['protocolVersion'],'2025-06-18')
-        self.assertEqual(len(rows[1]['tools']),5)
+        self.assertEqual(len(rows[1]['tools']),6)
         self.assertEqual(json.loads(rows[2]['content'][0]['text']),e.plan(self.g,'video'))
         self.assertEqual([r['isError'] for r in rows[3:]],[True,True,True,False])
         self.assertEqual(m.handle('bad',self.g,None)['error']['code'],-32700)

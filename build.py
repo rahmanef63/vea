@@ -7,6 +7,7 @@ from pathlib import Path
 from zipfile import ZipFile, ZipInfo
 import maker
 import vea
+import vea_agents
 import vea_prompt
 from vea_cases import CASES
 
@@ -46,6 +47,9 @@ def build(root):
         for file in ("LICENSE", "NOTICE"):
             if (folder/file).is_file():
                 assets[f"vea/legal/{name}/{file}"] = (folder/file).read_bytes()
+    team = vea_agents.team()
+    vea_agents.check(team, json.loads((root/"graph.json").read_text()))
+    # Pages are built from the catalog on disk, so refuse a stale one instead of publishing old text.
     local = json.dumps(catalog, indent=2, sort_keys=True) + "\n"
     portable = json.loads(local)
     for row in portable.values():
@@ -53,7 +57,7 @@ def build(root):
             ref["path"] = "blobs/" + ref["sha256"]
     assets["vea/assets/catalog.json"] = json.dumps(portable, sort_keys=True).encode()
     assets["vea/assets/graph.json"] = (root/"graph.json").read_bytes()
-    for mod in ("vea_prompt.py","vea_adapt.py","vea_validate.py","vea_video.py","vea_rank.py","vea_cases.py","vea_engine.py","vea_mcp.py","vea_session.py"):
+    for mod in ("vea_prompt.py","vea_adapt.py","vea_validate.py","vea_video.py","vea_rank.py","vea_cases.py","vea_engine.py","vea_mcp.py","vea_session.py","vea_agents.py"):
         assets["vea/scripts/"+mod]=(root/mod).read_bytes()
     assets["vea/scripts/vea_cli.py"] = (root/"vea.py").read_bytes()
     assets["vea/SKILL.md"] = (root/"agents/vea/SKILL.md").read_bytes()
@@ -65,6 +69,10 @@ def build(root):
         assets["vea/"+file] = (root/file).read_bytes()
     for file in ("LICENSE", "NOTICE", "LICENSE-APACHE-2.0"):
         assets["vea/"+file] = (root/file).read_bytes()
+    pages = {f"agents/{key}.md": vea_agents.page(key, vea.read_verified, catalog).encode() for key in team}
+    pages["agents/index.md"] = vea_agents.index(team).encode()
+    assets["vea/assets/agents.json"] = (root/"agents.json").read_bytes()
+    assets.update({"vea/assets/"+name: data for name, data in pages.items()})
     buffer = io.BytesIO()
     with ZipFile(buffer, "w") as out:
         for name, data in sorted(assets.items()):
@@ -86,7 +94,7 @@ def build(root):
         made[here+"SKILL.md"] = maker.guide(name).encode()
         made[here+"schema.json"] = (json.dumps(maker.rules.schema(rules), indent=2, ensure_ascii=False)+"\n").encode()
         made[here+"example."+rules["output"]["extension"]] = maker.make(name, sample)[0]
-    return {**made, "docs/examples.md":'\n'.join(examples).encode(),"catalog.json":local.encode(), "vea.skill":buffer.getvalue()}
+    return {**made, **pages, "docs/examples.md":'\n'.join(examples).encode(),"catalog.json":local.encode(), "vea.skill":buffer.getvalue()}
 
 
 if __name__ == "__main__":

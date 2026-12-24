@@ -3,9 +3,9 @@ import json
 import sys
 import re
 if __package__:
-    from . import vea_engine as engine
+    from . import vea_engine as engine, vea_agents as agents
 else:
-    import vea_engine as engine
+    import vea_engine as engine, vea_agents as agents
 
 if __package__:
     from .vea_cases import CASES
@@ -25,6 +25,7 @@ TOOLS={
                      renderer=dict(type='string',enum=['auto','code','generate']),
                      profile=dict(type='string',enum=['core','balanced','full']),
                      budget=dict(type='integer',minimum=0),context=dict(type='integer',minimum=1)),[]),
+    'vea_agent':('Read one complete shared agent, such as seo, writer or developer. Omit agent for the list.',dict(agent=STRING),[]),
     'vea_load':('Read one public workflow. Never executes it.',dict(skill=STRING),['skill'])
 }
 
@@ -107,6 +108,8 @@ def call(name,args,graph,loader,compact=False):
         return compact_call(name,args,graph,loader)
     if name=='vea_examples':
         return CASES[args['recipe']] if args else {k:v['title'] for k,v in CASES.items()}
+    if name=='vea_agent':
+        return agents.published(args.get('agent',''))
     if name=='vea_list':
         return {k:graph[k]['description'] for k in engine.lookup(graph,**args) if k!='memory'}
     if name=='vea_plan':

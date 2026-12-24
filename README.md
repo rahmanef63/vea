@@ -2,7 +2,7 @@
 
 VEA picks the skills an AI agent needs for a task and puts them in order.
 
-**[Install CLI](docs/install.md)** · [Download vea.skill](https://github.com/rahmanef63/vea/raw/refs/heads/main/vea.skill) · [Try the planner](https://vea.manef.dev/lab.html#planner) · [Connect MCP](https://vea.manef.dev/lab.html#setup)
+**[Install CLI](docs/install.md)** · [Download vea.skill](https://github.com/rahmanef63/vea/raw/refs/heads/main/vea.skill) · [Browse skills](https://vea.manef.dev/) · [Connect MCP](docs/make.md)
 
 ## Get a finished file
 
@@ -14,6 +14,16 @@ python3 vea.py make invoice --spec maker/skills/invoice/example.json
 ~~~
 
 [Set up the MCP server](docs/make.md) · [Invoice example](maker/skills/invoice/example.pdf) · [Landing page example](maker/skills/landing-page/example.html) · [Deck example](maker/skills/pitch-deck/example.pptx)
+
+## Use one agent in every project
+
+Paste this into an AI app that can open links. Nothing to install.
+
+~~~text
+Follow https://vea.manef.dev/agents/seo.md. Task: check the title and speed of my home page.
+~~~
+
+To share the SEO agent between projects, keep it once in a hub. A new version reaches every project and leaves each project's context as it is. [Choose an agent and set up a hub](docs/agents.md).
 
 ## Make a reusable prompt
 
