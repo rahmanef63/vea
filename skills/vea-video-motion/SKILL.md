@@ -6,17 +6,19 @@ license: MIT
 
 # Video Motion
 
-**Inputs.** Frame rate, aspect ratio, message, poses, reading time and controls.
+**Inputs.** Audience, message, format and approved data. Use only the Creative line for free direction.
 
-1. Sketch a still with all labels, links and outcomes. Reveal once to show order, use manual steps for comparison and loop only decoration.
-2. Give each beat one focal action. Ease into the landing and accelerate out. Keep resting labels sharp and opaque.
-3. Anchor children to parents. Match position and velocity across cuts. Derive poses from absolute time.
-4. For interactive work, allow pause and replay. Show the complete still for reduced motion, print and script failure. Wait for fonts before export.
+**Creative.** Choose a visual idea freely. Make the change clear using verified facts and authorized material.
 
-**Deliver** a table of frame ranges, poses, easing and holds, plus a static alternative. List checks and gaps.
+**Guided.** Track one change.
+
+1. If three entries become one report, keep each label visible. For a selection, follow just the chosen entry.
+2. Give each beat one focus. Match narration or reading time. Keep labels sharp as the camera settles.
+3. Derive poses from absolute time. If a cut jumps, check parent transforms and velocity.
+4. Wait for fonts. Offer pause and replay. Show the complete still for reduced motion, print and script failure.
 
 ## Separate movement from reading time
 
-At 24 fps, enter on frames 0–11, hold on 12–59 and exit on 60–65. That leaves two seconds to read. Extend the hold if needed.
+At 24 fps, enter on frames 0–11, hold on 12–59 for two seconds and leave on 60–65. Extend the hold as needed.
 
-**Check the result.** Scrub three frames either side of a cut. Compare direct seeking with playback. Check the narrowest crop and verify the still conveys the same outcome.
+**Check the result.** Compare direct seeks with playback. Can a viewer trace the change on a phone at 1×, muted? Simplify and retest if unclear. Report technical checks, art review and approval separately.
