@@ -241,6 +241,23 @@ def fingerprint(folder):
 
 
 def configure(sub):
+    q=sub.add_parser('agents',allow_abbrev=False,help='Share one agent, such as SEO, between projects')
+    act=q.add_subparsers(dest='action')
+    act.add_parser('list',help='Show the agents')
+    act.add_parser('show',help='Print one complete agent to paste anywhere').add_argument('name')
+    w=act.add_parser('add',allow_abbrev=False,help='Give a project an agent. Preview unless --apply')
+    w.add_argument('name')
+    w.add_argument('--project',required=True,help='Short project ID, such as toko-kopi')
+    w.add_argument('--hub',default='',help='Folder that holds the shared cores and project contexts')
+    w.add_argument('--repo',default='',help='Project folder that receives the pointer')
+    w.add_argument('--app',choices=['claude','opencode','other'],default='claude')
+    w.add_argument('--charter',default='',help='Markdown file for an agent of your own')
+    w.add_argument('--apply',action='store_true')
+    w=act.add_parser('update',allow_abbrev=False,help='Refresh the shared cores. Preview unless --apply')
+    w.add_argument('names',nargs='*')
+    w.add_argument('--hub',required=True)
+    w.add_argument('--apply',action='store_true')
+    act.add_parser('check',help='Find old cores, missing files and copied text').add_argument('--hub',required=True)
     q=sub.add_parser('prompt',allow_abbrev=False,help='Print a reusable prompt for one public skill')
     q.add_argument('name')
     prompts.provider_options(q)
@@ -586,6 +603,30 @@ def maker_command(a):
     return 0
 
 
+def agents_command(a):
+    if __package__:
+        from . import vea_agents as agents
+    else:
+        import vea_agents as agents
+    if a.action in (None,'list'):
+        for key,row in agents.team().items():
+            print(f"- {key}: {row['mission']}")
+        return 0
+    if a.action=='show':
+        print(agents.published(a.name),end='')
+        return 0
+    if a.action=='add':
+        result=agents.add(a.name,a.project,read_verified,a.hub,a.repo,a.app,a.charter,a.apply)
+    elif a.action=='update':
+        result=agents.update(a.names,read_verified,a.hub,a.apply)
+    else:
+        result=agents.inspect(read_verified,a.hub)
+    print(json.dumps(result,ensure_ascii=False,indent=2))
+    if result.get('writes') and not result['applied']:
+        print('Preview only. Nothing was written. Add --apply to write these files.',file=sys.stderr)
+    return 1 if result.get('problems') else 0
+
+
 def main(argv=None):
     argv=list(sys.argv[1:] if argv is None else argv)
     g=graph()
@@ -632,6 +673,8 @@ def main(argv=None):
             for key,row in CASES.items():
                 print(f"{key:12} {row['title']}")
         return 0
+    if args.cmd=='agents':
+        return agents_command(args)
     if args.cmd in ('make','serve') or (args.cmd=='mcp' and args.make):
         return maker_command(args)
     if args.cmd=='ptc':

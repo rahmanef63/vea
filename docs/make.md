@@ -27,6 +27,7 @@ No package is needed beyond Python 3.10. Files go to the folder in `--out`.
 | `vea_start` | Return the rules, fields and an example for one skill |
 | `vea_make` | Check the content, make the file and return its link |
 | `vea_revise` | Change parts of an earlier file, such as `{"items[0].quantity": 3}` |
+| `vea_agent` | Return one complete [agent](agents.md), such as SEO, for work that is not a file |
 
 ## Host it for users who install nothing
 

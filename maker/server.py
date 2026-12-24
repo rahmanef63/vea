@@ -12,9 +12,9 @@ from urllib.parse import urlsplit
 
 from . import Rejected, guide, make, menu, rules
 if '.' in __package__:
-    from .. import vea_mcp as protocol
+    from .. import vea_agents as agents, vea_mcp as protocol
 else:
-    import vea_mcp as protocol
+    import vea_agents as agents, vea_mcp as protocol
 
 MAX_BODY = 256*1024
 MAX_TTL = 7*24*3600
@@ -23,7 +23,8 @@ INSTRUCTIONS = (
     '3. Build the spec from facts the user gave and call vea_make. 4. Reply with the file link first. '
     'Ask at most one question, only when a required fact is missing. Never invent facts, prices, numbers or quotes. '
     'If vea_make lists problems, fix all of them in one new call. Use vea_revise for later changes. '
-    'If no skill matches, say so and do the task without VEA.')
+    'If no skill matches, or the user names an agent such as SEO, call vea_agent and follow the agent it returns. '
+    'If no agent matches either, say so and do the task without VEA.')
 
 
 def definitions():
@@ -43,7 +44,11 @@ def definitions():
              'Makes a new file from an earlier one. The earlier file stays available. Changes apply in order, and null removes a value.',
              dict(id=dict(type='string', maxLength=64, description='The id returned by vea_make.'),
                   changes=dict(type='object', description='Paths and new values, such as {"items[0].quantity": 3, "notes": null}. The next free index appends.')),
-             ['id', 'changes'], readOnlyHint=False, idempotentHint=True)]
+             ['id', 'changes'], readOnlyHint=False, idempotentHint=True),
+        tool('vea_agent', 'Work as a VEA agent',
+             'Use for work that is not one of the files above. Returns the complete, current instructions of one agent. Send no user data here.\n'
+             +'\n'.join(f"- {k}: {v['mission']}" for k, v in agents.team().items()),
+             dict(agent=dict(type='string', enum=list(agents.team()), description='The agent that owns the result.')), ['agent'], readOnlyHint=True)]
 
 
 class Folder:
@@ -123,6 +128,8 @@ def call(store, name, args):
         raise ValueError('Unknown tool')
     if not isinstance(args, dict) or set(args)-set(tools[name]['properties']) or set(tools[name]['required'])-set(args):
         raise ValueError('Expected these arguments: '+', '.join(tools[name]['properties']))
+    if name == 'vea_agent':
+        return agents.published(args['agent'])
     if name == 'vea_revise':
         if not isinstance(args['id'], str) or not isinstance(args['changes'], dict) or not 0 < len(args['changes']) <= 100:
             raise ValueError('Expected an id and 1–100 changes')
