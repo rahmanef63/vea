@@ -2,7 +2,13 @@
 
 Use this recipe for a short, moving product launch, not a slide deck. The generic example below is fictional. Keep the real interface revision and evidence separate from the illustrative timeline.
 
-## Reusable brief
+## Optional guided brief
+
+Use this longer reference only for planning or review. A creative brief can stop at audience, difficulty, verified outcome, format and permissions. Start with the user's problem. If the opening could advertise a prop instead, replace it with the real decision. Give the example only enough time to prove that decision.
+
+Compare the same task, facts, actions, device and viewport. Show what became easier and what changed in the visual hierarchy. Label a mockup as illustrative. A review or proposed update is distinct from publication. Demonstrate a fresh read of the published revision before claiming an update reached the user.
+
+### Example request
 
 > Make a product demo for [audience] about [one real problem]. Show an attempt, the obstacle, the product action, its observable result, a follow-up obstacle and solution, then one usable next action. For every claim capture evidence from the matching build or clearly label a fixture or concept. Design around a continuous focal point, deliberate camera movement and visible cursor contact. Use approved media only. Preserve approved narration, and adapt timing per language. Supply a film, editable source, cue ledger and export QA, without private data.
 

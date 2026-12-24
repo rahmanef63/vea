@@ -514,7 +514,7 @@
         "heygen-com-hyperframes": "148faad757026b1a9cd9308c43c0d9bd1d762058",
         "cathrynlavery-diagram-design": "95425ddeaa260935288e498ac36f1a8a7cbd90e6"
       },
-      "guide": "skills/vea-video-motion/SKILL.md#L14",
+      "guide": "skills/vea-video-motion/SKILL.md#L18",
       "anchor": "Show the complete still for reduced motion, print and script failure.",
       "mechanism": "Budget movement separately from reading time and provide a complete still so the outcome survives reduced motion or script failure.",
       "gap": "Check that frames 12–59 give two seconds at 24 fps and every required label remains readable in the static crop."
@@ -527,7 +527,7 @@
         "coreyhaines31-marketingskills": "913b9028f33948979784d5fe012f604d42eb9b7c",
         "doorlessai-explainer-video": "54a75ec737d3f184998b5efeff1e823d6253c048"
       },
-      "guide": "skills/vea-video-product/SKILL.md#L13",
+      "guide": "skills/vea-video-product/SKILL.md#L17",
       "anchor": "Settle the camera before the cursor lands.",
       "mechanism": "Pair each claim with a visible control change or actual CLI output. Sequence camera, contact and reveal, then check planned frame ranges and boxes.",
       "gap": "Review a real export where the pointer masks the result or a simulated speedup goes unlabeled despite valid cue geometry.",

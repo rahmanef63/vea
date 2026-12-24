@@ -44,22 +44,22 @@ Methods come from [VEA](https://github.com/rahmanef63/vea). [Sources](https://ve
 
 ## Method: video-product
 
-**Inputs.** Product state, approved claim, visible proof and final action.
+**Inputs.** Audience, problem, format and evidence. Use only the Creative line for free direction.
 
-1. Confirm the build, problem and desired result. Redact data and check asset rights.
-2. Show the control and changed state for an app or the command and actual output for a CLI. Label simulated steps.
-3. Settle the camera before the cursor lands. Show contact, then move the pointer off the result. Keep exact labels legible in each crop.
-4. Close with one available action. Drop unsupported comparisons and invented endorsements.
+**Creative.** Direct freely. Show one credible result for the user's problem with authorized assets and honest product evidence.
 
-**Deliver** the demo outline with capture needs, checks and gaps. Preserve originals.
+**Guided.** Prove one action.
+
+1. Open on the user's difficulty. Identify the product early. Keep props secondary.
+2. Pin the build and redact private data. Match task, content and viewport before and after. Check visual hierarchy and ease of use. Label simulations.
+3. Show a command and its output or a control and changed state. Settle the camera before the cursor lands. Check tip contact and move off the result. Reframe if hidden.
+4. Close on one available action. Disclose skipped time and omit unsupported speedups.
 
 ### Pair each promise with proof
 
-Log each shot’s frame range, starting state, action, result and supported claim. Match data and controls across comparisons. Time reveals to recorded speech or allow a silent reading hold.
+Log frames, source, starting state, action and visible result. Follow approved narration or leave a silent hold. For optional timing checks use `vea load --skill video-product --ref video-plan.md`. For launch planning choose `--ref product-demo.md`.
 
-For optional frame and box checks, see `vea load --skill video-product --ref video-plan.md` and run `vea validate plan.json --format video-plan`. Inspect the actual render separately. For a launch story and export audit, load `vea load --skill video-product --ref product-demo.md`.
-
-**Check the result.** If a clip skips processing time, disclose the omission beside the demonstration. Without a measured baseline describe the observed outcome rather than claiming a speedup.
+**Check the result.** Inspect f−1, f, f+1, f+8 and the actual response around contact f. Review the export on mobile at normal speed, muted and with approved audio if present. Separate plan checks, export QA, human review and owner approval.
 
 ## Method: video-analyze
 
@@ -168,20 +168,22 @@ Store line ID, approved text, pronunciation note, available interval and measure
 
 ## Method: video-motion
 
-**Inputs.** Frame rate, aspect ratio, message, poses, reading time and controls.
+**Inputs.** Audience, message, format and approved data. Use only the Creative line for free direction.
 
-1. Sketch a still with all labels, links and outcomes. Reveal once to show order, use manual steps for comparison and loop only decoration.
-2. Give each beat one focal action. Ease into the landing and accelerate out. Keep resting labels sharp and opaque.
-3. Anchor children to parents. Match position and velocity across cuts. Derive poses from absolute time.
-4. For interactive work, allow pause and replay. Show the complete still for reduced motion, print and script failure. Wait for fonts before export.
+**Creative.** Choose a visual idea freely. Make the change clear using verified facts and authorized material.
 
-**Deliver** a table of frame ranges, poses, easing and holds, plus a static alternative. List checks and gaps.
+**Guided.** Track one change.
+
+1. If three entries become one report, keep each label visible. For a selection, follow just the chosen entry.
+2. Give each beat one focus. Match narration or reading time. Keep labels sharp as the camera settles.
+3. Derive poses from absolute time. If a cut jumps, check parent transforms and velocity.
+4. Wait for fonts. Offer pause and replay. Show the complete still for reduced motion, print and script failure.
 
 ### Separate movement from reading time
 
-At 24 fps, enter on frames 0–11, hold on 12–59 and exit on 60–65. That leaves two seconds to read. Extend the hold if needed.
+At 24 fps, enter on frames 0–11, hold on 12–59 for two seconds and leave on 60–65. Extend the hold as needed.
 
-**Check the result.** Scrub three frames either side of a cut. Compare direct seeking with playback. Check the narrowest crop and verify the still conveys the same outcome.
+**Check the result.** Compare direct seeks with playback. Can a viewer trace the change on a phone at 1×, muted? Simplify and retest if unclear. Report technical checks, art review and approval separately.
 
 ## Method: code-animation
 
@@ -351,4 +353,4 @@ Report plan, file and viewing verdicts separately. A video-plan pass covers only
 
 ---
 
-Core `video` version `276b827a2d71`. Name this version when you report your result. The latest core is always at https://vea.manef.dev/agents/video.md. All agents: https://vea.manef.dev/agents/index.md.
+Core `video` version `9752b8414806`. Name this version when you report your result. The latest core is always at https://vea.manef.dev/agents/video.md. All agents: https://vea.manef.dev/agents/index.md.

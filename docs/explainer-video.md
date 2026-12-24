@@ -11,6 +11,22 @@ bin/vea validate plan.json --format video-plan
 
 Copy the JSON example from the [optional plan guide](../skills/vea-video-product/references/video-plan.md) into `plan.json`. The planner's dependency graph and this shot plan serve different purposes. Use `search --explain` for ordered discovery. A generic explainer selects storyboarding with script and story prerequisites. An unspecified video translation needs clarification. Specify subtitles or voiceover. For compound requests prefer explicit IDs and inspect the plan.
 
+## Choose the amount of direction
+
+Use the same local brief for either mode. Specify the skill separately. The default `load` continues to return the whole guide.
+
+~~~sh
+brief='Tiga catatan menjadi satu laporan. Tunjukkan asal setiap baris.'
+bin/vea load --skill video-motion --mode creative --brief "$brief" --json
+bin/vea load --skill video-motion --mode guided --brief "$brief" --json
+~~~
+
+For a product demonstration choose `video-product`. Creative (also `frontier` or `kreatif`) gives one short cue. Guided (also `terpandu`) gives one task-specific card. Keep the user's language, approved format and facts. Do not infer a mode from a model name. A weak first cut can warrant a fresh idea in the same mode. Review the actual export separately.
+
+On the read-only MCP server call `vea_load` with `{"skill":"video-motion","mode":"creative"}` or `{"skill":"video-product","mode":"guided"}`. Keep the brief in the client. Public Markdown and chat guides include both sections. Pass only the chosen section to the author. The compact planner remains unchanged.
+
+VEA follows the mode choice in the [Motion guide](https://motion.manef.dev/llms.txt) at revision `967714c99fec769b2bb2cb0f2f83a75b9be40c7f` (public guide SHA-256 `9947092ee07069bd8b241a835480704f30443bb7edcfed8bc1e7fd01d7ee9d04`). These two VEA cards work offline. No external catalog, renderer or model runs on load.
+
 ## Video Demo Product recipe
 
 For a short launch with a problem → action → visible result story, load the [optional product-demo recipe](../skills/vea-video-product/references/product-demo.md): `bin/vea load --skill video-product --ref product-demo.md`. It includes a fictional 30-second portrait ledger, a plan fixture and a cut-by-cut source-to-export QA procedure. It uses the current validator and does not add a renderer or dependency.

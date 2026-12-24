@@ -361,21 +361,21 @@
     "sha256": "b5a9010fcba4ea51f849ec3ee797a54e08b2c96818baf51b4cfc02750ffd5460"
   },
   "vea-video-motion": {
-    "cost": 259,
+    "cost": 255,
     "description": "Choreograph motion graphics around a sequence of visual beats.",
     "path": "skills/vea-video-motion/SKILL.md",
     "references": {},
-    "sha256": "a2fbfb08d2cf7825d1c9c87333d78c752eda28cf11089944a52d082cd2bcf1f1"
+    "sha256": "c81e329040410e4bf67c47bcb99867e91c4d47f06fb9c22f32cb043478c2abd0"
   },
   "vea-video-product": {
-    "cost": 316,
+    "cost": 313,
     "description": "Design a product demonstration with visible proof of the central promise.",
     "path": "skills/vea-video-product/SKILL.md",
     "references": {
       "product-demo.md": {
-        "cost": 1935,
+        "cost": 2155,
         "path": "skills/vea-video-product/references/product-demo.md",
-        "sha256": "176df6862ac03d91d054970763bcff4edf68b17c58148d5353c6248ded01e854"
+        "sha256": "89d9e716fc0d6ad8669806d436c95222e2851257ac208f54139e9d0dcbc23b85"
       },
       "video-plan.md": {
         "cost": 822,
@@ -383,7 +383,7 @@
         "sha256": "0eef655bd9cacc60aa23383dd1af1812b5a74cdc42a7335ae538e92c574ee9da"
       }
     },
-    "sha256": "471d8c2dfc9039b98a0296490f30e67fc3aa35b4cf78003b16bf85bfaa1c9810"
+    "sha256": "b2c187b0fcc3a8b8bfbe95a4f32f5766732f3f5035da7611d520a96fb109e5bc"
   },
   "vea-video-script": {
     "cost": 311,

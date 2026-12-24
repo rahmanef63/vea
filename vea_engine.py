@@ -54,6 +54,24 @@ def digest(data):
     return hashlib.sha256(json.dumps(data, sort_keys=True, separators=(',',':')).encode()).hexdigest()
 
 
+MOTION_MODES = {"creative": "creative", "frontier": "creative", "kreatif": "creative",
+                "guided": "guided", "terpandu": "guided"}
+
+
+def motion_guide(skill, mode, loader):
+    """Select a single section of a verified guide. Never route on brief text."""
+    if skill not in ("vea-video-motion", "vea-video-product") or mode not in MOTION_MODES:
+        raise ValueError("Choose one of video-motion or video-product and a supported mode")
+    body = loader(skill)
+    if body.count("**Creative.** ") != 1 or body.count("**Guided.** ") != 1:
+        raise ValueError("Missing or ambiguous motion guidance")
+    _, _, sections = body.partition("**Creative.** ")
+    brief, _, card = sections.partition("**Guided.** ")
+    if not brief.strip() or len(brief.strip().splitlines()) != 1 or not card.strip():
+        raise ValueError("Incomplete motion guidance")
+    return brief.strip() if MOTION_MODES[mode] == "creative" else card.strip()
+
+
 def mode_aliases(row):
     """Exact, opt-in entry points. Their words never enter lexical rankings."""
     return {name: ref for ref, names in row.get('modes', {}).items() for name in names}

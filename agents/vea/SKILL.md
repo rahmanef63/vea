@@ -10,6 +10,8 @@ metadata:
 
 Run `python3 scripts/vea_cli.py` from this bundle in place of `vea`. In a checkout use `python3 vea.py`. Skip unrelated tasks. For one known task use `vea load --skill ID`. Resolve unfamiliar terms with `vea search "query" --explain`.
 
+For motion graphics or product demos, an explicit creative request can start with `vea load --skill video-motion --mode creative` and the original brief. Use `video-product` for product proof or `--mode guided` for one worked path. Keep detailed checks for review.
+
 For an invoice PDF, a one-page site or a slide deck, run `vea make NAME --guide` with `invoice`, `landing-page` or `pitch-deck`. Fill the JSON from the user's facts, then run `vea make NAME --spec FILE --out DIR`. Fix every listed problem at once. Deliver the file and the assumed values. Skip the planner for these.
 
 When asked for a role such as SEO, writer or developer, run `vea agents show ID` and follow it. To share an agent between projects, preview `vea agents add ID --project NAME --hub DIR --repo DIR`, then repeat with `--apply` after approval. Never copy one project's context into another.
