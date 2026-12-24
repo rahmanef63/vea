@@ -61,7 +61,7 @@ class PublicIds(unittest.TestCase):
         self.assertEqual(plan_short, plan_long)
         # New opt-in modes and checked assets change the catalog hash. Pin the complete graph.
         self.assertEqual(engine.digest(self.g),
-                         '246f2b848a3da240717d7c23150ee202c2d35338eae158d4c8956e4ced135ce9')
+                         '39f3f376294d7c86c74cf7ffb5d8177bc828c5754fd25ae45d52f15613d02020')
 
     def test_cli_table_all_47_public_short_ids(self):
         for key in sorted(set(self.g) - {'memory'}):
