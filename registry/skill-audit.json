@@ -1443,6 +1443,15 @@
       "matched_digests": 17,
       "method": "Protect projected labels in each output aspect and inspect gaps between samples. No assets or renderer.",
       "example_file": "core/render/readcheck.mjs#L74"
+    },
+    "21ar-open-ui": {
+      "url": "https://github.com/21ar/open-ui/tree/9cb21bdeb84792eefdb07a08a99145890113c048",
+      "revision": "9cb21bdeb84792eefdb07a08a99145890113c048",
+      "license": "Unverified (no root license found)",
+      "rights": "permitted_reference_only",
+      "use": "reference",
+      "matched_digests": 14,
+      "score": 1
     }
   },
   "prompt_samples": {

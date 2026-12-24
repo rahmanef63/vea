@@ -4,6 +4,8 @@ The Requirements pack also offers a separately pinned [Grill Me interview mode](
 
 [48 workflow decisions](audit.md) · [File digests and rights](../registry/sources.json) · [Weekly checker](https://github.com/official-manef/vea-lab/tree/main/tools/watch)
 
+[Open UI interaction pairs](open-ui-references.md) link to ten examples by 21ar for optional review. The material remains reference only.
+
 For public vendor documentation see [prompt practices](prompts.md) and the [separate reference-only register](../registry/prompt-sources.json). The following project review covers repositories.
 
 These are the projects matched to the requested names, grouped by job. Dates are the latest observed commit in UTC at review, not release dates. Links pin the reviewed tree. Listing a project does not install it. “Practice” means we wrote our own procedure after reviewing the idea. “Track” means no adaptation in this release.

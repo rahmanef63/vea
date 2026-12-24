@@ -57,6 +57,8 @@ An `ask` state withholds Memory while other skills can proceed. Only after the p
 python3 vea.py load --skill memory --allow-memory --ref privacy-and-isolation.md
 ```
 
+For an optional interaction comparison, load [one Design UI reference](open-ui-references.md) with `vea load --skill vea-design-ui --ref open-ui.md`.
+
 ## Model guidance
 
 ```sh
