@@ -189,3 +189,28 @@ class VideoDiscovery(unittest.TestCase):
             p = subprocess.run([*script, 'start', text, '--json'], capture_output=True, timeout=10)
             self.assertEqual((p.returncode, p.stdout), (2, b''))
             self.assertIn(b'No clear workflow', p.stderr)
+
+
+class ProductDemoRecipe(unittest.TestCase):
+    def test_opt_in_recipe_and_packaged_fixture(self):
+        path = ROOT / 'skills/vea-video-product/references/product-demo.md'
+        recipe = path.read_text(encoding='utf-8')
+        raw = recipe.split('~~~json\n')[1].split('~~~')[0].encode()
+        plan = json.loads(raw)
+        self.assertEqual(len([s for s in plan['scenes'] if 'interaction' in s]), 2)
+        self.assertEqual(set(plan['sfx']), {s['interaction'][2] for s in plan['scenes'] if 'interaction' in s})
+        expected = check_bytes(raw, 'video-plan')
+        self.assertEqual((expected['fps'], expected['frames'], expected['scenes']), (30, 900, 6))
+        self.assertLessEqual(expected['longest_hold_frames'], 90)
+        self.assertEqual(expected['boxes'], {'9:16': 8})
+        with tempfile.TemporaryDirectory() as tmp:
+            with ZipFile(ROOT / 'vea.skill') as archive:
+                archive.extractall(tmp)
+            for cmd in ([sys.executable, ROOT / 'vea.py'],
+                        [sys.executable, Path(tmp) / 'vea/scripts/vea_cli.py']):
+                load = ['load', '--skill', 'video-product', '--json']
+                self.assertFalse(invoke(cmd, *load)['skills'][0]['loaded_references'])
+                refs = invoke(cmd, *load, '--ref', 'product-demo.md')['skills'][0]['loaded_references']
+                self.assertEqual([r['content'] for r in refs], [recipe])
+                self.assertEqual(invoke(cmd, 'validate', '-', '--format', 'video-plan', data=raw),
+                                 expected | {'sha256': hashlib.sha256(raw).hexdigest()})

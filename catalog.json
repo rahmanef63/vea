@@ -362,17 +362,22 @@
     "sha256": "a2fbfb08d2cf7825d1c9c87333d78c752eda28cf11089944a52d082cd2bcf1f1"
   },
   "vea-video-product": {
-    "cost": 295,
+    "cost": 316,
     "description": "Design a product demonstration with visible proof of the central promise.",
     "path": "skills/vea-video-product/SKILL.md",
     "references": {
+      "product-demo.md": {
+        "cost": 1935,
+        "path": "skills/vea-video-product/references/product-demo.md",
+        "sha256": "176df6862ac03d91d054970763bcff4edf68b17c58148d5353c6248ded01e854"
+      },
       "video-plan.md": {
         "cost": 822,
         "path": "skills/vea-video-product/references/video-plan.md",
         "sha256": "0eef655bd9cacc60aa23383dd1af1812b5a74cdc42a7335ae538e92c574ee9da"
       }
     },
-    "sha256": "45bbc1a0526f6549fa3d38aa4967a45a969ddf4cbdf5cfcd623c4efd991e8b71"
+    "sha256": "471d8c2dfc9039b98a0296490f30e67fc3aa35b4cf78003b16bf85bfaa1c9810"
   },
   "vea-video-script": {
     "cost": 311,

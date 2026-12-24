@@ -19,6 +19,6 @@ license: MIT
 
 Log each shot’s frame range, starting state, action, result and supported claim. Match data and controls across comparisons. Time reveals to recorded speech or allow a silent reading hold.
 
-For optional frame and box checks, see `vea load --skill video-product --ref video-plan.md` and run `vea validate plan.json --format video-plan`. Inspect the actual render separately.
+For optional frame and box checks, see `vea load --skill video-product --ref video-plan.md` and run `vea validate plan.json --format video-plan`. Inspect the actual render separately. For a launch story and export audit, load `vea load --skill video-product --ref product-demo.md`.
 
 **Check the result.** If a clip skips processing time, disclose the omission beside the demonstration. Without a measured baseline describe the observed outcome rather than claiming a speedup.

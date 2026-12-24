@@ -11,6 +11,10 @@ bin/vea validate plan.json --format video-plan
 
 Copy the JSON example from the [optional plan guide](../skills/vea-video-product/references/video-plan.md) into `plan.json`. The planner's dependency graph and this shot plan serve different purposes. Use `search --explain` for ordered discovery. A generic explainer selects storyboarding with script and story prerequisites. An unspecified video translation needs clarification. Specify subtitles or voiceover. For compound requests prefer explicit IDs and inspect the plan.
 
+## Video Demo Product recipe
+
+For a short launch with a problem → action → visible result story, load the [optional product-demo recipe](../skills/vea-video-product/references/product-demo.md): `bin/vea load --skill video-product --ref product-demo.md`. It includes a fictional 30-second portrait ledger, a plan fixture and a cut-by-cut source-to-export QA procedure. It uses the current validator and does not add a renderer or dependency.
+
 ## What we took from the source
 
 The [reviewed tree](https://github.com/doorlessai/explainer-video/tree/54a75ec737d3f184998b5efeff1e823d6253c048) contains 132 distinct [index](https://github.com/doorlessai/explainer-video/blob/54a75ec737d3f184998b5efeff1e823d6253c048/styles/INDEX.md) entries, each with a manifest, style guide and demo path. We inspected two manifests for CLI and SaaS workflow fit. No demo ran. The [root MIT notice](https://github.com/doorlessai/explainer-video/blob/54a75ec737d3f184998b5efeff1e823d6253c048/LICENSE) names Crazy Mei. The tree had no individual notices clearing the imagery, logo or video. We excluded artwork, creator identities, brand assets, music, voices, templates, prompts, referrals and automation scripts. Check separate rights for any future inputs. See [NOTICE](../NOTICE) and the 17 reviewed digests in [sources](../registry/sources.json).
