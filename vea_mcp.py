@@ -26,7 +26,8 @@ TOOLS={
                      profile=dict(type='string',enum=['core','balanced','full']),
                      budget=dict(type='integer',minimum=0),context=dict(type='integer',minimum=1)),[]),
     'vea_agent':('Read one complete shared agent, such as seo, writer or developer. Omit agent for the list.',dict(agent=STRING),[]),
-    'vea_load':('Read one public workflow. Never executes it.',dict(skill=STRING),['skill'])
+    'vea_load':('Read one public workflow. For video-motion or video-product, optionally request a short creative cue or one guided card. Keep the brief local.',
+                dict(skill=STRING, mode=dict(type='string', enum=list(engine.MOTION_MODES))), ['skill'])
 }
 
 
@@ -117,6 +118,8 @@ def call(name,args,graph,loader,compact=False):
     k=engine.resolve(graph,args['skill'])
     if k=='memory':
         raise ValueError('Memory is local only')
+    if name=='vea_load' and 'mode' in args:
+        return engine.motion_guide(k, args['mode'], loader)
     return loader(k) if name=='vea_load' else graph[k]
 
 

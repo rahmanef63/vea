@@ -646,7 +646,11 @@ def main(argv=None):
     feedback.add_argument("--source", choices=["human", "agent"], required=True)
     for name in ("route", "load", "run"):
         q = sub.add_parser(name, allow_abbrev=False, help={"run":"Print explicitly selected instructions for a task", "route":"Experimental suggestions only", "load":"Print named skills"}[name])
-        if name != "load":
+        if name == "load":
+            q.add_argument("--mode", choices=engine.MOTION_MODES,
+                           help="For video-motion or video-product only. Get a short cue or one guided card.")
+            q.add_argument("--brief", help="Optional local brief for --mode, kept verbatim")
+        else:
             q.add_argument("task", nargs="?", default="")
             q.add_argument("--task", dest="query")
         q.add_argument("--skill", action="append", choices=names, required=name!="route", default=[])
@@ -705,6 +709,24 @@ def main(argv=None):
             print(short_plan(g,result,args.model,args.provider))
         else:
             print(json.dumps(result,sort_keys=args.cmd not in ('adapt','next'),ensure_ascii=False))
+        return 0
+    if args.cmd == "load" and (args.mode or args.brief is not None):
+        if not args.mode or len(args.skill) != 1 or args.ref or args.provider or args.model:
+            p.error("Use --mode with one video skill and no extra reference or profile.")
+        if args.brief is not None and not args.brief.strip():
+            p.error("Supply a non-empty brief.")
+        key = names[args.skill[0]]
+        guide = engine.motion_guide(key, args.mode, lambda k: read_verified(catalog()[k]))
+        if args.json:
+            result = dict(selected_ids=[key], memory="unused", mode=engine.MOTION_MODES[args.mode],
+                          evidence="plan_only", skills=[dict(skill_id=key, content=guide, loaded_references=[])])
+            if args.brief is not None:
+                result["brief"] = args.brief
+            print(json.dumps(result, ensure_ascii=False))
+        else:
+            print(guide)
+            if args.brief is not None:
+                print(args.brief)
         return 0
     if args.cmd == "list":
         keys=engine.lookup(g,pack=args.pack)
