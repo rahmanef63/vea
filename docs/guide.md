@@ -23,6 +23,18 @@ For a compact machine-readable preview use `start website --json`. With a fresh 
 
 Use `python3 vea.py prompt design-ui --provider gemini` for a reusable guide with input slots. Add `--json` to separate the instructions and input. [Provider profiles and worked examples](prompts.md) explain how to adapt the host instructions while keeping sources separate. The generator runs offline and accepts public skills only.
 
+## Prototype an existing site
+
+Use [Reincarnation](../skills/reincarnation/SKILL.md) for a new design direction. To stop at one self-contained HTML file, use the prototype alias. It includes the [award studies](../skills/reincarnation/references/award-studies.md), concept scorecard and [delivery checks](../skills/reincarnation/references/prototype-only.md).
+
+~~~sh
+python3 vea.py load --skill reincarnation-prototype
+python3 vea.py run --skill reinkarnasi-prototipe "Rombak tampilan situs lama, mockup HTML saja"
+python3 vea.py prompt reincarnation-prototype --format html
+~~~
+
+These commands print instructions for an agent. Give it the authorized site or screens, the main action and the style details to preserve. The CLI does not render a page or modify an app. Use the exact aliases above with `load --skill`, `run --skill` or `prompt` to include all three references offline. Planning commands, `adapt` and MCP use the base workflow. Their budgets exclude optional reference text. An HTML-only brief ends at the mockup. To study the winners without choosing prototype mode, use `python3 vea.py load --skill reincarnation --ref award-studies.md`.
+
 ## Start with Memory
 
 A teammate asks which database you chose last week. Without a scoped memory tool, tell them that you cannot retrieve the decision. With a tool and explicit permission, read only the relevant project record, report conflicting evidence and avoid saving anything the user has not authorized.

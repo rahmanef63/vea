@@ -114,7 +114,13 @@
       "overhaul",
       "konsep",
       "concept"
-    ]
+    ],
+    "modes": {
+      "prototype-only.md": [
+        "reincarnation-prototype",
+        "reinkarnasi-prototipe"
+      ]
+    }
   },
   "requirements": {
     "aliases": [

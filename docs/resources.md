@@ -16,6 +16,8 @@ Ambiguous names use the linked owners. Agent Skills refers to Vercel, REA to isT
 
 ## Skill-specific updates
 
+[Reincarnation award studies](../skills/reincarnation/references/award-studies.md) cover 2017–2026 through 11 official records from CSS Design Awards, Awwwards, The Webby Awards and The FWA. The dates identify the awards. VEA checked the links on 2026-12-29 UTC. These records are reference only. The exercises are original, and the existing frontend-design attribution and workflow score remain unchanged.
+
 VEA refreshed [Video Motion](../skills/vea-video-motion/SKILL.md) on 2026-12-21 using [HyperFrames](https://github.com/heygen-com/hyperframes/tree/148faad757026b1a9cd9308c43c0d9bd1d762058) (2026-12-21) and [Diagram Design](https://github.com/cathrynlavery/diagram-design/tree/95425ddeaa260935288e498ac36f1a8a7cbd90e6) (2026-12-19). Dates in parentheses are upstream commit dates in UTC. The [per-skill pins](../registry/adaptations.json) record the reviewed files and licenses. Other skills retain the review below.
 
 For animation engines, players and encoders, see [Pick an animation reference by the deliverable](animation-references.md). These 14 link-only technical references are separate from adopted skill practices.

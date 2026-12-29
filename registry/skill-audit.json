@@ -102,7 +102,7 @@
       "upstream": {
         "anthropics-skills": "c82f95bc9d46711013adb11f692bcd915f559ce0"
       },
-      "guide": "skills/reincarnation/SKILL.md#L43",
+      "guide": "skills/reincarnation/SKILL.md#L45",
       "anchor": "Put another company's logo on each concept.",
       "mechanism": "Derive several concepts from the product, compare them on metaphor and visitor action, and drop any that would suit a competitor. Facts, URLs and owner rules stay fixed throughout.",
       "gap": "Give two agents the same live site, one with the guide and one without. Compare concept distance and count facts or URLs lost in the port."
@@ -1462,6 +1462,105 @@
       "rights": "permitted_reference_only",
       "use": "reference",
       "matched_digests": 14,
+      "score": 1
+    },
+    "cssda-2017-vintage": {
+      "url": "https://www.cssdesignawards.com/sites/vintage/31906/",
+      "revision": "2017-11-30",
+      "license": "Rights retained by their respective owners",
+      "rights": "permitted_reference_only",
+      "use": "reference",
+      "matched_digests": 0,
+      "score": 1
+    },
+    "cssda-2018-bersi-serlini": {
+      "url": "https://www.cssdesignawards.com/sites/bersi-serlini-festival-2018/33496/",
+      "revision": "2018-08-20",
+      "license": "Rights retained by their respective owners",
+      "rights": "permitted_reference_only",
+      "use": "reference",
+      "matched_digests": 0,
+      "score": 1
+    },
+    "cssda-2019-bruegel": {
+      "url": "https://www.cssdesignawards.com/sites/bruegel-once-in-a-lifetime/34766/",
+      "revision": "2019-03-17",
+      "license": "Rights retained by their respective owners",
+      "rights": "permitted_reference_only",
+      "use": "reference",
+      "matched_digests": 0,
+      "score": 1
+    },
+    "cssda-2020-the-biggest-change": {
+      "url": "https://www.cssdesignawards.com/sites/the-biggest-change/38080/",
+      "revision": "2020-12-08",
+      "license": "Rights retained by their respective owners",
+      "rights": "permitted_reference_only",
+      "use": "reference",
+      "matched_digests": 0,
+      "score": 1
+    },
+    "cssda-2021-provider-store": {
+      "url": "https://www.cssdesignawards.com/sites/provider-store/38483/",
+      "revision": "2021-02-03",
+      "license": "Rights retained by their respective owners",
+      "rights": "permitted_reference_only",
+      "use": "reference",
+      "matched_digests": 0,
+      "score": 1
+    },
+    "cssda-2022-typefinder": {
+      "url": "https://www.cssdesignawards.com/sites/typefinder/41062/",
+      "revision": "2022-04-13",
+      "license": "Rights retained by their respective owners",
+      "rights": "permitted_reference_only",
+      "use": "reference",
+      "matched_digests": 0,
+      "score": 1
+    },
+    "awwwards-2023-lusion-v3": {
+      "url": "https://www.awwwards.com/sites/lusion-v3",
+      "revision": "2023-10-02",
+      "license": "Rights retained by their respective owners",
+      "rights": "permitted_reference_only",
+      "use": "reference",
+      "matched_digests": 0,
+      "score": 1
+    },
+    "awwwards-2024-opal-tadpole": {
+      "url": "https://www.awwwards.com/sites/opal-tadpole",
+      "revision": "2024-01-11",
+      "license": "Rights retained by their respective owners",
+      "rights": "permitted_reference_only",
+      "use": "reference",
+      "matched_digests": 0,
+      "score": 1
+    },
+    "webby-2025-sing-sing": {
+      "url": "https://winners.webbyawards.com/2025/websites-and-mobile-sites/mobile-features-design/best-mobile-user-experience-mobile-features/326399/sing-sing",
+      "revision": "2025",
+      "license": "Rights retained by their respective owners",
+      "rights": "permitted_reference_only",
+      "use": "reference",
+      "matched_digests": 0,
+      "score": 1
+    },
+    "awwwards-2026-renaissance-edition": {
+      "url": "https://www.awwwards.com/sites/the-renaissance-edition",
+      "revision": "2026-02-09",
+      "license": "Rights retained by their respective owners",
+      "rights": "permitted_reference_only",
+      "use": "reference",
+      "matched_digests": 0,
+      "score": 1
+    },
+    "fwa-2026-aether-126": {
+      "url": "https://thefwa.com/w/aether-126",
+      "revision": "2026-12-28",
+      "license": "Rights retained by their respective owners",
+      "rights": "permitted_reference_only",
+      "use": "reference",
+      "matched_digests": 0,
       "score": 1
     }
   },

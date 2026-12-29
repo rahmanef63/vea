@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-24T21:49:10Z",
+  "updated_at": "2026-12-29T20:04:20Z",
   "counts": {
-    "total": 87,
+    "total": 98,
     "skill_repos": 50,
     "permitted_adapt": 52,
     "blocked_unclear_rights": 7,
     "blocked_restrictive": 2,
-    "permitted_reference_only": 26,
-    "methods": 37
+    "permitted_reference_only": 37,
+    "methods": 48
   },
   "sources": [
     {
@@ -2810,6 +2810,259 @@
         "guides/references/1439201877/DESIGN.md": "a1a69322392c0e8cbd9e0cf267db65b09ab8c6654be604b4725a8ea90556200d",
         "guides/references/1637014975/DESIGN.md": "554ff5711da5e73b81b477a5a0d1bbf06a7664529d45f3d73b5c67aee9cf2066"
       }
+    },
+    {
+      "id": "cssda-2017-vintage",
+      "fields": [
+        "reincarnation",
+        "resource-catalog"
+      ],
+      "canonical_url": "https://www.cssdesignawards.com/sites/vintage/31906/",
+      "kind": "method_article",
+      "author": "CSS Design Awards",
+      "origin_family": "cssda",
+      "monitored_ref": "live",
+      "monitored_paths": [
+        "https://www.cssdesignawards.com/sites/vintage/31906/"
+      ],
+      "revision": "2017-11-30",
+      "access_date": "2026-12-29",
+      "license": "Rights retained by their respective owners",
+      "license_evidence": "https://www.cssdesignawards.com/sites/vintage/31906/",
+      "attribution_required": true,
+      "rights_status": "permitted_reference_only",
+      "review_name": "2017 · Vintage",
+      "notes": "CSS Design Awards · Website of the Day · Vintage. Award record only. No reuse of project assets, text or code."
+    },
+    {
+      "id": "cssda-2018-bersi-serlini",
+      "fields": [
+        "reincarnation",
+        "resource-catalog"
+      ],
+      "canonical_url": "https://www.cssdesignawards.com/sites/bersi-serlini-festival-2018/33496/",
+      "kind": "method_article",
+      "author": "CSS Design Awards",
+      "origin_family": "cssda",
+      "monitored_ref": "live",
+      "monitored_paths": [
+        "https://www.cssdesignawards.com/sites/bersi-serlini-festival-2018/33496/"
+      ],
+      "revision": "2018-08-20",
+      "access_date": "2026-12-29",
+      "license": "Rights retained by their respective owners",
+      "license_evidence": "https://www.cssdesignawards.com/sites/bersi-serlini-festival-2018/33496/",
+      "attribution_required": true,
+      "rights_status": "permitted_reference_only",
+      "review_name": "2018 · Bersi Serlini – Festival 2018",
+      "notes": "CSS Design Awards · Website of the Day · Adoratorio. Award record only. No reuse of project assets, text or code."
+    },
+    {
+      "id": "cssda-2019-bruegel",
+      "fields": [
+        "reincarnation",
+        "resource-catalog"
+      ],
+      "canonical_url": "https://www.cssdesignawards.com/sites/bruegel-once-in-a-lifetime/34766/",
+      "kind": "method_article",
+      "author": "CSS Design Awards",
+      "origin_family": "cssda",
+      "monitored_ref": "live",
+      "monitored_paths": [
+        "https://www.cssdesignawards.com/sites/bruegel-once-in-a-lifetime/34766/"
+      ],
+      "revision": "2019-03-17",
+      "access_date": "2026-12-29",
+      "license": "Rights retained by their respective owners",
+      "license_evidence": "https://www.cssdesignawards.com/sites/bruegel-once-in-a-lifetime/34766/",
+      "attribution_required": true,
+      "rights_status": "permitted_reference_only",
+      "review_name": "2019 · Bruegel – Once in a Lifetime",
+      "notes": "CSS Design Awards · Website of the Day · wild with Kunsthistorisches Museum Wien and Typoheads GmbH. Award record only. No reuse of project assets, text or code."
+    },
+    {
+      "id": "cssda-2020-the-biggest-change",
+      "fields": [
+        "reincarnation",
+        "resource-catalog"
+      ],
+      "canonical_url": "https://www.cssdesignawards.com/sites/the-biggest-change/38080/",
+      "kind": "method_article",
+      "author": "CSS Design Awards",
+      "origin_family": "cssda",
+      "monitored_ref": "live",
+      "monitored_paths": [
+        "https://www.cssdesignawards.com/sites/the-biggest-change/38080/"
+      ],
+      "revision": "2020-12-08",
+      "access_date": "2026-12-29",
+      "license": "Rights retained by their respective owners",
+      "license_evidence": "https://www.cssdesignawards.com/sites/the-biggest-change/38080/",
+      "attribution_required": true,
+      "rights_status": "permitted_reference_only",
+      "review_name": "2020 · The Biggest Change",
+      "notes": "CSS Design Awards · Website of the Day · Yellow Umwelt with Reset Aps. Award record only. No reuse of project assets, text or code."
+    },
+    {
+      "id": "cssda-2021-provider-store",
+      "fields": [
+        "reincarnation",
+        "resource-catalog"
+      ],
+      "canonical_url": "https://www.cssdesignawards.com/sites/provider-store/38483/",
+      "kind": "method_article",
+      "author": "CSS Design Awards",
+      "origin_family": "cssda",
+      "monitored_ref": "live",
+      "monitored_paths": [
+        "https://www.cssdesignawards.com/sites/provider-store/38483/"
+      ],
+      "revision": "2021-02-03",
+      "access_date": "2026-12-29",
+      "license": "Rights retained by their respective owners",
+      "license_evidence": "https://www.cssdesignawards.com/sites/provider-store/38483/",
+      "attribution_required": true,
+      "rights_status": "permitted_reference_only",
+      "review_name": "2021 · Provider Store",
+      "notes": "CSS Design Awards · Website of the Day · For Good with Nathan Davis. Award record only. No reuse of project assets, text or code."
+    },
+    {
+      "id": "cssda-2022-typefinder",
+      "fields": [
+        "reincarnation",
+        "resource-catalog"
+      ],
+      "canonical_url": "https://www.cssdesignawards.com/sites/typefinder/41062/",
+      "kind": "method_article",
+      "author": "CSS Design Awards",
+      "origin_family": "cssda",
+      "monitored_ref": "live",
+      "monitored_paths": [
+        "https://www.cssdesignawards.com/sites/typefinder/41062/"
+      ],
+      "revision": "2022-04-13",
+      "access_date": "2026-12-29",
+      "license": "Rights retained by their respective owners",
+      "license_evidence": "https://www.cssdesignawards.com/sites/typefinder/41062/",
+      "attribution_required": true,
+      "rights_status": "permitted_reference_only",
+      "review_name": "2022 · Typefinder",
+      "notes": "CSS Design Awards · Website of the Day · bigbump with Yann Laplassotte and Anael Rodet. Award record only. No reuse of project assets, text or code."
+    },
+    {
+      "id": "awwwards-2023-lusion-v3",
+      "fields": [
+        "reincarnation",
+        "resource-catalog"
+      ],
+      "canonical_url": "https://www.awwwards.com/sites/lusion-v3",
+      "kind": "method_article",
+      "author": "Awwwards",
+      "origin_family": "awwwards",
+      "monitored_ref": "live",
+      "monitored_paths": [
+        "https://www.awwwards.com/sites/lusion-v3"
+      ],
+      "revision": "2023-10-02",
+      "access_date": "2026-12-29",
+      "license": "Rights retained by their respective owners",
+      "license_evidence": "https://www.awwwards.com/sites/lusion-v3",
+      "attribution_required": true,
+      "rights_status": "permitted_reference_only",
+      "review_name": "2023 · Lusion v3",
+      "notes": "Awwwards · Site of the Day · Lusion. Award record only. No reuse of project assets, text or code."
+    },
+    {
+      "id": "awwwards-2024-opal-tadpole",
+      "fields": [
+        "reincarnation",
+        "resource-catalog"
+      ],
+      "canonical_url": "https://www.awwwards.com/sites/opal-tadpole",
+      "kind": "method_article",
+      "author": "Awwwards",
+      "origin_family": "awwwards",
+      "monitored_ref": "live",
+      "monitored_paths": [
+        "https://www.awwwards.com/sites/opal-tadpole"
+      ],
+      "revision": "2024-01-11",
+      "access_date": "2026-12-29",
+      "license": "Rights retained by their respective owners",
+      "license_evidence": "https://www.awwwards.com/sites/opal-tadpole",
+      "attribution_required": true,
+      "rights_status": "permitted_reference_only",
+      "review_name": "2024 · Opal Tadpole",
+      "notes": "Awwwards · Site of the Day · Claudio Guglieri, Ingamana and collaborators. Award record only. No reuse of project assets, text or code."
+    },
+    {
+      "id": "webby-2025-sing-sing",
+      "fields": [
+        "reincarnation",
+        "resource-catalog"
+      ],
+      "canonical_url": "https://winners.webbyawards.com/2025/websites-and-mobile-sites/mobile-features-design/best-mobile-user-experience-mobile-features/326399/sing-sing",
+      "kind": "method_article",
+      "author": "The Webby Awards",
+      "origin_family": "webby",
+      "monitored_ref": "live",
+      "monitored_paths": [
+        "https://winners.webbyawards.com/2025/websites-and-mobile-sites/mobile-features-design/best-mobile-user-experience-mobile-features/326399/sing-sing"
+      ],
+      "revision": "2025",
+      "access_date": "2026-12-29",
+      "license": "Rights retained by their respective owners",
+      "license_evidence": "https://winners.webbyawards.com/2025/websites-and-mobile-sites/mobile-features-design/best-mobile-user-experience-mobile-features/326399/sing-sing",
+      "attribution_required": true,
+      "rights_status": "permitted_reference_only",
+      "review_name": "2025 · Sing Sing",
+      "notes": "The Webby Awards · Webby Winner, Best Mobile User Experience (Mobile Features) · 27b and the A24 Creative Marketing Team. Award record only. No reuse of project assets, text or code."
+    },
+    {
+      "id": "awwwards-2026-renaissance-edition",
+      "fields": [
+        "reincarnation",
+        "resource-catalog"
+      ],
+      "canonical_url": "https://www.awwwards.com/sites/the-renaissance-edition",
+      "kind": "method_article",
+      "author": "Awwwards",
+      "origin_family": "awwwards",
+      "monitored_ref": "live",
+      "monitored_paths": [
+        "https://www.awwwards.com/sites/the-renaissance-edition"
+      ],
+      "revision": "2026-02-09",
+      "access_date": "2026-12-29",
+      "license": "Rights retained by their respective owners",
+      "license_evidence": "https://www.awwwards.com/sites/the-renaissance-edition",
+      "attribution_required": true,
+      "rights_status": "permitted_reference_only",
+      "review_name": "2026 · The Renaissance Edition",
+      "notes": "Awwwards · Site of the Day · Shopify Design and collaborators. Award record only. No reuse of project assets, text or code."
+    },
+    {
+      "id": "fwa-2026-aether-126",
+      "fields": [
+        "reincarnation",
+        "resource-catalog"
+      ],
+      "canonical_url": "https://thefwa.com/w/aether-126",
+      "kind": "method_article",
+      "author": "The FWA",
+      "origin_family": "fwa",
+      "monitored_ref": "live",
+      "monitored_paths": [
+        "https://thefwa.com/w/aether-126"
+      ],
+      "revision": "2026-12-28",
+      "access_date": "2026-12-29",
+      "license": "Rights retained by their respective owners",
+      "license_evidence": "https://thefwa.com/w/aether-126",
+      "attribution_required": true,
+      "rights_status": "permitted_reference_only",
+      "review_name": "2026 · AETHER-126",
+      "notes": "The FWA · FWA winner, Website · Ben Wager. Award record only. No reuse of project assets, text or code."
     }
   ]
 }

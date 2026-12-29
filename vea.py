@@ -101,7 +101,11 @@ def select(task, ids, allow, deny, debug=False):
                     engine.ranker.media_match(text)[0] == 'vea-video-edit'):
                 selected.remove('clear-writing')
             for candidate in candidates:
-                if candidate not in selected and (not selected or candidate.startswith('vea-')):
+                # A named review can accompany a bounded redesign mockup.
+                # Neither its qualifier nor a Memory cue should hide the mockup.
+                mockup = (candidate == 'reincarnation'
+                          and engine.ranker.PROTOTYPE_ONLY.search(engine.ranker.positive(text)))
+                if candidate not in selected and (not selected or candidate.startswith('vea-') or mockup):
                     selected.append(candidate)
             if not selected and engine.ranker.media_match(engine.ranker.positive(text))[0] != '':
                 try:
@@ -146,6 +150,10 @@ def materialize(names, model, refs, provider='', modes=None):
     for name in names:
         item = index[name]
         extra = list(refs) + (modes or {}).get(name, [])
+        # A standalone mockup brief must work offline, including the two study
+        # sheets. The ordinary redesign guide keeps its references on demand.
+        if name == "reincarnation" and "prototype-only.md" in extra:
+            extra.extend(("award-studies.md", "concept-exploration.md"))
         if model:
             extra.extend(item.get("fallback", []))
             extra.extend(item.get("profiles", {}).get(model, []))
@@ -381,6 +389,10 @@ def resolve_start(g,a):
         if 'redesign' in matches and 'website' in matches:
             matches.remove('website')
         hits=engine.ranker.intents(g,working)
+        # Website is the subject of this bounded mockup, not a build request.
+        if (not a.recipe and 'reincarnation' in hits
+                and engine.ranker.PROTOTYPE_ONLY.search(working)):
+            matches=[m for m in matches if m not in ('website', 'redesign')]
         # A qualifier such as "with captions" should not turn an explainer
         # into a product demo. Inspect the initial deliverable independently.
         first_clause = engine.ranker.CLAUSE.split(working, maxsplit=1)[0]
@@ -466,8 +478,14 @@ def workflow(g,a):
         key=engine.resolve(g,a.name)
         if key=='memory':
             raise ValueError('Memory is local only. Use an explicitly authorized local Memory load.')
-        row=materialize([key],a.model,[],a.provider)[0]
-        return prompts.template(row,g[key]['output'],a.provider,a.format,a.model)
+        refs, fmt = [], a.format
+        if key == 'reincarnation' and a.name in engine.mode_aliases(g[key]):
+            if fmt and fmt != 'html':
+                raise ValueError('The prototype requires HTML. Use --format html or omit --format.')
+            refs = [engine.mode_aliases(g[key])[a.name]]
+            fmt = 'html'
+        row=materialize([key],a.model,refs,a.provider)[0]
+        return prompts.template(row,g[key]['output'],a.provider,fmt,a.model)
     if a.cmd=='adapt':
         if __package__:
             from .vea_adapt import prepare
