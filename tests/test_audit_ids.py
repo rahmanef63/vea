@@ -39,10 +39,10 @@ class PublicIds(unittest.TestCase):
         self.assertEqual(proc.returncode, code, proc.stderr)
         return proc.stdout
 
-    def test_all_48_short_names_and_aliases(self):
+    def test_all_short_names_and_aliases(self):
         idx = engine.index(self.g)
         shorts = [short_name(k) for k in self.g]
-        self.assertEqual(len(set(shorts)), 48)
+        self.assertEqual(len(set(shorts)), 49)
         for key in self.g:
             row = self.g[key]
             short = short_name(key)
@@ -61,9 +61,9 @@ class PublicIds(unittest.TestCase):
         self.assertEqual(plan_short, plan_long)
         # New opt-in modes and checked assets change the catalog hash. Pin the complete graph.
         self.assertEqual(engine.digest(self.g),
-                         '9b3d7d72a604eef1819f45af2f46f950fe37f2017acf9af13e6865a6669d7f44')
+                         'e1aa2f97e471e89f52832dc59135c63de3ac999a3bbfb83c2ec41883c72c1b23')
 
-    def test_cli_table_all_47_public_short_ids(self):
+    def test_cli_table_all_public_short_ids(self):
         for key in sorted(set(self.g) - {'memory'}):
             short = short_name(key)
             with self.subTest(short=short):
@@ -153,7 +153,7 @@ class PublicIds(unittest.TestCase):
                          {'selected_ids': [], 'memory': 'ask'})
 
     def test_catalog_graph_relationships_unchanged(self):
-        self.assertEqual(len(self.g), 48)
+        self.assertEqual(len(self.g), 49)
         self.assertEqual({k for k in self.g if k != 'memory'},
                          {k for k in engine.index(self.g).values() if k != 'memory'})
         for key, row in self.g.items():

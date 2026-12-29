@@ -93,6 +93,29 @@
       "consent"
     ]
   },
+  "reincarnation": {
+    "aliases": [
+      "vea-reincarnation",
+      "reinkarnasi"
+    ],
+    "id": "vea-design-reincarnation",
+    "output": "redesign prototype",
+    "packs": [
+      "design",
+      "website"
+    ],
+    "precedes": [
+      "vea-design-tokens",
+      "vea-design-ui"
+    ],
+    "tags": [
+      "revamp",
+      "rombak",
+      "overhaul",
+      "konsep",
+      "concept"
+    ]
+  },
   "requirements": {
     "aliases": [
       "vea-requirements"
@@ -105,6 +128,7 @@
       "video"
     ],
     "precedes": [
+      "reincarnation",
       "vea-design-tokens",
       "vea-design-ui",
       "vea-ops-sop",

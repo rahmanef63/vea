@@ -42,7 +42,7 @@ class OpenUI(unittest.TestCase):
         self.assertTrue(self.row['license'].startswith('Unverified'))
         self.assertNotIn(self.row['id'], (ROOT / 'registry/adaptations.json').read_text('utf8'))
         catalog = json.loads((ROOT / 'catalog.json').read_text('utf8'))
-        self.assertEqual(len(catalog), 48)
+        self.assertEqual(len(catalog), 49)
         self.assertEqual([k for k, v in catalog.items() if 'open-ui.md' in v['references']],
                          ['vea-design-ui'])
         self.assertTrue(set(open_ui.CASES.values()) <= catalog.keys())

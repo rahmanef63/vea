@@ -100,7 +100,7 @@ Run `python3 -m unittest discover -s tests -p test_prompts.py` in a checkout to 
 
 ## Review notes and sources
 
-The [reference register](../registry/prompt-sources.json) maps common principles, 13 profiles and 48 guides to 23 public documents reviewed on 2026-12-19 UTC. The practices below are original adaptations. Domain examples and permission gates are VEA decisions. No private system prompts or third-party instruction sets were imported.
+The [reference register](../registry/prompt-sources.json) maps common principles, 13 profiles and 49 guides to 23 public documents reviewed on 2026-12-19 UTC. The practices below are original adaptations. Domain examples and permission gates are VEA decisions. No private system prompts or third-party instruction sets were imported.
 
 Pins describe the material seen at review. Eighteen hashes cover response bytes after redirects, preferring Markdown then HTML. Five cover indexed text excerpts of Anthropic’s two pages, Cohere, Qwen and ElevenLabs. An excerpt hash cannot verify an entire page. Live links can change. Review the source again before changing a profile. The runtime never fetches these URLs.
 

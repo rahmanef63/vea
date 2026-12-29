@@ -1781,6 +1781,7 @@
     {
       "id": "anthropics-skills",
       "fields": [
+        "reincarnation",
         "ui-audit",
         "vea-code-frontend",
         "vea-design-ui",

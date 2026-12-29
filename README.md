@@ -45,7 +45,7 @@ You’ll see the steps, an estimated token count and the command to load the fir
 
 | Question | Answer |
 |---|---|
-| What is it? | A planner and 48 guides for tasks such as building a site, editing video or analyzing data. |
+| What is it? | A planner and 49 guides for tasks such as building a site, editing video or analyzing data. |
 | Who uses it? | People and AI agents that work across several disciplines. |
 | When should I use it? | When a task needs multiple steps. For one job, load one skill directly. |
 | Where does it run? | Offline in the CLI or skill bundle. Public guides are also available through MCP. |
