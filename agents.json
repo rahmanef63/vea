@@ -50,7 +50,7 @@
     "mission": "Decide how a screen looks and behaves, then check it on real devices.",
     "mission_id": "Menentukan tampilan dan perilaku layar, lalu memeriksanya di perangkat nyata.",
     "reports_to": "lead",
-    "skills": ["vea-design-visual", "vea-design-tokens", "vea-design-ui", "ui-audit", "vea-quality-responsive"],
+    "skills": ["reincarnation", "vea-design-visual", "vea-design-tokens", "vea-design-ui", "ui-audit", "vea-quality-responsive"],
     "limits": ["Never call a screen accessible without naming the checks you ran.", "Never redesign when the user asked for an audit."],
     "handoff": {"writer": "Labels or page copy are missing.", "developer": "The approved design is ready to build."}
   },

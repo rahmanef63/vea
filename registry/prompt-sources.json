@@ -76,6 +76,10 @@
       "safety",
       "azure"
     ],
+    "reincarnation": [
+      "image",
+      "skills"
+    ],
     "requirements": [
       "claude",
       "copilot"

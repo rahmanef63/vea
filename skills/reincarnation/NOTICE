@@ -1,0 +1,20 @@
+NOTICE - VEA Experimental Skill: reincarnation
+
+Original Work
+=============
+VEA (Verify. Evolve. Adapt.) - `reincarnation`
+Source repository: https://github.com/rahmanef63/vea
+Copyright (c) 2026 Rahmanef (VEA, https://github.com/rahmanef63/vea)
+Original VEA prose is licensed under the MIT License (see bundled LICENSE).
+First published as a preview in VEA Lab:
+https://github.com/official-manef/vea-lab/tree/1a7d687e866b6fb9d7c9f66076ab26ddf64546bc/skills/reincarnation
+
+Upstream Attribution
+====================
+No upstream prose, code or asset is included. No endorsement is implied.
+
+- anthropics/skills, skills/frontend-design only - Apache License 2.0
+  https://github.com/anthropics/skills @ c82f95bc9d46711013adb11f692bcd915f559ce0
+  Shared practice: ground choices in the subject's own world, revise what would
+  suit any similar page, and spend boldness in one place. Full license text:
+  repository LICENSE-APACHE-2.0.

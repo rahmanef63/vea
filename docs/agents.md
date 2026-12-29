@@ -1,6 +1,6 @@
 # Share one agent between projects
 
-An agent is a role with a fixed way of working, such as SEO. VEA ships 11 of them. Each of the 47 public skills belongs to exactly one agent, and the build stops if that is no longer true.
+An agent is a role with a fixed way of working, such as SEO. VEA ships 11 of them. Each of the 48 public skills belongs to exactly one agent, and the build stops if that is no longer true.
 
 | Agent | Result |
 |---|---|

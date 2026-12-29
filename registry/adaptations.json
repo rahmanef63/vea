@@ -53,6 +53,12 @@
     ],
     "practice": "Check a retrieval decision"
   },
+  "reincarnation": {
+    "sources": [
+      "anthropics-skills"
+    ],
+    "practice": "Reject the interchangeable concept"
+  },
   "requirements": {
     "sources": [
       "mattpocock-skills-requirements",

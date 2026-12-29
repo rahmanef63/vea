@@ -2,7 +2,7 @@
 
 The Requirements pack also offers a separately pinned [Grill Me interview mode](guide.md#grill-me-opt-in-plan-interview). Its [per-workflow pin and audited files](../registry/adaptations.json) supplement, rather than replace, the historical spec-synthesis review below.
 
-[48 workflow decisions](audit.md) · [File digests and rights](../registry/sources.json) · [Weekly checker](https://github.com/official-manef/vea-lab/tree/main/tools/watch)
+[49 workflow decisions](audit.md) · [File digests and rights](../registry/sources.json) · [Weekly checker](https://github.com/official-manef/vea-lab/tree/main/tools/watch)
 
 [Open UI interaction pairs](open-ui-references.md) link to ten examples by 21ar for optional review. The material remains reference only.
 

@@ -21,7 +21,7 @@ def cli(*arguments):
 class RequirementsInterview(unittest.TestCase):
     def test_exact_optin_uses_existing_workflow_only(self):
         g = vea.graph()
-        self.assertEqual(len(g), 48)
+        self.assertEqual(len(g), 49)
         self.assertEqual(set(vea.engine.mode_aliases(g['requirements'])), set(ALIASES))
         for alias in ALIASES:
             with self.subTest(alias=alias):

@@ -11,6 +11,9 @@ CUES = {
     'concise-output':'persingkat|ringkas|summarize|shorten',
     'debugging':'debug|root cause|akar masalah|bug|crash',
     'requirements':'prd|acceptance criteria|kriteria penerimaan|spesifikasi',
+    'reincarnation':('rombak tampilan|rombak desain|rombak website|rombak situs|revamp website|revamp the website|'
+                     'website revamp|new design direction|new design concepts|arah desain baru|'
+                     'konsep desain baru|explore desain baru|eksplorasi desain baru|reinkarnasi|reincarnation'),
     'ui-audit':'audit ui|audit ux|audit aksesibilitas|cek aksesibilitas|wcag|ui audit',
     'audio-sfx':'efek suara|sound effects|sfx',
     'code-animation':'animasi kode|animation code|canvas|svg animation|animasi svg',
@@ -60,6 +63,8 @@ CUES = {
 FOOTAGE = 'video|footage|rekaman|clip|klip'
 FORMS = 'form|forms|formulir'
 WEB_UI = FORMS + '|page|halaman|layar|checkout|interface|antarmuka|tampilan'
+OVERHAUL = 'rombak|revamp|overhaul'
+SURFACE = 'website|web|situs|app|aplikasi|page|halaman|tampilan|desain|design|ui|interface|antarmuka'
 TICKETS = 'ticket|tickets|tiket'
 REVIEW = 'check|review|inspect|audit|cek|periksa|tinjau|meninjau|evaluasi|assess|evaluate|nilai'
 SEARCH_HINTS = (
@@ -237,6 +242,13 @@ def rank(graph,query,pack=''):
             (not r['skill'].startswith('vea-video-') and r['skill'] != 'vea-localize-interface')]
 
 
+def _new_direction(q):
+    """Reincarnation needs an explicit overhaul request. Words like website or design are not one."""
+    padded = ' ' + q + ' '
+    has = lambda terms: any(' ' + term + ' ' in padded for term in terms.split('|'))
+    return has(CUES['reincarnation']) or has(OVERHAUL) and has(SURFACE)
+
+
 def _rank(graph,query,pack,hints):
     q=normalize(query)
     words=tokens(q)
@@ -247,6 +259,8 @@ def _rank(graph,query,pack,hints):
     phrase={}
     for k,row in sorted(graph.items()):
         if k=='memory' or pack and pack not in row['packs']:
+            continue
+        if k=='reincarnation' and not _new_direction(q):
             continue
         cues=CUES.get(k.removeprefix('vea-'),'').split('|')
         fields=[(1,row['description']),(3,' '.join(row['tags'])),(5,' '.join([k,*row['aliases']])),(6,' '.join(cues))]

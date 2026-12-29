@@ -96,6 +96,17 @@
       "implementation": "vea.py#L79",
       "test": "tests/test_audit_memory_negation.py#L32"
     },
+    "reincarnation": {
+      "score": 2,
+      "claim": "Reject the interchangeable concept",
+      "upstream": {
+        "anthropics-skills": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+      },
+      "guide": "skills/reincarnation/SKILL.md#L43",
+      "anchor": "Put another company's logo on each concept.",
+      "mechanism": "Derive several concepts from the product, compare them on metaphor and visitor action, and drop any that would suit a competitor. Facts, URLs and owner rules stay fixed throughout.",
+      "gap": "Give two agents the same live site, one with the guide and one without. Compare concept distance and count facts or URLs lost in the port."
+    },
     "requirements": {
       "score": 2,
       "claim": "Trace a decision to acceptance",

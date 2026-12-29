@@ -89,6 +89,19 @@
     },
     "sha256": "4c85240ea3ab5181ea100aca0b7ffe316aadc5843119a3337eccaa3749e5b2b9"
   },
+  "reincarnation": {
+    "cost": 898,
+    "description": "Use when an existing website or app needs a new design direction rather than polish, such as a revamp, fresh concepts or \"rombak tampilan\". Explores distinct concepts from the product's own world, prototypes one and ports it. Skip small visual fixes, read-only audits and products with nothing live yet.",
+    "path": "skills/reincarnation/SKILL.md",
+    "references": {
+      "concept-exploration.md": {
+        "cost": 1408,
+        "path": "skills/reincarnation/references/concept-exploration.md",
+        "sha256": "2920cc2395268f9095e18f755477ce7060a26b678af28f4ee14717a99535c61a"
+      }
+    },
+    "sha256": "62767b20813927b1734c5dfef4c6e018a218edcf98b1ed898e954278bab31756"
+  },
   "requirements": {
     "cost": 775,
     "description": "Use when turning an existing conversation, idea, or codebase understanding into a written specification with problem statement, user stories, implementation decisions, test seams, and out-of-scope boundaries. Synthesizes what is already known without inventing facts or publishing side effects. Skip when the task is direct code editing, bug diagnosis, or a request for no written requirements artifact.",

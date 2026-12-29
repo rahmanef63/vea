@@ -22,6 +22,32 @@ class BilingualSearch(unittest.TestCase):
         self.assertEqual(result['next_offset'], 8 if len(ranked) > 8 else None)
         return ranked[:8]
 
+    def test_new_design_direction(self):
+        key = 'reincarnation'
+        for query in ('Rombak tampilan website lama', 'revamp the website', 'eksplorasi desain baru',
+                      'explore a new design direction', 'Rombak desain aplikasi kasir'):
+            with self.subTest(query=query):
+                self.assertEqual(self.page(query)[0], key)
+                self.assertEqual(engine.ranker.intents(self.graph, query), [key])
+        self.assertEqual(engine.resolve(self.graph, 'reinkarnasi'), key)
+        self.assertEqual(engine.ranker.intents(self.graph, 'jangan rombak tampilan website'), [])
+        self.assertEqual(self.page('overhaul our app interface')[0], key)
+        # Generic nouns alone never nominate it, so an ordinary search ranks as before.
+        for query in ('website', 'design', 'app design', 'website baru', 'audit website', 'konsep video',
+                      'perbaiki tampilan', 'rombak kode backend', 'redesign website'):
+            with self.subTest(query=query):
+                self.assertNotIn(key, engine.lookup(self.graph, query))
+        # Nearby work keeps its own guide, and the redesign recipe stays the default for a layout.
+        for query, skill in (('audit ui halaman checkout', 'ui-audit'), ('desain ui aplikasi', 'vea-design-ui'),
+                             ('responsive landing page', 'vea-quality-responsive')):
+            with self.subTest(query=query):
+                self.assertEqual(self.page(query)[0], skill)
+                self.assertNotIn(key, engine.ranker.intents(self.graph, query))
+        for query in ('redesign', 'redesign this screen', 'desain ulang'):
+            self.assertEqual(engine.suggest(query), 'redesign')
+            self.assertNotIn(key, engine.ranker.intents(self.graph, query))
+        self.assertNotIn(key, engine.plan(self.graph, 'redesign', profile='full')['dependencies'])
+
     def test_audit_queries(self):
         # Only query/target data from VEA-30-Tugas-60-Kueri.csv. The original
         # results column was unordered and is unsuitable for a top-1 baseline.

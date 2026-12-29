@@ -1,10 +1,12 @@
 # Unreleased
 
+`reincarnation` is a new experimental guide for giving an existing site a new design direction. It studies the live site, separates what must survive, develops distinct concepts, prototypes one and ports it after approval. The Designer agent owns it. The `redesign` recipe is unchanged and still handles reworking a layout. No model or user outcome has been measured for this guide.
+
 `vea agents` shares one agent, such as SEO, between projects. Paste its public link, or keep it in an Agent@Manef hub where an update reaches every project and leaves each context untouched. The MCP servers gain the read-only tool `vea_agent`. See [shared agents](docs/agents.md).
 
 `vea make`, `vea mcp --make` and `vea serve` turn a description into a finished invoice PDF, landing page or pitch deck. One rules file per skill generates its instructions, its schema and its validation. `vea serve` receives user content and is off by default. See [how to run it](docs/make.md). The existing guides, planner and read-only MCP servers behave as before.
 
-All 48 guides include task inputs and a decision example. Build a reusable prompt for any of 47 public skills with `vea prompt ID`. Select optional [provider guidance](docs/prompts.md) for a local workflow. Memory stays local and permission-gated. Guide hashes changed. Complete old jobs on their original revision or replan in a fresh state file. Earlier benchmark results refer to their original guides.
+All 49 guides include task inputs and a decision example. Build a reusable prompt for any of 48 public skills with `vea prompt ID`. Select optional [provider guidance](docs/prompts.md) for a local workflow. Memory stays local and permission-gated. Guide hashes changed. Complete old jobs on their original revision or replan in a fresh state file. Earlier benchmark results refer to their original guides.
 
 # VEA 3.3.0 · 2026-12-16
 
