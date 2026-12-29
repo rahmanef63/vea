@@ -90,17 +90,27 @@
     "sha256": "4c85240ea3ab5181ea100aca0b7ffe316aadc5843119a3337eccaa3749e5b2b9"
   },
   "reincarnation": {
-    "cost": 898,
-    "description": "Use when an existing website or app needs a new design direction rather than polish, such as a revamp, fresh concepts or \"rombak tampilan\". Explores distinct concepts from the product's own world, prototypes one and ports it. Skip small visual fixes, read-only audits and products with nothing live yet.",
+    "cost": 1248,
+    "description": "Use when an existing website or app needs a new design direction rather than polish, such as a revamp, fresh concepts or \"rombak tampilan\". Explores distinct concepts from the product's own world, builds a prototype-only HTML mockup when requested and ports it only with approval. Skip small visual fixes, read-only audits and products with nothing live yet.",
     "path": "skills/reincarnation/SKILL.md",
     "references": {
+      "award-studies.md": {
+        "cost": 2209,
+        "path": "skills/reincarnation/references/award-studies.md",
+        "sha256": "c7bf3f02137ffc82130b5b1a851143acac8a6a4ab70705ff47c02721478b82f1"
+      },
       "concept-exploration.md": {
         "cost": 1408,
         "path": "skills/reincarnation/references/concept-exploration.md",
         "sha256": "2920cc2395268f9095e18f755477ce7060a26b678af28f4ee14717a99535c61a"
+      },
+      "prototype-only.md": {
+        "cost": 731,
+        "path": "skills/reincarnation/references/prototype-only.md",
+        "sha256": "2727ccd647c7b0c7a20f9e69f4593545ec4eae9b2f4e03ba3c3b9559981e1caf"
       }
     },
-    "sha256": "62767b20813927b1734c5dfef4c6e018a218edcf98b1ed898e954278bab31756"
+    "sha256": "2e8631a51f70865a0b805679a89fdf11dd6b7f07647395e677dffdf8d8092541"
   },
   "requirements": {
     "cost": 775,

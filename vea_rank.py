@@ -282,11 +282,28 @@ def _rank(graph,query,pack,hints):
     return sorted(scores,key=lambda x:(-x['score'],x['skill']))
 
 
+# Match only a bounded prototype request. Bare HTML is still a frontend cue.
+PROTOTYPE_ONLY = re.compile(
+    r'\b(?:(?:self[ -]contained )?(?:html )?(?:prototype|mockup)[ -]only'
+    r'(?: (?:self[ -]contained |standalone )?html)?|(?:prototype|mockup) html only|'
+    r'(?:standalone|self[ -]contained) html(?: only)?|(?:prototipe|mockup)(?: html)? saja)\b'
+)
+
+
 def intents(graph,text):
     """One unambiguous, explicit cue per positive clause. Fail closed on negatives."""
     if len(text)>4096:
         return []
     text=clean(text)
+    # In an explicit redesign brief, HTML in the output limit is a format.
+    # Remove just that phrase when inferring intent, even after a comma.
+    # Keep the original brief, search scores and any separate requests intact.
+    bounded = False
+    if PROTOTYPE_ONLY.search(text):
+        requested = positive(text)
+        bounded = bool(PROTOTYPE_ONLY.search(requested)) and _new_direction(normalize(requested))
+        if bounded:
+            text = PROTOTYPE_ONLY.sub(' ', text)
     clauses=CLAUSE.split(text)
     if len(clauses)>16:
         return []
@@ -304,6 +321,9 @@ def intents(graph,text):
             continue
         rows=_rank(graph,clause,'',{})
         candidates=[r for r in rows if r['cue']]
+        if not candidates and bounded and _new_direction(normalize(clause)):
+            # e.g. "revamp my existing website" has no contiguous phrase cue.
+            candidates = [r for r in rows if r['skill'] == 'reincarnation']
         if not candidates:
             continue
         first=candidates[0]

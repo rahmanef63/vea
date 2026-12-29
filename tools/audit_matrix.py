@@ -17,7 +17,7 @@ def report(audit, registry):
     digests = sum(row['matched_digests'] for row in sources.values())
     lines = [
         '# How each workflow uses its sources', '',
-        f"Reviewed {audit['reviewed_utc']} against [main {audit['baseline'][:8]}]"
+        f"Workflow baseline reviewed {audit['reviewed_utc']} against [main {audit['baseline'][:8]}]"
         f"(https://github.com/rahmanef63/vea/tree/{audit['baseline']}). "
         '[JSON](../registry/skill-audit.json) · [Failure checks](audit.md) · '
         '[Candidate review](#candidate-review) · [Initial measurements](audit-results.md) · [Video QA](explainer-video.md)', '',
@@ -50,7 +50,7 @@ def report(audit, registry):
         '', '## Source register', '',
         f"All {len(sources)} registered sources are below. {digests} registered file digests matched the pinned "
         "bytes across the initial and follow-up reviews, including skill overrides. Zero means no registered digest. "
-        "Live documents use dated observations. The table links one representative method per mapped source. "
+        "Live documents use dated observations. Later reference-only additions have individual access dates in the register. The table links one representative method per mapped source. "
         "See [file digests and license evidence](../registry/sources.json) for exact scope. "
         "Video Motion and Requirements use [per-workflow revision pins](../registry/adaptations.json).", '',
         f"{uses['unmapped']} permitted candidates have no current mapping. Historical credits remain. "
