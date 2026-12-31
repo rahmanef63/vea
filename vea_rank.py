@@ -153,8 +153,8 @@ SEARCH_HINTS = (
      'report|answer|response|document|article|meeting notes|laporan|jawaban|dokumen|artikel|notulen',
      'key points|gist|highlights|brief|shorter|condense|trim|inti|poin penting|padatkan|pendekkan|rangkum|singkat'),
     ('vea-write-humanize',
-     'writing|draft|email|text|tone|copy|tulisan|teks|bahasa|pesan|nada',
-     'robotic|stiff|like a person|conversational|less formal|terlalu formal|kaku|seperti robot|santai|akrab|seperti ngobrol|terasa ai'),
+     'writing|draft|email|text|tone|copy|announcement|letter|tulisan|teks|bahasa|pesan|nada|pengumuman|surat',
+     'robotic|stiff|like a person|conversational|less formal|sound natural|sounds natural|like a robot|terdengar alami|terlalu formal|kaku|seperti robot|santai|akrab|seperti ngobrol|terasa ai'),
     ('vea-write-storytelling',
      'story|tale|narrative|plot|cerita|kisah|dongeng|alur',
      'write|tell|craft|develop|outline|conflict|ending|turning point|tulis|ceritakan|susun|kembangkan|konflik|akhir|titik balik'),
@@ -295,8 +295,8 @@ SEARCH_HINTS = (
      'security|keamanan',
      'audit|review|periksa|tinjau'),
     ('debugging',
-     'failure|error|fault|crash|galat|macet|kesalahan',
-     'recreate|reproduce|cause|root cause|coba ulang|picu|reproduksi|penyebab|akar masalahnya'),
+     'failure|error|fault|crash|app quits|unexpected exit|closes unexpectedly|galat|macet|kesalahan|tutup sendiri|keluar sendiri',
+     'recreate|reproduce|cause|root cause|coba ulang|picu|reproduksi|penyebab|penyebabnya|akar masalahnya'),
     ('vea-localize-interface',
      'translate|translation|localisation|localization|terjemahkan|alihbahasakan|alih bahasa|lokalkan',
      'placeholder|placeholders|button|buttons|message|messages|strings|tombol|variabel|pesan|teks antarmuka'),
@@ -314,7 +314,7 @@ SEARCH_HINTS = (
      'percent|percentage|conversion|conversions|drop|drops|abandon|persen|mundur|batal|lolos|rasio'),
     ('vea-data-quality',
      'data|table|rows|records|sheet|spreadsheet|csv|tabel|kolom|baris|dataset',
-     'duplicate|duplicated|inconsistent units|mixed units|missing values|kosong|duplikasi|ganda|kembar|tercampur|hilang'),
+     'duplicate|duplicated|repeated rows|repeated records|inconsistent units|mixed units|missing values|kosong|duplikasi|ganda|kembar|berulang|tercampur|hilang'),
     ('vea-research-facts',
      'verify|confirm|check|cross check|compare|verifikasi|cocokkan|periksa|buktikan|bandingkan',
      'statistics|source|figures|news|citations|statistik|berita|aslinya|sumber|kutipan|bukti'),
@@ -388,9 +388,25 @@ SEARCH_HINTS = (
 )
 
 STOP=set('a the for of to and in with my this on please make create me your an buat bikin tolong buatkan saya aku untuk di dari dan yang dengan agar ini jadi pakai lebih'.split())
+# A weak lexical match made only of question words, connective words or
+# unspecific requests to check something is not evidence for a skill.
+# Apply this only to fallback hits. Keep the scoring and phrase logic intact.
+GENERIC_ONLY = set((
+    'what which when where who whom why whose how is are am was were be been being '
+    'it its that these those there do does did has have had can could should would will '
+    'some any all each every i you us him her he she they we our mine your me at if by '
+    'from or but as then only into out over under about while so just check '
+    'apa kapan siapa mengapa bagaimana apakah ada bisa saja cek periksa tolong '
+    'ini itu saya aku kamu kami kita dia mereka di dari dan atau yang juga'
+).split())
+
 # A constraint can precede a task, or follow its subject ("X is out of
 # scope"). Export these bounded patterns as data for Rust and the web.
 POST_NEG = (
+    # A trailing "dilarang" binds the noun(s) on its left. When followed
+    # by a new target the same word is a prefix, as in "audit UI dilarang SEO".
+    r"\bdilarang(?: keras)?(?:\s*$| (?:di[a-z]*|untuk|pada|dalam|oleh|bagi|karena|selama|"
+    r"sampai|hingga|sementara|mulai|saat|sekarang|dulu|sama sekali)\b)|"
     r"\b(?:out of scope|outside (?:of )?(?:(?:this|our|the|your|current) )?(?:scope|task|brief)|"
     r"di luar (?:cakupan|lingkup|ruang lingkup|tugas|pekerjaan|permintaan)|"
     r"(?:tidak|tak) (?:boleh|termasuk|diizinkan|diminta|diperlukan|perlu di[a-z]+)|"
@@ -398,12 +414,13 @@ POST_NEG = (
     r"bukan (?:tugas(?:mu|nya| kita)?|bagian|tujuan|pekerjaan)|"
     r"(?:is |are )?(?:not|isn'?t|aren'?t) (?:allowed|required|needed|requested|included|(?:your|our|the) task)|"
     r"(?:must not|mustn'?t|shouldn'?t|should not|cannot|can'?t) be|"
-    r"(?:is |are )?(?:excluded|off limits|on hold|forbidden|prohibited))\b"
+    r"(?:is |are )?(?:excluded|off limits|on hold|forbidden|prohibited|disallowed))\b"
 )
 NEG = (
-    r"\b(?:no|not|without|skip|never|avoid|avoiding|omit|exclude|disable|stop|"
+    r"\b(?:no|not|without|skip|never|avoid|avoiding|omit|exclude|disallow|forbid|prohibit|disable|stop|"
     r"don'?t|doesn'?t|didn'?t|can'?t|cannot|won'?t|wouldn'?t|shouldn'?t|couldn'?t|mustn'?t|isn'?t|aren'?t|"
-    r"jangan|tanpa|tidak|tak|kecuali|bukan|hindari|abaikan|lewati|nggak|gak|ga usah|belum perlu|belum butuh|"
+    r"jangan(?:lah)?|dilarang|tanpa|tidak|tak|kecuali(?:kan)?|bukan|hindari|abaikan|lewati|"
+    r"nggak?|enggak?|gak|ga (?:usah|perlu|boleh)|belum perlu|belum butuh|"
     r"hold off on|leave out|leaving out|leave (?:the |this |those )?[^,.;!?]{1,96} out|"
     r"keep [^,.;!?]{1,96} out(?: of)?|leave [^,.;!?]{1,96} (?:for later|until|for another time)|"
     r"set [^,.;!?]{1,96} aside|save [^,.;!?]{1,96} for later|"
@@ -413,7 +430,7 @@ NEG = (
 # A completed subject immediately followed by a veto can be the thing
 # not to produce again. "Review the existing document" alone remains valid.
 EXISTING = r"\b(?:(?:sudah|telah) (?:ada|tersedia|selesai)|already (?:have|done|available|complete|exists?))\b"
-FOLLOWING_VETO = r"^\s*,\s*(?:please |tolong )?(?:do not|don'?t|no need|jangan|tidak usah|tak perlu|skip)\b"
+FOLLOWING_VETO = r"^\s*,\s*(?:please |tolong )?(?:do not|don'?t|no need|jangan(?:lah)?|dilarang|tidak usah|tak perlu|skip)\b"
 SILENT=re.compile(r'\b(?:silent|tanpa suara|tanpa audio|no audio|without audio)\b')
 CLAUSE=re.compile(r'[,;.!?+&\n]|\b(?:and|dan|lalu|then|dengan|with|but|tapi|namun)\b')
 
@@ -482,7 +499,9 @@ EXCLUDE = {
     'vea-support-triage': 'triase tiket|klasifikasi tiket|classify|classifying|ticket priority|prioritize tickets|memilah tiket',
     'vea-education-lesson': 'rencana mengajar|rencana mengajarnya|rencana pelajaran|lesson planning|teaching plan',
     'vea-research-synthesis': 'summary of findings|rangkuman temuan',
-    'vea-sales-discovery': 'buyer discovery|buyer needs|calon pembeli|kebutuhan pembeli|pertemuan awal|first meeting',
+    'vea-sales-discovery': ('buyer discovery|buyer needs|calon pembeli|kebutuhan pembeli|pertemuan awal|first meeting|'
+                            'client discovery|customer discovery|needs discovery|gali kebutuhan|'
+                            'menggali kebutuhan|penggalian kebutuhan|kualifikasi prospek'),
     'vea-design-ui': 'interface design|screen design|desain antarmuka|perancangan antarmuka',
     'vea-design-tokens': 'theme variables|variabel tema|warna dan jarak|standar warna|spacing standards',
     'vea-video-motion': 'keyframes|graphic animation|animasi grafis',
@@ -532,7 +551,9 @@ def clause_spans(text):
     list_start = 0
     # Only a later, subject-last veto needs the earlier noun list. On an
     # ordinary cold-start search, avoid compiling the full list grammar.
-    retro = re.search(POST_NEG, text) or re.search(EXISTING, text)
+    # An end-of-clause anchor can succeed before a separator even though
+    # it does not match the whole input. Preserve a possible subject list.
+    retro = 'dilarang' in text or re.search(POST_NEG, text) or re.search(EXISTING, text)
     for sep in [*CLAUSE.finditer(text), None]:
         end=sep.start() if sep else len(text)
         clause=text[start:end]
@@ -690,8 +711,9 @@ def rank(graph,query,pack=''):
         ' ' + term + ' ' in padded for term in names(r['skill'], graph[r['skill']]))]
     if supported or negatives:
         rows = [r for r in supported if r['skill'] not in denied]
-    elif len(tokens(requested)) > 2:
-        rows = [r for r in rows if len(r['matched']) >= 2]
+    else:
+        minimum = 2 if len(tokens(requested)) > 2 else 1
+        rows = [r for r in rows if len(set(r['matched']) - GENERIC_ONLY) >= minimum]
     # A bounded redesign uses HTML as a format. Do not suggest building
     # the app unless the user also asked for frontend work by name.
     if prototype_limited(requested):

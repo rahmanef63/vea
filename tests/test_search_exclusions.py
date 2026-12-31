@@ -228,6 +228,71 @@ class SearchExclusions(unittest.TestCase):
                 self.assertNotIn(forbidden, engine.lookup(self.graph, q))
                 self.assertNotIn(forbidden, vea.select(q, [], False, False)['selected_ids'])
 
+    def test_explicit_prohibitions_keep_the_separate_allowed_target(self):
+        for query in ('DILARANG gunakan code-review. Audit UI',
+                      'code-review dilarang. Audit UI',
+                      'Audit UI, code-review dilarang keras',
+                      'Audit UI dilarang SEO',
+                      'SEO dilarang untuk proyek ini. Audit UI',
+                      'SEO dan code-review dilarang keras. Audit UI',
+                      'Audit UI, code-review dilarang dipakai untuk proyek ini',
+                      'Audit UI, kecualikan code-review',
+                      'Audit UI, ga perlu code-review',
+                      'Dilarang code-review dan SEO. Audit UI',
+                      'Audit UI, disallow code-review',
+                      'Audit UI, code-review is disallowed'):
+            with self.subTest(query=query):
+                self.assertEqual(engine.lookup(self.graph, query), ['ui-audit'])
+                self.assertEqual(vea.select(query, [], False, False)['selected_ids'], ['ui-audit'])
+        for task in ('Dilarang pakai code-review', 'Dilarang keras SEO',
+                     'code-review dan ui-audit dilarang', 'Dilarang ui-audit dan code-review'):
+            with self.subTest(task=task):
+                self.assertEqual(engine.lookup(self.graph, task), [])
+                self.assertEqual(vea.select(task, [], False, False)['selected_ids'], [])
+
+    def test_question_words_alone_cannot_supply_a_fallback(self):
+        for q in ('What is the square root of 225?', 'What is the capital of Sweden?',
+                  'What is that?', 'Make it better please.', 'Bisa tolong cek ini?'):
+            with self.subTest(q=q):
+                self.assertEqual(engine.lookup(self.graph, q), [])
+                self.assertEqual(engine.ranker.rank(self.graph, q), [])
+        for q, key in [('What is a code review?', 'code-review'), ('Cek fakta ini', 'vea-research-facts'),
+                       ('What is the cause of this error? Debugging', 'debugging')]:
+            with self.subTest(q=q):
+                self.assertEqual(engine.lookup(self.graph, q)[0], key)
+
+    def test_sales_discovery_vetoes_are_not_automatic_positive_cues(self):
+        for task in ('vea-sales-discovery, tanpa penggalian kebutuhan',
+                     'vea-sales-discovery. Jangan gali kebutuhan pembeli.',
+                     'vea-sales-discovery, skip client discovery',
+                     'vea-sales-discovery, no customer discovery'):
+            with self.subTest(task=task):
+                self.assertNotIn('vea-sales-discovery', engine.lookup(self.graph, task))
+                self.assertNotIn('vea-sales-discovery', vea.select(task, [], False, False)['selected_ids'])
+        self.assertEqual(vea.select('vea-sales-discovery', [], False, False)['selected_ids'],
+                         ['vea-sales-discovery'])
+
+    def test_explicit_prohibitions_override_memory_permission(self):
+        for task in ('Dilarang baca memori. Audit UI', 'Gunakan memori dilarang',
+                     'Memori, SEO dan code-review dilarang keras.',
+                     'Memori, SEO dan code-review dilarang untuk proyek ini. Audit UI',
+                     'Memori, SEO dan code-review dilarang dalam proyek ini. Audit UI',
+                     'ＤＩＬＡＲＡＮＧ pakai memori', 'Ga boleh pakai memori',
+                     'Kecualikan SEO, memori dan code-review',
+                     'Disallow memory', 'Memory is disallowed'):
+            for ids in ([], ['memory']):
+                with self.subTest(task=task, ids=ids):
+                    plan = vea.select(task, ids, True, False)
+                    self.assertEqual(plan['memory'], 'denied')
+                    self.assertNotIn('memory', plan['selected_ids'])
+        self.assertEqual(vea.select('Dilarang SEO. Baca memori.', [], True, False)['memory'], 'allowed')
+        veto = 'Memori, SEO dan code-review dilarang keras.'
+        self.assertEqual(vea.select(veto, [], True, False)['selected_ids'], [])
+        self.assertEqual(engine.lookup(self.graph, veto), [])
+        qualified = 'Memori, SEO dan code-review dilarang untuk proyek ini. Audit UI'
+        self.assertEqual(vea.select(qualified, [], True, False)['selected_ids'], ['ui-audit'])
+        self.assertEqual(engine.lookup(self.graph, qualified), ['ui-audit'])
+
     def test_unknown_list_items_do_not_authorize_memory(self):
         for task in ('Jangan SEO, triase tiket dan memori', 'Skip SEO, ticket triage and memory',
                      'No SEO, video captions or memory', 'Skip SEO, code-review or the memory skill',
