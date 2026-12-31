@@ -1,5 +1,7 @@
 # Make finished files
 
+**Choose where your data goes.** Use synthetic data in these examples. The public VEA Lab connector embeds the document specification in a link with no built-in expiry. Anyone with that link can recover it. Opening it resends the content to the public service. This differs from the self-hosted server below. For sensitive material, use an approved offline CLI with de-identified inputs and check any separate AI host’s policy before sharing data.
+
 [Home](../README.md) · [Invoice rules](../maker/skills/invoice/SKILL.md) · [Landing page rules](../maker/skills/landing-page/SKILL.md) · [Pitch deck rules](../maker/skills/pitch-deck/SKILL.md)
 
 | You ask for | You get | Code guarantees |

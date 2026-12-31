@@ -72,7 +72,8 @@ fn flag(cmd: &str, s: &str) -> bool {
                             | "--no-memory"
                     ))
                 || (key.len() >= 2
-                    && ((cmd == "search" && "--explain".starts_with(key))
+                    && ((cmd == "search"
+                        && ("--explain".starts_with(key) || "--omit".starts_with(key)))
                         || (cmd != "route" && "--help".starts_with(key))))
         });
     }
@@ -138,14 +139,25 @@ fn pretty<T: Serialize>(item: &T) -> Result<String, String> {
     }
     Ok(out)
 }
-fn search(query: &str, explain: bool) -> Result<String, String> {
+fn search(query: &str, explain: bool, omit: &[String]) -> Result<String, String> {
     let ix = index()?;
+    let denied = omit
+        .iter()
+        .map(|word| {
+            ix.alias(word)
+                .ok_or_else(|| "VEA: Unknown --omit ID. Use vea list --ids.".to_string())
+        })
+        .collect::<Result<std::collections::BTreeSet<_>, _>>()?;
     let exact = ix.exact(query, "");
     if explain {
         return match exact {
-            Some("memory") => Ok("[]".to_string()),
+            Some(key) if key == "memory" || denied.contains(key) => Ok("[]".to_string()),
             Some(key) => pretty(&[serde_json::json!({"exact":true,"skill":key})]),
-            None => pretty(&ix.rank(query, "", true)),
+            None => {
+                let mut rows = ix.rank(query, "", true);
+                rows.retain(|r| !denied.contains(r.skill.as_str()));
+                pretty(&rows)
+            }
         };
     }
     let mut matches = BTreeMap::new();
@@ -160,7 +172,7 @@ fn search(query: &str, explain: bool) -> Result<String, String> {
             (_, Some(r)) => r.iter().any(|v| v.skill == key),
             _ => true,
         };
-        if keep {
+        if keep && !denied.contains(key) {
             matches.insert(key, desc);
         }
     }
@@ -212,6 +224,8 @@ pub fn run(
                 .map_or((raw, None), |(k, v)| (k, Some(v)));
             let key = if cmd == "search" && key.starts_with("--e") && "--explain".starts_with(key) {
                 "--explain"
+            } else if cmd == "search" && key.starts_with("--o") && "--omit".starts_with(key) {
+                "--omit"
             } else {
                 key
             };
@@ -238,7 +252,7 @@ pub fn run(
                 });
             }
             match (cmd, key) {
-                ("route", "--task" | "--skill") => {
+                ("route", "--task" | "--skill") | ("search", "--omit") => {
                     let value = match attached {
                         Some(x) => x,
                         None => iter
@@ -250,6 +264,8 @@ pub fn run(
                     };
                     if key == "--task" {
                         task = Some(value)
+                    } else if key == "--omit" {
+                        ids.push(value.to_string());
                     } else {
                         let h = help()?;
                         let name = index()?.alias(value).ok_or_else(|| {
@@ -269,7 +285,7 @@ pub fn run(
                 ("search", "--") => {
                     return Err(usage(
                         cmd,
-                        &format!("ambiguous option: {raw} could match --help, --explain"),
+                        &format!("ambiguous option: {raw} could match --help, --explain, --omit"),
                     ));
                 }
                 ("search", "--explain") => explain = true,
@@ -309,7 +325,7 @@ pub fn run(
     }
     let q = query.unwrap_or_default();
     if cmd == "search" {
-        return search(q, explain);
+        return search(q, explain, &ids);
     }
     if task.is_some() && !q.is_empty() {
         return Err(root_error("Supply only one task."));
@@ -371,13 +387,19 @@ mod tests {
             false,
         )?;
         assert_eq!(blocked.memory, "denied");
-        for query in ["do not ۳ with memory", "no ١, memory"] {
+        for query in [
+            "do not ۳ with memory",
+            "no ١, memory",
+            "jangan ٢ dengan memori",
+            "Do not use ui-audit, memory and code-review",
+        ] {
             let result = ix.route(query, &[], true, false)?;
             assert_eq!(result.memory, "denied");
             assert!(result.selected_ids.is_empty());
         }
         assert_eq!(
-            ix.route("jangan ٢ dengan memori", &[], true, false)?.memory,
+            ix.route("do not use CSS, recall my last session", &[], true, false)?
+                .memory,
             "allowed"
         );
         assert!(blocked.selected_ids.is_empty());

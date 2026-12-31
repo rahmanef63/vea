@@ -12,6 +12,8 @@ struct Guide {
     packs: Vec<String>,
     fields: [String; 4],
     cues: Vec<String>,
+    names: Vec<String>,
+    veto: Vec<String>,
     cost: i64,
     requires: Vec<String>,
     precedes: Vec<String>,
@@ -23,6 +25,8 @@ type Recipe = (String, String, Vec<String>, Map<String, i64>);
 #[derive(Deserialize)]
 struct Data {
     names: Map<String, String>,
+    modes: Set<String>,
+    veto_names: Vec<(String, String)>,
     rows: Vec<Guide>,
     recipes: Vec<Recipe>,
     patterns: Vec<(String, String)>,
@@ -30,6 +34,20 @@ struct Data {
     hints: Vec<Vec<String>>,
     media: Vec<Vec<String>>,
     negative: String,
+    post_negative: String,
+    existing: String,
+    following_veto: String,
+    sentence: String,
+    search_context: String,
+    data_defect: String,
+    list_item: String,
+    list_actions: Set<String>,
+    list_sep: Set<String>,
+    list_verbs: Set<String>,
+    overhaul: String,
+    surface: String,
+    prototype_only: String,
+    prototype_nouns: Set<String>,
     clause: String,
     silent: String,
     noun: String,
@@ -133,6 +151,14 @@ pub(crate) struct Index {
     rules: Vec<(String, Regex)>,
     recipes: Vec<Regex>,
     neg: Regex,
+    post_neg: Regex,
+    existing: Regex,
+    following_veto: Regex,
+    sentence: Regex,
+    search_context: Regex,
+    data_defect: Regex,
+    list_item: Regex,
+    prototype_only: Regex,
     clause: Regex,
     silent: Regex,
     noun: Regex,
@@ -187,6 +213,14 @@ impl Index {
             .collect::<Result<Vec<_>, _>>()?;
         Ok(Self {
             neg: rx(&d.negative)?,
+            post_neg: rx(&d.post_negative)?,
+            existing: rx(&d.existing)?,
+            following_veto: rx(&d.following_veto)?,
+            sentence: rx(&d.sentence)?,
+            search_context: rx(&d.search_context)?,
+            data_defect: rx(&d.data_defect)?,
+            list_item: rx(&d.list_item)?,
+            prototype_only: rx(&d.prototype_only)?,
             clause: rx(&d.clause)?,
             silent: rx(&d.silent)?,
             noun: rx(&d.noun)?,
@@ -220,21 +254,47 @@ impl Index {
                 .any(|r| r.key == key && r.packs.iter().any(|p| p == pack)))
         .then_some(key)
     }
-    fn clauses(&self, text: &str) -> Vec<(usize, usize)> {
+    fn clauses(&self, text: &str) -> Vec<(usize, usize, usize)> {
         let mask = self.d.projection(text);
         let mut start = 0;
-        let mut result = Vec::new();
+        let mut result: Vec<(usize, usize, usize)> = Vec::new();
+        let mut list_start = 0;
+        let mut carry = false;
         for (end, next) in self
             .clause
             .find_iter(&mask)
             .map(|m| (m.start(), m.end()))
             .chain([(mask.len(), mask.len())])
         {
-            let stop = self
-                .neg
-                .find(&mask[start..end])
-                .map_or(end, |m| start + m.start());
-            result.push((start, stop));
+            let part = &mask[start..end];
+            let name = part.trim().is_empty()
+                || self
+                    .list_item
+                    .is_match(&text[start..end].replace(['"', '\'', '`', '“', '”', '«', '»'], ""));
+            let verb = part.split_whitespace().next().unwrap_or_default();
+            let contextual = !self.d.list_verbs.contains(verb)
+                && self.existing.is_match(part)
+                && self.following_veto.is_match(&mask[end..]);
+            let deferred = self.post_neg.is_match(part) || contextual;
+            if deferred {
+                for (i, stop, _) in &mut result[list_start..] {
+                    *stop = *i;
+                }
+            }
+            let continued = carry && name;
+            let stop = if continued || deferred {
+                start
+            } else {
+                self.neg.find(part).map_or(end, |m| start + m.start())
+            };
+            let continues = self.d.list_sep.contains(&mask[end..next]);
+            carry = (continued || stop < end) && continues;
+            result.push((start, stop, end));
+            let subject = matches!(&mask[end..next], "and" | "dan")
+                && self.d.list_actions.contains(part.trim());
+            if (!name && !subject) || !continues {
+                list_start = result.len();
+            }
             start = next;
         }
         result
@@ -243,7 +303,7 @@ impl Index {
         let clean = self.d.clean(text);
         self.clauses(&clean)
             .into_iter()
-            .map(|(i, j)| clean[i..j].trim_matches(space))
+            .map(|(i, j, _)| clean[i..j].trim_matches(space))
             .filter(|s| !s.is_empty())
             .collect::<Vec<_>>()
             .join(" ")
@@ -271,8 +331,31 @@ impl Index {
             Some((name.as_str(), terms))
         })
     }
+    fn new_direction(&self, padded: &str) -> bool {
+        let has = |term: &str| !term.is_empty() && padded.contains(&format!(" {term} "));
+        self.d
+            .rows
+            .iter()
+            .any(|g| g.key == "reincarnation" && g.cues.iter().any(|cue| has(cue)))
+            || (self.d.overhaul.split('|').any(has) && self.d.surface.split('|').any(has))
+    }
+    fn has_prototype(&self, text: &str) -> bool {
+        self.prototype_only.is_match(&self.d.projection(text))
+    }
+    fn prototype_limited(&self, requested: &str) -> bool {
+        if !self.has_prototype(requested) {
+            return false;
+        }
+        let q = self.d.normalize(requested);
+        let padded = format!(" {q} ");
+        !padded.contains(" frontend ")
+            && (q
+                .split_whitespace()
+                .any(|w| self.d.prototype_nouns.contains(w))
+                || self.new_direction(&padded))
+    }
     fn hints(&self, q: &str) -> Map<&str, (u64, Set<String>)> {
-        let padded = format!(" {} ", self.d.normalize(&self.positive(q)));
+        let padded = format!(" {} ", self.d.normalize(q));
         let mut ret = Map::new();
         for row in &self.d.hints {
             let Some((name, groups)) = row.split_first() else {
@@ -297,16 +380,87 @@ impl Index {
         }
         ret
     }
+    fn blocked_guides(&self, negatives: &[String]) -> Set<&str> {
+        let mut rejected = Set::new();
+        for text in negatives.iter().collect::<Set<_>>() {
+            let mut clause = text.clone();
+            for (name, key) in &self.d.veto_names {
+                let word = format!(" {name} ");
+                if clause.contains(&word) {
+                    rejected.insert(key.as_str());
+                    clause = clause.replace(&word, " ");
+                }
+            }
+            for row in &self.d.rows {
+                if row.key != "memory"
+                    && row
+                        .veto
+                        .iter()
+                        .any(|term| clause.contains(&format!(" {term} ")))
+                {
+                    rejected.insert(row.key.as_str());
+                }
+            }
+            for (key, (strength, _)) in self.hints(&clause) {
+                if strength >= 2 && key != "vea-data-quality" {
+                    rejected.insert(key);
+                }
+            }
+        }
+        rejected
+    }
     pub(crate) fn rank(&self, q: &str, pack: &str, discover: bool) -> Vec<Hit> {
-        let normalized = self.d.normalize(q);
+        // Only discovery filters explicit negative spans. Route already supplies
+        // a positive clause and uses the original cue-based intent rules.
+        let mut negatives = Vec::new();
+        let cleaned;
+        let remapped;
+        let mut q = q;
+        if discover {
+            cleaned = self.d.clean(q);
+            if let Some(prefix) = self.search_context.find(&cleaned) {
+                let rest = &cleaned[prefix.end()..];
+                let defect =
+                    prefix.as_str().ends_with("avoid ") || prefix.as_str().ends_with("ada ");
+                if !defect {
+                    q = rest;
+                } else if let Some(m) = self.data_defect.find(&self.d.projection(rest)) {
+                    remapped = format!("data quality{}", &rest[m.end()..]);
+                    q = &remapped;
+                }
+            }
+        }
+        let requested = if discover {
+            let clean = self.d.clean(q);
+            let mut parts = Vec::new();
+            for (i, j, end) in self.clauses(&clean) {
+                if j < end {
+                    negatives.push(format!(" {} ", self.d.normalize(&clean[j..end])));
+                }
+                let part = clean[i..j].trim_matches(space);
+                if !part.is_empty() {
+                    parts.push(part);
+                }
+            }
+            parts.join(" ")
+        } else {
+            String::new()
+        };
+        let normalized = self
+            .d
+            .normalize(if negatives.is_empty() { q } else { &requested });
         let words = self.d.tokens(&normalized);
         if words.is_empty() {
             return Vec::new();
         }
         let padded = format!(" {normalized} ");
-        let mut hints = if discover { self.hints(q) } else { Map::new() };
+        let mut hints = if discover {
+            self.hints(&requested)
+        } else {
+            Map::new()
+        };
         let focus = if discover && !self.compound(q) {
-            self.media_match(&self.positive(q)).map(|(name, terms)| {
+            self.media_match(&requested).map(|(name, terms)| {
                 if !name.is_empty() {
                     hints.insert(name, (terms.len() as u64, self.d.tokens(&terms.join(" "))));
                 }
@@ -323,6 +477,11 @@ impl Index {
             .rows
             .iter()
             .filter(|r| r.key != "memory" && (pack.is_empty() || r.packs.iter().any(|p| p == pack)))
+            .filter(|r| {
+                r.key != "reincarnation"
+                    || hints.contains_key(r.key.as_str())
+                    || self.new_direction(&padded)
+            })
             .collect::<Vec<_>>();
         let n = rows.len() as u64;
         let rarity: Map<_, _> = words
@@ -336,13 +495,9 @@ impl Index {
             })
             .collect();
         let mut result = Vec::new();
+        let mut supported = Set::new();
+        let requested_words = format!(" {} ", self.d.normalize(&requested));
         for r in rows {
-            if focus.is_some_and(|name| {
-                name != r.key
-                    && (r.key.starts_with("vea-video-") || r.key == "vea-localize-interface")
-            }) {
-                continue;
-            }
             let mut hits = Set::new();
             let mut total = 0;
             for (word, weight) in &rarity {
@@ -368,6 +523,15 @@ impl Index {
                 .map(|s| s.split_whitespace().count() as u64)
                 .max()
                 .unwrap_or(0);
+            if discover
+                && (cue > 0
+                    || strength > 0
+                    || r.names
+                        .iter()
+                        .any(|term| requested_words.contains(&format!(" {term} "))))
+            {
+                supported.insert(r.key.as_str());
+            }
             let score = total * count / words.len() as u64 + 200 * (n + 1) * cue.max(strength);
             result.push(Hit {
                 skill: r.key.clone(),
@@ -376,6 +540,26 @@ impl Index {
                 matched: hits,
             });
         }
+        if discover {
+            let denied = self.blocked_guides(&negatives);
+            if self.prototype_limited(&requested) {
+                result.retain(|r| r.skill != "vea-code-frontend");
+            }
+            if !supported.is_empty() || !negatives.is_empty() {
+                result.retain(|r| {
+                    supported.contains(r.skill.as_str()) && !denied.contains(r.skill.as_str())
+                });
+            } else if self.d.tokens(&requested).len() > 2 {
+                result.retain(|r| r.matched.len() >= 2);
+            }
+            if let Some(name) = focus {
+                result.retain(|r| {
+                    name == r.skill
+                        || (!r.skill.starts_with("vea-video-")
+                            && r.skill != "vea-localize-interface")
+                });
+            }
+        }
         result.sort_by(|a, b| b.score.cmp(&a.score).then(a.skill.cmp(&b.skill)));
         result
     }
@@ -383,13 +567,33 @@ impl Index {
         if text.chars().count() > 4096 {
             return vec![];
         }
-        let normal = self.d.clean(text);
+        let mut normal = self.d.clean(text);
+        let bounded = self.has_prototype(&normal) && {
+            let requested = self.positive(&normal);
+            self.has_prototype(&requested)
+                && self.new_direction(&format!(" {} ", self.d.normalize(&requested)))
+        };
+        if bounded
+            || (self.has_prototype(&normal) && self.prototype_limited(&self.positive(&normal)))
+        {
+            // The projected string preserves byte offsets. Replace in reverse
+            // order so non-ASCII text outside each format qualifier survives.
+            let mask = self.d.projection(&normal);
+            let ranges = self
+                .prototype_only
+                .find_iter(&mask)
+                .map(|m| m.range())
+                .collect::<Vec<_>>();
+            for range in ranges.into_iter().rev() {
+                normal.replace_range(range, " ");
+            }
+        }
         let spans = self.clauses(&normal);
         if spans.len() > 16 {
             return vec![];
         }
         let mut chosen = Vec::new();
-        for (i, j) in spans {
+        for (i, j, _) in spans {
             if let Some((name, _)) = self.media_match(&normal[i..j]) {
                 if !name.is_empty() && !chosen.iter().any(|k| k == name) {
                     chosen.push(name.to_string());
@@ -397,7 +601,10 @@ impl Index {
                 continue;
             }
             let rows = self.rank(&normal[i..j], "", false);
-            let mut candidates = rows.into_iter().filter(|v| v.cue > 0);
+            let fallback = bounded && !rows.iter().any(|r| r.cue > 0);
+            let mut candidates = rows
+                .into_iter()
+                .filter(|v| v.cue > 0 || (fallback && v.skill == "reincarnation"));
             let Some(first) = candidates.next() else {
                 continue;
             };
@@ -418,6 +625,21 @@ impl Index {
         // The Memory tokenizer uses [a-z0-9], not Unicode decimal digits.
         // These code points still count as word characters for its other branches.
         let mask = self.d.ascii_mask(&clean, false);
+        if self
+            .clauses(&clean)
+            .iter()
+            .any(|&(_, j, end)| j < end && self.noun.is_match(&mask[j..end]))
+        {
+            return true;
+        }
+        if self.sentence.split(&mask).any(|s| {
+            self.neg.find(s).is_some_and(|m| {
+                self.noun.is_match(s)
+                    && (self.noun.is_match(&s[m.start()..]) || self.post_neg.is_match(s))
+            })
+        }) {
+            return true;
+        }
         if self
             .boundary
             .split(&mask)
@@ -578,8 +800,8 @@ impl Index {
                 let clauses = self.clauses(&text);
                 for (name, pattern) in &self.rules {
                     if pattern.find_iter(&mask).any(|m| {
-                        let idx = clauses.partition_point(|(i, _)| *i <= m.start());
-                        idx > 0 && m.start() <= clauses[idx - 1].1
+                        let idx = clauses.partition_point(|(i, _, _)| *i <= m.start());
+                        idx > 0 && m.start() < clauses[idx - 1].1
                     }) {
                         selected.push(name.clone());
                     }
@@ -591,14 +813,46 @@ impl Index {
                     selected.retain(|name| name != "clear-writing");
                 }
                 for name in intents {
+                    let mockup =
+                        name == "reincarnation" && self.has_prototype(&self.positive(&text));
                     if !selected.contains(&name)
-                        && (selected.is_empty() || name.starts_with("vea-"))
+                        && (selected.is_empty() || name.starts_with("vea-") || mockup)
                     {
                         selected.push(name)
                     }
                 }
-                if selected.is_empty() {
+                let negatives: Vec<_> = clauses
+                    .iter()
+                    .filter(|(_, j, end)| j < end)
+                    .map(|&(_, j, end)| format!(" {} ", self.d.normalize(&text[j..end])))
+                    .collect();
+                if !negatives.is_empty() {
+                    let name = self.positive(&text);
+                    if let Some(id) = self.alias(&name).filter(|id| *id != "memory") {
+                        selected = if self.d.modes.contains(&name) {
+                            vec![]
+                        } else {
+                            vec![id.to_string()]
+                        };
+                    }
+                }
+                let inferred_recipe = selected.is_empty();
+                if inferred_recipe && !self.prototype_limited(&self.positive(&text)) {
                     selected = self.recipe(&text);
+                }
+                if !negatives.is_empty() {
+                    let initial = selected.len();
+                    let denied = self.blocked_guides(&negatives);
+                    selected.retain(|key| !denied.contains(key.as_str()));
+                    if inferred_recipe
+                        && (selected.len() != initial
+                            || negatives.len() > 16
+                            || negatives.iter().any(|clause| {
+                                self.blocked_guides(std::slice::from_ref(clause)).is_empty()
+                            }))
+                    {
+                        selected.clear();
+                    }
                 }
             }
         }

@@ -1,8 +1,10 @@
 # VEA
 
-VEA picks the skills an AI agent needs for a task and puts them in order.
+VEA helps you find, combine and check AI agent skills. Search in English or Indonesian. Use exact IDs for requirements that must hold.
 
 **[Install CLI](docs/install.md)** · [Download vea.skill](https://github.com/rahmanef63/vea/raw/refs/heads/main/vea.skill) · [Browse skills](https://vea.manef.dev/) · [Connect MCP](docs/make.md)
+
+Try `python3 vea.py search "kualitas data csv" --explain` for an ordered shortlist. Plain search returns a mapping. To exclude a guide from every result, try `python3 vea.py search "video" --omit video-edit --explain`. Check the chosen guide with `python3 vea.py check data-quality`. A suggestion never grants permission.
 
 ## Get a finished file
 
@@ -45,11 +47,11 @@ You’ll see the steps, an estimated token count and the command to load the fir
 
 | Question | Answer |
 |---|---|
-| What is it? | A planner and 49 guides for tasks such as building a site, editing video or analyzing data. |
+| What is it? | A planner with 48 public guides and a local, permission-gated Memory guide. |
 | Who uses it? | People and AI agents that work across several disciplines. |
 | When should I use it? | When a task needs multiple steps. For one job, load one skill directly. |
 | Where does it run? | Offline in the CLI or skill bundle. Public guides are also available through MCP. |
 | Why use it? | Keep unrelated instructions out of context and check each deliverable before moving on. |
 | How does it work? | VEA fits skills to your budget and orders dependencies. Your agent does the work. Memory needs explicit local permission. |
 
-[CLI and Windows](docs/guide.md) · [Examples](docs/examples.md) · [How planning works](docs/logic.md) · [Tests](docs/benchmark.md) · [Sources](docs/resources.md) · [License](LICENSE)
+[CLI and Windows](docs/guide.md) · [Examples](docs/examples.md) · [How planning works](docs/logic.md) · [Check a data join](docs/check-join.md) · [Tests](docs/benchmark.md) · [Sources](docs/resources.md) · [License](LICENSE)

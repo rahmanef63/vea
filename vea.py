@@ -32,6 +32,7 @@ RULES = {
 MEMORY_NOUN = re.compile(r"\b(?:memor(?:y|ies)|memori|prior context|riwayat)\b")
 MEMORY_ACTION = re.compile(r"\b(?:recall|remember|ingat\w*)\b")
 MEMORY_TOKEN = re.compile(r"(?:memor(?:y|ies)|memori|riwayat|recall|remember|ingat\w*)")
+MEMORY_SENTENCE = re.compile(r'[.!?;\n]|\b(?:but|tapi|namun)\b')
 MEMORY_CLAUSE = re.compile(r'[.!?;\n]|\b(?:but|tapi|namun|with|dengan)\b|,')
 MEMORY_TOKENS = re.compile(r"[a-z0-9']+|[^\w\s]|[\n]")
 MEMORY_COORD = set((
@@ -52,6 +53,16 @@ MEMORY_NEG_TOKEN = re.compile(engine.ranker.NEG)
 
 def memory_denied(text):
     text = engine.ranker.clean(text)
+    # Commas and unknown intermediate list items cannot clear a denial
+    # before a literal Memory noun. A new sentence can state a new task.
+    if any(MEMORY_NOUN.search(text[neg:end]) for _, end, neg in engine.ranker.clause_spans(text)
+           if neg is not None):
+        return True
+    for sentence in MEMORY_SENTENCE.split(text):
+        marker = re.search(engine.ranker.NEG, sentence)
+        if marker and MEMORY_NOUN.search(sentence) and (
+                MEMORY_NOUN.search(sentence, marker.start()) or re.search(engine.ranker.POST_NEG, sentence)):
+            return True
     for clause in MEMORY_CLAUSE.split(text):
         if (MEMORY_NOUN.search(clause) or MEMORY_ACTION.search(clause)) and re.search(
                 engine.ranker.NEG, clause):
@@ -92,7 +103,7 @@ def select(task, ids, allow, deny, debug=False):
             for name, pattern in RULES.items():
                 for match in re.finditer(r"\b(?:" + pattern + r")\b", text):
                     _, _, negated_at = spans[bisect_right(starts, match.start()) - 1]
-                    if negated_at is None or negated_at >= match.start():
+                    if negated_at is None or negated_at > match.start():
                         selected.append(name)
                         break
             candidates = engine.ranker.intents(g, text)
@@ -107,14 +118,34 @@ def select(task, ids, allow, deny, debug=False):
                           and engine.ranker.PROTOTYPE_ONLY.search(engine.ranker.positive(text)))
                 if candidate not in selected and (not selected or candidate.startswith('vea-') or mockup):
                     selected.append(candidate)
-            if not selected and engine.ranker.media_match(engine.ranker.positive(text))[0] != '':
+            # A recipe with a forbidden stage is not a valid plan. Do not
+            # silently delete a prerequisite or substitute a different recipe.
+            negatives = engine.ranker.exclusions(text)
+            denied = engine.ranker.blocked(g, negatives)
+            # Preserve a single named public target after removing exclusions.
+            # A generic word inside a hyphenated ID must not expand to a recipe.
+            if negatives:
+                name = engine.ranker.positive(text)
+                direct = engine.index(g).get(name)
+                if direct and direct != 'memory':
+                    selected = [] if name in engine.mode_aliases(g[direct]) else [direct]
+            if selected and negatives:
+                selected = [key for key in selected if key not in denied]
+            elif (not selected and not engine.ranker.prototype_limited(requested := engine.ranker.positive(text))
+                  and engine.ranker.media_match(requested)[0] != ''):
                 try:
-                    recipe=engine.suggest(engine.ranker.positive(text))
+                    recipe=engine.suggest(requested)
                 except ValueError:
                     pass
                 else:
                     public=engine.plan(g,recipe,profile='core')
-                    selected=[k for group in public['stages'] for k in group]
+                    stages=[k for group in public['stages'] for k in group]
+                    # Do not fill an unfamiliar constraint with a whole
+                    # inferred recipe. Explicitly named public skills remain
+                    # available through the normal selection path.
+                    if (denied.isdisjoint(stages) and len(negatives) <= 16 and
+                            all(engine.ranker.blocked(g, [clause]) for clause in negatives)):
+                        selected=stages
     private = "memory" in selected
     blocked = bool(deny) or memory_denied(text)
     state = "denied" if blocked else "unused"
@@ -310,6 +341,8 @@ def configure(sub):
     q.add_argument('name')
     q=sub.add_parser('search',help='Find public skills in English or Indonesian')
     q.add_argument('--explain',action='store_true')
+    q.add_argument('--omit', action='append', metavar='ID', default=[],
+                   help='Never show this ID or alias in search results. Repeat for more IDs.')
     q.add_argument('query')
     sub.add_parser('info').add_argument('name')
     for name in ['install','update']:
@@ -390,8 +423,8 @@ def resolve_start(g,a):
             matches.remove('website')
         hits=engine.ranker.intents(g,working)
         # Website is the subject of this bounded mockup, not a build request.
-        if (not a.recipe and 'reincarnation' in hits
-                and engine.ranker.PROTOTYPE_ONLY.search(working)):
+        if not a.recipe and (engine.ranker.prototype_limited(working) or
+                ('reincarnation' in hits and engine.ranker.PROTOTYPE_ONLY.search(working))):
             matches=[m for m in matches if m not in ('website', 'redesign')]
         # A qualifier such as "with captions" should not turn an explainer
         # into a product demo. Inspect the initial deliverable independently.
@@ -509,12 +542,16 @@ def workflow(g,a):
             raise ValueError('Use an explicitly authorized local Memory load')
         return engine.check(g,key,read_verified(catalog()[key]))
     if a.cmd=='search':
+        index = engine.index(g)
+        if any(name not in index for name in a.omit):
+            raise ValueError('Unknown --omit ID. Use vea list --ids.')
+        denied = {index[name] for name in a.omit}
         if a.explain:
-            k=engine.index(g).get(a.query.strip().lower())
+            k=index.get(a.query.strip().lower())
             if k:
-                return [dict(skill=k,exact=True)] if k!='memory' else []
-            return engine.ranker.rank(g,a.query)
-        return {k:g[k]['description'] for k in engine.lookup(g,a.query)}
+                return [dict(skill=k,exact=True)] if k!='memory' and k not in denied else []
+            return [row for row in engine.ranker.rank(g,a.query) if row['skill'] not in denied]
+        return {k:g[k]['description'] for k in engine.lookup(g,a.query) if k not in denied}
     if a.cmd in ('install','update'):
         return install(g,a)
     if a.cmd in ('plan','start'):
