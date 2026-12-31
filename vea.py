@@ -19,9 +19,11 @@ else:
     import vea_engine as engine, vea_session as session, vea_mcp as mcp
     import vea_prompt as prompts
 VERSION = engine.VERSION
+# Match only the Lab's short, read-only guide request. Never fetch the URL.
+SECURITY_SHORTCUT = r"^(?:terapkan (?:https://)?vea\.manef\.dev )?(?:audit (?:security|keamanan)|security audit)$"
 RULES = {
     "memory": r"remember|recall|forget|prior (?:session|decision)|my (?:usual|preferences?)|last (?:session|conversation)|memor(?:y|i)|ingat(?:kan)?|lupakan|preferensi(?:ku)?|sesi sebelumnya|keputusan (?:sebelumnya|kemarin)",
-    "code-review": r"code review|review (?:my |this |the |a |kode |kodeku )?(?:pr|diff|pull request|patch|code|kode|perubahan)|pull request|audit (?:kode|code)|pr review|find (?:bugs|defects) in",
+    "code-review": SECURITY_SHORTCUT + r"|code review|review (?:my |this |the |a |kode |kodeku )?(?:pr|diff|pull request|patch|code|kode|perubahan)|pull request|audit (?:kode|code)|pr review|find (?:bugs|defects) in",
     "debugging": r"debug(?:ging)?|diagnos(?:e|is|ing)|root cause|crash(?:es|ed)?|traceback|stack trace|(?:test|build|ci|tes|uji) (?:is )?(?:fail\w*|gagal)|failing (?:test|build)|reproduce|penyebab|telusuri (?:bug|error)|(?:fix|perbaiki) (?:the |this )?(?:bug|error)",
     "requirements": r"requirements?|product spec|spec(?:ification|s)?|user stor(?:y|ies)|prd|acceptance criteria|kriteria penerimaan|spesifikasi|kebutuhan (?:produk|fitur)",
     "codebase-map": r"dependency (?:map|graph)|call graph|architecture|entry points?|codebase|map (?:the |this )?(?:repo|flow|dependencies|project)|peta(?:kan)? (?:alur|repo|dependensi|kode)|arsitektur|alur kode|struktur (?:repo|proyek)",
@@ -409,6 +411,8 @@ def resolve_start(g,a):
         a.recipe=text
         if getattr(a,'cmd','start')=='start':
             a.task=''
+    elif not a.skill and not a.recipe and re.fullmatch(SECURITY_SHORTCUT, text):
+        a.skill.append("code-review")
     elif text and text in engine.index(g):
         a.skill.append(text)
     elif text:

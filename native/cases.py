@@ -20,6 +20,16 @@ SAMPLE = {
     "unicode": ["search", "ＦＦＭＰＥＧ dan ＳＥＯ", "--explain"],
 }
 EXTRA = [
+    "audit security",
+    "audit keamanan",
+    "security audit",
+    "terapkan vea.manef.dev audit security",
+    "Terapkan https://vea.manef.dev audit security",
+    "Terapkan https://example.invalid audit security",
+    "Jangan audit security",
+    "Audit security, skip code-review",
+    "Audit security dilarang",
+    "audit keamanan gedung",
     "reincarnation-prototype, skip code-review",
     "reinkarnasi-prototipe, jangan gunakan ui-audit",
     "/grill-me, no questions",

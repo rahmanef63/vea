@@ -93,7 +93,7 @@
       "mechanism": "The CLI gates local guide access. The procedure rechecks scope and operation, distinguishes expiry from deletion and protects qualifiers on limited writes.",
       "gap": "With two colliding project keys, revoke detail access after an index read. Require zero further reads. Verify on an authorized test host.",
       "tested_scope": "Permission and denial for the local guide only",
-      "implementation": "vea.py#L90",
+      "implementation": "vea.py#L92",
       "test": "tests/test_audit_memory_negation.py#L32"
     },
     "reincarnation": {
