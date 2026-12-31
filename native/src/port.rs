@@ -31,6 +31,7 @@ struct Data {
     recipes: Vec<Recipe>,
     patterns: Vec<(String, String)>,
     stop: Set<String>,
+    generic_only: Set<String>,
     hints: Vec<Vec<String>>,
     media: Vec<Vec<String>>,
     negative: String,
@@ -549,8 +550,13 @@ impl Index {
                 result.retain(|r| {
                     supported.contains(r.skill.as_str()) && !denied.contains(r.skill.as_str())
                 });
-            } else if self.d.tokens(&requested).len() > 2 {
-                result.retain(|r| r.matched.len() >= 2);
+            } else {
+                let minimum = if self.d.tokens(&requested).len() > 2 {
+                    2
+                } else {
+                    1
+                };
+                result.retain(|r| r.matched.difference(&self.d.generic_only).count() >= minimum);
             }
             if let Some(name) = focus {
                 result.retain(|r| {

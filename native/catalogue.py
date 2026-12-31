@@ -86,6 +86,7 @@ def metadata(vea, graph, names):
         recipes=recipes,
         patterns=list(vea.RULES.items()),
         stop=sorted(rank.STOP | {"vea"}),
+        generic_only=sorted(rank.GENERIC_ONLY),
         hints=rank.SEARCH_HINTS,
         media=rank.MEDIA_RULES,
         negative=rank.NEG,
