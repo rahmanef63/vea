@@ -23,6 +23,23 @@ For a compact machine-readable preview use `start website --json`. With a fresh 
 
 Use `python3 vea.py prompt design-ui --provider gemini` for a reusable guide with input slots. Add `--json` to separate the instructions and input. [Provider profiles and worked examples](prompts.md) explain how to adapt the host instructions while keeping sources separate. The generator runs offline and accepts public skills only.
 
+## Creative storytelling
+
+For a deliberate narrative turn in English or Indonesian, use the [creative guide](../skills/vea-write-storytelling/references/creative-storytelling.md). The optional mode includes a fictional Indonesian scene, an estimated timeline and a quieter alternative. It does not add a step to the planner.
+
+~~~sh
+python3 vea.py load --skill cerita-kreatif --skill antislop
+python3 vea.py prompt creative-storytelling
+python3 vea.py load --skill write-storytelling --ref creative-storytelling.md
+python3 vea.py search "callback dalam cerita" --explain
+~~~
+
+The names `creative-storytelling` and `cerita-kreatif` add the same reference to an explicit CLI `load`, `run` or `prompt`. Use `--skill storytelling` or `--skill write-storytelling` for the short guide. A word inside a brief cannot load the extra file. Discovery, plans and ordinary MCP calls still use the base workflow. For copy use `copywriting` or `write-copy`. Both `anti-slop` and `antislop` select `write-humanize`. It checks that a purposeful return still works after editing.
+
+For a social video try `python3 vea.py load --skill cerita-kreatif --skill video-script --skill antislop`. Aim to make the problem clear in under 3 seconds at a natural pace. Skip the introduction and reserve jargon for a specialist audience. Time the recording separately from a draft estimate.
+
+A synthetic example to try in the prompt is “Buat sketsa fiksi tentang petugas yang mengadakan rapat untuk mengurangi jumlah rapat. Kembalikan satu detail dari awal saat menutup adegan. Tulis narasi bersih.” Then try a serious source with no humor requested. Preserve genuine uncertainty and do not introduce a comic twist by default.
+
 ## Prototype an existing site
 
 Use [Reincarnation](../skills/reincarnation/SKILL.md) for a new design direction. To stop at one self-contained HTML file, use the prototype alias. It includes the [award studies](../skills/reincarnation/references/award-studies.md), concept scorecard and [delivery checks](../skills/reincarnation/references/prototype-only.md).

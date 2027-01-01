@@ -342,32 +342,32 @@
     "sha256": "ab884ee20e5a7743b71e493e815517b3935e27fd8da38fab9c2f171302bfa185"
   },
   "vea-video-audit": {
-    "cost": 323,
+    "cost": 327,
     "description": "Review an exported video against the delivery brief.",
     "path": "skills/vea-video-audit/SKILL.md",
     "references": {},
-    "sha256": "c6d5a8c7e2bf48fa120f9fd1352a032556ce4763b202ff3446189939b49e3f0f"
+    "sha256": "fed08996b22162af6476a44dc624f7f706f794615735889de6a3b11a9c56d51f"
   },
   "vea-video-caption": {
-    "cost": 305,
+    "cost": 267,
     "description": "Create timed captions from the final audio and verify legibility.",
     "path": "skills/vea-video-caption/SKILL.md",
     "references": {},
-    "sha256": "ec4fd55ac51d9a4ce4ed099abc0c6da4e11209ab296f13f658f67c29087ad256"
+    "sha256": "937abf6d966bcbd6ec8fcd7f2cc83bd8d6e7a6d776622601b3c2de9dc25a2acf"
   },
   "vea-video-clip": {
-    "cost": 308,
+    "cost": 423,
     "description": "Extract self-contained short clips from a longer recording.",
     "path": "skills/vea-video-clip/SKILL.md",
     "references": {},
-    "sha256": "717d3239c917bb4c4d2b83dfd5f5d7dc44fc0257be416c543ce8a40d4da1ebb2"
+    "sha256": "b4b170de6ff0c7aa2b5b14b04853c2aa14fe48cfec07624112dc2850579dd42a"
   },
   "vea-video-edit": {
-    "cost": 288,
+    "cost": 266,
     "description": "Assemble a cut from approved footage, narration and sound cues.",
     "path": "skills/vea-video-edit/SKILL.md",
     "references": {},
-    "sha256": "a42d00031f722d2df5dcf65e26e156b763af1cdc3797fca198121fe167f5fedf"
+    "sha256": "61242ce0ea6a712f53c8dfc5a987154d475e6a3c133f530f7e7ff47682e7b464"
   },
   "vea-video-ffmpeg": {
     "cost": 324,
@@ -409,18 +409,18 @@
     "sha256": "b2c187b0fcc3a8b8bfbe95a4f32f5766732f3f5035da7611d520a96fb109e5bc"
   },
   "vea-video-script": {
-    "cost": 311,
+    "cost": 298,
     "description": "Fit a story to a duration with separate spoken, visual and sound cues.",
     "path": "skills/vea-video-script/SKILL.md",
     "references": {},
-    "sha256": "f4dcdd091a7ce6de922f49970692bcd9f960d6f70de21e96aad5c08b1da2c71d"
+    "sha256": "d7de7f26fe2a3aa6236b0ed53a03c8edd61b450d1d55ad1f04552d74bb86714d"
   },
   "vea-video-storyboard": {
-    "cost": 289,
+    "cost": 271,
     "description": "Translate timed beats into shots with continuity and frame boundaries.",
     "path": "skills/vea-video-storyboard/SKILL.md",
     "references": {},
-    "sha256": "0d356aa782d86c902ed6c96fca2816e9d2f75fc603a01c567911d77584c090b5"
+    "sha256": "cd0c0711b4adc4e34c7e99e37d952eca80b0ed67f01396932627c00849979a95"
   },
   "vea-video-style": {
     "cost": 270,
@@ -430,31 +430,37 @@
     "sha256": "66e8ac589dfe795c8e8574907c731c142be152f7728b48f1deffb2b7e1f0b142"
   },
   "vea-video-voice": {
-    "cost": 300,
+    "cost": 378,
     "description": "Direct a spoken read with precise timing and pronunciation.",
     "path": "skills/vea-video-voice/SKILL.md",
     "references": {},
-    "sha256": "4f2ff274269f09356065248497a136d0a651cda97fbc5d07e3af68885f181ce6"
+    "sha256": "6e9c9acd8fd0adbc1dd8db368157f4637438326575757b20a45d051f12fe778b"
   },
   "vea-write-copy": {
-    "cost": 318,
+    "cost": 458,
     "description": "Draft landing page copy tied to a specific action and supported product claims.",
     "path": "skills/vea-write-copy/SKILL.md",
     "references": {},
-    "sha256": "9b03c3ad0f8448ca479774afda45a8e1a4e2035124c9fd30057a44ff839759d3"
+    "sha256": "15de4469dac3785ea851dbe3f7608c5a53da82c4013f832c01a3c43e18c50907"
   },
   "vea-write-humanize": {
-    "cost": 310,
-    "description": "Edit a draft for a natural voice while preserving facts, intent and attribution.",
+    "cost": 298,
+    "description": "Edit a draft for natural voice. Remove AI slop while preserving facts, attribution and deliberate repetition.",
     "path": "skills/vea-write-humanize/SKILL.md",
     "references": {},
-    "sha256": "b4a34c6d8afbcdbc1879d0ad8bdef54e8d19a843d849e6d03f1f9af561d30fd1"
+    "sha256": "f740da6598ea2bdcab223add9f8e3c2acaf6491a48ec04ae1f6e86151c9a5146"
   },
   "vea-write-storytelling": {
-    "cost": 338,
-    "description": "Turn a brief into a sequence of observable changes for a page or a video.",
+    "cost": 355,
+    "description": "Shape a true or fictional story for a page or video. Plan setups, reveals, callbacks and optional comic beats.",
     "path": "skills/vea-write-storytelling/SKILL.md",
-    "references": {},
-    "sha256": "f778043099f2f6d3d3eed521a7a1310216ba9efcb1e87992f0d8ad34aa2e1b13"
+    "references": {
+      "creative-storytelling.md": {
+        "cost": 3187,
+        "path": "skills/vea-write-storytelling/references/creative-storytelling.md",
+        "sha256": "fdacca849e00e03528d77fc9b0e7d2c4967a514040a910c9517dcd16ca564d70"
+      }
+    },
+    "sha256": "2443f78b1c2a641d87037ae5e1a7dd3262e1818e6be0a5203f9ac4076f4a9dc7"
   }
 }

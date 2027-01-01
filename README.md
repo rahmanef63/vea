@@ -29,6 +29,8 @@ To share the SEO agent between projects, keep it once in a hub. A new version re
 
 ## Make a reusable prompt
 
+For a story, sketch or narrated video try [creative storytelling](docs/guide.md#creative-storytelling) with `python3 vea.py prompt cerita-kreatif`. Keep intentional callbacks when editing with `antislop`.
+
 Run `python3 vea.py prompt data-funnel --provider claude --format json`. Fill the source, context and request slots with approved material. Omit `--provider` for a portable template. [See the profiles and examples](docs/prompts.md).
 
 ## Deliver a raw file

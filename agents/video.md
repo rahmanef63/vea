@@ -102,47 +102,37 @@ Tie geometry, type scale and motion to a story beat. For a vertical variant, try
 
 ## Method: video-script
 
-**Inputs.** Audience, target duration, claim sources and audio constraints.
+**Inputs.** Audience, duration, claim sources and audio constraints.
 
-1. Lock the duration, aspect ratio, language and silent or voiced format. Mark any sentence that needs a source.
+1. Lock duration, aspect ratio, language and voiced or silent format. Flag claims needing proof. For social video, land a clear action, problem or question in under 3 seconds at a natural pace. Skip greetings. Use everyday words unless the audience is specialist.
+2. Use half-open time ranges. Separate words, image and sound. Assign one visible action per beat and reserve a legible final hold.
+3. Time the intended read. Cut redundant words before speeding up. In silent work put essential meaning on screen and omit voice and effects.
 
-2. Use half-open time ranges. Assign one visible action per beat, with separate columns for words, image and sound. Reserve the last moment for a legible payoff.
-
-3. Time the spoken read with the intended voice. If it runs long, cut redundant narration before speeding it up. In silent mode test comprehension without audio.
-
-4. Sum the ranges and flag gaps, overlaps or missing proof. Hand off the exact final wording for caption alignment.
-
-For a silent brief, move essential dialogue on screen. Omit voice and effects.
-
-**Deliver** the timed script. Keep originals. List checks run and gaps.
+**Deliver** the timed script and exact caption wording. Keep originals. List checks and gaps.
 
 ### Track the information budget
 
-Write a timecoded row per beat with one new fact, its visible proof and the intended audience inference. Treat narration, captions and effects as separate optional layers. In silent work remove any beat that depends on an unexplained spoken cue.
+For each beat note the fact, visible evidence and intended inference. For a joke or twist, mark the earliest cue that could give it away across dialogue, image, captions and sound. Choose one track for the reveal. Leave room for a reaction. Keep timing notes out of the clean read.
 
-**Check the result.** Play the script as still frames with no sound. If the payoff is unclear, replace one explanatory line with a visible state change. Confirm the final hold is long enough for the actual CTA.
+**Check the result.** Sum ranges. Flag gaps, overlaps, early spoilers and missing setups. Test still frames muted. Use a visible change if the payoff is unclear. Check reading time for the actual CTA.
 
 ## Method: video-storyboard
 
 **Inputs.** Timed beats, frame rate, framing and continuity anchors.
 
-1. Fix the frame rate. Adjacent shots share one frame boundary.
+1. Fix the rate. Adjacent shots share one frame boundary.
+2. Note framing, subject, text safe area and rights per shot. Use an editable asset ID per layer.
+3. Sketch start, middle and end. Match exits to entries and keep screen direction unless a reset is visible.
 
-2. List framing, subject, text safe area and required rights per shot.
-
-3. Sketch the first, middle and last frames of each move. Preserve screen direction unless a visible reset motivates a change.
-
-4. Check the final frame count against the target. Flag shots needing substitute assets and cuts that hide a required detail.
-
-Match each exit to the next entry. For optional frame checks use the product guide’s video-plan reference. Verify fractional rates in the editor.
-
-**Deliver** the shot list. Keep originals. List checks run and gaps.
+**Deliver** the shot list. Keep originals. Flag missing assets, hidden details and untested cuts.
 
 ### Budget frames cumulatively
 
-Round cumulative shot boundaries once. Derive each shot duration by subtracting neighboring boundaries. Keep transitions inside the frame budget and list any handles outside the delivered range. Attach an editable asset ID to every required layer.
+Round cumulative shot boundaries once. Subtract adjacent boundaries for durations. Keep transitions within budget and list extra handles. Check fractional rates in the editor. For optional frame checks see the product guide's video-plan reference.
 
-**Check the result.** At 24 fps, three equal shots in a one-second sequence occupy frames 0–7, 8–15 and 16–23. For fractional lengths preserve the final total even if individual spans differ by one frame.
+For a visual callback, repeat a shape or framing choice and change its function. Check the crop retains the clue. Compare the last setup frame to the first frame that reveals the answer.
+
+**Check the result.** Verify totals even if shot lengths differ by a frame. At 24 fps, three equal shots in one second use frames 0–7, 8–15 and 16–23. Check for an early reveal.
 
 ## Method: video-voice
 
@@ -164,7 +154,9 @@ Test a difficult name in the complete sentence with the chosen voice. Keep phone
 
 Store line ID, approved text, pronunciation note, available interval and measured take duration. Leave room for breath and meaningful silence. Any text change invalidates its matching caption until reviewed.
 
-**Check the result.** When a take overruns, identify the phrase that can be cut without changing meaning. Request editorial approval, then measure a new read. If no recording exists, label all timing estimates provisional.
+For comedic timing, compare a straight read with a take that pauses at the turn. Keep the setup conversational. Test stress on the word that changes the meaning and leave room after it for the reaction. A deadpan line may work best without a lead-in pause. Preserve the same wording on both takes.
+
+**Check the result.** When a take overruns, identify the phrase that can be cut without changing meaning. Request editorial approval, then measure a new read. If no recording exists, label all timing estimates provisional. Check that the delivery does not announce a surprise early.
 
 ## Method: video-motion
 
@@ -250,7 +242,7 @@ Use a cue ledger with shot, onset frame, decay end, asset source and intended fu
 
 **Inputs.** Approved recording, source in and out points and intended audience.
 
-1. Index the transcript by source time. Find segments with a question, useful answer and verifiable context. Reject cuts that drop a qualification.
+1. Index the transcript by source time. Find segments with a question, useful answer and verifiable context. Reject cuts that drop a qualification. For social feeds select a cut that makes sense in under 3 seconds. Skip greetings. Prefer a plain-language excerpt unless viewers are specialists.
 
 2. Set in/out frames around complete thoughts. Keep handles outside the final range and include enough context to identify speakers.
 
@@ -266,51 +258,45 @@ For a clip starting at 01:40, a source qualification at 01:53 belongs at 00:13 b
 
 For every clip retain source in and out, handles, crop decisions, the original claim and its qualification. Rebase transcript cues against the final edit. Keep the timeline editable until the context check passes.
 
-**Check the result.** Review the sentence before and after the proposed cut. If a later exception changes the claim, include it or discard this candidate. When removing a gap, subtract that duration from all subsequent cue times.
+For a callback or running gag, watch the excerpt without its parent. Can a new viewer recognize the returning detail? Include a short original setup with its context or choose a self-contained beat. Preserve the reaction when it carries the payoff. Keep the title and first caption from giving it away.
+
+**Check the result.** Review the sentence before and after the proposed cut. If a later exception changes the claim, include it or discard this candidate. When removing a gap, subtract that duration from all subsequent cue times. Check whether a first-time viewer has the clue needed to follow a return.
 
 ## Method: video-edit
 
-**Inputs.** Source IDs, locked beats, playback rates and timeline timebase.
+**Inputs.** Approved source IDs, locked beats, rates and timebase.
 
-1. Index source clips with timebase and in/out points. Preserve originals. Mark unusable material and rights gaps.
+1. Index clips and flag unusable material or rights gaps. Keep originals.
+2. Build a non-destructive edit list. Cut filler only if meaning, breath and sync survive. Cover distracting jumps with a reaction or detail.
+3. Check duration and approved words. Listen across joins and near the end for drift.
 
-2. Build a non-destructive edit list. Cut filler only when the meaning, breathing and sync survive. Use a reaction or detail shot to cover distracting jumps.
-
-3. Check duration and locked script. Listen across cuts and for drift near the end.
-
-4. Export a review copy with a separate decision list and unresolved shot IDs.
-
-Map source to destination by speed. Four seconds at 2× takes two seconds. Recheck sync after it.
-
-**Deliver** the rough cut. Keep originals. List checks run and gaps.
+**Deliver** the rough cut, separate decisions, checks and unresolved shot IDs.
 
 ### Compose an editable cut
 
-Represent each segment with source ID, source interval, destination start, playback rate and sound policy. Resolve overlaps deliberately and distinguish intentional silence from missing audio. Keep transitions as separate decisions until approved.
+Represent each segment with source ID, source interval, destination start, playback rate and sound policy. Resolve overlaps. Distinguish intended silence from missing sound. Keep transitions editable until approved.
 
-**Check the result.** A speed change affects both footage and attached captions. Recompute the destination duration from the source span and speed. Preview the join with headphones and compare against the original meaning.
+For comedy compare a cut on the reveal with one on the reaction. Move one boundary at a time. Preserve a pause that lets an assumption form. Check whether the image already makes an explanation redundant.
+
+**Check the result.** Four seconds at 2× takes two seconds. Retime footage and captions together. Preview the join at normal speed with headphones. Check meaning and comic timing.
 
 ## Method: video-caption
 
-**Inputs.** Final audio, language, offset, cue limits and target format.
+**Inputs.** Final audio, language, offset, cue limits and format.
 
-1. Work from the locked cut. Align each cue to actual speech and meaningful sounds. Preserve names, numbers and negations.
+1. Align words and meaningful sounds to the locked cut. Preserve names, numbers and negations.
+2. Split at phrase boundaries. Check reading speed, line limits, increasing starts, positive lengths, overlaps and media bounds.
+3. Preview at the smallest target size with the platform overlay.
 
-2. Split at phrase boundaries. Keep cues within the requested reading speed and line limits. If a faithful cue cannot fit, flag the cut.
-
-3. Check increasing starts, positive lengths, media bounds and overlaps.
-
-4. Preview at the smallest target size with the platform overlay. Deliver UTF-8 SRT or WebVTT with uncertain words marked for review.
-
-SRT at +250 ms changes 00:00:01,800 to 00:00:02,050. For timing edits preserve words. Return raw cues on request.
-
-**Deliver** the caption track. Keep originals. List checks run and gaps.
+**Deliver** UTF-8 SRT or WebVTT. Keep originals. Flag uncertain words and failed checks separately. Return raw cues on request.
 
 ### Rebuild captions after a cut
 
-Anchor words to source times. Apply each edit's time mapping, then regroup on the final timeline. Keep names, numbers and negatives attached to what they modify. For each cue compute visible character count divided by display seconds against the brief.
+Apply each edit's time mapping, then regroup on the final timeline. Divide visible characters by display seconds. For timing edits keep words unchanged. A +250 ms offset moves 00:00:01,800 to 00:00:02,050.
 
-**Check the result.** If a cue straddles deleted footage, split and review it against the actual audio. Test the final line with the real font, largest platform overlay and smallest crop. Do not leave orphan cues outside the export.
+Split a premature punchline at the real speech boundary. Preserve sync and readable duration. Flag a needed recut instead of delaying access for surprise.
+
+**Check the result.** Split cues that cross deleted footage. Review against speech and muted for spoilers. Check the last line in the real font at the smallest crop. No cue may outlive the export.
 
 ## Method: video-ffmpeg
 
@@ -338,19 +324,20 @@ List each desired output stream beside the input index, codec, language, duratio
 
 **Inputs.** Final export, delivery spec, reference cut and playback targets.
 
-1. Compare duration, dimensions, frame rate, aspect, streams and bytes with the brief. Verify asset rights. Mark absent files, streams and untested targets explicitly.
-2. Watch at normal speed, then muted. Check continuity, claims and legibility. In each requested aspect, inspect cuts and peak zoom for clipped text, collisions or overlays hiding controls.
-3. Listen for missing words, sync drift, clipping and masked speech. Compare first and last audible phrases with captions after mix offsets. Reject silent placeholders for required speech.
-4. Report timecode, requirement, observation and earliest supported cause.
+1. Verify duration, dimensions, frame rate, aspect, streams, size and rights. Flag missing files and untested targets.
+2. Watch at normal speed, then muted. Check continuity, claims and legibility per aspect. Inspect cuts and peak zoom for clipping, collisions or hidden controls.
+3. Listen for missing words, drift, clipping and masked speech. Match first and last phrases to captions after mixing. Reject silent stand-ins for speech.
 
-**Deliver** the delivery report. Keep originals. List checks run and gaps.
+**Deliver** a report with timecode, requirement, observation, evidence and gaps. Keep originals.
 
 ### Separate export checks from playback
 
-Report plan, file and viewing verdicts separately. A video-plan pass covers only declared cues and boxes. Seek to the same frame from different points. In fast product demos, flag static spans over three seconds, even across cuts. Keep justified reading or accessibility holds. Sampled frames can miss a freeze.
+Separate plan, file and viewing verdicts. Plans cover declared cues and boxes. In fast product demos, flag static spans over three seconds, even across cuts. Allow justified reading and access holds.
 
-**Check the result.** When a file reports the intended length but repeats a frozen frame, record the last moving frame and whether a hold was intentional. Recheck both the repaired interval and its neighbors after re-export.
+Compare the first revealing frame, sound, word or caption with the intended turn. Check the clue on replay. Report a viewer reaction only if observed. For social video, time the first clear question, problem or action. Flag openings that take 3 seconds or more, unnecessary setup and unexplained jargon for general viewers.
+
+**Check the result.** Sampled frames can miss freezes. Seek from different points. Log the last moving frame, distinguish intentional holds from freezes and replay repairs with both neighbors.
 
 ---
 
-Core `video` version `9752b8414806`. Name this version when you report your result. The latest core is always at https://vea.manef.dev/agents/video.md. All agents: https://vea.manef.dev/agents/index.md.
+Core `video` version `08f10dadb83c`. Name this version when you report your result. The latest core is always at https://vea.manef.dev/agents/video.md. All agents: https://vea.manef.dev/agents/index.md.

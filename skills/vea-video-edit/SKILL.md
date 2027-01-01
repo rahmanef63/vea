@@ -6,22 +6,18 @@ license: MIT
 
 # Video Edit
 
-**Inputs.** Source IDs, locked beats, playback rates and timeline timebase.
+**Inputs.** Approved source IDs, locked beats, rates and timebase.
 
-1. Index source clips with timebase and in/out points. Preserve originals. Mark unusable material and rights gaps.
+1. Index clips and flag unusable material or rights gaps. Keep originals.
+2. Build a non-destructive edit list. Cut filler only if meaning, breath and sync survive. Cover distracting jumps with a reaction or detail.
+3. Check duration and approved words. Listen across joins and near the end for drift.
 
-2. Build a non-destructive edit list. Cut filler only when the meaning, breathing and sync survive. Use a reaction or detail shot to cover distracting jumps.
-
-3. Check duration and locked script. Listen across cuts and for drift near the end.
-
-4. Export a review copy with a separate decision list and unresolved shot IDs.
-
-Map source to destination by speed. Four seconds at 2× takes two seconds. Recheck sync after it.
-
-**Deliver** the rough cut. Keep originals. List checks run and gaps.
+**Deliver** the rough cut, separate decisions, checks and unresolved shot IDs.
 
 ## Compose an editable cut
 
-Represent each segment with source ID, source interval, destination start, playback rate and sound policy. Resolve overlaps deliberately and distinguish intentional silence from missing audio. Keep transitions as separate decisions until approved.
+Represent each segment with source ID, source interval, destination start, playback rate and sound policy. Resolve overlaps. Distinguish intended silence from missing sound. Keep transitions editable until approved.
 
-**Check the result.** A speed change affects both footage and attached captions. Recompute the destination duration from the source span and speed. Preview the join with headphones and compare against the original meaning.
+For comedy compare a cut on the reveal with one on the reaction. Move one boundary at a time. Preserve a pause that lets an assumption form. Check whether the image already makes an explanation redundant.
+
+**Check the result.** Four seconds at 2× takes two seconds. Retime footage and captions together. Preview the join at normal speed with headphones. Check meaning and comic timing.

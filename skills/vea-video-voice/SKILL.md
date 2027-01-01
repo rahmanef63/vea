@@ -24,4 +24,6 @@ Test a difficult name in the complete sentence with the chosen voice. Keep phone
 
 Store line ID, approved text, pronunciation note, available interval and measured take duration. Leave room for breath and meaningful silence. Any text change invalidates its matching caption until reviewed.
 
-**Check the result.** When a take overruns, identify the phrase that can be cut without changing meaning. Request editorial approval, then measure a new read. If no recording exists, label all timing estimates provisional.
+For comedic timing, compare a straight read with a take that pauses at the turn. Keep the setup conversational. Test stress on the word that changes the meaning and leave room after it for the reaction. A deadpan line may work best without a lead-in pause. Preserve the same wording on both takes.
+
+**Check the result.** When a take overruns, identify the phrase that can be cut without changing meaning. Request editorial approval, then measure a new read. If no recording exists, label all timing estimates provisional. Check that the delivery does not announce a surprise early.

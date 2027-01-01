@@ -1,27 +1,23 @@
 ---
 name: vea-write-humanize
-description: Edit a draft for a natural voice while preserving facts, intent and attribution.
+description: Edit a draft for natural voice. Remove AI slop while preserving facts, attribution and deliberate repetition.
 license: MIT
 ---
 
 # Write Humanize
 
-**Inputs.** Original text, intended reader, voice sample and facts to preserve.
+**Inputs.** Draft, reader, voice sample and facts to preserve.
 
-1. Lock names, quotes, dates, links, quantities, qualifiers and the requested action. Infer register from supplied examples, avoiding invented personal experiences.
+1. Lock names, quotes, dates, links, quantities, qualifiers and the requested action. Preserve dialect. Never add personal history, motives or reactions.
+2. Read aloud. Replace vague praise with evidence. Cut filler and mechanical openings. Keep a pause when it carries meaning. For general audiences name the action in everyday words. Keep jargon only for specialists who use it.
+3. Match subtitles to speech and buttons to their real action.
 
-2. Read each sentence aloud. Replace vague praise with a demonstrated detail, repeated openings with direct verbs and filler with a pause or a cut. Preserve dialect unless requested otherwise.
-
-3. For subtitles compare the revised line to the actual utterance. For UI retain button meaning. If a change in voice alters the promise, restore the original.
-
-4. Compare the locked items before and after. Deliver the edited text with a short note about any unresolved fact or tone mismatch.
-
-Borrow a writer’s short questions. Never borrow their personal history.
-
-**Deliver** the voice edit. Keep originals. List checks run and gaps.
+**Deliver** the voice edit. Keep originals and flag unresolved facts or tone separately.
 
 ## Restore voice without inventing experience
 
-Try two observed voice traits on one paragraph. Without a sample, keep a neutral register and preserve meaningful quirks.
+Try two observed traits on one paragraph. Without a sample stay neutral and keep meaningful quirks. Match Indonesian pronouns and code-switching. Avoid adding “sih” or “hehe” by default.
 
-**Check the result.** Read the revision beside the original. Compare speaker, certainty, negation, names and scope of each claim. Remove any new anecdote, motive or emotional reaction the source never expressed.
+In an anti-slop pass, keep a repeated phrase when recognition earns a callback or a running gag changes each time. Cut empty restatements. Keep a third item only for new information, deliberate rhythm or a turn.
+
+**Check the result.** Compare speaker, certainty, negation, names and scope. Check both ends of the callback still match.

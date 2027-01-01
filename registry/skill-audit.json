@@ -448,12 +448,14 @@
       "upstream": {
         "heygen-com-hyperframes": "a81aca21b25e88d5cd2ba88ab9eb04d11d36822c",
         "affaan-m-ecc": "bf100d562a6643406a67a0ec3c63a6b68058112f",
-        "doorlessai-explainer-video": "54a75ec737d3f184998b5efeff1e823d6253c048"
+        "doorlessai-explainer-video": "54a75ec737d3f184998b5efeff1e823d6253c048",
+        "20youssef10-novelforge": "ddfb46055ce5d1577220a5904511400ed862869e",
+        "2boysfromtown-claude-cuts": "51c0cd64121d187b2f49f719b57b271adceb2610"
       },
-      "guide": "skills/vea-video-audit/SKILL.md#L20",
+      "guide": "skills/vea-video-audit/SKILL.md#L19",
       "anchor": "In fast product demos, flag static spans over three seconds, even across cuts.",
-      "mechanism": "Separate stream inspection from playback, check peak zoom and mixed speech against captions, and review extended stills so valid metadata cannot hide freezes.",
-      "gap": "Compare a four-second accidental freeze with an approved reading hold. Inspect actual pixels and listen for silent narration placeholders.",
+      "mechanism": "Separate plan checks from observed playback. Compare the planned reveal against the earliest sound, caption or frame.",
+      "gap": "Inspect a cut with an intentional hold and an early caption. Check that neither a laugh nor a freeze is inferred without evidence.",
       "tested_scope": "Declared hold gaps and protected boxes only",
       "implementation": "vea_video.py#L48",
       "test": "tests/test_video_plan.py#L47"
@@ -462,12 +464,13 @@
       "score": 3,
       "claim": "Rebuild captions after a cut",
       "upstream": {
-        "heygen-com-hyperframes": "a81aca21b25e88d5cd2ba88ab9eb04d11d36822c"
+        "heygen-com-hyperframes": "a81aca21b25e88d5cd2ba88ab9eb04d11d36822c",
+        "rahmanramsi-skills": "d693449d4d8711f26f534df272930535f3501685"
       },
-      "guide": "skills/vea-video-caption/SKILL.md#L25",
+      "guide": "skills/vea-video-caption/SKILL.md#L19",
       "anchor": "Apply each edit's time mapping, then regroup on the final timeline.",
-      "mechanism": "Remap words to the final cut and check reading speed. The SRT validator rejects malformed or overlapping intervals before delivery.",
-      "gap": "Test a correctly numbered SRT that exceeds the cut or loses a negation. Structure alone cannot establish sync or meaning.",
+      "mechanism": "Map cues to the final cut. Keep a reply aligned to speech without showing a surprise during the question.",
+      "gap": "Test a split that removes a spoiler but leaves too little reading time. Flag the cut and preserve synchronization.",
       "tested_scope": "SRT interval and cue structure only",
       "implementation": "vea_validate.py#L134",
       "test": "tests/test_audit_unicode.py#L86"
@@ -477,23 +480,27 @@
       "claim": "Keep the source traceable",
       "upstream": {
         "heygen-com-hyperframes": "a81aca21b25e88d5cd2ba88ab9eb04d11d36822c",
-        "blader-humanizer": "a7d8ee075f06e624024beac0d4485b179a5e16ab"
+        "blader-humanizer": "a7d8ee075f06e624024beac0d4485b179a5e16ab",
+        "danjdewhurst-story-skills": "4ad98b718e5788496a62898fcc2ddf3cc2742de0",
+        "2boysfromtown-claude-cuts": "51c0cd64121d187b2f49f719b57b271adceb2610",
+        "konten-studio-jekardah-writer": "b54a3ed55b9eb6f5d09df5617e653e8d2255bb41"
       },
-      "guide": "skills/vea-video-clip/SKILL.md#L27",
+      "guide": "skills/vea-video-clip/SKILL.md#L29",
       "anchor": "If a later exception changes the claim, include it or discard this candidate.",
-      "mechanism": "Preserve source handles and surrounding qualifications, then rebase cues after deletions so a short clip remains traceable and accurate outside its original context.",
-      "gap": "Cut a source with a late exception and an internal pause. Confirm both the exception and recalculated cue survive the vertical edit."
+      "mechanism": "Preserve the context of a quote and enough of an earlier setup for a callback to stand alone.",
+      "gap": "Remove the parent scene. Verify a viewer can still identify the returning detail and any limiting condition."
     },
     "vea-video-edit": {
       "score": 2,
       "claim": "Compose an editable cut",
       "upstream": {
-        "heygen-com-hyperframes": "a81aca21b25e88d5cd2ba88ab9eb04d11d36822c"
+        "heygen-com-hyperframes": "a81aca21b25e88d5cd2ba88ab9eb04d11d36822c",
+        "2boysfromtown-claude-cuts": "51c0cd64121d187b2f49f719b57b271adceb2610"
       },
-      "guide": "skills/vea-video-edit/SKILL.md#L25",
+      "guide": "skills/vea-video-edit/SKILL.md#L19",
       "anchor": "Represent each segment with source ID, source interval, destination start, playback rate and sound policy.",
-      "mechanism": "Store reversible edit decisions with source and destination intervals. Recompute duration and attached cues when speed changes to prevent drift.",
-      "gap": "A four-second segment at double speed should last two seconds. Compare a cue at the join and one near the end."
+      "mechanism": "Keep reversible source intervals. Vary one boundary when comparing a reveal with a reaction cut.",
+      "gap": "Check a retimed reveal for a sound cue that now lands early or a reaction that gets cut short."
     },
     "vea-video-ffmpeg": {
       "score": 2,
@@ -551,24 +558,31 @@
       "claim": "Track the information budget",
       "upstream": {
         "heygen-com-hyperframes": "a81aca21b25e88d5cd2ba88ab9eb04d11d36822c",
-        "blader-humanizer": "a7d8ee075f06e624024beac0d4485b179a5e16ab"
+        "blader-humanizer": "a7d8ee075f06e624024beac0d4485b179a5e16ab",
+        "novincode-creator-skills": "4c4caf96f29dc82f22819b48a84f34a31f651b30",
+        "fabioc-aloha-alex-skill-mall": "f96a1cd9d97e7b970b6323b9e45ac026ff08034e",
+        "konten-studio-jekardah-writer": "b54a3ed55b9eb6f5d09df5617e653e8d2255bb41",
+        "rahmanramsi-skills": "d693449d4d8711f26f534df272930535f3501685"
       },
-      "guide": "skills/vea-video-script/SKILL.md#L13",
+      "guide": "skills/vea-video-script/SKILL.md#L12",
       "anchor": "Use half-open time ranges.",
-      "mechanism": "Give each timed beat a single action and evidence, with speech and effects on separate tracks. A muted review exposes missing visual explanations.",
-      "gap": "Mute a voiced draft and remove a key reveal. Verify the review catches the missing payoff and reconciles total duration."
+      "mechanism": "Allocate visible evidence and separate audio, text and image cues. Find the first cue giving away a reveal.",
+      "gap": "Test whether an early spoken cue spoils a visual twist and restore the setup after a short edit."
     },
     "vea-video-storyboard": {
       "score": 3,
       "claim": "Budget frames cumulatively",
       "upstream": {
         "heygen-com-hyperframes": "a81aca21b25e88d5cd2ba88ab9eb04d11d36822c",
-        "hugohe3-ppt-master": "5d146fca59fa812de134feaf4e3d8c60a4b9c0f1"
+        "hugohe3-ppt-master": "5d146fca59fa812de134feaf4e3d8c60a4b9c0f1",
+        "danjdewhurst-story-skills": "4ad98b718e5788496a62898fcc2ddf3cc2742de0",
+        "20youssef10-novelforge": "ddfb46055ce5d1577220a5904511400ed862869e",
+        "2boysfromtown-claude-cuts": "51c0cd64121d187b2f49f719b57b271adceb2610"
       },
-      "guide": "skills/vea-video-storyboard/SKILL.md#L25",
+      "guide": "skills/vea-video-storyboard/SKILL.md#L19",
       "anchor": "Round cumulative shot boundaries once.",
-      "mechanism": "Round cumulative boundaries before subtracting adjacent frame indices so fractional durations preserve total length. Keep transitions inside the delivery budget.",
-      "gap": "At 24 fps split one second into five equal beats. Expect contiguous ranges totaling 24 frames, each four or five frames long.",
+      "mechanism": "Round cumulative boundaries once. Compare the first readable reveal frame with the preceding frame after cropping.",
+      "gap": "Test a clue that disappears from the vertical crop and a wide shot that gives away the ending.",
       "tested_scope": "Contiguous scene bounds and exact end frame only",
       "implementation": "vea_video.py#L81",
       "test": "tests/test_video_plan.py#L90"
@@ -591,36 +605,45 @@
       "claim": "Conform dialogue to picture",
       "upstream": {
         "heygen-com-hyperframes": "a81aca21b25e88d5cd2ba88ab9eb04d11d36822c",
-        "blader-humanizer": "a7d8ee075f06e624024beac0d4485b179a5e16ab"
+        "blader-humanizer": "a7d8ee075f06e624024beac0d4485b179a5e16ab",
+        "fabioc-aloha-alex-skill-mall": "f96a1cd9d97e7b970b6323b9e45ac026ff08034e",
+        "2boysfromtown-claude-cuts": "51c0cd64121d187b2f49f719b57b271adceb2610",
+        "rahmanramsi-skills": "d693449d4d8711f26f534df272930535f3501685"
       },
       "guide": "skills/vea-video-voice/SKILL.md#L25",
       "anchor": "Any text change invalidates its matching caption until reviewed.",
-      "mechanism": "Match measured takes and pauses to shot intervals, flag uncertain pronunciations and reopen captions after wording changes to avoid stale dialogue.",
-      "gap": "Test a take that overruns a shot and changes a name. Require approved edits, a measured reread and caption review."
+      "mechanism": "Compare a straight read with a timed pause using the same words. Preserve breathing room and recheck captions on changes.",
+      "gap": "Compare two timed takes. Distinguish a measured pause from a predicted audience response."
     },
     "vea-write-copy": {
       "score": 2,
       "claim": "Match the next screen",
       "upstream": {
         "coreyhaines31-marketingskills": "913b9028f33948979784d5fe012f604d42eb9b7c",
-        "blader-humanizer": "a7d8ee075f06e624024beac0d4485b179a5e16ab"
+        "blader-humanizer": "a7d8ee075f06e624024beac0d4485b179a5e16ab",
+        "konten-studio-jekardah-writer": "b54a3ed55b9eb6f5d09df5617e653e8d2255bb41",
+        "alvinindra-bahasa-skills": "381f2e213e5887e325b32f7a4265dd9442f5da8c",
+        "onesoira-humanizer-bahasa-indonesia": "43887b856073f753868e281832926b8cc3fc7fe3"
       },
       "guide": "skills/vea-write-copy/SKILL.md#L25",
       "anchor": "Trace the CTA through its destination",
-      "mechanism": "Trace the action label to its confirmation and recovery state. Check price, expiry and approval conditions so copy reflects the actual offer.",
-      "gap": "Run a waitlist with approval required. Reject a button promising immediate access and check the error recovery message."
+      "mechanism": "Tie the promise to a demonstrated change, carry it through the CTA and test the headline without its playful setup.",
+      "gap": "Test a playful waitlist headline alone. It must still communicate the approval condition and the actual next step."
     },
     "vea-write-humanize": {
       "score": 2,
       "claim": "Restore voice without inventing experience",
       "upstream": {
         "blader-humanizer": "a7d8ee075f06e624024beac0d4485b179a5e16ab",
-        "felipotr-i-have-adhd-skill": "07684c4ab625dd7d1ea6e99e065f60bc0ac6a1ba"
+        "felipotr-i-have-adhd-skill": "07684c4ab625dd7d1ea6e99e065f60bc0ac6a1ba",
+        "konten-studio-jekardah-writer": "b54a3ed55b9eb6f5d09df5617e653e8d2255bb41",
+        "alvinindra-bahasa-skills": "381f2e213e5887e325b32f7a4265dd9442f5da8c",
+        "onesoira-humanizer-bahasa-indonesia": "43887b856073f753868e281832926b8cc3fc7fe3"
       },
       "guide": "skills/vea-write-humanize/SKILL.md#L11",
       "anchor": "Lock names, quotes, dates, links, quantities, qualifiers",
-      "mechanism": "Test observed voice traits on one paragraph and compare locked claims and qualifiers after editing. A personal tone cannot introduce a new anecdote.",
-      "gap": "Use a draft with a negation and a conditional promise. Reject added experience or increased certainty."
+      "mechanism": "Keep voice, facts and uncertainty while cutting empty repetition. Preserve the recognizable words of an intentional callback.",
+      "gap": "Try two identical phrases in different contexts plus a redundant third benefit. Keep the meaningful return and remove the filler."
     },
     "vea-write-storytelling": {
       "score": 2,
@@ -628,12 +651,18 @@
       "upstream": {
         "blader-humanizer": "a7d8ee075f06e624024beac0d4485b179a5e16ab",
         "coreyhaines31-marketingskills": "913b9028f33948979784d5fe012f604d42eb9b7c",
-        "cathrynlavery-diagram-design": "f2013f5efdaedc65706aaf4fecedce7687c1223e"
+        "cathrynlavery-diagram-design": "f2013f5efdaedc65706aaf4fecedce7687c1223e",
+        "danjdewhurst-story-skills": "4ad98b718e5788496a62898fcc2ddf3cc2742de0",
+        "20youssef10-novelforge": "ddfb46055ce5d1577220a5904511400ed862869e",
+        "novincode-creator-skills": "4c4caf96f29dc82f22819b48a84f34a31f651b30",
+        "fabioc-aloha-alex-skill-mall": "f96a1cd9d97e7b970b6323b9e45ac026ff08034e",
+        "konten-studio-jekardah-writer": "b54a3ed55b9eb6f5d09df5617e653e8d2255bb41",
+        "rahmanramsi-skills": "d693449d4d8711f26f534df272930535f3501685"
       },
-      "guide": "skills/vea-write-storytelling/SKILL.md#L27",
+      "guide": "skills/vea-write-storytelling/SKILL.md#L25",
       "anchor": "Remove the middle beat temporarily.",
-      "mechanism": "Track knowledge before and after each beat. Removing a middle beat tests whether it explains the payoff or only repeats information.",
-      "gap": "Use unrelated events that follow each other closely. Preserve order without asserting a causal link."
+      "mechanism": "Check what a reader can infer at each beat. Match a changed return to its setup and distinguish a comic triple from an ordinary triad.",
+      "gap": "Try a serious memoir with a repeated line and an unresolved fact. Check that the edit keeps the uncertainty without manufacturing a punchline."
     }
   },
   "sources": {
@@ -1562,6 +1591,96 @@
       "use": "reference",
       "matched_digests": 0,
       "score": 1
+    },
+    "danjdewhurst-story-skills": {
+      "url": "https://github.com/danjdewhurst/story-skills/tree/4ad98b718e5788496a62898fcc2ddf3cc2742de0",
+      "revision": "4ad98b718e5788496a62898fcc2ddf3cc2742de0",
+      "license": "MIT",
+      "rights": "permitted_adapt",
+      "use": "mapped",
+      "matched_digests": 6,
+      "method": "Return a recognizable detail in a new role. Track a setup separately from a motif.",
+      "example_file": "skills/genre-craft/references/comedy.md#L60"
+    },
+    "20youssef10-novelforge": {
+      "url": "https://github.com/20youssef10/novelforge/tree/ddfb46055ce5d1577220a5904511400ed862869e",
+      "revision": "ddfb46055ce5d1577220a5904511400ed862869e",
+      "license": "MIT",
+      "rights": "permitted_adapt",
+      "use": "mapped",
+      "matched_digests": 3,
+      "method": "Check clue visibility separately from what it proves and track significant unresolved promises.",
+      "example_file": "skills/foreshadowing/SKILL.md#L34"
+    },
+    "novincode-creator-skills": {
+      "url": "https://github.com/novincode/creator-skills/tree/4c4caf96f29dc82f22819b48a84f34a31f651b30",
+      "revision": "4c4caf96f29dc82f22819b48a84f34a31f651b30",
+      "license": "MIT",
+      "rights": "permitted_adapt",
+      "use": "mapped",
+      "matched_digests": 2,
+      "method": "Identify the assumption a listener makes before choosing a comic reversal.",
+      "example_file": "skills/comedy-writing/SKILL.md#L31"
+    },
+    "fabioc-aloha-alex-skill-mall": {
+      "url": "https://github.com/fabioc-aloha/alex_skill_mall/tree/f96a1cd9d97e7b970b6323b9e45ac026ff08034e",
+      "revision": "f96a1cd9d97e7b970b6323b9e45ac026ff08034e",
+      "license": "MIT",
+      "rights": "permitted_adapt",
+      "use": "mapped",
+      "matched_digests": 2,
+      "method": "Distinguish the beat before a punchline from the reaction after it. Test whether a tag adds a new turn.",
+      "example_file": "plugins/domain-expertise/comedy-writing/skills/comedy-writing/SKILL.md#L131"
+    },
+    "2boysfromtown-claude-cuts": {
+      "url": "https://github.com/2boysfromtown/claude-cuts/tree/51c0cd64121d187b2f49f719b57b271adceb2610",
+      "revision": "51c0cd64121d187b2f49f719b57b271adceb2610",
+      "license": "MIT",
+      "rights": "permitted_adapt",
+      "use": "mapped",
+      "matched_digests": 2,
+      "method": "Compare the reveal with the reaction cut. Preserve intentional silence and separate edit decisions from audience feedback.",
+      "example_file": "skills/comedy-editing-timing/SKILL.md#L23"
+    },
+    "konten-studio-jekardah-writer": {
+      "url": "https://github.com/konten-studio/jekardah-writer/tree/b54a3ed55b9eb6f5d09df5617e653e8d2255bb41",
+      "revision": "b54a3ed55b9eb6f5d09df5617e653e8d2255bb41",
+      "license": "MIT",
+      "rights": "permitted_adapt",
+      "use": "mapped",
+      "matched_digests": 5,
+      "method": "Settle the opening question and preserve the scope of a factual story while moving the reveal.",
+      "example_file": "skills/storytelling-content/references/information-release.md#L30"
+    },
+    "rahmanramsi-skills": {
+      "url": "https://github.com/rahmanramsi/skills/tree/d693449d4d8711f26f534df272930535f3501685",
+      "revision": "d693449d4d8711f26f534df272930535f3501685",
+      "license": "MIT",
+      "rights": "permitted_adapt",
+      "use": "mapped",
+      "matched_digests": 3,
+      "method": "Test a spoken callback. Separate delivery notes from approved dialogue, preserving its intended pauses.",
+      "example_file": "skills/communication/references/script-writing.md#L114"
+    },
+    "alvinindra-bahasa-skills": {
+      "url": "https://github.com/alvinindra/bahasa-skills/tree/381f2e213e5887e325b32f7a4265dd9442f5da8c",
+      "revision": "381f2e213e5887e325b32f7a4265dd9442f5da8c",
+      "license": "MIT",
+      "rights": "permitted_adapt",
+      "use": "mapped",
+      "matched_digests": 2,
+      "method": "Match forms of address to the source, show one concrete benefit and keep conditions beside the promise.",
+      "example_file": "skills/bahasa-marketing/SKILL.md#L35"
+    },
+    "onesoira-humanizer-bahasa-indonesia": {
+      "url": "https://github.com/onesoira/humanizer-bahasa-indonesia/tree/43887b856073f753868e281832926b8cc3fc7fe3",
+      "revision": "43887b856073f753868e281832926b8cc3fc7fe3",
+      "license": "MIT",
+      "rights": "permitted_adapt",
+      "use": "mapped",
+      "matched_digests": 2,
+      "method": "Inspect forced triplets and generic Indonesian phrasing without erasing the writer’s own cadence.",
+      "example_file": "SKILL.md#L203"
     }
   },
   "prompt_samples": {

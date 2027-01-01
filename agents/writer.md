@@ -11,10 +11,10 @@ Write and edit text that is true, clear and leads to one next step.
 
 ## Methods
 
-- [write-storytelling](#method-write-storytelling): Turn a brief into a sequence of observable changes for a page or a video.
+- [write-storytelling](#method-write-storytelling): Shape a true or fictional story for a page or video. Plan setups, reveals, callbacks and optional comic beats.
 - [write-copy](#method-write-copy): Draft landing page copy tied to a specific action and supported product claims.
 - [clear-writing](#method-clear-writing): Use when drafting, editing, or restructuring technical documents, guides, specifications, announcements, or concise copy so readers grasp one defensible core promise, concrete evidence, and one clear next action without hype or fabricated claims. Skip when the task is pure code execution, numerical calculation, or requires no prose drafting or revision.
-- [write-humanize](#method-write-humanize): Edit a draft for a natural voice while preserving facts, intent and attribution.
+- [write-humanize](#method-write-humanize): Edit a draft for natural voice. Remove AI slop while preserving facts, attribution and deliberate repetition.
 - [localize-interface](#method-localize-interface): Localize interface copy while preserving placeholders, quantities and interaction meaning.
 
 ## Limits
@@ -34,31 +34,29 @@ Methods come from [VEA](https://github.com/rahmanef63/vea). [Sources](https://ve
 
 ## Method: write-storytelling
 
-**Inputs.** Audience, starting state, turning point, outcome and source material.
+**Inputs.** Audience, format, tone, sources, obstacle and outcome.
 
-1. Write the starting situation, obstacle and desired change in one sentence each. Identify the proof that the change actually happened.
+1. Find one change. For each beat note what the audience knows, the choice or action and what becomes clear. Trace the ending back to evidence. Sequence alone cannot prove cause.
+2. In a true story preserve uncertainty and voice. Never invent memories, motives or quotes. Label fictional examples.
+3. For silent formats show a meaningful action per beat. On a page test the headings alone. On social feeds, open with the problem in everyday words. In video, land it in under 3 seconds.
 
-2. Choose a single through-line. For each beat record what the audience knows before, the action and what becomes clear after. Remove beats that leave knowledge unchanged.
-
-3. For silent formats sketch an object or action for each beat. For a page use headings that still tell the story when scanned alone.
-
-4. Read the beats backwards from the payoff. Replace any missing cause with evidence from the brief. Keep fictional examples clearly labeled.
-
-Pin the change to a source moment. If two events only occur in sequence, describe their order and leave the causal link open.
-
-**Deliver** the beat sheet. Keep originals. List checks run and gaps.
+**Deliver** the requested story, edit or beat sheet. Keep originals and separate any gaps from clean copy.
 
 ### Build a causal edit
 
-Give each beat a before state, a choice or event and a changed understanding. Map the payoff back to the setup that earns it. Distinguish a factual observation from the character's interpretation. Preserve source uncertainty in a factual story.
+Pick a device for its effect. Foreshadow with a useful detail. For misdirection, both readings must fit the facts. A callback returns a recognizable cue with new meaning. A running gag develops across returns and needs a final variation.
 
-**Check the result.** Remove the middle beat temporarily. If the audience can still follow the cause and effect with no loss, combine it with a neighbor. If the ending now feels arbitrary, restore the missing decision rather than extra description.
+For comedy, two beats establish a pattern and the third breaks it (rule of three). Test the revealing word with and without a pause. A quiet ending can revisit the opening without humor.
+
+For [Indonesian examples and a timed scene](https://vea.manef.dev/skills/vea-write-storytelling/references/creative-storytelling.md) use `vea load --skill creative-storytelling`.
+
+**Check the result.** Remove the middle beat temporarily. Did the ending lose a cause, clue or moment of recognition? Restore what earns the turn. Check that the opening promise pays off.
 
 ## Method: write-copy
 
 **Inputs.** Audience, supported benefit, offer limits and destination.
 
-1. Identify one visitor decision. Match a concrete problem to one demonstrated benefit and a verb that tells the user what happens next.
+1. Identify one visitor decision. Match a concrete problem to one demonstrated benefit and a verb that tells the user what happens next. For social posts put the point in the first line. Skip introductions. Describe what people can do in everyday words. Reserve jargon for a specialist audience.
 
 2. Write headline, proof, objection and action in reading order. Match the action to the real destination. For a waitlist use “Join the waitlist” and explain what arrives next.
 
@@ -74,7 +72,11 @@ Use a reference for tone and length only. Verify every number against the offer.
 
 Pair every claim with evidence, an objection and a next action. Trace the CTA through its destination and confirmation state. Write a recovery line for the most likely error in the same voice.
 
-**Check the result.** If a visitor submits an access request and must wait for approval, the button must describe the request. Check that the confirmation states who acts next without inventing a response time.
+### When the copy tells a story
+
+Open on one task the reader recognizes. Return to it with a demonstrated change, then name the actual next step. Try a playful headline only if it also works for someone who skips the setup. Keep price, eligibility, delay and renewal terms beside the promise. A surprise can change the reader's perspective, never the offer. If a three-part list needs a filler benefit, keep two.
+
+**Check the result.** If a visitor submits an access request and must wait for approval, the button must describe the request. Check that the confirmation states who acts next without inventing a response time. Read the headline and button alone. They must still tell the truth.
 
 ## Method: clear-writing
 
@@ -116,25 +118,21 @@ When a note says “eligible after review”, keep that condition beside the act
 
 ## Method: write-humanize
 
-**Inputs.** Original text, intended reader, voice sample and facts to preserve.
+**Inputs.** Draft, reader, voice sample and facts to preserve.
 
-1. Lock names, quotes, dates, links, quantities, qualifiers and the requested action. Infer register from supplied examples, avoiding invented personal experiences.
+1. Lock names, quotes, dates, links, quantities, qualifiers and the requested action. Preserve dialect. Never add personal history, motives or reactions.
+2. Read aloud. Replace vague praise with evidence. Cut filler and mechanical openings. Keep a pause when it carries meaning. For general audiences name the action in everyday words. Keep jargon only for specialists who use it.
+3. Match subtitles to speech and buttons to their real action.
 
-2. Read each sentence aloud. Replace vague praise with a demonstrated detail, repeated openings with direct verbs and filler with a pause or a cut. Preserve dialect unless requested otherwise.
-
-3. For subtitles compare the revised line to the actual utterance. For UI retain button meaning. If a change in voice alters the promise, restore the original.
-
-4. Compare the locked items before and after. Deliver the edited text with a short note about any unresolved fact or tone mismatch.
-
-Borrow a writer’s short questions. Never borrow their personal history.
-
-**Deliver** the voice edit. Keep originals. List checks run and gaps.
+**Deliver** the voice edit. Keep originals and flag unresolved facts or tone separately.
 
 ### Restore voice without inventing experience
 
-Try two observed voice traits on one paragraph. Without a sample, keep a neutral register and preserve meaningful quirks.
+Try two observed traits on one paragraph. Without a sample stay neutral and keep meaningful quirks. Match Indonesian pronouns and code-switching. Avoid adding “sih” or “hehe” by default.
 
-**Check the result.** Read the revision beside the original. Compare speaker, certainty, negation, names and scope of each claim. Remove any new anecdote, motive or emotional reaction the source never expressed.
+In an anti-slop pass, keep a repeated phrase when recognition earns a callback or a running gag changes each time. Cut empty restatements. Keep a third item only for new information, deliberate rhythm or a turn.
+
+**Check the result.** Compare speaker, certainty, negation, names and scope. Check both ends of the callback still match.
 
 ## Method: localize-interface
 
@@ -166,4 +164,4 @@ Compare placeholders, format specifiers and escaping per branch. Exercise the ho
 
 ---
 
-Core `writer` version `0ad2ec4657e1`. Name this version when you report your result. The latest core is always at https://vea.manef.dev/agents/writer.md. All agents: https://vea.manef.dev/agents/index.md.
+Core `writer` version `8bdd365a59cd`. Name this version when you report your result. The latest core is always at https://vea.manef.dev/agents/writer.md. All agents: https://vea.manef.dev/agents/index.md.

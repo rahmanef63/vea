@@ -8,20 +8,16 @@ license: MIT
 
 **Inputs.** Timed beats, frame rate, framing and continuity anchors.
 
-1. Fix the frame rate. Adjacent shots share one frame boundary.
+1. Fix the rate. Adjacent shots share one frame boundary.
+2. Note framing, subject, text safe area and rights per shot. Use an editable asset ID per layer.
+3. Sketch start, middle and end. Match exits to entries and keep screen direction unless a reset is visible.
 
-2. List framing, subject, text safe area and required rights per shot.
-
-3. Sketch the first, middle and last frames of each move. Preserve screen direction unless a visible reset motivates a change.
-
-4. Check the final frame count against the target. Flag shots needing substitute assets and cuts that hide a required detail.
-
-Match each exit to the next entry. For optional frame checks use the product guide’s video-plan reference. Verify fractional rates in the editor.
-
-**Deliver** the shot list. Keep originals. List checks run and gaps.
+**Deliver** the shot list. Keep originals. Flag missing assets, hidden details and untested cuts.
 
 ## Budget frames cumulatively
 
-Round cumulative shot boundaries once. Derive each shot duration by subtracting neighboring boundaries. Keep transitions inside the frame budget and list any handles outside the delivered range. Attach an editable asset ID to every required layer.
+Round cumulative shot boundaries once. Subtract adjacent boundaries for durations. Keep transitions within budget and list extra handles. Check fractional rates in the editor. For optional frame checks see the product guide's video-plan reference.
 
-**Check the result.** At 24 fps, three equal shots in a one-second sequence occupy frames 0–7, 8–15 and 16–23. For fractional lengths preserve the final total even if individual spans differ by one frame.
+For a visual callback, repeat a shape or framing choice and change its function. Check the crop retains the clue. Compare the last setup frame to the first frame that reveals the answer.
+
+**Check the result.** Verify totals even if shot lengths differ by a frame. At 24 fps, three equal shots in one second use frames 0–7, 8–15 and 16–23. Check for an early reveal.

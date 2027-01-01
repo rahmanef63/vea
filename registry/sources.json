@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-29T20:04:20Z",
+  "updated_at": "2027-01-01T16:16:41Z",
   "counts": {
-    "total": 98,
-    "skill_repos": 50,
-    "permitted_adapt": 52,
+    "total": 107,
+    "skill_repos": 59,
+    "permitted_adapt": 61,
     "blocked_unclear_rights": 7,
     "blocked_restrictive": 2,
     "permitted_reference_only": 37,
@@ -3063,6 +3063,305 @@
       "rights_status": "permitted_reference_only",
       "review_name": "2026 · AETHER-126",
       "notes": "The FWA · FWA winner, Website · Ben Wager. Award record only. No reuse of project assets, text or code."
+    },
+    {
+      "id": "danjdewhurst-story-skills",
+      "fields": [
+        "vea-video-clip",
+        "vea-video-storyboard",
+        "vea-write-storytelling"
+      ],
+      "canonical_url": "https://github.com/danjdewhurst/story-skills",
+      "kind": "skill_repo",
+      "author": "danjdewhurst",
+      "origin_family": "danjdewhurst",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "LICENSE",
+        "skills/genre-craft/SKILL.md",
+        "skills/genre-craft/references/comedy.md",
+        "skills/genre-craft/references/mystery-fair-play.md",
+        "skills/plot-structure/SKILL.md",
+        "skills/plot-structure/references/promise-template.md"
+      ],
+      "revision": "4ad98b718e5788496a62898fcc2ddf3cc2742de0",
+      "access_date": "2027-01-01",
+      "license": "MIT",
+      "license_evidence": "https://github.com/danjdewhurst/story-skills/blob/4ad98b718e5788496a62898fcc2ddf3cc2742de0/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "Copyright (c) 2026 Daniel Dewhurst. Original VEA procedures only. Scope limited to the audited writing guides and supporting material.",
+      "review_name": "Story Skills",
+      "review_revision": "4ad98b718e5788496a62898fcc2ddf3cc2742de0",
+      "review_commit_date": "2027-01-01T10:55:20Z",
+      "audited_files": {
+        "LICENSE": "1c8c7a7b5bef62874f510f603f02ada40f5880668e8983d2fc7d1150b4318226",
+        "skills/genre-craft/SKILL.md": "27a76323cf70de68c651262be1565042b305ed0bafee7d1286ade31734abb801",
+        "skills/genre-craft/references/comedy.md": "9f32de341dbec20910c062d2389117da874e59c203b73c18d79f2199e43ec3be",
+        "skills/genre-craft/references/mystery-fair-play.md": "b02d7291a2ea2eaf32bc9fb4afd87dfdc2697d87de0acd646181f6fef353d5b1",
+        "skills/plot-structure/SKILL.md": "018885e225195f9a8f0ca524df2f97fe49d4c4adaa7e8c66ac54cbe5d7bac9d1",
+        "skills/plot-structure/references/promise-template.md": "9c54458aee75f22a8a8c154ceea725316e1c7cbffdbc2ed8ade90774af9d2d2d"
+      }
+    },
+    {
+      "id": "20youssef10-novelforge",
+      "fields": [
+        "vea-video-audit",
+        "vea-video-storyboard",
+        "vea-write-storytelling"
+      ],
+      "canonical_url": "https://github.com/20youssef10/novelforge",
+      "kind": "skill_repo",
+      "author": "20youssef10",
+      "origin_family": "20youssef10",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "LICENSE",
+        "skills/foreshadowing/SKILL.md",
+        "skills/payoff-debt/SKILL.md"
+      ],
+      "revision": "ddfb46055ce5d1577220a5904511400ed862869e",
+      "access_date": "2027-01-01",
+      "license": "MIT",
+      "license_evidence": "https://github.com/20youssef10/novelforge/blob/ddfb46055ce5d1577220a5904511400ed862869e/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "Copyright (c) 2026 ShinZero. Original VEA procedures only. Scope limited to the audited writing guides and supporting material.",
+      "review_name": "NovelForge",
+      "review_revision": "ddfb46055ce5d1577220a5904511400ed862869e",
+      "review_commit_date": "2026-12-15T19:49:37Z",
+      "audited_files": {
+        "LICENSE": "a42df4776d92d1bdbb02e355f176e8956c865b963ae1b539057d3bc180be80ff",
+        "skills/foreshadowing/SKILL.md": "a00cff65c69a12a36c1e8e50b1751e9f0cfe2e65fbc6a5bb0ccc3e6145abba54",
+        "skills/payoff-debt/SKILL.md": "287669d71038cda83673775bb1aef1c34d07399a8ffa715ef1e34d2ad8a95f96"
+      }
+    },
+    {
+      "id": "novincode-creator-skills",
+      "fields": [
+        "vea-video-script",
+        "vea-write-storytelling"
+      ],
+      "canonical_url": "https://github.com/novincode/creator-skills",
+      "kind": "skill_repo",
+      "author": "novincode",
+      "origin_family": "novincode",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "LICENSE",
+        "skills/comedy-writing/SKILL.md"
+      ],
+      "revision": "4c4caf96f29dc82f22819b48a84f34a31f651b30",
+      "access_date": "2027-01-01",
+      "license": "MIT",
+      "license_evidence": "https://github.com/novincode/creator-skills/blob/4c4caf96f29dc82f22819b48a84f34a31f651b30/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "Copyright (c) 2026 novincode and contributors. Original VEA procedures only. Scope limited to the audited writing guides and supporting material.",
+      "review_name": "Creator Skills",
+      "review_revision": "4c4caf96f29dc82f22819b48a84f34a31f651b30",
+      "review_commit_date": "2026-11-29T02:27:08Z",
+      "audited_files": {
+        "LICENSE": "b5f9b0d3b08e55ede07ea7af2ac2cb283a029fdbb0c92c6efb85d6b4b083d361",
+        "skills/comedy-writing/SKILL.md": "751d244387dbfeeb0024ce093e3987a1b9e682246baa90e7f414765029bcdcfc"
+      }
+    },
+    {
+      "id": "fabioc-aloha-alex-skill-mall",
+      "fields": [
+        "vea-video-script",
+        "vea-video-voice",
+        "vea-write-storytelling"
+      ],
+      "canonical_url": "https://github.com/fabioc-aloha/alex_skill_mall",
+      "kind": "skill_repo",
+      "author": "fabioc-aloha",
+      "origin_family": "fabioc-aloha",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "LICENSE",
+        "plugins/domain-expertise/comedy-writing/skills/comedy-writing/SKILL.md"
+      ],
+      "revision": "f96a1cd9d97e7b970b6323b9e45ac026ff08034e",
+      "access_date": "2027-01-01",
+      "license": "MIT",
+      "license_evidence": "https://github.com/fabioc-aloha/alex_skill_mall/blob/f96a1cd9d97e7b970b6323b9e45ac026ff08034e/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "Copyright (c) 2026 Fabio Correa. Original VEA procedures only. Scope limited to the audited writing guides and supporting material.",
+      "review_name": "Alex Comedy Writing",
+      "review_revision": "f96a1cd9d97e7b970b6323b9e45ac026ff08034e",
+      "review_commit_date": "2026-12-12T13:36:19Z",
+      "audited_files": {
+        "LICENSE": "ecf40468677ce056f49b50761c9fe51c42cff68dae9543e5b1b04741aaf03461",
+        "plugins/domain-expertise/comedy-writing/skills/comedy-writing/SKILL.md": "ffcadaa5aae9e9e98069f744066d475c21a01d810e7c32b8303dfae7e3f63bc9"
+      }
+    },
+    {
+      "id": "2boysfromtown-claude-cuts",
+      "fields": [
+        "vea-video-audit",
+        "vea-video-clip",
+        "vea-video-edit",
+        "vea-video-storyboard",
+        "vea-video-voice"
+      ],
+      "canonical_url": "https://github.com/2boysfromtown/claude-cuts",
+      "kind": "skill_repo",
+      "author": "2boysfromtown",
+      "origin_family": "2boysfromtown",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "LICENSE",
+        "skills/comedy-editing-timing/SKILL.md"
+      ],
+      "revision": "51c0cd64121d187b2f49f719b57b271adceb2610",
+      "access_date": "2027-01-01",
+      "license": "MIT",
+      "license_evidence": "https://github.com/2boysfromtown/claude-cuts/blob/51c0cd64121d187b2f49f719b57b271adceb2610/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "Copyright (c) 2026 2BFT (Two Boys From Town). Original VEA procedures only. Scope limited to the audited writing guides and supporting material.",
+      "review_name": "Claude Cuts",
+      "review_revision": "51c0cd64121d187b2f49f719b57b271adceb2610",
+      "review_commit_date": "2026-11-11T07:25:09Z",
+      "audited_files": {
+        "LICENSE": "19d32cb22e6deebfcd6f8087befeda1f76670b56d4244dd24151245a26136691",
+        "skills/comedy-editing-timing/SKILL.md": "0ea1bfa705c8e3e77bd5f47f79b98d49b491d996958cc8cb74ff57d191515c1f"
+      }
+    },
+    {
+      "id": "konten-studio-jekardah-writer",
+      "fields": [
+        "vea-video-clip",
+        "vea-video-script",
+        "vea-write-copy",
+        "vea-write-humanize",
+        "vea-write-storytelling"
+      ],
+      "canonical_url": "https://github.com/konten-studio/jekardah-writer",
+      "kind": "skill_repo",
+      "author": "konten-studio",
+      "origin_family": "konten-studio",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "LICENSE",
+        "skills/storytelling-content/SKILL.md",
+        "skills/storytelling-content/references/delivery.md",
+        "skills/storytelling-content/references/information-release.md",
+        "skills/storytelling-content/references/tension-detail-pacing.md"
+      ],
+      "revision": "b54a3ed55b9eb6f5d09df5617e653e8d2255bb41",
+      "access_date": "2027-01-01",
+      "license": "MIT",
+      "license_evidence": "https://github.com/konten-studio/jekardah-writer/blob/b54a3ed55b9eb6f5d09df5617e653e8d2255bb41/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "Copyright (c) 2026 Konten Studio. Original VEA procedures only. Scope limited to the audited writing guides and supporting material.",
+      "review_name": "Jekardah Writer",
+      "review_revision": "b54a3ed55b9eb6f5d09df5617e653e8d2255bb41",
+      "review_commit_date": "2026-09-09T07:59:06Z",
+      "audited_files": {
+        "LICENSE": "dca2b4c2b9cdd5aeabfa96978c579013dc80e504c431cba84f4b6760eba6ef46",
+        "skills/storytelling-content/SKILL.md": "32fe7c662b58a2c1bb5dc60b73d6ac7589cb169908feffa4a6253495cc7d042e",
+        "skills/storytelling-content/references/delivery.md": "44e5b65b5eb35b8509d885dc518b8f53bb3b3bf9beb0cec5d89e0b9559a6cec3",
+        "skills/storytelling-content/references/information-release.md": "e6dc2669f514864e0f408412c252532bac65fcf4be28ae777518c43a1540770c",
+        "skills/storytelling-content/references/tension-detail-pacing.md": "23f138162e330f8d67b034f8a7f030f15edab7147d372eee7b3ae0ebc8a14550"
+      }
+    },
+    {
+      "id": "rahmanramsi-skills",
+      "fields": [
+        "vea-video-caption",
+        "vea-video-script",
+        "vea-video-voice",
+        "vea-write-storytelling"
+      ],
+      "canonical_url": "https://github.com/rahmanramsi/skills",
+      "kind": "skill_repo",
+      "author": "rahmanramsi",
+      "origin_family": "rahmanramsi",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "LICENSE",
+        "skills/communication/SKILL.md",
+        "skills/communication/references/script-writing.md"
+      ],
+      "revision": "d693449d4d8711f26f534df272930535f3501685",
+      "access_date": "2027-01-01",
+      "license": "MIT",
+      "license_evidence": "https://github.com/rahmanramsi/skills/blob/d693449d4d8711f26f534df272930535f3501685/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "Copyright (c) 2026 Rahman Ramsi. Original VEA procedures only. Scope limited to the audited writing guides and supporting material.",
+      "review_name": "Communication",
+      "review_revision": "d693449d4d8711f26f534df272930535f3501685",
+      "review_commit_date": "2026-11-14T03:49:38Z",
+      "audited_files": {
+        "LICENSE": "70e9bffde3065ead77545a1ca524d9452266be2dc040986211809a9605b20947",
+        "skills/communication/SKILL.md": "e4a97525421be59b1b7dc0101654efb12dc9925f2bf8dc652f02cf971bfc64e6",
+        "skills/communication/references/script-writing.md": "cb2a7b735155e6083c50526acbb277bc93179f59ae4af9b2d6b5137dd1bc0110"
+      }
+    },
+    {
+      "id": "alvinindra-bahasa-skills",
+      "fields": [
+        "vea-write-copy",
+        "vea-write-humanize"
+      ],
+      "canonical_url": "https://github.com/alvinindra/bahasa-skills",
+      "kind": "skill_repo",
+      "author": "alvinindra",
+      "origin_family": "alvinindra",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "LICENSE",
+        "skills/bahasa-marketing/SKILL.md"
+      ],
+      "revision": "381f2e213e5887e325b32f7a4265dd9442f5da8c",
+      "access_date": "2027-01-01",
+      "license": "MIT",
+      "license_evidence": "https://github.com/alvinindra/bahasa-skills/blob/381f2e213e5887e325b32f7a4265dd9442f5da8c/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "Copyright (c) 2026 Alvin Indra. Original VEA procedures only. Scope limited to the audited writing guides and supporting material.",
+      "review_name": "Bahasa Marketing",
+      "review_revision": "381f2e213e5887e325b32f7a4265dd9442f5da8c",
+      "review_commit_date": "2026-12-25T14:24:27Z",
+      "audited_files": {
+        "LICENSE": "f4be6707e4aaa3935296aeaade75a0814615803af2ddd5ad5972d131afbf690e",
+        "skills/bahasa-marketing/SKILL.md": "2329b457c63f7134397ff4da80625c3eceb96d15d4f09df14a16a177c87caf86"
+      }
+    },
+    {
+      "id": "onesoira-humanizer-bahasa-indonesia",
+      "fields": [
+        "vea-write-copy",
+        "vea-write-humanize"
+      ],
+      "canonical_url": "https://github.com/onesoira/humanizer-bahasa-indonesia",
+      "kind": "skill_repo",
+      "author": "onesoira",
+      "origin_family": "onesoira",
+      "monitored_ref": "main",
+      "monitored_paths": [
+        "LICENSE",
+        "SKILL.md"
+      ],
+      "revision": "43887b856073f753868e281832926b8cc3fc7fe3",
+      "access_date": "2027-01-01",
+      "license": "MIT",
+      "license_evidence": "https://github.com/onesoira/humanizer-bahasa-indonesia/blob/43887b856073f753868e281832926b8cc3fc7fe3/LICENSE",
+      "attribution_required": true,
+      "rights_status": "permitted_adapt",
+      "notes": "Copyright (c) 2026 Ario Seno. Original VEA procedures only. Scope limited to the audited writing guides and supporting material.",
+      "review_name": "Humanizer ID",
+      "review_revision": "43887b856073f753868e281832926b8cc3fc7fe3",
+      "review_commit_date": "2026-10-21T16:59:30Z",
+      "audited_files": {
+        "LICENSE": "b93af0770ffe45e3e60d2798b03aec4f3b3201613785310948c20a51bf89891d",
+        "SKILL.md": "774493fc633d739c76a55c9110625b549e318ba8097f95cd9835710a7b0872ea"
+      }
     }
   ]
 }

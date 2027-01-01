@@ -997,7 +997,8 @@
   "vea-write-copy": {
     "aliases": [
       "vea-copywriting",
-      "vea-write-copywriting"
+      "vea-write-copywriting",
+      "copywriting"
     ],
     "id": "vea-write-copy",
     "output": "page copy",
@@ -1026,7 +1027,9 @@
   "vea-write-humanize": {
     "aliases": [
       "vea-humanize",
-      "vea-write-humanizer"
+      "vea-write-humanizer",
+      "antislop",
+      "anti-slop"
     ],
     "enhances": [
       "vea-write-copy",
@@ -1059,7 +1062,8 @@
   },
   "vea-write-storytelling": {
     "aliases": [
-      "vea-storytelling"
+      "vea-storytelling",
+      "storytelling"
     ],
     "enhances": [
       "vea-write-copy"
@@ -1080,6 +1084,12 @@
       "cerita",
       "narrative",
       "story"
-    ]
+    ],
+    "modes": {
+      "creative-storytelling.md": [
+        "creative-storytelling",
+        "cerita-kreatif"
+      ]
+    }
   }
 }

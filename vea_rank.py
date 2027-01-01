@@ -155,6 +155,22 @@ SEARCH_HINTS = (
     ('vea-write-humanize',
      'writing|draft|email|text|tone|copy|announcement|letter|tulisan|teks|bahasa|pesan|nada|pengumuman|surat',
      'robotic|stiff|like a person|conversational|less formal|sound natural|sounds natural|like a robot|terdengar alami|terlalu formal|kaku|seperti robot|santai|akrab|seperti ngobrol|terasa ai'),
+    # Creative vocabulary is for discovery only. Keep programming callbacks
+    # and unrelated uses of 'timing' out of the writing suggestions.
+    ('vea-write-storytelling',
+     'foreshadowing|misdirection|running gag|running gags|running joke|rule of three|rule of 3|comedic timing|comic timing|'
+     'setup and payoff|setup dan payoff|setup payoff|plot twist|comedy writing|comedy sketch|sketsa komedi|'
+     'cerita lucu|cerita komedi|lelucon berulang|humor berulang|timing komedi|petunjuk awal cerita'),
+    ('vea-write-storytelling',
+     'story|stories|anecdote|plot|storytelling|scene|joke|punchline|comedy|script|cerita|kisah|alur|komedi|lelucon|adegan|narasi|naskah|skrip',
+     'callback|callbacks|aturan tiga|misdirection|red herring|open loop|payoff|twist|reveal|petunjuk|kejutan|pelesetan|humor'),
+    ('vea-write-humanize', 'anti slop|antislop|anti ai slop|hapus gaya ai|hilangkan kesan ai'),
+    ('vea-video-script', 'skrip|script|naskah', 'komedi|comedy|punchline|visual gag|sketsa lucu'),
+    ('vea-video-script', 'skrip|script|naskah', 'sosmed|medsos|sosial media|media sosial|social media|reels|tiktok|shorts'),
+    ('vea-write-copy', 'copy|copywriting|teks promosi', 'sosmed|medsos|sosial media|media sosial|social media'),
+    ('vea-video-voice', 'delivery|read aloud|spoken|intonasi|ucapan|pengucapan|pembawaan',
+     'jeda|punchline|komedi|timing|pause|comedy'),
+    ('vea-video-edit', 'edit|potong|cut|sunting', 'reaction shot|comic timing|comedic timing|timing komedi|jeda komedi'),
     ('vea-write-storytelling',
      'story|tale|narrative|plot|cerita|kisah|dongeng|alur',
      'write|tell|craft|develop|outline|conflict|ending|turning point|tulis|ceritakan|susun|kembangkan|konflik|akhir|titik balik'),

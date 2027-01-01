@@ -515,14 +515,18 @@ def workflow(g,a):
         key=engine.resolve(g,a.name)
         if key=='memory':
             raise ValueError('Memory is local only. Use an explicitly authorized local Memory load.')
-        refs, fmt = [], a.format
-        if key == 'reincarnation' and a.name in engine.mode_aliases(g[key]):
+        refs, fmt, output = [], a.format, g[key]['output']
+        ref = engine.mode_aliases(g[key]).get(a.name)
+        if ref and key == 'vea-write-storytelling':
+            refs = [ref]
+            output = 'Story, script, rewrite or beat sheet as requested. Keep clean copy free of planning notes.'
+        elif ref and key == 'reincarnation':
             if fmt and fmt != 'html':
                 raise ValueError('The prototype requires HTML. Use --format html or omit --format.')
-            refs = [engine.mode_aliases(g[key])[a.name]]
+            refs = [ref]
             fmt = 'html'
         row=materialize([key],a.model,refs,a.provider)[0]
-        return prompts.template(row,g[key]['output'],a.provider,fmt,a.model)
+        return prompts.template(row,output,a.provider,fmt,a.model)
     if a.cmd=='adapt':
         if __package__:
             from .vea_adapt import prepare

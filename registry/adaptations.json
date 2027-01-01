@@ -273,26 +273,33 @@
     "sources": [
       "heygen-com-hyperframes",
       "affaan-m-ecc",
-      "doorlessai-explainer-video"
+      "doorlessai-explainer-video",
+      "20youssef10-novelforge",
+      "2boysfromtown-claude-cuts"
     ],
     "practice": "Separate export checks from playback"
   },
   "vea-video-caption": {
     "sources": [
-      "heygen-com-hyperframes"
+      "heygen-com-hyperframes",
+      "rahmanramsi-skills"
     ],
     "practice": "Rebuild captions after a cut"
   },
   "vea-video-clip": {
     "sources": [
       "heygen-com-hyperframes",
-      "blader-humanizer"
+      "blader-humanizer",
+      "danjdewhurst-story-skills",
+      "2boysfromtown-claude-cuts",
+      "konten-studio-jekardah-writer"
     ],
     "practice": "Keep the source traceable"
   },
   "vea-video-edit": {
     "sources": [
-      "heygen-com-hyperframes"
+      "heygen-com-hyperframes",
+      "2boysfromtown-claude-cuts"
     ],
     "practice": "Compose an editable cut"
   },
@@ -353,14 +360,21 @@
   "vea-video-script": {
     "sources": [
       "heygen-com-hyperframes",
-      "blader-humanizer"
+      "blader-humanizer",
+      "novincode-creator-skills",
+      "fabioc-aloha-alex-skill-mall",
+      "konten-studio-jekardah-writer",
+      "rahmanramsi-skills"
     ],
     "practice": "Track the information budget"
   },
   "vea-video-storyboard": {
     "sources": [
       "heygen-com-hyperframes",
-      "hugohe3-ppt-master"
+      "hugohe3-ppt-master",
+      "danjdewhurst-story-skills",
+      "20youssef10-novelforge",
+      "2boysfromtown-claude-cuts"
     ],
     "practice": "Budget frames cumulatively"
   },
@@ -375,21 +389,30 @@
   "vea-video-voice": {
     "sources": [
       "heygen-com-hyperframes",
-      "blader-humanizer"
+      "blader-humanizer",
+      "fabioc-aloha-alex-skill-mall",
+      "2boysfromtown-claude-cuts",
+      "rahmanramsi-skills"
     ],
     "practice": "Conform dialogue to picture"
   },
   "vea-write-copy": {
     "sources": [
       "coreyhaines31-marketingskills",
-      "blader-humanizer"
+      "blader-humanizer",
+      "konten-studio-jekardah-writer",
+      "alvinindra-bahasa-skills",
+      "onesoira-humanizer-bahasa-indonesia"
     ],
     "practice": "Match the next screen"
   },
   "vea-write-humanize": {
     "sources": [
       "blader-humanizer",
-      "felipotr-i-have-adhd-skill"
+      "felipotr-i-have-adhd-skill",
+      "konten-studio-jekardah-writer",
+      "alvinindra-bahasa-skills",
+      "onesoira-humanizer-bahasa-indonesia"
     ],
     "practice": "Restore voice without inventing experience"
   },
@@ -397,7 +420,13 @@
     "sources": [
       "blader-humanizer",
       "coreyhaines31-marketingskills",
-      "cathrynlavery-diagram-design"
+      "cathrynlavery-diagram-design",
+      "danjdewhurst-story-skills",
+      "20youssef10-novelforge",
+      "novincode-creator-skills",
+      "fabioc-aloha-alex-skill-mall",
+      "konten-studio-jekardah-writer",
+      "rahmanramsi-skills"
     ],
     "practice": "Build a causal edit"
   }

@@ -1,27 +1,25 @@
 ---
 name: vea-write-storytelling
-description: Turn a brief into a sequence of observable changes for a page or a video.
+description: Shape a true or fictional story for a page or video. Plan setups, reveals, callbacks and optional comic beats.
 license: MIT
 ---
 
 # Write Storytelling
 
-**Inputs.** Audience, starting state, turning point, outcome and source material.
+**Inputs.** Audience, format, tone, sources, obstacle and outcome.
 
-1. Write the starting situation, obstacle and desired change in one sentence each. Identify the proof that the change actually happened.
+1. Find one change. For each beat note what the audience knows, the choice or action and what becomes clear. Trace the ending back to evidence. Sequence alone cannot prove cause.
+2. In a true story preserve uncertainty and voice. Never invent memories, motives or quotes. Label fictional examples.
+3. For silent formats show a meaningful action per beat. On a page test the headings alone. On social feeds, open with the problem in everyday words. In video, land it in under 3 seconds.
 
-2. Choose a single through-line. For each beat record what the audience knows before, the action and what becomes clear after. Remove beats that leave knowledge unchanged.
-
-3. For silent formats sketch an object or action for each beat. For a page use headings that still tell the story when scanned alone.
-
-4. Read the beats backwards from the payoff. Replace any missing cause with evidence from the brief. Keep fictional examples clearly labeled.
-
-Pin the change to a source moment. If two events only occur in sequence, describe their order and leave the causal link open.
-
-**Deliver** the beat sheet. Keep originals. List checks run and gaps.
+**Deliver** the requested story, edit or beat sheet. Keep originals and separate any gaps from clean copy.
 
 ## Build a causal edit
 
-Give each beat a before state, a choice or event and a changed understanding. Map the payoff back to the setup that earns it. Distinguish a factual observation from the character's interpretation. Preserve source uncertainty in a factual story.
+Pick a device for its effect. Foreshadow with a useful detail. For misdirection, both readings must fit the facts. A callback returns a recognizable cue with new meaning. A running gag develops across returns and needs a final variation.
 
-**Check the result.** Remove the middle beat temporarily. If the audience can still follow the cause and effect with no loss, combine it with a neighbor. If the ending now feels arbitrary, restore the missing decision rather than extra description.
+For comedy, two beats establish a pattern and the third breaks it (rule of three). Test the revealing word with and without a pause. A quiet ending can revisit the opening without humor.
+
+For [Indonesian examples and a timed scene](references/creative-storytelling.md) use `vea load --skill creative-storytelling`.
+
+**Check the result.** Remove the middle beat temporarily. Did the ending lose a cause, clue or moment of recognition? Restore what earns the turn. Check that the opening promise pays off.
